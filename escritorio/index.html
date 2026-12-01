@@ -115,7 +115,7 @@ const isoDay=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+String(d.getMo
 const today=()=>{try{return new Date().toLocaleDateString('en-CA',{timeZone:'America/Asuncion'})}catch(e){return isoDay(Date.now())}};
 // grava no Firestore sem ficar esperando para sempre (no iPhone a conexão pode travar depois que o Safari volta do segundo plano)
 const tmo=(p,ms=20000)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r({code:'timeout'}),ms))]);
-const errTxt=e=>{const c=(e&&e.code)||'';return c==='permission-denied'?'Sem permissão para salvar. Saia e entre de novo no Escritório.':c==='timeout'||c==='unavailable'?'Sem resposta do servidor. Confira a internet e toque de novo.':c==='unauthenticated'?'Sua sessão expirou. Saia e entre de novo.':'Não foi possível salvar'+(c?' ('+c+')':(e&&e.message?' ('+String(e.message).slice(0,80)+')':''))+'.'};
+const errTxt=e=>{const c=(e&&e.code)||'';return c==='permission-denied'?'Sem permissão para salvar. Saia e entre de novo no Escritório.':c==='timeout'||c==='unavailable'?'Sem resposta do servidor. Confira a internet e toque de novo.':c==='unauthenticated'?'Sua sessão expirou. Saia e entre de novo.':c==='resource-exhausted'?'O Firebase atingiu o limite gratuito de hoje. Volta a funcionar às 5h (horário de Brasília) ou ative o plano Blaze no Firebase.':'Não foi possível salvar'+(c?' ('+c+')':(e&&e.message?' ('+String(e.message).slice(0,80)+')':''))+'.'};
 // Gravar em planos: tenta o SDK; se ele não responder em 7 s (no iPhone a conexão do SDK pode ficar travada), grava direto pela API REST do Firestore.
 // U = campos a acrescentar sem repetir (arrayUnion), I = campos a somar (increment). Repetir a gravação não duplica nada (arrayUnion do mesmo objeto).
 const fsv=v=>v==null?{nullValue:null}:typeof v==='boolean'?{booleanValue:v}:typeof v==='number'?(Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v}):typeof v==='string'?{stringValue:v}:Array.isArray(v)?{arrayValue:{values:v.map(fsv)}}:{mapValue:{fields:Object.fromEntries(Object.entries(v).map(([k,x])=>[k,fsv(x)]))}};
@@ -169,9 +169,14 @@ async function load(){const [st,pl,ro,de,su,co,cf]=await Promise.all(['stats','p
   D.planos={};(pl||[]).forEach(p=>D.planos[p.id]=p);D.stats=st.filter(r=>!(D.planos[r.id]||{}).deleted);D.roleta={};(ro||[]).forEach(r=>D.roleta[r.id]=r);D.depo=(de||[]).sort((a,b)=>(b.at||0)-(a.at||0));
   D.suporte=(su||[]).sort((a,b)=>(b.at||0)-(a.at||0));D.contato=(co||[]).sort((a,b)=>(b.at||0)-(a.at||0));D.rules=!!su;
   D.cfg={};D.site={};(cf||[]).forEach(c=>{if(c.id==='app')D.cfg=c;if(c.id==='site')D.site=c;if(c.id==='payqr')D.payqr=c});
-  live();try{const v=await db.collection('siteStats').doc(today()).get();D.visits=v.exists?v.data():{}}catch(e){D.visits=null}
+  live();liveMsgs();try{const v=await db.collection('siteStats').doc(today()).get();D.visits=v.exists?v.data():{}}catch(e){D.visits=null}
   draw()}
-setInterval(()=>{if(document.visibilityState==='visible'&&auth.currentUser&&TAB!=='pastores')refreshMsgs()},30000);
+// Mensagens novas: antes relia TODAS as conversas e contatos a cada 30 s (cada documento conta como uma leitura na cota diária do Firebase).
+// Agora fica escutando: só conta leitura quando alguma coisa muda. Se a escuta falhar, relê a cada 5 min.
+let MSGL=null,msgT=0;function liveMsgs(){if(MSGL)return;MSGL=[];const redraw=()=>{clearTimeout(msgT);msgT=setTimeout(()=>{drawTabs();if(TAB==='resumo')draw();if(TAB==='atend'&&!CONV)draw()},500)};
+  const fb=()=>{if(MSGL.fb)return;MSGL.fb=setInterval(()=>{if(document.visibilityState==='visible'&&auth.currentUser)refreshMsgs()},300000)};
+  try{MSGL.push(db.collection('suporte').onSnapshot(q=>{D.suporte=q.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(b.at||0)-(a.at||0));D.rules=true;redraw()},fb));
+    MSGL.push(db.collection('contato').onSnapshot(q=>{D.contato=q.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(b.at||0)-(a.at||0));redraw()},fb))}catch(e){fb()}}
 async function refreshMsgs(){const [su,co]=await Promise.all([get('suporte'),get('contato')]);if(su)D.suporte=su.sort((a,b)=>(b.at||0)-(a.at||0));if(co)D.contato=co.sort((a,b)=>(b.at||0)-(a.at||0));drawTabs();if(TAB==='resumo')draw();if(TAB==='atend'&&!CONV)draw()}
 
 /* ---------- dados derivados ---------- */
