@@ -309,7 +309,8 @@ function payForm(uid){const p=P(uid),rl=D.roleta[uid],first=!realPays(uid).lengt
     try{await save('planos',uid,{plan:k,since,until,status:'active',ok:true,blocked:false,updated:Date.now()},{pays:[pay]})}
     catch(e){console.error('Ativar plano',e);fail(errTxt(e));return}
     D.planos[uid]=Object.assign({},P(uid),{plan:k,since,until,status:'active',ok:true,blocked:false,pays:[...(P(uid).pays||[]),pay]});closeSheets();toast('Plano ativado até '+fmtD(until));
-    try{draw()}catch(e){console.error(e)}}}
+    try{draw()}catch(e){console.error(e)}
+    if(!pay.test)planDone(D.stats.find(x=>x.id===uid)||{id:uid},k,until)}}
 function trialForm(uid){let n=7;const p=P(uid),r=D.stats.find(x=>x.id===uid)||{};const paid=PMON[p.plan]&&p.until>Date.now();const onlyTest=!realPays(uid).length;
   const sh=sheet(`<h3>Teste grátis · ${esc(byName(uid))}</h3>
    ${paid?`<p style="margin:0;font-size:13.5px;color:var(--muted);line-height:1.45">Esta conta está com o <b>Premium ${PNAME[p.plan]} até ${esc(fmtD(p.until))}</b>. Enquanto esse plano estiver ativo, o teste não aparece.</p>
@@ -324,12 +325,19 @@ function trialForm(uid){let n=7;const p=P(uid),r=D.stats.find(x=>x.id===uid)||{}
 function trialDone(r,until){const pt=waLang(r)==='pt',nm=first(r.name);const dd=new Date(until);
   const msg=pt?`Olá${nm?' '+nm:''}! Aqui é do Meu Púlpito. Liberamos para você um teste grátis do Premium até ${dd.toLocaleDateString('pt-BR',{day:'numeric',month:'long'})}. Aproveite todas as ferramentas: Bíblias, dicionários, Modo Pregar e muito mais. Qualquer dúvida, estamos aqui!`
     :`¡Hola${nm?' '+nm:''}! Le escribimos de Meu Púlpito. Le liberamos una prueba gratis del Premium hasta el ${dd.toLocaleDateString('es',{day:'numeric',month:'long'})}. Aproveche todas las herramientas: Biblias, diccionarios, Modo Predicar y mucho más. ¡Cualquier duda, estamos aquí!`;
-  const w=waNum(r.wa);const sh=sheet(`<h3>Teste concedido</h3><p style="margin:0;color:var(--text);line-height:1.5"><b>${esc(r.name||r.email||'')}</b> tem o Premium liberado até <b>${esc(fmtD(until))}</b>. Ele já vê isso no app.</p>
+  notifySheet(r,'Teste concedido',`tem o Premium liberado até <b>${esc(fmtD(until))}</b>. Ele já vê isso no app.`,msg,pt)}
+// depois de ativar o plano pago: boas-vindas ao Premium, no idioma do pastor (es com "usted")
+function planDone(r,k,until){const pt=waLang(r)==='pt',nm=first(r.name);const dd=new Date(until);const igr=/i$/.test(k);
+  const plPt={m:'Mensal',t:'Trimestral',a:'Anual',mi:'Igreja Mensal',ti:'Igreja Trimestral',ai:'Igreja Anual'}[k],plEs={m:'Mensual',t:'Trimestral',a:'Anual',mi:'Iglesia Mensual',ti:'Iglesia Trimestral',ai:'Iglesia Anual'}[k];
+  const msg=pt?`Olá${nm?' '+nm:''}! Aqui é do Meu Púlpito. Recebemos o seu pagamento, obrigado! Seu plano Premium ${plPt} já está ativo até ${dd.toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'})}. Que alegria ter você com a gente! Aproveite todas as ferramentas: Bíblias, dicionários, Modo Pregar${igr?', recursos para a igreja':''} e muito mais. Qualquer dúvida, estamos aqui. Deus abençoe o seu ministério!`
+    :`¡Hola${nm?' '+nm:''}! Le escribimos de Meu Púlpito. Recibimos su pago, ¡muchas gracias! Su plan Premium ${plEs} ya está activo hasta el ${dd.toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'})}. ¡Le damos la bienvenida! Aproveche todas las herramientas: Biblias, diccionarios, Modo Predicar${igr?', recursos para la iglesia':''} y mucho más. Cualquier duda, estamos aquí. ¡Dios bendiga su ministerio!`;
+  notifySheet(r,'Plano ativado',`tem o Premium ${esc(plPt)} até <b>${esc(fmtD(until))}</b>. Envie as boas-vindas:`,msg,pt)}
+function notifySheet(r,title,line,msg,pt){  const w=waNum(r.wa);const sh=sheet(`<h3>${esc(title)}</h3><p style="margin:0;color:var(--text);line-height:1.5"><b>${esc(r.name||r.email||'')}</b> ${line}</p>
     <div style="background:#F6F7FA;border-radius:12px;padding:12px;font-size:14px;line-height:1.45;color:var(--ink)">${esc(msg)}</div>
     ${w?`<a class="btn gold" style="height:46px" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent(msg)}">${ic('chat')}Avisar pelo WhatsApp</a>`:'<p style="margin:0;font-size:13px;color:var(--muted)">Este pastor não informou WhatsApp.</p>'}
     ${D.rules?`<button class="btn dark" id="tdS">${ic('chat')}Avisar pelo suporte do app</button>`:''}<button class="btn ghost" id="tdX">Fechar</button>`);
   $('#tdX',sh).onclick=closeSheets;const sb=$('#tdS',sh);if(sb)sb.onclick=async()=>{sb.disabled=true;const now=Date.now(),ref=db.collection('suporte').doc(r.id);
-    try{await ref.collection('m').doc('a'+now.toString(36)).set({t:msg,f:'a',at:now});await ref.set({uu:firebase.firestore.FieldValue.increment(1),ua:0,last:msg.slice(0,200),at:now,n:(r.name||'').slice(0,80),e:(r.email||'').slice(0,120),l:pt?'pt':'es'},{merge:true});toast('Aviso enviado no app');closeSheets()}catch(e){sb.disabled=false;toast('Não foi possível enviar')}}}
+    try{await save('suporte/'+r.id+'/m','a'+now.toString(36),{t:msg,f:'a',at:now});await save('suporte',r.id,{ua:0,last:msg.slice(0,200),at:now,n:(r.name||'').slice(0,80),e:(r.email||'').slice(0,120),l:pt?'pt':'es'},null,{uu:1});toast('Aviso enviado no app');closeSheets()}catch(e){console.error(e);sb.disabled=false;toast(errTxt(e))}}}
 
 /* ---------- Pagamentos ---------- */
 function vPag(){const pays=allPays(),months={};pays.forEach(p=>{const k=monthKey(p.at);(months[k]=months[k]||[]).push(p)});const sn=soon(),n=Date.now();
