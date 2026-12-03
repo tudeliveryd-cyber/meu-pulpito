@@ -1438,7 +1438,7 @@ function subCol(ref,getL,setL,onAny){let first=true;
     else if(!first||remote.length)arr=remote;
     if(arr){setL(arr);cacheAll();onAny&&onAny(snap)}
   },err=>onAny&&onAny(null,err))}
-function startCloud(u){authU=u;localMode=false;loadLocal();
+function startCloud(u){authU=u;localMode=false;try{if(window.mpLicStart&&!isAdmin())mpLicStart(u)}catch(e){}loadLocal();
   // Recuerda de qué correo es cada copia guardada; al cambiar de proyecto, la misma persona recupera sus sermones de este celular
   const em=(u.email||'').toLowerCase();if(em)ls.set('pulpito.acc.'+u.uid,em);
   if(em&&!ls.get('pulpito.mig.'+u.uid,false)){ls.set('pulpito.mig.'+u.uid,true);
