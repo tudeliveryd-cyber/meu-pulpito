@@ -284,7 +284,7 @@ function atlasReady(){if(window.mpMapas)return Promise.resolve(window.mpMapas);i
     s.onload=()=>ok(window.mpMapas||null);s.onerror=()=>{ok(null)};document.head.appendChild(s)});return MAPP}
 function atlasHtml(){return`${crumb()}<div class="es-top"><h1 class="h">${esc(t('ea_atlas'))}</h1><p class="sub es-lead">${esc(t('ea_atlas_d'))}</p></div><div id="esAtlas" class="es-atlas">${loading()}</div>`}
 function atlasAfter(){const host=$('#esAtlas');if(!host)return;atlasReady().then(M=>{if(!host.isConnected)return;
-  if(M&&M.render){host.innerHTML='';try{M.render(host)}catch(e){host.innerHTML=errBox()}return}
+  if(M&&M.render){host.innerHTML='';try{Promise.resolve(M.render(host)).catch(()=>{if(host.isConnected)host.innerHTML=errBox()})}catch(e){host.innerHTML=errBox()}return}
   host.innerHTML=`<div class="es-wait-card"><span class="dx-gl">${ic('map')}</span><p class="sd-p" style="margin:0">${esc(t('es_atlas_wait'))}</p></div><label class="search">${ic('search')}<input id="esLq" type="search" value="${esc(ES.lq)}" placeholder="${esc(t('es_places_ph'))}" autocomplete="off"></label><div id="esLib">${loading()}</div>`;
   const prev=ES.lib;ES.lib='places';biblAfter().finally(()=>{ES.lib=prev})})}
 
@@ -316,7 +316,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-es]');if(!
   if(a==='serm'){psgSermon();return}
   if(a==='per'){ES.per=+D.p;A.render();return}
   if(a==='retry'){A.render();return}
-  if(a==='map'){atlasReady().then(M=>M&&M.abrir({mapa:D.id,ref:ES.ref?{b:ES.ref.b,c:ES.ref.c,v1:ES.ref.v1,v2:ES.ref.v2}:null}));return}
+  if(a==='map'){atlasReady().then(M=>M&&Promise.resolve(M.abrir({mapa:D.id,ref:ES.ref?{b:ES.ref.b,c:ES.ref.c,v1:ES.ref.v1,v2:ES.ref.v2}:null})).catch(()=>toast(t('es_err'))));return}
   if(a==='mapl'){idx().then(d=>{const p=d.L[+D.i];const M=window.mpMapas;if(M&&p)M.abrir({lugar:{nome:pn(p),en:p[1],lat:p[4],lon:p[5]}})});return}});
 
 /* ---------- registro no app ---------- */
