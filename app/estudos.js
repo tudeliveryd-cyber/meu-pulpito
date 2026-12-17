@@ -1,0 +1,333 @@
+/* Meu Púlpito · Central de Estudos Bíblicos
+   Página inicial da Central, busca integrada, Estudo da Passagem e Biblioteca de Estudos
+   (personagens, livros, temas, lugares e linha do tempo). Mapas Bíblicos: app/mapas.js (window.mpMapas), quando existir.
+   Usa só a ponte window.mpApp do app.js. Dados estáticos em estudos/ (gerados por tools/estudos-build.py).
+   Nada é gravado na conta: o histórico «Continuar estudando» fica neste aparelho. */
+(function(){'use strict';
+const A=window.mpApp;if(!A)return;
+const {$,$$,esc,ic,norm,t,I18N,toast,openSheet,closeSheet}=A;
+const L=()=>A.lang(),PT=()=>L()==='pt';
+
+Object.assign(I18N.es,{es_t:'Central de Estudios Bíblicos',es_d:'Todo para estudiar la Palabra y preparar la predicación, en un solo lugar.',es_ph:'Pasaje, palabra, persona o lugar',
+  es_areas:'Áreas de estudio',es_more:'Más herramientas',es_cont:'Siga estudiando',es_reading:'Estudie lo que está leyendo',es_reading_d:'Personas, lugares, mapas y palabras originales de {r}.',
+  ea_atlas:'Mapas Bíblicos',ea_atlas_d:'Atlas interactivo: ciudades, regiones, imperios y viajes bíblicos.',ea_dic:'Diccionarios Bíblicos',ea_dic_d:'Hebreo, arameo y griego, con el Diccionario Bíblico y el del Predicador.',
+  ea_cur:'Curiosidades Bíblicas',ea_cur_d:'Preguntas y respuestas históricas, culturales y geográficas, con referencias.',ea_bibl:'Biblioteca de Estudios',ea_bibl_d:'Personajes, libros de la Biblia, temas, lugares y línea de tiempo.',
+  et_psg:'Estudio del pasaje',et_psg_d:'Escriba una cita y vea personas, lugares, palabras originales y contexto.',et_time:'Línea de tiempo',et_time_d:'Los acontecimientos de la Biblia en orden, con fechas aproximadas.',
+  et_people:'Personajes',et_people_d:'Más de 3.000 personas de la Biblia, con familia, época y pasajes.',et_books:'Libros de la Biblia',et_books_d:'Elija un libro y un capítulo para estudiar.',
+  et_themes:'Temas y asuntos',et_themes_d:'Palabras clave de la predicación, con el original hebreo y griego.',et_places:'Lugares',et_places_d:'Ciudades, regiones, montes y ríos, con los pasajes donde aparecen.',
+  es_r_psg:'Pasaje',es_r_people:'Personas',es_r_places:'Lugares',es_r_events:'Acontecimientos',es_r_cur:'Curiosidades',es_r_dic:'En los diccionarios',es_r_dic_b:'Buscar «{q}» en los diccionarios',
+  es_r_book:'Libro',es_study_x:'Estudiar {r}',es_none:'No encontré nada con eso. Pruebe con una cita (Hechos 16), un nombre (Pablo) o una palabra (gracia).',
+  es_study:'Estudiar',es_study_ch:'Estudiar el capítulo',es_s_text:'Texto',es_s_maps:'Lugares y mapas',es_s_people:'Personas',es_s_events:'Acontecimientos y época',es_s_words:'Palabras originales',
+  es_s_cur:'Curiosidades',es_s_xr:'Textos relacionados',es_words_n:'Toque una palabra para ver el significado completo en el diccionario.',es_open_b:'Abrir en la Biblia',es_cmp:'Comparar versiones',
+  es_serm:'Llevar al sermón',es_serm_t:'Estudio de {r}',es_prev:'Capítulo anterior',es_next:'Capítulo siguiente',es_ref_ph:'Ej.: Hechos 16 o Juan 3:16',es_go:'Estudiar',es_bad:'No reconocí esa cita. Escriba, por ejemplo, Hechos 16 o Juan 3:16.',
+  es_nodata:'Sin datos para este pasaje.',es_era:'Época aproximada: {y}',es_bc:'a. C.',es_ad:'d. C.',es_c:'c.',es_all:'Ver todos ({n})',es_maps_none:'Los mapas de este pasaje aparecerán aquí cuando el Atlas esté listo.',
+  es_map_open:'Ver en el mapa',es_load:'Abriendo…',es_err:'No pude abrir los datos. Revise su internet e intente de nuevo.',es_retry:'Intentar de nuevo',
+  es_also:'También llamado',es_fam:'Familia',es_father:'Padre',es_mother:'Madre',es_spouse:'Cónyuge',es_children:'Hijos',es_sib:'Hermanos',es_time:'Época',es_where:'Dónde aparece',es_where_n:'Aparece en {n} capítulos. Estos son los principales:',
+  es_evs:'Acontecimientos',es_art:'Leer el artículo de la enciclopedia',es_date:'Fecha aproximada',es_nodate:'Sin fecha segura',es_who:'Quién participó',es_wherev:'Dónde',es_psg:'Pasaje',es_study_psg:'Estudiar el pasaje',
+  es_type:'Tipo',es_coord:'Coordenadas aproximadas',es_open_atlas:'Abrir en el Atlas',es_names_n:'Los nombres poco citados aparecen como en la fuente (inglés).',
+  es_dates_n:'Fechas aproximadas, según la cronología tradicional. Antes de Abraham no hay fechas seguras: se muestra solo el orden.',
+  es_src:'Fuentes: Theographic Bible Metadata (CC BY-SA 4.0), STEPBible.org (CC BY 4.0) y las fuentes de cada diccionario.',
+  es_atlas_wait:'El Atlas Bíblico se está preparando. Mientras tanto, busque abajo un lugar o vea los lugares de cada pasaje en el Estudio del pasaje.',
+  es_people_ph:'Buscar personaje',es_places_ph:'Buscar lugar',es_themes_ph:'Buscar tema',es_ot:'Antiguo Testamento',es_nt:'Nuevo Testamento',es_chaps:'Capítulos',es_top:'Los más citados',
+  es_vc:'{n} versículos',es_hist_clr:'Borrar',es_period_all:'Todos',es_cur_all:'Ver todas las curiosidades',es_book_people:'Personas principales del libro',
+  es_per:['Orígenes','Patriarcas','Egipto y Éxodo','Conquista y Jueces','Reino unido','Reino dividido','Exilio','Regreso del exilio','Entre los Testamentos','Vida de Jesús','Iglesia primitiva'],
+  es_ft:{City:'Ciudad',Region:'Región',Landmark:'Lugar',Mountain:'Monte',Water:'Río, mar o fuente',Valley:'Valle',Island:'Isla',Path:'Camino'}});
+Object.assign(I18N.pt,{es_t:'Central de Estudos Bíblicos',es_d:'Tudo para estudar a Palavra e preparar a pregação, num só lugar.',es_ph:'Passagem, palavra, pessoa ou lugar',
+  es_areas:'Áreas de estudo',es_more:'Mais ferramentas',es_cont:'Continuar estudando',es_reading:'Estude o que está lendo',es_reading_d:'Pessoas, lugares, mapas e palavras originais de {r}.',
+  ea_atlas:'Mapas Bíblicos',ea_atlas_d:'Atlas interativo: cidades, regiões, impérios e viagens bíblicas.',ea_dic:'Dicionários Bíblicos',ea_dic_d:'Hebraico, aramaico e grego, com o Dicionário Bíblico e o do Pregador.',
+  ea_cur:'Curiosidades Bíblicas',ea_cur_d:'Perguntas e respostas históricas, culturais e geográficas, com referências.',ea_bibl:'Biblioteca de Estudos',ea_bibl_d:'Personagens, livros da Bíblia, temas, lugares e linha do tempo.',
+  et_psg:'Estudo da passagem',et_psg_d:'Digite uma referência e veja pessoas, lugares, palavras originais e contexto.',et_time:'Linha do tempo',et_time_d:'Os acontecimentos da Bíblia em ordem, com datas aproximadas.',
+  et_people:'Personagens',et_people_d:'Mais de 3.000 pessoas da Bíblia, com família, época e passagens.',et_books:'Livros da Bíblia',et_books_d:'Escolha um livro e um capítulo para estudar.',
+  et_themes:'Temas e assuntos',et_themes_d:'Palavras-chave da pregação, com o original hebraico e grego.',et_places:'Lugares',et_places_d:'Cidades, regiões, montes e rios, com as passagens onde aparecem.',
+  es_r_psg:'Passagem',es_r_people:'Pessoas',es_r_places:'Lugares',es_r_events:'Acontecimentos',es_r_cur:'Curiosidades',es_r_dic:'Nos dicionários',es_r_dic_b:'Buscar «{q}» nos dicionários',
+  es_r_book:'Livro',es_study_x:'Estudar {r}',es_none:'Não encontrei nada com isso. Tente uma referência (Atos 16), um nome (Paulo) ou uma palavra (graça).',
+  es_study:'Estudar',es_study_ch:'Estudar o capítulo',es_s_text:'Texto',es_s_maps:'Lugares e mapas',es_s_people:'Pessoas',es_s_events:'Acontecimentos e época',es_s_words:'Palavras originais',
+  es_s_cur:'Curiosidades',es_s_xr:'Textos relacionados',es_words_n:'Toque numa palavra para ver o significado completo no dicionário.',es_open_b:'Abrir na Bíblia',es_cmp:'Comparar versões',
+  es_serm:'Levar para o sermão',es_serm_t:'Estudo de {r}',es_prev:'Capítulo anterior',es_next:'Próximo capítulo',es_ref_ph:'Ex.: Atos 16 ou João 3:16',es_go:'Estudar',es_bad:'Não reconheci essa referência. Digite, por exemplo, Atos 16 ou João 3:16.',
+  es_nodata:'Sem dados para este trecho.',es_era:'Época aproximada: {y}',es_bc:'a.C.',es_ad:'d.C.',es_c:'c.',es_all:'Ver todos ({n})',es_maps_none:'Os mapas desta passagem aparecem aqui quando o Atlas estiver pronto.',
+  es_map_open:'Ver no mapa',es_load:'Abrindo…',es_err:'Não consegui abrir os dados. Verifique a internet e tente de novo.',es_retry:'Tentar de novo',
+  es_also:'Também chamado',es_fam:'Família',es_father:'Pai',es_mother:'Mãe',es_spouse:'Cônjuge',es_children:'Filhos',es_sib:'Irmãos',es_time:'Época',es_where:'Onde aparece',es_where_n:'Aparece em {n} capítulos. Estes são os principais:',
+  es_evs:'Acontecimentos',es_art:'Ler o artigo da enciclopédia',es_date:'Data aproximada',es_nodate:'Sem data segura',es_who:'Quem participou',es_wherev:'Onde',es_psg:'Passagem',es_study_psg:'Estudar a passagem',
+  es_type:'Tipo',es_coord:'Coordenadas aproximadas',es_open_atlas:'Abrir no Atlas',es_names_n:'Os nomes pouco citados aparecem como na fonte (inglês).',
+  es_dates_n:'Datas aproximadas, pela cronologia tradicional. Antes de Abraão não há datas seguras: mostramos só a ordem.',
+  es_src:'Fontes: Theographic Bible Metadata (CC BY-SA 4.0), STEPBible.org (CC BY 4.0) e as fontes de cada dicionário.',
+  es_atlas_wait:'O Atlas Bíblico está sendo preparado. Enquanto isso, procure um lugar abaixo ou veja os lugares de cada passagem no Estudo da passagem.',
+  es_people_ph:'Buscar personagem',es_places_ph:'Buscar lugar',es_themes_ph:'Buscar tema',es_ot:'Antigo Testamento',es_nt:'Novo Testamento',es_chaps:'Capítulos',es_top:'Os mais citados',
+  es_vc:'{n} versículos',es_hist_clr:'Limpar',es_period_all:'Todos',es_cur_all:'Ver todas as curiosidades',es_book_people:'Pessoas principais do livro',
+  es_per:['Origens','Patriarcas','Egito e Êxodo','Conquista e Juízes','Reino unido','Reino dividido','Exílio','Volta do exílio','Entre os Testamentos','Vida de Jesus','Igreja primitiva'],
+  es_ft:{City:'Cidade',Region:'Região',Landmark:'Local',Mountain:'Monte',Water:'Rio, mar ou fonte',Valley:'Vale',Island:'Ilha',Path:'Caminho'}});
+
+/* ---------- dados ---------- */
+let IX=null,IXP=null;const BK={},BKP={};
+function idx(){if(IX)return Promise.resolve(IX);if(!IXP)IXP=fetch('estudos/idx.json?v=1').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+    d.pn=d.P.map(p=>' '+norm([p[1],p[2],p[3],p[14]].join(' ')).replace(/[^a-z0-9]+/g,' ')+' ');d.ln=d.L.map(p=>' '+norm([p[1],p[2],p[3]].join(' ')).replace(/[^a-z0-9]+/g,' ')+' ');
+    d.en=d.E.map(e=>' '+norm([e[0],e[1],e[2]].join(' ')).replace(/[^a-z0-9]+/g,' ')+' ');return IX=d}).catch(e=>{IXP=null;throw e});return IXP}
+function book(b){if(BK[b])return Promise.resolve(BK[b]);if(!BKP[b])BKP[b]=fetch('estudos/b/'+b+'.json?v=1').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>BK[b]=d).catch(e=>{BKP[b]=null;throw e});return BKP[b]}
+const pn=p=>p?(PT()?p[3]:p[2])||p[1]:'';
+const en=e=>e?(PT()?e[2]:e[1])||e[0]:'';
+const books=()=>t('books',null,L());
+function yr(y){if(y==null||y==='')return'';y=parseInt(y,10);if(isNaN(y)||y<-2000)return'';return y<=0?`${Math.abs(y)||1} ${t('es_bc')}`:`${y} ${t('es_ad')}`}
+const yrC=y=>{const s=yr(y);return s?`${t('es_c')} ${s}`:''};
+function era(a,b){const x=yr(a),y=yr(b);if(!x)return'';return x===y||!y?`${t('es_c')} ${x}`:`${t('es_c')} ${x} – ${y}`}
+const refOf=(b,c,v1,v2)=>A.refName(b,c,v1?range(v1,v2||v1):null,L());
+const range=(a,z)=>{const o=[];for(let i=a;i<=z&&o.length<200;i++)o.push(i);return o};
+const chRef=k=>{const [b,c]=k.split('.').map(Number);return{b,c,lbl:`${books()[b]} ${c}`}};
+
+/* ---------- histórico neste aparelho ---------- */
+const HK='mp.esHist';
+const hist=()=>{try{return JSON.parse(localStorage.getItem(HK)||'[]')}catch(e){return[]}};
+function histAdd(it){try{const H=hist().filter(h=>JSON.stringify(h)!==JSON.stringify(it));H.unshift(it);localStorage.setItem(HK,JSON.stringify(H.slice(0,12)))}catch(e){}}
+function histLbl(h){if(h.k==='psg')return refOf(h.b,h.c,h.v1,h.v2);if(!IX)return'';if(h.k==='p')return pn(IX.P[h.i]);if(h.k==='l')return pn(IX.L[h.i]);if(h.k==='e')return en(IX.E[h.i]);return''}
+
+/* ---------- áreas (registro: novas ferramentas entram aqui) ---------- */
+const AREAS=[
+  {k:'atlas',ic:'map',t:'ea_atlas',d:'ea_atlas_d',go:()=>A.go('atlas')},
+  {k:'dic',ic:'dict',t:'ea_dic',d:'ea_dic_d',go:()=>A.go('dic')},
+  {k:'cur',ic:'chat',t:'ea_cur',d:'ea_cur_d',go:()=>A.curGo('')},
+  {k:'bibl',ic:'shelf',t:'ea_bibl',d:'ea_bibl_d',go:()=>{ES.lib='home';A.go('bibl')}}];
+const TOOLS=[
+  {k:'psg',ic:'study',t:'et_psg',d:'et_psg_d',go:()=>{const s=A.bibleSel();openPsg(s.b,s.c)}},
+  {k:'time',ic:'time',t:'et_time',d:'et_time_d',go:()=>{ES.lib='time';A.go('bibl')}},
+  {k:'people',ic:'group',t:'et_people',d:'et_people_d',go:()=>{ES.lib='people';A.go('bibl')}},
+  {k:'books',ic:'bible',t:'et_books',d:'et_books_d',go:()=>{ES.lib='books';A.go('bibl')}}];
+const ES={q:'',lib:'home',ref:null,pq:'',lq:'',tq:'',per:-1,book:null,more:{}};
+
+/* ---------- componentes ---------- */
+const crumb=(k,lbl)=>`<button class="lnk es-crumb" data-es="${k?'lib':'home'}"${k?` data-v="${k}"`:''}>${ic('back')}${esc(lbl||t('est_back'))}</button>`;
+const card=(a,i)=>`<button class="es-card" data-es="${a.area?'area':'tool'}" data-i="${i}"><span class="dx-gl">${ic(a.ic)}</span><span class="es-ct"><b>${esc(t(a.t))}</b><span>${esc(t(a.d))}</span></span><span class="dx-go2">${ic('next')}</span></button>`;
+const sec=(title,body,id)=>`<section class="es-sec"${id?` id="${id}"`:''}><h2 class="es-h">${esc(title)}</h2>${body}</section>`;
+const chip=(act,i,label,sub)=>`<button class="es-chip2" data-es="${act}" data-i="${i}"><span>${esc(label)}</span>${sub?`<small>${esc(sub)}</small>`:''}</button>`;
+const row=(attrs,title,sub,lead)=>`<button class="es-row" ${attrs}>${lead||''}<span class="es-rt"><b>${esc(title)}</b>${sub?`<span>${esc(sub)}</span>`:''}</span>${ic('next')}</button>`;
+const loading=()=>`<p class="sub es-wait">${esc(t('es_load'))}</p>`;
+const errBox=()=>`<div class="empty"><p style="margin:0">${esc(t('es_err'))}</p><button class="btn dark sm" data-es="retry">${esc(t('es_retry'))}</button></div>`;
+function pSub(p){return[era(p[5],p[6]),p[16]?t('es_vc',{n:p[7]}):''].filter(Boolean).join(' · ')}
+
+/* ---------- página inicial da Central ---------- */
+function homeHtml(){const H=hist().slice(0,8);const s=A.bibleSel();const rr=refOf(s.b,s.c);const dy=A.curDay&&A.curDay();const l=A.cuL();
+  return`<div class="es-top"><h1 class="h">${esc(t('es_t'))}</h1><p class="sub es-lead">${esc(t('es_d'))}</p></div>
+  <form class="search es-search" data-es-form="q" role="search">${ic('search')}<input id="esQ" type="search" value="${esc(ES.q)}" placeholder="${esc(t('es_ph'))}" autocomplete="off" enterkeyhint="search" aria-label="${esc(t('es_ph'))}"></form>
+  <div id="esRes" class="es-res"></div>
+  <div class="es-home"${ES.q.trim()?' hidden':''}>
+  <button class="nextp es-reading" data-es="psg" data-b="${s.b}" data-c="${s.c}"><span class="sn-hd">${ic('study')}<span>${esc(t('es_reading'))}</span></span><span class="sn-tx" style="text-align:left"><span class="serif">${esc(rr)}</span><span>${esc(t('es_reading_d',{r:rr}))}</span></span></button>
+  ${H.length?`<div class="es-hist"><div class="between"><span class="sect">${esc(t('es_cont'))}</span><button class="lnk" data-es="hclr">${esc(t('es_hist_clr'))}</button></div><div class="chips">${H.map((h,i)=>`<button class="chip" data-es="hist" data-i="${i}">${ic(h.k==='psg'?'study':h.k==='p'?'user':h.k==='l'?'pin':'time')}<span class="es-hl" data-h="${i}">${esc(histLbl(h)||'…')}</span></button>`).join('')}</div></div>`:''}
+  <span class="sect">${esc(t('es_areas'))}</span>
+  <div class="es-grid">${AREAS.map((a,i)=>card(Object.assign({area:1},a),i)).join('')}</div>
+  <span class="sect">${esc(t('es_more'))}</span>
+  <div class="es-grid es-grid-s">${TOOLS.map((a,i)=>card(a,i)).join('')}</div>
+  ${dy?`<button class="cu-day" data-es="curid" data-id="${dy.id}"><span class="cu-day-k">${ic('spark')}${esc(t('cu_day'))}</span><b>${esc(dy.q[l])}</b><span>${esc(t('cu_day_tap'))}</span></button>`:''}
+  </div>`}
+function homeAfter(){const i=$('#esQ');if(!i)return;
+  i.oninput=()=>{ES.q=i.value;clearTimeout(i._t);i._t=setTimeout(searchPaint,220)};
+  i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const p=A.parseRef(i.value);if(p){openPsg(p.b,p.ch,p.vs&&p.vs[0],p.vs&&p.vs[p.vs.length-1]);return}i.blur()}};
+  if(ES.q.trim())searchPaint();
+  if(!A.cur())A.loadCur().then(()=>{if(A.view().tab==='est'&&!ES.q.trim()&&!$('.cu-day'))A.render()}).catch(()=>{});
+  if(hist().some(h=>h.k!=='psg')&&!IX)idx().then(()=>$$('.es-hl').forEach(s=>{const h=hist()[+s.dataset.h];if(h)s.textContent=histLbl(h)||'…'})).catch(()=>{})}
+
+/* ---------- busca integrada ---------- */
+function score(hay,q){const i=hay.indexOf(' '+q);if(i<0)return 0;return hay.indexOf(' '+q+' ')>=0?3:2}
+async function searchPaint(){const box=$('#esRes'),home=$('.es-home');if(!box)return;const q=ES.q.trim();if(home)home.hidden=!!q;
+  if(!q){box.innerHTML='';return}
+  const qn=norm(q).replace(/[^a-z0-9]+/g,' ').trim();const out=[];
+  const p=A.parseRef(q);
+  if(p){const r=refOf(p.b,p.ch,p.vs&&p.vs[0],p.vs&&p.vs[p.vs.length-1]);
+    out.push(sec(t('es_r_psg'),`<div class="es-list">${row(`data-es="psg" data-b="${p.b}" data-c="${p.ch}"${p.vs?` data-v1="${p.vs[0]}" data-v2="${p.vs[p.vs.length-1]}"`:''}`,t('es_study_x',{r}),t('et_psg_d'),`<span class="dx-gl sm">${ic('study')}</span>`)}${row(`data-es="bible" data-b="${p.b}" data-c="${p.ch}"${p.vs?` data-v1="${p.vs[0]}" data-v2="${p.vs[p.vs.length-1]}"`:''}`,t('es_open_b'),r,`<span class="dx-gl sm">${ic('bible')}</span>`)}</div>`))}
+  else{const bk=A.parseRef(q+' 1');if(bk&&qn.length>=2)out.push(sec(t('es_r_book'),`<div class="es-list">${row(`data-es="book" data-b="${bk.b}"`,books()[bk.b],t('et_books_d'),`<span class="dx-gl sm">${ic('bible')}</span>`)}</div>`))}
+  box.innerHTML=out.join('')+(qn.length>=2?loading():'');
+  if(qn.length<2)return;
+  let d;try{d=await idx()}catch(e){if(ES.q.trim()===q)box.innerHTML=out.join('')+errBox();return}
+  try{await A.loadCur()}catch(e){}try{await A.loadPreg()}catch(e){}
+  if(ES.q.trim()!==q)return;
+  if(!p){const pick=(arr,hay,max)=>arr.map((x,i)=>[i,score(hay[i],qn)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]||arr[b[0]][7]-arr[a[0]][7]).slice(0,max).map(x=>x[0]);
+    const P=pick(d.P,d.pn,6),Lg=pick(d.L,d.ln,5);
+    const Ev=d.E.map((e,i)=>[i,score(d.en[i],qn)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]);
+    if(P.length)out.push(sec(t('es_r_people'),`<div class="es-list">${P.map(i=>row(`data-es="p" data-i="${i}"`,pn(d.P[i]),pSub(d.P[i]),`<span class="dx-gl sm">${ic('user')}</span>`)).join('')}</div>`));
+    if(Lg.length)out.push(sec(t('es_r_places'),`<div class="es-list">${Lg.map(i=>row(`data-es="l" data-i="${i}"`,pn(d.L[i]),(t('es_ft')[d.L[i][6]]||'')+(d.L[i][7]?' · '+t('es_vc',{n:d.L[i][7]}):''),`<span class="dx-gl sm">${ic('pin')}</span>`)).join('')}</div>`));
+    if(Ev.length)out.push(sec(t('es_r_events'),`<div class="es-list">${Ev.map(i=>row(`data-es="e" data-i="${i}"`,en(d.E[i]),yrC(d.E[i][3])||t('es_per')[d.E[i][8]],`<span class="dx-gl sm">${ic('time')}</span>`)).join('')}</div>`))}
+  const C=A.cur();if(C){const l=A.cuL();const cs=(p?curForRef(C,p.b,p.ch,p.vs&&p.vs[0],p.vs&&p.vs[p.vs.length-1]):A.curSearch(q)).slice(0,4);
+    if(cs.length)out.push(sec(t('es_r_cur'),`<div class="cu-list">${cs.map(e=>`<button class="cu-item" data-es="curid" data-id="${e.id}"><span class="cu-q">${esc(e.q[l])}</span>${!A.curFree(e.id)?`<span class="cu-lock">Premium</span>`:''}${ic('next')}</button>`).join('')}</div>`))}
+  if(!p){const pr=A.preg()?A.pregSearch(q).slice(0,3):[];const Pr=A.preg();
+    out.push(sec(t('es_r_dic'),`${pr.length?`<div class="es-list">${pr.map(i=>row(`data-es="dicp" data-i="${i}"`,PT()?Pr.e[i][0]:Pr.e[i][1],t('dx_preg'),`<span class="dx-gl sm">${ic('dict')}</span>`)).join('')}</div>`:''}<button class="btn ghost block" data-es="dicq">${ic('search')}${esc(t('es_r_dic_b',{q}))}</button>`))}
+  box.innerHTML=out.length?out.join(''):`<div class="empty"><p style="margin:0">${esc(t('es_none'))}</p></div>`}
+function curForRef(C,b,c,v1,v2){return C.e.filter(e=>(e.r||[]).some(r=>{const m=String(r).match(/^(\d+)\.(\d+)\.(\d+)(?:-(\d+))?$/);if(!m||+m[1]!==b||+m[2]!==c)return false;if(!v1)return true;const a=+m[3],z=m[4]?+m[4]:a;return a<=(v2||v1)&&z>=v1}))}
+
+/* ---------- Estudo da passagem ---------- */
+function openPsg(b,c,v1,v2){ES.ref={b:+b,c:+c,v1:v1?+v1:null,v2:v2?+v2:(v1?+v1:null)};histAdd({k:'psg',b:ES.ref.b,c:ES.ref.c,v1:ES.ref.v1,v2:ES.ref.v2});A.track&&A.track('estudo');A.go('psg')}
+function psgHtml(){if(!ES.ref){const s=A.bibleSel();ES.ref={b:s.b,c:s.c,v1:null,v2:null}}const R=ES.ref;const r=refOf(R.b,R.c,R.v1,R.v2);
+  return`${crumb()}<div class="es-top"><span class="lbl es-k">${ic('study')}${esc(t('et_psg'))}</span><h1 class="h serif es-ref">${esc(r)}</h1></div>
+  <form class="search es-search" data-es-form="ref" role="search">${ic('search')}<input id="esRef" type="search" placeholder="${esc(t('es_ref_ph'))}" autocomplete="off" enterkeyhint="go" aria-label="${esc(t('es_ref_ph'))}"></form>
+  <div class="row es-acts"><button class="btn sm ghost" data-es="bible" data-b="${R.b}" data-c="${R.c}"${R.v1?` data-v1="${R.v1}" data-v2="${R.v2}"`:''}>${ic('bible')}${esc(t('es_open_b'))}</button><button class="btn sm ghost" data-es="cmp">${ic('lang')}${esc(t('es_cmp'))}</button><button class="btn sm gold" data-es="serm">${ic('plus')}${esc(t('es_serm'))}</button></div>
+  <div id="esPsg">${loading()}</div>
+  <div class="row es-pn"><button class="btn sm ghost" data-es="pc" data-d="-1">${ic('back')}${esc(t('es_prev'))}</button><button class="btn sm ghost" data-es="pc" data-d="1">${esc(t('es_next'))}${ic('next')}</button></div>
+  <p class="sub es-src">${esc(t('es_src'))}</p>`}
+const PS={};
+async function psgAfter(){const i=$('#esRef');if(i)i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const p=A.parseRef(i.value);if(!p){toast(t('es_bad'));return}openPsg(p.b,p.ch,p.vs&&p.vs[0],p.vs&&p.vs[p.vs.length-1])}};
+  const R=ES.ref,key=JSON.stringify(R),host=$('#esPsg');if(!host)return;
+  let d,bk;try{[d,bk]=await Promise.all([idx(),book(R.b),A.loadBible(L()).catch(()=>null)])}catch(e){if(host.isConnected)host.innerHTML=errBox();return}
+  if(!host.isConnected||JSON.stringify(ES.ref)!==key)return;
+  const ch=bk[String(R.c)]||{v:[]};const rows=ch.v.filter(v=>!R.v1||(v[0]>=R.v1&&v[0]<=R.v2));
+  const cnt=(k)=>{const m=new Map();rows.forEach(v=>v[k].forEach(i=>m.set(i,(m.get(i)||0)+1)));return[...m.entries()]};
+  const people=cnt(2).sort((a,b)=>b[1]-a[1]||d.P[b[0]][7]-d.P[a[0]][7]).map(x=>x[0]);
+  const places=cnt(3).sort((a,b)=>b[1]-a[1]||d.L[b[0]][7]-d.L[a[0]][7]).map(x=>x[0]);
+  const evs=cnt(4).map(x=>x[0]).sort((a,b)=>a-b);
+  PS.cur={R,people,places,evs,words:[]};
+  // texto
+  const vs=R.v1?range(R.v1,R.v2):range(1,Math.min(3,ch.v.length||3));const txRef=A.refName(R.b,R.c,vs,L());const tx=A.bibleText(txRef,L());
+  const more=(id,arr,max,fn)=>arr.slice(0,ES.more[id]?999:max).map(fn).join('')+(arr.length>max&&!ES.more[id]?`<button class="es-chip2 es-more" data-es="more" data-id="${id}">${esc(t('es_all',{n:arr.length}))}</button>`:'');
+  const evRow=i=>{const e=d.E[i];return row(`data-es="e" data-i="${i}"`,en(e),yrC(e[3])||t('es_per')[e[8]],`<span class="dx-gl sm">${ic('time')}</span>`)};
+  const era0=evs.length?yr(d.E[evs[0]][3]):'';
+  host.innerHTML=
+    sec(t('es_s_text'),tx?`<blockquote class="es-q"><span>${esc(tx)}${!R.v1&&ch.v.length>3?' …':''}</span><small>${esc(txRef)}</small></blockquote>`:`<p class="sub">${esc(t('es_nodata'))}</p>`)
+   +sec(t('es_s_maps'),`<div id="esMaps"></div>${places.length?`<div class="es-chips">${more('l',places,16,i=>chip('l',i,pn(d.L[i]),t('es_ft')[d.L[i][6]]||''))}</div>`:`<p class="sub" style="margin:0">${esc(t('es_nodata'))}</p>`}`)
+   +sec(t('es_s_people'),people.length?`<div class="es-chips">${more('p',people,16,i=>chip('p',i,pn(d.P[i]),''))}</div>`:`<p class="sub" style="margin:0">${esc(t('es_nodata'))}</p>`)
+   +sec(t('es_s_events'),`${era0?`<p class="es-era">${ic('time')}${esc(t('es_era',{y:era0}))} · ${esc(t('es_per')[d.E[evs[0]][8]])}</p>`:''}${evs.length?`<div class="es-list">${more('e',evs,5,evRow)}</div>`:`<p class="sub" style="margin:0">${esc(t('es_nodata'))}</p>`}${evs.length?`<p class="dx-sm">${esc(t('es_dates_n'))}</p>`:''}`)
+   +sec(t('es_s_words'),`<div id="esWords">${loading()}</div>`)
+   +`<div id="esCur"></div><div id="esXr"></div>`;
+  // mapas: Atlas (thread dos Mapas) quando existir
+  const mapsBox=$('#esMaps',host);
+  atlasReady().then(M=>{if(!M||!mapsBox.isConnected)return mapsBox.innerHTML=`<p class="dx-sm" style="margin:0 0 8px">${esc(t('es_maps_none'))}</p>`;
+    return M.lugaresDe({b:R.b,c:R.c,v1:R.v1||null,v2:R.v2||null}).then(r=>{if(!mapsBox.isConnected||!r)return;const ms=r.mapas||[];
+      mapsBox.innerHTML=ms.length?`<div class="es-list">${ms.slice(0,6).map(m=>row(`data-es="map" data-id="${esc(m.id)}"`,m.titulo,m.premium&&!A.isPremium()?'Premium':'',`<span class="dx-gl sm">${ic('map')}</span>`)).join('')}</div>`:''}).catch(()=>{})});
+  // palavras originais
+  wordsPaint(rows,R.b<39?'h':'g');
+  // curiosidades e textos relacionados
+  A.loadCur().then(C=>{const box=$('#esCur');if(!box)return;const cs=curForRef(C,R.b,R.c,R.v1,R.v2);if(!cs.length)return;const l=A.cuL();
+    box.innerHTML=sec(t('es_s_cur'),`<div class="cu-list">${cs.slice(0,6).map(e=>`<button class="cu-item" data-es="curid" data-id="${e.id}"><span class="cu-q">${esc(e.q[l])}</span>${!A.curFree(e.id)?`<span class="cu-lock">Premium</span>`:''}${ic('next')}</button>`).join('')}</div>`)}).catch(()=>{});
+  A.xrLoad(R.b).then(()=>{const box=$('#esXr');if(!box)return;const seen=new Set(),L2=[];const vv=R.v1?range(R.v1,R.v2):range(1,ch.v.length);
+    for(const v of vv){for(const o of A.xrList(R.b,R.c,v).slice(0,2)){const k=o.b+'.'+o.c+'.'+o.vs.join(',');if(!seen.has(k)&&!(o.b===R.b&&o.c===R.c)){seen.add(k);L2.push(o)}}if(L2.length>=6)break}
+    if(!L2.length)return;box.innerHTML=sec(t('es_s_xr'),`<div class="xr-list">${A.xrItemsHtml(L2,L(),6)}</div>`);box.onclick=e=>{const it=e.target.closest('[data-xr]');if(it)A.xrGo(it.dataset.xr)}}).catch(()=>{})}
+async function wordsPaint(rows,k){const box=$('#esWords');if(!box)return;let d;try{d=await A.lxIdx(k)}catch(e){box.innerHTML=`<p class="sub">${esc(t('es_err'))}</p>`;return}
+  if(!box.isConnected)return;const m=new Map();rows.forEach(v=>v[1].forEach(s=>{if(s[0]!==(k==='h'?'H':'G'))return;const n=+s.slice(1);m.set(n,(m.get(n)||0)+1)}));
+  const W=[...m.entries()].map(([n,c])=>[n,c,d.by[n]]).filter(x=>x[2]&&!/^N:N/.test(x[2][3]||'')&&x[2][7]<1800&&x[2][7]>0)
+    .sort((a,b)=>b[1]-a[1]||a[2][7]-b[2][7]).slice(0,ES.more.w?60:14);
+  PS.cur&&(PS.cur.words=W.map(x=>x[2]));
+  const lg=e=>(PT()?e[6]||e[5]:e[5]||e[6])||e[4];const he=k==='h';
+  box.innerHTML=W.length?`<div class="es-words">${W.map(([n,c,e])=>`<button class="es-w" data-es="word" data-k="${k}" data-n="${n}"><span class="es-wl" ${he?'dir="rtl" lang="he"':'lang="grc"'}>${esc(e[1])}</span><span class="es-wt">${esc(String(e[2]).replace(/\./g,''))} · ${he?'H':'G'}${n}</span><span class="es-wg">${esc(lg(e))}</span></button>`).join('')}</div>${m.size>14&&!ES.more.w?`<button class="lnk" data-es="more" data-id="w">${esc(t('es_all',{n:Math.min(60,m.size)}))}</button>`:''}<p class="dx-sm">${esc(t('es_words_n'))}</p>`:`<p class="sub" style="margin:0">${esc(t('es_nodata'))}</p>`}
+
+/* «Levar para o sermão»: resumo em HTML simples, num sermão novo ou existente */
+function psgSermon(){const c=PS.cur;if(!c||!IX)return;const r=refOf(c.R.b,c.R.c,c.R.v1,c.R.v2);const d=IX;const P=[];
+  P.push(`<h2>${esc(t('es_serm_t',{r}))}</h2>`);
+  if(c.people.length)P.push(`<p><b>${esc(t('es_s_people'))}:</b> ${esc(c.people.slice(0,12).map(i=>pn(d.P[i])).join(', '))}</p>`);
+  if(c.places.length)P.push(`<p><b>${esc(t('es_r_places'))}:</b> ${esc(c.places.slice(0,12).map(i=>pn(d.L[i])).join(', '))}</p>`);
+  if(c.evs.length){const y=yrC(d.E[c.evs[0]][3]);P.push(`<p><b>${esc(t('es_evs'))}:</b> ${esc(c.evs.slice(0,6).map(i=>en(d.E[i])).join('; '))}${y?` (${esc(y)})`:''}</p>`)}
+  if(c.words.length)P.push(`<p><b>${esc(t('es_s_words'))}:</b> ${esc(c.words.slice(0,8).map(e=>`${e[1]} (${String(e[2]).replace(/\./g,'')}) — ${(PT()?e[6]||e[5]:e[5]||e[6])||e[4]}`).join('; '))}</p>`);
+  const html=P.join('');A.chooseSermon(id=>A.insertHtmlInto(id,html))}
+
+/* ---------- fichas ---------- */
+const sheet=(kind,title,body)=>openSheet(`<div class="dx-entry es-sheet"><div class="sd-head"><span class="sd-num">${esc(kind)}</span><button class="iconbtn" style="margin-left:auto" data-es="close" aria-label="${esc(t('close'))}">${ic('x')}</button></div><h3 class="sd-name">${esc(title)}</h3>${body}</div>`,{cls:'tall'});
+const dsec=(title,body)=>`<section class="dx-sec"><h4>${esc(title)}</h4>${body}</section>`;
+const chRefs=arr=>`<div class="sd-es">${arr.map(k=>{const r=chRef(k);return`<button class="tag eref" data-es="psg" data-b="${r.b}" data-c="${r.c}">${esc(r.lbl)}</button>`}).join('')}</div>`;
+async function openPerson(i){const d=await idx();const p=d.P[i];if(!p)return;histAdd({k:'p',i:+i});
+  const fam=[[t('es_father'),p[9]],[t('es_mother'),p[10]],[t('es_spouse'),p[11]],[t('es_children'),p[12]],[t('es_sib'),p[13]]].filter(x=>x[1]&&x[1].length);
+  const evs=d.E.map((e,j)=>[e,j]).filter(([e])=>e[5].includes(+i)).map(x=>x[1]);const nm=pn(p);
+  sheet(t('et_people'),nm,
+    (p[14]?`<p class="sub" style="margin:0">${esc(t('es_also'))}: ${esc(p[14].split(',').join(', '))}</p>`:'')
+   +(era(p[5],p[6])?dsec(t('es_time'),`<p class="sd-p">${esc(era(p[5],p[6]))}</p><p class="dx-sm">${esc(t('es_dates_n'))}</p>`):'')
+   +(fam.length?dsec(t('es_fam'),fam.map(([l,ids])=>`<div class="es-fam"><span class="lbl">${esc(l)}</span><div class="es-chips">${ids.slice(0,14).map(j=>chip('p',j,pn(d.P[j]),'')).join('')}</div></div>`).join('')):'')
+   +(evs.length?dsec(t('es_evs'),`<div class="es-list">${evs.slice(0,12).map(j=>row(`data-es="e" data-i="${j}"`,en(d.E[j]),yrC(d.E[j][3])||t('es_per')[d.E[j][8]])).join('')}</div>`):'')
+   +(p[15]&&p[15].length?dsec(t('es_where'),`<p class="dx-sm" style="margin-top:0">${esc(t('es_where_n',{n:p[16]}))}</p>${chRefs(p[15])}`):'')
+   +(p[8]?`<button class="btn ghost block" data-es="art" data-id="${esc(p[8])}">${ic('dict')}${esc(t('es_art'))}</button>`:'')
+   +`<p class="dx-src">${esc(t('es_src'))}</p>`)}
+async function openPlace(i){const d=await idx();const p=d.L[i];if(!p)return;histAdd({k:'l',i:+i});const M=window.mpMapas;
+  sheet(t('et_places'),pn(p),
+    dsec(t('es_type'),`<p class="sd-p">${esc(t('es_ft')[p[6]]||'—')}</p>`)
+   +(p[9]&&p[9].length?dsec(t('es_where'),`<p class="dx-sm" style="margin-top:0">${esc(t('es_where_n',{n:p[10]}))}</p>${chRefs(p[9])}`):'')
+   +(M&&p[4]!=null?`<button class="btn gold block" data-es="mapl" data-i="${i}">${ic('map')}${esc(t('es_open_atlas'))}</button>`:'')
+   +(p[8]?`<button class="btn ghost block" data-es="art" data-id="${esc(p[8])}">${ic('dict')}${esc(t('es_art'))}</button>`:'')
+   +`<p class="dx-src">${esc(t('es_src'))}</p>`)}
+async function openEvent(i){const d=await idx();const e=d.E[i];if(!e)return;histAdd({k:'e',i:+i});const m=String(e[7]).match(/^(\d+)\.(\d+)\.(\d+)(?:-(\d+))?$/);
+  sheet(t('et_time'),en(e),
+    dsec(t('es_date'),`<p class="sd-p">${esc(yrC(e[3])||t('es_nodate'))} · ${esc(t('es_per')[e[8]])}</p><p class="dx-sm">${esc(t('es_dates_n'))}</p>`)
+   +(e[5].length?dsec(t('es_who'),`<div class="es-chips">${e[5].slice(0,16).map(j=>chip('p',j,pn(d.P[j]),'')).join('')}</div>`):'')
+   +(e[6].length?dsec(t('es_wherev'),`<div class="es-chips">${e[6].slice(0,10).map(j=>chip('l',j,pn(d.L[j]),'')).join('')}</div>`):'')
+   +(m?dsec(t('es_psg'),`<button class="btn gold block" data-es="psg" data-b="${m[1]}" data-c="${m[2]}" data-v1="${m[3]}" data-v2="${m[4]||m[3]}">${ic('study')}${esc(t('es_study_psg'))} · ${esc(refOf(+m[1],+m[2],+m[3],+(m[4]||m[3])))}</button>`):'')
+   +`<p class="dx-src">${esc(t('es_src'))}</p>`)}
+
+/* ---------- Biblioteca de Estudos ---------- */
+const LIB=[{k:'people',ic:'group',t:'et_people',d:'et_people_d'},{k:'books',ic:'bible',t:'et_books',d:'et_books_d'},{k:'themes',ic:'bulb',t:'et_themes',d:'et_themes_d'},
+  {k:'places',ic:'pin',t:'et_places',d:'et_places_d'},{k:'time',ic:'time',t:'et_time',d:'et_time_d'}];
+function biblHtml(){const v=ES.lib;
+  if(v==='home')return`${crumb()}<div class="es-top"><h1 class="h">${esc(t('ea_bibl'))}</h1><p class="sub es-lead">${esc(t('ea_bibl_d'))}</p></div>
+    <div class="es-grid">${LIB.map((a,i)=>`<button class="es-card" data-es="lib" data-v="${a.k}"><span class="dx-gl">${ic(a.ic)}</span><span class="es-ct"><b>${esc(t(a.t))}</b><span>${esc(t(a.d))}</span></span><span class="dx-go2">${ic('next')}</span></button>`).join('')}</div>`;
+  const hd=(tl)=>`${crumb('home',t('ea_bibl'))}<h1 class="h">${esc(t(tl))}</h1>`;
+  if(v==='people')return hd('et_people')+`<label class="search">${ic('search')}<input id="esPq" type="search" value="${esc(ES.pq)}" placeholder="${esc(t('es_people_ph'))}" autocomplete="off"></label><div id="esLib">${loading()}</div><p class="dx-sm">${esc(t('es_names_n'))}</p>`;
+  if(v==='places')return hd('et_places')+`<label class="search">${ic('search')}<input id="esLq" type="search" value="${esc(ES.lq)}" placeholder="${esc(t('es_places_ph'))}" autocomplete="off"></label><div id="esLib">${loading()}</div>`;
+  if(v==='themes')return hd('et_themes')+`<label class="search">${ic('search')}<input id="esTq" type="search" value="${esc(ES.tq)}" placeholder="${esc(t('es_themes_ph'))}" autocomplete="off"></label><div id="esLib">${loading()}</div>
+    <button class="btn ghost block" data-es="area" data-i="2">${ic('chat')}${esc(t('es_cur_all'))}</button>`;
+  if(v==='books'){const B=books();const g=(a,z)=>`<div class="es-books">${B.slice(a,z).map((n,i)=>`<button class="es-bk" data-es="book" data-b="${a+i}">${esc(n)}</button>`).join('')}</div>`;
+    return hd('et_books')+`<span class="sect">${esc(t('es_ot'))}</span>${g(0,39)}<span class="sect">${esc(t('es_nt'))}</span>${g(39,66)}`}
+  if(v==='book'){const b=ES.book;return`${crumb('books',t('et_books'))}<h1 class="h">${esc(books()[b])}</h1><span class="sect">${esc(t('es_chaps'))}</span><div id="esLib">${loading()}</div>`}
+  if(v==='time')return hd('et_time')+`<div class="chips es-per"><button class="chip" data-es="per" data-p="-1" aria-pressed="${ES.per<0}">${esc(t('es_period_all'))}</button>${t('es_per').map((n,i)=>i===8?'':`<button class="chip" data-es="per" data-p="${i}" aria-pressed="${ES.per===i}">${esc(n)}</button>`).join('')}</div>
+    <p class="dx-sm">${esc(t('es_dates_n'))}</p><div id="esLib">${loading()}</div>`;
+  return''}
+async function biblAfter(){const v=ES.lib,box=$('#esLib');if(!box)return;
+  const wire=(id,key,paint)=>{const i=$(id);if(i){i.oninput=()=>{ES[key]=i.value;clearTimeout(i._t);i._t=setTimeout(paint,200)};if(i.value!==ES[key]){ES[key]=i.value;paint()}}};
+  if(v==='themes'){try{await A.loadPreg()}catch(e){box.innerHTML=errBox();return}const paint=()=>{const P=A.preg();const q=norm(ES.tq).trim();const pt=PT();
+      const list=P.e.map((e,i)=>[i,pt?e[0]:e[1],pt?e[2]:e[3]]).filter(x=>!q||norm(x[1]).includes(q)).sort((a,b)=>a[1].localeCompare(b[1]));
+      const el=$('#esLib');if(el)el.innerHTML=`<div class="es-list">${list.map(([i,w,m])=>row(`data-es="dicp" data-i="${i}"`,w,m.length>90?m.slice(0,90).replace(/\s+\S*$/,'')+'…':m)).join('')}</div>`};
+    paint();wire('#esTq','tq',paint);return}
+  let d;try{d=await idx()}catch(e){box.innerHTML=errBox();return}
+  if(v==='people'||v==='places'){const P=v==='people'?d.P:d.L,H=v==='people'?d.pn:d.ln,key=v==='people'?'pq':'lq';
+    const paint=()=>{const q=norm(ES[key]).replace(/[^a-z0-9]+/g,' ').trim();let ids=P.map((_,i)=>i);
+      ids=q?ids.map(i=>[i,score(H[i],q)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]||P[b[0]][7]-P[a[0]][7]).map(x=>x[0]):ids.sort((a,b)=>P[b][7]-P[a][7]);
+      const el=$('#esLib');if(!el)return;el.innerHTML=`${q?'':`<span class="sect">${esc(t('es_top'))}</span>`}<div class="es-list">${ids.slice(0,80).map(i=>v==='people'?row(`data-es="p" data-i="${i}"`,pn(P[i]),pSub(P[i])):row(`data-es="l" data-i="${i}"`,pn(P[i]),[t('es_ft')[P[i][6]],P[i][7]?t('es_vc',{n:P[i][7]}):''].filter(Boolean).join(' · '))).join('')}</div>`};
+    paint();wire(v==='people'?'#esPq':'#esLq',key,paint);return}
+  if(v==='book'){const b=ES.book;let bk;try{bk=await book(b)}catch(e){box.innerHTML=errBox();return}if(!box.isConnected)return;
+    const N=Object.keys(bk).length;const m=new Map();Object.values(bk).forEach(c=>c.v.forEach(r=>r[2].forEach(i=>m.set(i,(m.get(i)||0)+1))));
+    const top=[...m.entries()].sort((a,b)=>b[1]-a[1]).slice(0,16).map(x=>x[0]);
+    box.innerHTML=`<div class="es-chaps">${range(1,N).map(c=>`<button class="es-bk es-c" data-es="psg" data-b="${b}" data-c="${c}">${c}</button>`).join('')}</div>${top.length?`<span class="sect">${esc(t('es_book_people'))}</span><div class="es-chips">${top.map(i=>chip('p',i,pn(d.P[i]),'')).join('')}</div>`:''}`;return}
+  if(v==='time'){const per=t('es_per');const groups=[];d.E.forEach((e,i)=>{if(ES.per>=0&&e[8]!==ES.per)return;let g=groups[groups.length-1];if(!g||g.p!==e[8])groups.push(g={p:e[8],ev:[]});g.ev.push(i)});
+    box.innerHTML=groups.map(g=>`<div class="es-tl"><h2 class="es-h es-tlh">${esc(per[g.p])}</h2>${g.ev.map(i=>{const e=d.E[i];return`<button class="es-tli" data-es="e" data-i="${i}"><span class="es-tly">${esc(yr(e[3]))}</span><span class="es-tlt">${esc(en(e))}</span></button>`}).join('')}</div>`).join('');return}}
+
+/* ---------- Mapas Bíblicos (Atlas da thread dos Mapas) ---------- */
+let MAPP=null;
+function atlasReady(){if(window.mpMapas)return Promise.resolve(window.mpMapas);if(!MAPP)MAPP=new Promise(ok=>{const s=document.createElement('script');s.src='mapas.js';s.async=true;
+    s.onload=()=>ok(window.mpMapas||null);s.onerror=()=>{ok(null)};document.head.appendChild(s)});return MAPP}
+function atlasHtml(){return`${crumb()}<div class="es-top"><h1 class="h">${esc(t('ea_atlas'))}</h1><p class="sub es-lead">${esc(t('ea_atlas_d'))}</p></div><div id="esAtlas" class="es-atlas">${loading()}</div>`}
+function atlasAfter(){const host=$('#esAtlas');if(!host)return;atlasReady().then(M=>{if(!host.isConnected)return;
+  if(M&&M.render){host.innerHTML='';try{M.render(host)}catch(e){host.innerHTML=errBox()}return}
+  host.innerHTML=`<div class="es-wait-card"><span class="dx-gl">${ic('map')}</span><p class="sd-p" style="margin:0">${esc(t('es_atlas_wait'))}</p></div><label class="search">${ic('search')}<input id="esLq" type="search" value="${esc(ES.lq)}" placeholder="${esc(t('es_places_ph'))}" autocomplete="off"></label><div id="esLib">${loading()}</div>`;
+  const prev=ES.lib;ES.lib='places';biblAfter().finally(()=>{ES.lib=prev})})}
+
+/* ---------- ações ---------- */
+document.addEventListener('submit',e=>{const f=e.target.closest('[data-es-form]');if(f)e.preventDefault()},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-es]');if(!b)return;const a=b.dataset.es,D=b.dataset;
+  const inSheet=!!b.closest('.sheet');
+  if(a==='close'){closeSheet();return}
+  if(a==='home'){A.go('est');return}
+  if(a==='area'){const x=AREAS[+D.i];if(inSheet)closeSheet();x&&x.go();return}
+  if(a==='tool'){const x=TOOLS[+D.i];x&&x.go();return}
+  if(a==='lib'){ES.lib=D.v;A.go('bibl');return}
+  if(a==='book'){ES.book=+D.b;ES.lib='book';A.go('bibl');return}
+  if(a==='psg'){[...$$('.ov')].filter(o=>!o._lock).forEach(o=>closeSheet(o));openPsg(D.b,D.c,D.v1,D.v2);return}
+  if(a==='bible'){const v1=+D.v1||0,v2=+D.v2||v1;A.openBible(+D.b,+D.c,v1?range(v1,v2):[]);return}
+  if(a==='studyCh'){const s=A.bibleSel();openPsg(s.b,s.c);return}
+  if(a==='studySel'){const s=A.bibleSel();openPsg(s.b,s.c,s.vs[0],s.vs[s.vs.length-1]);return}
+  if(a==='p'){openPerson(+D.i);return}if(a==='l'){openPlace(+D.i);return}if(a==='e'){openEvent(+D.i);return}
+  if(a==='word'){A.dxOpen(D.k,+D.n);return}
+  if(a==='art'){A.dxOpen('b',D.id);return}
+  if(a==='dicp'){A.dxOpen('p',+D.i);return}
+  if(a==='dicq'){A.dxSearchAll(ES.q.trim());return}
+  if(a==='curid'){A.loadCur().then(()=>A.curOpen(+D.id)).catch(()=>{});return}
+  if(a==='hist'){const h=hist()[+D.i];if(!h)return;if(h.k==='psg')openPsg(h.b,h.c,h.v1,h.v2);else if(h.k==='p')openPerson(h.i);else if(h.k==='l')openPlace(h.i);else if(h.k==='e')openEvent(h.i);return}
+  if(a==='hclr'){try{localStorage.removeItem(HK)}catch(_){}A.render();return}
+  if(a==='more'){ES.more[D.id]=1;if(D.id==='w'){const R=ES.ref;book(R.b).then(bk=>{const ch=bk[String(R.c)]||{v:[]};wordsPaint(ch.v.filter(v=>!R.v1||(v[0]>=R.v1&&v[0]<=R.v2)),R.b<39?'h':'g')})}else psgAfter();return}
+  if(a==='pc'){const R=ES.ref;if(!R)return;let b=R.b,c=R.c+(+D.d);book(b).then(bk=>{const N=Object.keys(bk).length;if(c<1){if(b===0)return;b--;book(b).then(x=>openPsg(b,Object.keys(x).length))}else if(c>N){if(b===65)return;openPsg(b+1,1)}else openPsg(b,c)}).catch(()=>{});return}
+  if(a==='cmp'){const R=ES.ref;if(R)A.compareRef(A.refName(R.b,R.c,R.v1?range(R.v1,R.v2):[1],L()),null,L());return}
+  if(a==='serm'){psgSermon();return}
+  if(a==='per'){ES.per=+D.p;A.render();return}
+  if(a==='retry'){A.render();return}
+  if(a==='map'){atlasReady().then(M=>M&&M.abrir({mapa:D.id,ref:ES.ref?{b:ES.ref.b,c:ES.ref.c,v1:ES.ref.v1,v2:ES.ref.v2}:null}));return}
+  if(a==='mapl'){idx().then(d=>{const p=d.L[+D.i];const M=window.mpMapas;if(M&&p)M.abrir({lugar:{nome:pn(p),en:p[1],lat:p[4],lon:p[5]}})});return}});
+
+/* ---------- registro no app ---------- */
+const PAGES={est:[homeHtml,homeAfter],psg:[psgHtml,psgAfter],bibl:[biblHtml,biblAfter],atlas:[atlasHtml,atlasAfter]};
+window.mpEst={
+  html:k=>(PAGES[k]?PAGES[k][0]():''),
+  after:k=>{PAGES[k]&&PAGES[k][1]()},
+  openPsg,openPerson,openPlace,openEvent,
+  addArea:a=>{AREAS.push(a);if(A.view().tab==='est')A.render()},
+  addTool:a=>{TOOLS.push(a);if(A.view().tab==='est')A.render()},
+  // para os testes: carregar os índices sem a tela
+  _idx:idx,_book:book};
+if(['est','psg','bibl','atlas'].includes(A.view().tab))A.render();
+})();
