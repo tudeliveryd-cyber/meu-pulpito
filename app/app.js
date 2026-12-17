@@ -256,7 +256,8 @@ function strongLinks(txt){return esc(txt).replace(/\b([GH])0*(\d{1,4})\b/g,(m,a,
 /* Significados en el idioma del app: primero los preparados (biblia/strong-es|pt.json), luego los ya traducidos en este celular, y si no, traducción automática que queda guardada */
 const LXB={},LXBP={};
 function lxLang(){return prefs.ui==='pt'?'pt':'es'}
-function loadLxBuilt(L){if(LXB[L])return Promise.resolve(LXB[L]);if(!LXBP[L])LXBP[L]=fetch('biblia/strong-'+L+'.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(d=>LXB[L]=d||{});return LXBP[L]}
+// biblia/strong-es|pt.json nunca foram publicados: a busca só gerava um erro 404 a cada palavra aberta. Segue direto para os significados já traduzidos.
+function loadLxBuilt(L){if(!LXB[L])LXB[L]={};return Promise.resolve(LXB[L])}
 function lxCache(L){try{return JSON.parse(localStorage.getItem('mp.lxc.'+L)||'{}')}catch(e){return{}}}
 function lxSave(L,key,val){try{const c=lxCache(L);c[key]=val;const ks=Object.keys(c);if(ks.length>3000)ks.slice(0,500).forEach(x=>delete c[x]);localStorage.setItem('mp.lxc.'+L,JSON.stringify(c))}catch(e){}}
 async function lxGet(key,en,L){if(!en)return'';const b=(LXB[L]||await loadLxBuilt(L))[key];if(b)return b;const c=lxCache(L)[key];if(c)return c;
