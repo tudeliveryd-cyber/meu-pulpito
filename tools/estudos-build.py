@@ -71,7 +71,7 @@ for p in people:
     f = p['fields']; en = f.get('displayTitle') or f.get('name')
     en = strip(en); es, pt = tr(en) if en in NAMES else tr(f.get('name') or en)  # "Joseph (son of Jacob)" -> "Joseph" (a ficha mostra família e época)
     fam = lambda key: [PI[x] for x in (f.get(key) or []) if x in PI]
-    P.append([f.get('slug'), en, es, pt, (f.get('gender') or ' ')[0].strip(), yr(f.get('minYear')), yr(f.get('maxYear')),
+    P.append([f.get('slug'), en, es, pt, (f.get('gender') or ' ')[0].strip(), yr(f.get('birthYear') or f.get('minYear')), yr(f.get('deathYear') or f.get('maxYear')),
               f.get('verseCount') or 0, art(f), fam('father'), fam('mother'), fam('partners'), fam('children'), fam('siblings'),
               f.get('alsoCalled') or ''])
 
@@ -117,6 +117,28 @@ for e in events:
 for b in CH:
     for c in CH[b]:
         for n in CH[b][c]: CH[b][c][n]['e'] = [EI[x] for x in CH[b][c][n]['e'] if x in EI]
+
+# períodos (ordem do Theographic): cada acontecimento fica no período do último marco anterior
+ANCH = [('Birth of Abraham', 1), ('Joseph sold to Egypt', 2), ('Crossing the Jordan into Canaan', 3), ('United Kingdom', 4),
+        ('Southern Kingdom (Judah)', 5), ('Babylonian Captivity', 6), ('Return from Exile', 7), ('Espousal of Mary', 9), ('The Holy Spirit comes', 10)]
+per = 0; AN = dict(ANCH)
+for i, e in enumerate(events):
+    per = AN.get(e['fields'].get('title'), per); E[i].append(per)
+assert sorted(set(x[-1] for x in E)) == [0, 1, 2, 3, 4, 5, 6, 7, 9, 10], sorted(set(x[-1] for x in E))
+
+# onde cada pessoa e cada lugar aparecem: os capítulos com mais menções (até 12) e o total de capítulos
+PC = collections.defaultdict(collections.Counter); LC = collections.defaultdict(collections.Counter)
+for b in CH:
+    for c in CH[b]:
+        for n, x in CH[b][c].items():
+            for i in x['p']: PC[i]['%d.%d' % (b, c)] += 1
+            for i in x['l']: LC[i]['%d.%d' % (b, c)] += 1
+def where(C):
+    top = [k for k, _ in C.most_common(12)]
+    top.sort(key=lambda k: tuple(map(int, k.split('.'))))
+    return [top, len(C)]
+for i, row in enumerate(P): row += where(PC[i])
+for i, row in enumerate(L): row += where(LC[i])
 
 # ---------- números de Strong por versículo (STEPBible) ----------
 W = collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(list)))
