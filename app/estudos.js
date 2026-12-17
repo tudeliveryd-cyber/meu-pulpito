@@ -432,7 +432,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-es]');if(!
   if(a==='mapp'){const f=FX.p;if(f&&IX)mapa({lugares:f.traj.map(j=>lugarObj(IX.L[j])),titulo:t('es_traj',{n:f.nm}),sub:t('es_traj_sub')});return}
   if(a==='mape'){const f=FX.e;if(f&&IX)mapa({lugares:f.pl.map(j=>lugarObj(IX.L[j])),titulo:en(IX.E[f.i]),sub:yrC(IX.E[f.i][3])||t('es_per')[IX.E[f.i][8]]});return}
   if(a==='mapper'){mapa({periodo:+D.p});return}
-  if(a==='mapr'){const R=ES.ref;if(R)mapa({ref:refOf(R.b,R.c,R.v1,R.v2)});return}
+  if(a==='mapr'){const R=ES.ref,c=PS.cur;if(!R)return;const r=refOf(R.b,R.c,R.v1,R.v2);
+    const pl=c&&IX?c.places.filter(j=>IX.L[j]&&IX.L[j][4]!=null).slice(0,24):[];
+    mapa(pl.length?{lugares:pl.map(j=>lugarObj(IX.L[j])),titulo:r,sub:t('es_s_maps')}:{ref:r});return}
   if(a==='sermp'){personSermon();return}if(a==='serme'){eventSermon();return}});
 
 /* ---------- registro no app ---------- */

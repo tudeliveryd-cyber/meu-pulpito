@@ -47,10 +47,10 @@ test('Central: quatro áreas com página própria e o botão Estudos continua ma
   await page.locator('.es-card[data-es="area"]').nth(3).click();
   await expect(page.locator('.view[data-tab="bibl"] .es-card')).toHaveCount(5);
   await page.locator('.es-crumb').click();
-  // Mapas: sem o Atlas na branch, mostra o aviso e a busca de lugares
+  // Mapas: a biblioteca do Atlas dentro da Central
   await page.locator('.es-card[data-es="area"]').nth(0).click();
   await expect(page.locator('.es-atlas')).toBeVisible();
-  await expect(page.locator('#esLib .es-row').first()).toBeVisible();
+  await expect.poll(() => page.locator('.es-atlas .mpl-card').count(), { timeout: 10000 }).toBeGreaterThanOrEqual(6);
   await page.locator('.es-crumb').click();
   // Curiosidades: a tela atual, e o voltar leva à Central
   await page.locator('.es-card[data-es="area"]').nth(2).click();
@@ -153,4 +153,115 @@ test('Espanhol com «usted» e tema escuro', async ({ page }) => {
   await expect(page.locator('#esPsg [data-es="p"]', { hasText: 'Pablo' })).toBeVisible();
   await expect(page.locator('.es-words + p, .es-words ~ .dx-sm').first()).toContainText('Toque una palabra');
   expect(await page.evaluate(() => document.documentElement.dataset.mode)).toBe('dark');
+});
+
+/* ---------- conteúdo de estudo e mapas renderizados ---------- */
+const mapaPronto = async (page) => {
+  await expect(page.locator('#mpm .leaflet-container')).toBeVisible({ timeout: 15000 });
+  await expect.poll(() => page.locator('#mpm .mpm-relevo img').count(), { timeout: 15000 }).toBeGreaterThan(0);
+};
+const idxDe = (page, tipo, id) => page.evaluate(([tipo, id]) => mpEst._idx().then((d) => d[tipo].findIndex((x) => x[0] === id)), [tipo, id]);
+
+test('Personagem: biografia, família, contexto, lições e a trajetória num mapa real', async ({ page }) => {
+  const erros = []; page.on('pageerror', (e) => erros.push(e.message));
+  await abrir(page);
+  const i = await idxDe(page, 'P', 'abraham_58');
+  await page.evaluate((i) => mpEst.openPerson(i), i);
+  const sh = page.locator('.sheet .es-sheet').last();
+  await expect(sh.locator('.sd-name')).toHaveText('Abraão');
+  await expect(sh).toContainText('Biografia');
+  await expect(sh).toContainText('Ur dos caldeus');
+  await expect(sh).toContainText('Contexto histórico');
+  await expect(sh).toContainText('Lições e aplicações ministeriais');
+  await expect(sh.locator('.es-fam').first()).toBeVisible();
+  await expect(sh.locator('[data-es="e"]').first()).toBeVisible();
+  await expect(sh.locator('[data-es="l"]').first()).toBeVisible();
+  await sh.locator('[data-es="mapp"]').click();
+  await mapaPronto(page);
+  await expect(page.locator('#mpm')).toContainText('Trajetória de Abraão');
+  await expect.poll(() => page.locator('#mpm .mk').count()).toBeGreaterThan(2);
+  expect(erros).toEqual([]);
+});
+
+test('Personagem sem biografia escrita: resumo a partir dos dados, avisado como tal', async ({ page }) => {
+  await abrir(page);
+  const i = await idxDe(page, 'P', 'boaz_519');
+  await page.evaluate((i) => mpEst.openPerson(i), i);
+  const sh = page.locator('.sheet .es-sheet').last();
+  await expect(sh).toContainText('Boaz aparece em');
+  await expect(sh).toContainText('Resumo preparado a partir dos dados bíblicos');
+});
+
+test('Linha do tempo: ficha do acontecimento com contexto, data discutida, texto e mapa do período', async ({ page }) => {
+  const erros = []; page.on('pageerror', (e) => erros.push(e.message));
+  await abrir(page);
+  await irEstudos(page);
+  await page.locator('.es-card[data-es="tool"]').nth(1).click();
+  await expect(page.locator('.es-pctx').first()).toContainText('Gênesis 1 a 11');
+  await page.locator('.es-tli', { hasText: 'Êxodo do Egito' }).click();
+  const sh = page.locator('.sheet .es-sheet').last();
+  await expect(sh.locator('.sd-name')).toHaveText('Êxodo do Egito');
+  await expect(sh).toContainText('Contexto histórico e bíblico');
+  await expect(sh.locator('.es-dv')).toContainText('1446');
+  await expect(sh.locator('.es-q')).toBeVisible();
+  await expect(sh.locator('[data-es="p"]', { hasText: 'Moisés' })).toBeVisible();
+  await expect(sh.locator('[data-es="e"]')).toHaveCount(2);
+  await sh.locator('[data-es="mapper"]').click();
+  await mapaPronto(page);
+  await expect(page.locator('#mpm')).toContainText('Êxodo');
+  expect(erros).toEqual([]);
+});
+
+test('Estudo da passagem: contexto, antes e depois, interpretação, aplicações e mapa da passagem', async ({ page }) => {
+  const erros = []; page.on('pageerror', (e) => erros.push(e.message));
+  await abrir(page);
+  await page.evaluate(() => mpEst.openPsg(43, 16, 11, 15));
+  const psg = page.locator('#esPsg');
+  await expect(psg).toContainText('Contexto histórico e cultural');
+  await expect(psg.locator('.es-dl')).toContainText('Lucas');
+  await expect(psg.locator('.es-lit')).toHaveCount(3);
+  await expect(psg.locator('.es-lit.on')).toContainText('Viagens missionárias');
+  await expect(psg).toContainText('Significado e interpretação');
+  await expect(psg).toContainText('Conversão de Lídia');
+  await expect(psg).toContainText('Aplicações práticas e ministeriais');
+  await expect(psg.locator('.es-w').first()).toBeVisible();
+  await psg.locator('[data-es="mapr"]').click();
+  await mapaPronto(page);
+  await expect(page.locator('#mpm')).toContainText('Atos 16:11-15');
+  await expect.poll(() => page.locator('#mpm .mk').count()).toBeGreaterThan(2);
+  // levar para o sermão inclui o contexto e as aplicações
+  await page.keyboard.press('Escape');
+  await page.evaluate(() => document.querySelectorAll('#mpm').forEach((m) => m.remove()));
+  await page.locator('[data-es="serm"]').click();
+  await page.locator('[data-cs="a"]').click();
+  await expect(page.locator('#ed')).toContainText('Contexto histórico e cultural');
+  await expect(page.locator('#ed')).toContainText('Aplicações práticas e ministeriais');
+  expect(erros).toEqual([]);
+});
+
+test('Livro: introdução com autoria, destinatários, estrutura e aplicações', async ({ page }) => {
+  await abrir(page);
+  await irEstudos(page);
+  await page.locator('.es-card[data-es="tool"]').nth(3).click();
+  await page.locator('.es-bk', { hasText: 'Romanos' }).click();
+  const it = page.locator('#esBkIntro');
+  await expect(it).toContainText('Introdução ao livro');
+  await expect(it).toContainText('Paulo');
+  await expect(it).toContainText('Roma');
+  await expect(it.locator('.es-lit')).toHaveCount(5);
+  await it.locator('.es-lit').nth(1).click();
+  await expect(page.locator('.es-ref')).toHaveText('Romanos 3');
+});
+
+test('Espanhol (usted): fichas e passagem com o conteúdo de estudo', async ({ page }) => {
+  await abrir(page, { lang: 'es' });
+  const i = await idxDe(page, 'P', 'paul_2479');
+  await page.evaluate((i) => mpEst.openPerson(i), i);
+  const sh = page.locator('.sheet .es-sheet').last();
+  await expect(sh).toContainText('Biografía');
+  await expect(sh).toContainText('camino a Damasco');
+  await expect(sh.locator('[data-es="mapp"]')).toContainText('Ver la trayectoria en el mapa');
+  await page.evaluate(() => mpEst.openPsg(42, 3, 16, 16));
+  await expect(page.locator('#esPsg')).toContainText('Contexto anterior y posterior');
+  await expect(page.locator('#esPsg')).toContainText('Aplicaciones prácticas y ministeriales');
 });
