@@ -253,3 +253,16 @@ test.describe('sem internet', () => {
     await context.setOffline(false);
   });
 });
+
+test('etapas muito próximas: os nomes viram um só rótulo, sem esconder nenhum', async ({ page }) => {
+  const erros = await abrir(page);
+  await page.evaluate(() => mpMapas.abrir({ trajeto: ['Ur dos caldeus', 'Harã', 'Siquém', 'Ai', 'Betel', 'Egito'].map((n, i) => ({ lugar: { nome: n }, etapa: i + 1, titulo: 'x' })), tipo: 'trajetoria', titulo: 'Abraão', sub: 'teste' }));
+  await mapaPronto(page);
+  await page.waitForTimeout(600);
+  const nomes = await page.locator('#mpm .mk:not(.jn):not(.nl):not(.sob)>b').allTextContents();
+  const tudo = nomes.join(' | ');
+  for (const n of ['Siquém', 'Ai', 'Betel']) expect(tudo).toContain(n);
+  // no celular os três pontos quase se tocam: viram um só rótulo
+  if ((page.viewportSize() || {}).width < 500) expect(nomes.some((x) => /Siquém · Ai · Betel/.test(x))).toBe(true);
+  expect(erros).toEqual([]);
+});

@@ -298,11 +298,23 @@ function rotulos(){if(!H||!H.map||!H.mk)return;const z=H.map.getZoom(),dz=z-(H.z
   const bate=(r,L)=>L.some(o=>r.left<o.right+2&&r.right>o.left-2&&r.top<o.bottom+1&&r.bottom>o.top-1);
   const fora=r=>r.left<caixa.left+4||r.right>caixa.right-4||r.top<caixa.top+4||r.bottom>caixa.bottom-4;
   const POS=['','pl-l','pl-b','pl-t'];
+  // etapas numeradas cujos pontos quase se tocam neste zoom (ex.: Siquém, Ai e Betel no mapa inteiro): os nomes viram um só,
+  // «Siquém · Ai · Betel», no ponto de menor número. Nenhum nome some; ao aproximar, cada um volta ao seu ponto.
+  {const ns=[];Object.values(H.mk).forEach(mk=>{mk._grp=null;const el=mk.getElement&&mk.getElement();const sp=el&&el.firstElementChild;if(!sp)return;const b=sp.querySelector(':scope>b');
+      if(b&&b.dataset.o!=null){b.innerHTML=b.dataset.o;delete b.dataset.o}sp.classList.remove('jn');
+      if(!sp.classList.contains('num')||sp.classList.contains('sob')||!b)return;const r=sp.querySelector(':scope>i').getBoundingClientRect();if(!r.width)return;
+      const u=sp.querySelector(':scope>i>u');ns.push({mk,sp,b,x:r.left+r.width/2,y:r.top+r.height/2,n:parseInt(u&&(u.dataset.n||u.textContent),10)||0})});
+    ns.sort((a,b)=>a.n-b.n);const usado=new Set();
+    ns.forEach(o=>{if(usado.has(o))return;const g=[o];usado.add(o);
+      for(let i=0;i<g.length;i++)ns.forEach(q=>{if(!usado.has(q)&&Math.hypot(q.x-g[i].x,q.y-g[i].y)<20){g.push(q);usado.add(q)}});
+      if(g.length<2)return;g.sort((a,b)=>a.n-b.n);const nomes=g.map(q=>(q.b.firstChild&&q.b.firstChild.nodeType===3?q.b.firstChild.nodeValue:q.b.textContent).trim());
+      const lider=g[0];lider.b.dataset.o=lider.b.innerHTML;lider.b.textContent=nomes.join(' · ');lider.mk._grp=new Set(g.map(q=>q.mk._k));
+      g.slice(1).forEach(q=>q.sp.classList.add('jn'))})}
   const lista=Object.values(H.mk).sort((a,b)=>(a._k===H.sel?-1:b._k===H.sel?1:a._r-b._r));
   for(const mk of lista){const el=mk.getElement&&mk.getElement();if(!el)continue;const sp=el.firstElementChild;if(!sp)continue;
-    if(sp.classList.contains('sob'))continue;const vis=mk._r===1||mk._k===H.sel||(mk._r===2&&dz>=-0.3)||(mk._r===3&&dz>=0.7);sp.classList.toggle('esc',!vis);if(!vis)continue;
+    if(sp.classList.contains('sob')||sp.classList.contains('jn'))continue;const vis=mk._r===1||mk._k===H.sel||(mk._r===2&&dz>=-0.3)||(mk._r===3&&dz>=0.7);sp.classList.toggle('esc',!vis);if(!vis)continue;
     sp.classList.remove('nl');const b=sp.querySelector('b');if(!b)continue;
-    const outros=obst.filter(o=>o.k!==mk._k).map(o=>o.r),selos=obst.filter(o=>o.u&&o.k!==mk._k).map(o=>o.r);
+    const meu=o=>o.k===mk._k||(mk._grp&&mk._grp.has(o.k));const outros=obst.filter(o=>!meu(o)).map(o=>o.r),selos=obst.filter(o=>o.u&&!meu(o)).map(o=>o.r);
     // tenta à direita, à esquerda, embaixo e em cima; fica na primeira posição livre
     let ok=null,soNomes=null;
     for(const pz of POS){POS.forEach(c=>c&&sp.classList.remove(c));if(pz)sp.classList.add(pz);const r=b.getBoundingClientRect();
