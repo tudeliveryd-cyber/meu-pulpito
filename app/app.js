@@ -1070,7 +1070,7 @@ function delEvent(id){agenda=agenda.filter(x=>x.id!==id);cacheAll();if(cols)cols
 function putMeta(){meta.updated=Date.now();cacheAll();if(cols)cols.m.set(JSON.parse(JSON.stringify(meta))).catch(cloudFail)}
 
 /* ===== Panel del administrador (solo el dueño) · estadísticas y acceso ===== */
-const ADMIN_EMAIL='tudeliveryd@gmail.com';const APP_VER='v184';
+const ADMIN_EMAIL='tudeliveryd@gmail.com';const APP_VER='v185';
 function isAdmin(){return !!(authU&&(authU.email||'').toLowerCase()===ADMIN_EMAIL)}
 let planState=null,blocked=false;
 function track(k){try{const u=ls.get('mp.uses',{});u[k]=(u[k]||0)+1;ls.set('mp.uses',u)}catch(e){}}
@@ -1680,7 +1680,7 @@ Object.assign(I18N.pt,{rp_share:'Enviar a leitura de hoje para a igreja',rp_shar
 function homeHtml(){if(!CUR&&!homeHtml._cl){homeHtml._cl=1;loadCur().then(()=>{if(view.tab==='home'&&!view.overlay)refreshBg()}).catch(()=>{})}
   const S=sortedByUpd();const favs=S.filter(s=>s.fav);const NS=S.length;const up=upcoming();const wk=up.filter(e=>e.date<=addDays(todayISO(),6)).length;
   const ev=up[0];const evS=ev&&sermons.find(s=>s.id===ev.sermonId);
-  const r0=getResume();const cid=(r0&&sermons.some(s=>s.id===r0.id&&!s.deleted))?r0.id:S[0]&&S[0].id;const RS=S.filter(s=>s.id!==cid);
+  const r0=getResume();const cid=(r0&&(r0.tSec>0||r0.top>200)&&sermons.some(s=>s.id===r0.id&&!s.deleted))?r0.id:S[0]&&S[0].id;const RS=S.filter(s=>s.id!==cid);
   return`
   <div class="row topbrand">
     <span class="mark"><img class="b-d" src="mark.png" alt=""><img class="b-l" src="mark-light.png" alt=""></span>
@@ -1737,11 +1737,11 @@ function soonHtml(ev,s){const k=soonDays(ev);if(!k)return'';const n=k-1;
    <div class="row">${s?`<button class="btn sm ghost" data-act="open" data-id="${esc(s.id)}">${ic('doc')}${esc(t('sn_rev'))}</button><button class="btn sm gold" data-act="preach" data-id="${esc(s.id)}">${ic('lectern')}${esc(t('sn_go'))}</button>`
      :`<button class="btn sm ghost" data-act="tab" data-k="agenda">${esc(t('sn_ag'))}</button><button class="btn sm gold" data-act="evPick" data-id="${esc(ev.id)}">${esc(t('pick_s'))}</button>`}</div></div>`}
 /* ---------- Início: continuar de onde parou, atalhos e próximas pregações ---------- */
-function contHtml(S){const r=getResume();const rs=r&&sermons.find(s=>s.id===r.id&&!s.deleted);const s=rs||S[0];if(!s)return'';const d=derive(s);const id=esc(s.id);
-  const sub=[d.passage,rs?'':t('edited_c')+' '+relDate(s.updated)].filter(Boolean).join(' · ');
+function contHtml(S){const r=getResume();const rs=r&&(r.tSec>0||r.top>200)&&sermons.find(s=>s.id===r.id&&!s.deleted);const s=rs||S[0];if(!s)return'';const d=derive(s);const id=esc(s.id);
+  const sub=[d.passage,rs?(r.tSec?fmtSec(r.tSec):''):t('edited_c')+' '+relDate(s.updated)].filter(Boolean).join(' · ');
   return`<div class="nextp cont" data-cont="${rs?'preach':'edit'}"><div class="sn-hd">${ic(rs?'lectern':'pen')}<span>${esc(t(rs?'ct_preach':'ct_edit'))}</span></div>
-   <button class="sn-tx" data-act="${rs?'preach':'open'}" data-id="${id}" style="text-align:left"><span class="serif">${esc(d.title||t('untitled'))}</span>${sub?`<span>${esc(sub)}</span>`:''}</button>
-   <div class="row">${rs?`<button class="btn sm ghost" data-act="open" data-id="${id}">${ic('doc')}${esc(t('act_edit'))}</button><button class="btn sm gold" data-act="preach" data-id="${id}">${ic('lectern')}${esc(t('ct_go_on'))}</button>`
+   <button class="sn-tx" data-act="${rs?'resGo':'open'}" data-id="${id}" style="text-align:left"><span class="serif">${esc(d.title||t('untitled'))}</span>${sub?`<span>${esc(sub)}</span>`:''}</button>
+   <div class="row">${rs?`<button class="btn sm ghost" data-act="resNo">${esc(t('end'))}</button><button class="btn sm gold" data-act="resGo">${ic('lectern')}${esc(t('ct_go_on'))}</button>`
      :`<button class="btn sm ghost" data-act="preach" data-id="${id}">${ic('lectern')}${esc(t('act_preach'))}</button><button class="btn sm gold" data-act="open" data-id="${id}">${ic('pen')}${esc(t('ct_cont'))}</button>`}</div></div>`}
 function scutHtml(){const X=[['tab','agenda','cal','nav_agenda'],['tab','bible','bible','nav_bible'],['lib','','text','lib'],['ser','','list','series']];
   return`<nav class="scut" aria-label="${esc(t('sc_t'))}">${X.map(([a,k,i,l])=>`<button data-act="${a}"${k?` data-k="${k}"`:''}><span class="sc-ic">${ic(i)}</span><span class="sc-l">${esc(t(l))}</span></button>`).join('')}</nav>`}
@@ -2235,9 +2235,7 @@ function annHtml(){const A=annGet();if(!A||ls.get('mp.ann.x',0)===A.id)return'';
 function annPop(){const A=annGet();if(!A||!A.pop||ls.get('mp.ann.p',0)===A.id||ls.get('mp.ann.x',0)===A.id)return;if(!ready||blocked||E||$('.ov')||view.tab!=='home')return;ls.set('mp.ann.p',A.id);
   const sh=openSheet(`<div class="pk"><span class="pk-ic">${ic('star')}</span>${A.t?`<h3>${esc(A.t)}</h3>`:''}<p style="white-space:pre-line">${esc(A.x)}</p>${A.url?`<a class="btn gold block" href="${esc(A.url)}" target="_blank" rel="noopener">${esc(A.b)}</a>`:''}<button class="btn ghost block" data-act="sheetClose">${esc(t('close'))}</button></div>`)}
 setInterval(()=>{try{annPop()}catch(e){}},5000);
-function bannersHtml(){let h=annHtml()+planBanner();if(isAdmin()&&ls.get('mp.adm',0)!==1)ls.set('mp.adm',1);if(canShowInstall()&&!ls.get('mp.instx',0))h+=`<div class="banner inst-bn"><div class="tx"><b>${esc(t('in_t'))}</b><br>${esc(t('in_d'))}</div><div class="row"><button class="btn sm ghost" data-act="instHide">${esc(t('later'))}</button><button class="btn sm gold" data-act="install">${ic('dl')}${esc(t('in_btn').split(' ')[0])}</button></div></div>`;if(isAdmin()){admPendCheck();if(ADMP.n)h+=`<a class="banner adp" href="/escritorio/#pastores" data-ext="1" rel="noopener"><span class="adp-n">${ADMP.n}</span><div class="tx"><b>${esc(t('adp_t',{n:ADMP.n}))}</b><br>${esc(t('adp_d'))}</div>${ic('next')}</a>`}const r=getResume();const rs=r&&(r.tSec>0||r.top>200)&&sermons.find(x=>x.id===r.id);
-  if(rs)h+=`<div class="banner"><div class="tx">${esc(t('cont_preach'))}<br><b class="serif">${esc(derive(rs).title||t('untitled'))}</b>${r.tSec?' · '+fmtSec(r.tSec):''}</div>
-    <div class="row"><button class="btn sm ghost" data-act="resNo">${esc(t('end'))}</button><button class="btn sm gold" data-act="resGo">${ic('lectern')}${esc(t('go_on'))}</button></div></div>`;
+function bannersHtml(){let h=annHtml()+planBanner();if(isAdmin()&&ls.get('mp.adm',0)!==1)ls.set('mp.adm',1);if(canShowInstall()&&!ls.get('mp.instx',0))h+=`<div class="banner inst-bn"><div class="tx"><b>${esc(t('in_t'))}</b><br>${esc(t('in_d'))}</div><div class="row"><button class="btn sm ghost" data-act="instHide">${esc(t('later'))}</button><button class="btn sm gold" data-act="install">${ic('dl')}${esc(t('in_btn').split(' ')[0])}</button></div></div>`;if(isAdmin()){admPendCheck();if(ADMP.n)h+=`<a class="banner adp" href="/escritorio/#pastores" data-ext="1" rel="noopener"><span class="adp-n">${ADMP.n}</span><div class="tx"><b>${esc(t('adp_t',{n:ADMP.n}))}</b><br>${esc(t('adp_d'))}</div>${ic('next')}</a>`}/* a pregação em andamento aparece no cartão «Continuar» (contHtml), não repete aqui */
   if(ls.get(BAK,null)===null)ls.set(BAK,Date.now());
   if(liveS().length&&Date.now()-ls.get(BAK,Date.now())>WEEK)h+=`<div class="banner"><div class="tx"><b>${esc(t('bak_t'))}</b><br>${esc(t('bak_d'))}</div>
     <div class="row"><button class="btn sm ghost" data-act="bakNo">${esc(t('later'))}</button><button class="btn sm dark" data-act="bakGo">${esc(t('copy_now'))}</button></div></div>`;

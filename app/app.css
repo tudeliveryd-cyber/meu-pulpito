@@ -1401,3 +1401,35 @@ a.banner,a.banner:visited{text-decoration:none;color:var(--fg)}
 .es-stgn{display:block;margin-top:2px;line-height:1.45}
 .es-stg .es-stgm{align-self:flex-start;margin-top:6px;min-height:40px}
 .es-stl{background:transparent;border:1px dashed var(--gold-icon);color:var(--muted)}
+
+/* ===== Início · refinamento visual (cabeçalho compacto, avisos mais baixos, títulos longos) ===== */
+@media (max-width:1023px){
+  .view[data-tab=home]{padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
+  .view[data-tab=home] .wrap{gap:14px}
+}
+.view[data-tab=home] .topbrand{gap:10px;min-height:44px}
+.view[data-tab=home] .topbrand .mark,.view[data-tab=home] .topbrand .mark img{height:40px}
+.view[data-tab=home] .topbrand .wordmark b{font-size:var(--fs-sermon)}
+.view[data-tab=home] .topbrand .wordmark small{margin-top:2px;letter-spacing:.1em}
+.view[data-tab=home] .hello{margin-top:-2px;display:flex;flex-direction:column;gap:1px}
+.view[data-tab=home] .hello b{line-height:1.2}
+.view[data-tab=home] .search{height:48px}
+/* avisos (Premium, instalação, plano): mesma informação, menos altura */
+.view[data-tab=home] .banner{padding:12px 14px;gap:8px 12px;line-height:1.4}
+.view[data-tab=home] .banner .tx{font-size:var(--fs-meta);color:var(--muted)}
+.view[data-tab=home] .banner .tx b{font-size:var(--fs-small);color:var(--fg)}
+.view[data-tab=home] .banner.ann .tx b{color:var(--gold-ink)}
+.view[data-tab=home] .banner .row{gap:8px}
+.view[data-tab=home] .banner.inst-bn .row{margin-left:auto}
+/* «Continuar de onde parou»: o destaque da tela */
+.view[data-tab=home] .nextp.cont{box-shadow:var(--card-edge),0 0 0 1.5px color-mix(in srgb,var(--gold) 45%,transparent) inset;padding:16px 16px 14px;gap:10px}
+.view[data-tab=home] .nextp.cont .sn-tx span.serif{font-size:var(--fs-section);line-height:1.28}
+/* títulos longos: duas linhas equilibradas em vez de uma linha cortada */
+.nextp .sn-tx span.serif{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
+.nextp .sn-tx span.serif,.mini .ti,.favc .ti,.sm-card .ti{text-wrap:balance;overflow-wrap:anywhere;hyphens:auto}
+.view[data-tab=home] .mini .ti{font-size:var(--fs-sermon);line-height:1.28}
+.view[data-tab=home] .favc .ti{line-height:1.3}
+/* «Novo sermão» um pouco mais baixo */
+.view[data-tab=home] .hero{padding:18px 18px 18px 22px}
+.view[data-tab=home] .hero .t{margin:2px 0 4px}
+@media (max-width:360px){.view[data-tab=home] .topbrand .wordmark small{display:none}.view[data-tab=home] .hero .t{font-size:var(--fs-hero)}}
