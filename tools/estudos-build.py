@@ -151,25 +151,43 @@ for row in E:
     r = EVC.EVENTOS.get(row[0], {}).get('r')
     if r: row[7] = r
 
+# lugares de cada acontecimento na ordem em que aparecem no texto (primeira menção dentro da referência);
+# os que não aparecem no trecho ficam depois, na ordem do Theographic. Sem isso a trajetória mostraria uma ordem inventada.
+def _ordena(row):
+    m = re.match(r'^(\d+)\.(\d+)\.(\d+)(?:-(\d+))?$', str(row[7]))
+    if not m: return 0
+    b, c, v1, v2 = int(m[1]), int(m[2]), int(m[3]), int(m[4] or m[3])
+    first = {}
+    vs = sorted(CH.get(b, {}).get(c, {}).keys())
+    # primeiro o trecho do acontecimento; depois o resto do mesmo capítulo (ex.: Ur em Gn 11:28, logo após o nascimento de Abraão)
+    for v in [v for v in vs if v1 <= v <= v2] + [v for v in vs if v > v2] + [v for v in vs if v < v1]:
+        x = CH[b][c][v]
+        for j in x['l']: first.setdefault(j, (0 if v1 <= v <= v2 else 1 if v > v2 else 2, v))
+    row[6] = sorted(row[6], key=lambda j: (first.get(j, (9, 0)), row[6].index(j)))
+    return sum(1 for j in row[6] if j in first)
+NIN = [_ordena(row) for row in E]  # [9] quantos lugares do acontecimento aparecem no próprio trecho (os primeiros da lista)
 # períodos (ordem do Theographic): cada acontecimento fica no período do último marco anterior
 ANCH = [('Birth of Abraham', 1), ('Joseph sold to Egypt', 2), ('Crossing the Jordan into Canaan', 3), ('United Kingdom', 4),
         ('Southern Kingdom (Judah)', 5), ('Babylonian Captivity', 6), ('Return from Exile', 7), ('Espousal of Mary', 9), ('The Holy Spirit comes', 10)]
 per = 0; AN = dict(ANCH)
 for i, e in enumerate(events):
     per = AN.get(e['fields'].get('title'), per); E[i].append(per)
-assert sorted(set(x[-1] for x in E)) == [0, 1, 2, 3, 4, 5, 6, 7, 9, 10], sorted(set(x[-1] for x in E))
+for i, row in enumerate(E): row.append(NIN[i])
+assert sorted(set(x[8] for x in E)) == [0, 1, 2, 3, 4, 5, 6, 7, 9, 10], sorted(set(x[-1] for x in E))
 
 # onde cada pessoa e cada lugar aparecem: os capítulos com mais menções (até 12) e o total de capítulos
+# cada capítulo vem como "livro.capítulo.primeiro-último versículo" em que a pessoa ou o lugar aparece, para abrir os versículos exatos
 PC = collections.defaultdict(collections.Counter); LC = collections.defaultdict(collections.Counter)
+PV = collections.defaultdict(lambda: collections.defaultdict(list)); LV = collections.defaultdict(lambda: collections.defaultdict(list))
 for b in CH:
     for c in CH[b]:
         for n, x in CH[b][c].items():
-            for i in x['p']: PC[i]['%d.%d' % (b, c)] += 1
-            for i in x['l']: LC[i]['%d.%d' % (b, c)] += 1
-def where(C):
+            for i in x['p']: PC[i]['%d.%d' % (b, c)] += 1; PV[i]['%d.%d' % (b, c)].append(int(n))
+            for i in x['l']: LC[i]['%d.%d' % (b, c)] += 1; LV[i]['%d.%d' % (b, c)].append(int(n))
+def where(C, V):
     top = [k for k, _ in C.most_common(12)]
     top.sort(key=lambda k: tuple(map(int, k.split('.'))))
-    return [top, len(C)]
+    return [['%s.%d-%d' % (k, min(V[k]), max(V[k])) for k in top], len(C)]
 PL = collections.defaultdict(collections.Counter)
 for b in CH:
     for c in CH[b]:
@@ -179,8 +197,8 @@ for b in CH:
 # [17] lugares citados junto com a pessoa; [18] anos dos acontecimentos de que participa (época de atuação)
 for i, row in enumerate(P):
     ys = [yr(e[3]) for e in E if i in e[5] and yr(e[3]) is not None]
-    row += where(PC[i]) + [[j for j, _ in PL[i].most_common(12)], [min(ys), max(ys)] if ys else []]
-for i, row in enumerate(L): row += where(LC[i])
+    row += where(PC[i], PV[i]) + [[j for j, _ in PL[i].most_common(12)], [min(ys), max(ys)] if ys else []]
+for i, row in enumerate(L): row += where(LC[i], LV[i])
 
 # ---------- números de Strong por versículo (STEPBible) ----------
 W = collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(list)))

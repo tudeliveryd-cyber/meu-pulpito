@@ -1675,5 +1675,293 @@
  "Chinneroth": [
   "Cinerot",
   "Quinerote"
+ ],
+ "East": [
+  "Oriente",
+  "Oriente"
+ ],
+ "South": [
+  "Neguev",
+  "Neguebe"
+ ],
+ "Tower": [
+  "Torre",
+  "Torre"
+ ],
+ "Rock": [
+  "Peña",
+  "Rocha"
+ ],
+ "Field": [
+  "Campo",
+  "Campo"
+ ],
+ "Place": [
+  "Lugar",
+  "Lugar"
+ ],
+ "Highway": [
+  "Calzada",
+  "Caminho"
+ ],
+ "Water Gate": [
+  "Puerta de las Aguas",
+  "Porta das Águas"
+ ],
+ "Broad Wall": [
+  "Muro Ancho",
+  "Muro Largo"
+ ],
+ "Second Quarter": [
+  "Segundo barrio",
+  "Segunda parte da cidade"
+ ],
+ "Beautiful Gate": [
+  "Puerta la Hermosa",
+  "Porta Formosa"
+ ],
+ "Solomon's Portico": [
+  "Pórtico de Salomón",
+  "Alpendre de Salomão"
+ ],
+ "Straight": [
+  "Calle Derecha",
+  "Rua Direita"
+ ],
+ "Three Taverns": [
+  "Tres Tabernas",
+  "Três Vendas"
+ ],
+ "Appii Forum": [
+  "Foro de Apio",
+  "Praça de Ápio"
+ ],
+ "Caesarea Philippi": [
+  "Cesarea de Filipo",
+  "Cesareia de Filipe"
+ ],
+ "Ethiopia": [
+  "Etiopía",
+  "Etiópia"
+ ],
+ "Thebes": [
+  "Tebas",
+  "Tebas"
+ ],
+ "Phenicia": [
+  "Fenicia",
+  "Fenícia"
+ ],
+ "Alexandria": [
+  "Alejandría",
+  "Alexandria"
+ ],
+ "Areopagus": [
+  "Areópago",
+  "Areópago"
+ ],
+ "Machpelah": [
+  "Macpela",
+  "Macpela"
+ ],
+ "Italy": [
+  "Italia",
+  "Itália"
+ ],
+ "Kiriath-arba": [
+  "Quiriat-arba",
+  "Quiriate-Arba"
+ ],
+ "Ezion-geber": [
+  "Ezión-geber",
+  "Eziom-Geber"
+ ],
+ "Beth-horon": [
+  "Bet-horón",
+  "Bete-Horom"
+ ],
+ "Beth-shean": [
+  "Bet-seán",
+  "Bete-Seã"
+ ],
+ "Beth-shan": [
+  "Bet-seán",
+  "Bete-Seã"
+ ],
+ "Rameses": [
+  "Ramesés",
+  "Ramessés"
+ ],
+ "Siloam": [
+  "Siloé",
+  "Siloé"
+ ],
+ "Gihon": [
+  "Gihón",
+  "Giom"
+ ],
+ "Kishon": [
+  "Cisón",
+  "Quisom"
+ ],
+ "Topheth": [
+  "Tofet",
+  "Tofete"
+ ],
+ "Shephelah": [
+  "Sefela",
+  "Sefelá"
+ ],
+ "Phenice": [
+  "Fenice",
+  "Fenice"
+ ],
+ "Adramyttium": [
+  "Adramitio",
+  "Adramítio"
+ ],
+ "Trogyllium": [
+  "Trogilio",
+  "Trogílio"
+ ],
+ "Neapolis": [
+  "Neápolis",
+  "Neápolis"
+ ],
+ "Kiriath-sepher": [
+  "Quiriat-sefer",
+  "Quiriate-Sefer"
+ ],
+ "Bozrah": [
+  "Bosra",
+  "Bozra"
+ ],
+ "Pisidia": [
+  "Pisidia",
+  "Pisídia"
+ ],
+ "En-dor": [
+  "Endor",
+  "En-Dor"
+ ],
+ "Dothan": [
+  "Dotán",
+  "Dotã"
+ ],
+ "Shunem": [
+  "Sunem",
+  "Suném"
+ ],
+ "Jabesh": [
+  "Jabes",
+  "Jabes"
+ ],
+ "Meribah": [
+  "Meriba",
+  "Meribá"
+ ],
+ "Massah": [
+  "Masah",
+  "Massá"
+ ],
+ "Marah": [
+  "Mara",
+  "Mara"
+ ],
+ "Etham": [
+  "Etam",
+  "Etã"
+ ],
+ "Pi-hahiroth": [
+  "Pi-hahirot",
+  "Pi-Hairote"
+ ],
+ "Baal-zephon": [
+  "Baal-zefón",
+  "Baal-Zefom"
+ ],
+ "Hazeroth": [
+  "Hazerot",
+  "Hazerote"
+ ],
+ "Kibroth-hattaavah": [
+  "Kibrot-hataava",
+  "Quibrote-Hataavá"
+ ],
+ "Taberah": [
+  "Tabera",
+  "Taberá"
+ ],
+ "Carchemish": [
+  "Carquemis",
+  "Carquemis"
+ ],
+ "Tahpanhes": [
+  "Tafnes",
+  "Tafnes"
+ ],
+ "Ahava": [
+  "Ahava",
+  "Aava"
+ ],
+ "Cherith": [
+  "Querit",
+  "Querite"
+ ],
+ "Lo-debar": [
+  "Lodebar",
+  "Lo-Debar"
+ ],
+ "Ophel": [
+  "Ofel",
+  "Ofel"
+ ],
+ "Ebenezer": [
+  "Eben-ezer",
+  "Ebenézer"
+ ],
+ "Lebo-hamath": [
+  "Lebo-hamat",
+  "Lebo-Hamate"
+ ],
+ "Kiriathaim": [
+  "Quiriataim",
+  "Quiriataim"
+ ],
+ "Makkedah": [
+  "Maceda",
+  "Maquedá"
+ ],
+ "Azekah": [
+  "Azeca",
+  "Azeca"
+ ],
+ "Mareshah": [
+  "Maresa",
+  "Maressa"
+ ],
+ "Beth-aven": [
+  "Bet-avén",
+  "Bete-Áven"
+ ],
+ "Beth-peor": [
+  "Bet-peor",
+  "Bete-Peor"
+ ],
+ "Zarephath": [
+  "Sarepta",
+  "Sarepta"
+ ],
+ "Lasea": [
+  "Lasea",
+  "Laseia"
+ ],
+ "Gilboa": [
+  "Gilboa",
+  "Gilboa"
+ ],
+ "Jebus": [
+  "Jebús",
+  "Jebus"
  ]
 }
