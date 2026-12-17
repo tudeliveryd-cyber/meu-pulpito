@@ -1231,3 +1231,6 @@ html[data-mode="dark"] .pk-ic,html[data-mode="dark"] .prem{background:var(--gold
 /* Manual do ministro: o selo Premium não cobre o título */
 .mn-it:has(.cu-lock)>b{padding-right:76px}
 .mn-it{border-radius:var(--rd-lg)}
+/* aviso do administrador: cartão inteiro clicável, sem sublinhado de link */
+a.banner,a.banner:visited{text-decoration:none;color:var(--fg)}
+/* Pregar: marcas sempre dentro da barra, mesmo no começo e no fim */
