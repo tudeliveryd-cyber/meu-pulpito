@@ -1,0 +1,7 @@
+{
+  "name": "meu-pulpito-teste-regras",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "firebase emulators:exec --only firestore --project demo-meu-pulpito \"node tests/regras/regras.test.mjs\"" },
+  "devDependencies": { "@firebase/rules-unit-testing": "4", "firebase": "11", "firebase-tools": "14" }
+}

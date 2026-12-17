@@ -11,9 +11,23 @@ service cloud.firestore {
       allow read, write: if request.auth != null && request.auth.uid == uid;
     }
     // Estadísticas (solo números): cada uno escribe la suya; solo el administrador las lee.
+    // C4: o pastor só grava os campos que o app usa, com tamanho limitado (campos antigos já gravados continuam lá).
+    function statsKeys() {
+      return ['email','name','lang','sermons','preached','notes','events','uses','seen','created','ver','wa','ref','on','sec','payReq'];
+    }
+    function statsOk() {
+      return (!request.resource.data.keys().hasAny(['name']) || (request.resource.data.name is string && request.resource.data.name.size() <= 120))
+        && (!request.resource.data.keys().hasAny(['email']) || (request.resource.data.email is string && request.resource.data.email.size() <= 200))
+        && (!request.resource.data.keys().hasAny(['wa']) || (request.resource.data.wa is string && request.resource.data.wa.size() <= 40))
+        && (!request.resource.data.keys().hasAny(['uses']) || (request.resource.data.uses is map && request.resource.data.uses.size() <= 200))
+        && (!request.resource.data.keys().hasAny(['payReq']) || request.resource.data.payReq is map);
+    }
     match /stats/{uid} {
       allow read, delete: if isAdmin();
-      allow write: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(statsKeys()) && statsOk();
+      allow update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(statsKeys()) && statsOk();
     }
     // Plan y acceso de cada cuenta: el pastor solo lo lee; solo el administrador lo cambia.
     // Precios, límites del plan gratis, textos y testimonios del sitio: públicos (el sitio los muestra); solo el administrador cambia.
@@ -81,7 +95,8 @@ service cloud.firestore {
       return ['uid','ig','ch','sub','logo','lang','now','cfg','at'];
     }
     match /proj/{pid} {
-      allow read: if pid.size() >= 16;
+      // C4: só abre a sala pelo código exato; ninguém pode listar todas as salas.
+      allow get: if pid.size() >= 16;
       allow create: if request.auth != null && request.resource.data.uid == request.auth.uid
         && request.resource.data.keys().hasOnly(projKeys());
       allow update: if pid.size() >= 16
@@ -104,7 +119,7 @@ service cloud.firestore {
     }
     // Acesso da equipe de mídia à projeção: e-mail + senha definidos pelo pastor (só hashes; quem acerta a senha recebe o código da sala).
     match /projacc/{k} {
-      allow read: if k.size() >= 20;
+      allow get: if k.size() >= 20;
       allow create, update: if request.auth != null && request.resource.data.uid == request.auth.uid
         && request.resource.data.keys().hasOnly(['uid','pid','h','at'])
         && request.resource.data.pid is string && request.resource.data.pid.size() >= 16
@@ -114,7 +129,7 @@ service cloud.firestore {
     // Sala de reunião (meupulpito.com/reuniao/#SALA): o pastor cria a sala; quem tem o código entra.
     // p = participantes, sig = sinais WebRTC (ofertas, respostas e candidatos). Apagados ao sair; o administrador pode limpar.
     match /sala/{rid} {
-      allow read: if rid.size() >= 12;
+      allow get: if rid.size() >= 12;
       allow create, update: if request.auth != null && request.resource.data.uid == request.auth.uid
         && request.resource.data.keys().hasOnly(['uid','code','n','on','at','max'])
         && request.resource.data.code is string && request.resource.data.code.size() >= 4 && request.resource.data.code.size() <= 8;
