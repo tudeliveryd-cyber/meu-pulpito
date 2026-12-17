@@ -90,7 +90,7 @@ test('Estudo da passagem: Atos 16 liga pessoas, lugares, acontecimentos e palavr
   await psg.locator('[data-es="p"]', { hasText: 'Lídia' }).click();
   const sh = page.locator('.sheet .es-sheet');
   await expect(sh.locator('.sd-name')).toHaveText('Lídia');
-  await sh.locator('[data-es="e"]', { hasText: 'Conversão de Lídia' }).click();
+  await sh.locator('.es-row[data-es="e"]', { hasText: 'Conversão de Lídia' }).click();
   await expect(page.locator('.sheet .es-sheet').last().locator('.sd-name')).toHaveText('Conversão de Lídia');
   // e de volta a uma passagem
   await page.locator('.sheet .es-sheet').last().locator('[data-es="psg"]').click();
@@ -176,9 +176,19 @@ test('Personagem: biografia, família, contexto, lições e a trajetória num ma
   await expect(sh.locator('.es-fam').first()).toBeVisible();
   await expect(sh.locator('[data-es="e"]').first()).toBeVisible();
   await expect(sh.locator('[data-es="l"]').first()).toBeVisible();
+  // etapas em ordem do texto: começa em Ur, marca início e destino, versículo em cada etapa
+  const st = sh.locator('.es-stop');
+  await expect(st.first()).toContainText('Ur dos caldeus');
+  await expect(st.first()).toContainText('Início');
+  await expect(st.last()).toContainText('Destino');
+  await expect(st.first().locator('.es-rl')).toHaveText(/Gênesis 11/);
+  await expect(sh.locator('[data-es="mapr2"][data-m="abraao"]')).toBeVisible();
+  // referências com versículos exatos
+  await expect(sh.locator('.eref[data-v1]').first()).toBeVisible();
   await sh.locator('[data-es="mapp"]').click();
   await mapaPronto(page);
   await expect(page.locator('#mpm')).toContainText('Trajetória de Abraão');
+  await expect(page.locator('#mpm')).toContainText('não é o caminho percorrido');
   await expect.poll(() => page.locator('#mpm .mk').count()).toBeGreaterThan(2);
   expect(erros).toEqual([]);
 });
@@ -264,4 +274,36 @@ test('Espanhol (usted): fichas e passagem com o conteúdo de estudo', async ({ p
   await page.evaluate(() => mpEst.openPsg(42, 3, 16, 16));
   await expect(page.locator('#esPsg')).toContainText('Contexto anterior y posterior');
   await expect(page.locator('#esPsg')).toContainText('Aplicaciones prácticas y ministeriales');
+});
+
+test('Auditoria: Isaías abre com texto, nomes traduzidos, Jó sem data inventada, datas discutidas e Paulo com as duas Antioquias', async ({ page }) => {
+  const erros = []; page.on('pageerror', (e) => erros.push(e.message));
+  await abrir(page);
+  // referência de Isaías (o núcleo do app não reconhece «Isaías»; a Central lê a Bíblia direto)
+  expect(await page.evaluate(() => { const p = mpEst._parse('Is 40:31'); return p && [p.b, p.ch, p.vs[0]]; })).toEqual([22, 40, 31]);
+  await page.evaluate(() => mpEst.openPsg(22, 40, 31, 31));
+  await expect(page.locator('.es-q')).toContainText('águia');
+  // nomes geográficos compostos traduzidos
+  const nomes = await page.evaluate(() => mpEst._idx().then((d) => ['mount_sinai_855', 'sin_1097', 'valley_of_achor_1196'].map((id) => d.L.find((x) => x[0] === id)[3])));
+  expect(nomes).toEqual(['Monte Sinai', 'Sim', 'Vale de Acor']);
+  // Jó: a data tradicional vem de uma identificação incerta, e a ficha diz isso
+  const j = await page.evaluate(() => mpEst._idx().then((d) => d.E.findIndex((e) => e[0] === 'Birth of Job')));
+  await page.evaluate((j) => mpEst.openEvent(j), j);
+  await expect(page.locator('.sheet .es-sheet').last()).toContainText('Data desconhecida');
+  await page.evaluate(() => document.querySelectorAll('.ov').forEach((o) => o.remove()));
+  // Paulo: etapas pela ordem do texto, as duas Antioquias, regiões fora da numeração
+  const tr = await page.evaluate(() => mpEst._idx().then((d) => mpEst._traj(d.P.findIndex((x) => x[0] === 'paul_2479'))));
+  const nomesTr = tr.payload.map((x) => x.lugar.nome);
+  expect(nomesTr.filter((n) => /^Antioquia/.test(n)).length).toBe(2);
+  expect(nomesTr.indexOf('Salamina')).toBeLessThan(nomesTr.indexOf('Perga'));
+  expect(nomesTr).not.toContain('Galácia');
+  expect(tr.payload.every((x) => x.ref && x.etapa)).toBe(true);
+  // linha do tempo: todas as datas aproximadas e as discutidas marcadas
+  await irEstudos(page);
+  await page.locator('.es-card[data-es="area"]').nth(3).click();
+  await page.locator('.es-card[data-v="time"]').click();
+  await expect(page.getByText(/«Data discutida» indica/)).toBeVisible();
+  await expect(page.locator('.es-tdv').first()).toHaveText('Data discutida');
+  await expect(page.locator('.es-tly', { hasText: /^\d/ })).toHaveCount(0);
+  expect(erros).toEqual([]);
 });

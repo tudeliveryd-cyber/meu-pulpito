@@ -408,7 +408,7 @@ function biblHtml(){const v=ES.lib;
     return hd('et_books')+`<span class="sect">${esc(t('es_ot'))}</span>${g(0,39)}<span class="sect">${esc(t('es_nt'))}</span>${g(39,66)}`}
   if(v==='book'){const b=ES.book;return`${crumb('books',t('et_books'))}<h1 class="h">${esc(books()[b])}</h1><div id="esBkIntro"></div><span class="sect">${esc(t('es_chaps'))}</span><div id="esLib">${loading()}</div>`}
   if(v==='time')return hd('et_time')+`<div class="chips es-per"><button class="chip" data-es="per" data-p="-1" aria-pressed="${ES.per<0}">${esc(t('es_period_all'))}</button>${t('es_per').map((n,i)=>i===8?'':`<button class="chip" data-es="per" data-p="${i}" aria-pressed="${ES.per===i}">${esc(n)}</button>`).join('')}</div>
-    <p class="dx-sm">${esc(t('es_dates_n'))}</p><div id="esLib">${loading()}</div>`;
+    <p class="dx-sm">${esc(t('es_tl_note'))}</p><div id="esLib">${loading()}</div>`;
   return''}
 async function biblAfter(){const v=ES.lib,box=$('#esLib');if(!box)return;
   const wire=(id,key,paint)=>{const i=$(id);if(i){i.oninput=()=>{ES[key]=i.value;clearTimeout(i._t);i._t=setTimeout(paint,200)};if(i.value!==ES[key]){ES[key]=i.value;paint()}}};
@@ -436,7 +436,7 @@ async function biblAfter(){const v=ES.lib,box=$('#esLib');if(!box)return;
     const EV=await contOk('eventos');if(!box.isConnected)return;
     const pcx=g=>{const pc=EV?lg(EV.per[g]):null;return pc?`<div class="es-pctx"><p class="sd-p">${linkRefs(pc.ctx)}</p>${pc.dv?`<details class="es-pdv"><summary>${esc(t('es_sem_dv'))}</summary><p class="dx-sm">${linkRefs(pc.dv)}</p></details>`:''}<button class="btn sm ghost" data-es="mapper" data-p="${g}">${ic('map')}${esc(t('es_per_map'))}</button></div>`:''};
     const dvE=e=>!!(EV&&EV.ev[e[0]]&&EV.ev[e[0]].dv);
-    box.innerHTML=`<p class="es-tlnote">${esc(t('es_tl_note'))}</p>`+groups.map(g=>`<div class="es-tl"><h2 class="es-h es-tlh">${esc(per[g.p])}</h2>${pcx(g.p)}${g.ev.map(i=>{const e=d.E[i];return`<button class="es-tli" data-es="e" data-i="${i}"><span class="es-tly">${esc(yrC(e[3])||'—')}</span><span class="es-tlt">${esc(en(e))}${dvE(e)?`<span class="es-tdv">${esc(t('es_dv_tag'))}</span>`:''}</span></button>`}).join('')}</div>`).join('');return}}
+    box.innerHTML=groups.map(g=>`<div class="es-tl"><h2 class="es-h es-tlh">${esc(per[g.p])}</h2>${pcx(g.p)}${g.ev.map(i=>{const e=d.E[i];return`<button class="es-tli" data-es="e" data-i="${i}"><span class="es-tly">${esc(yrC(e[3])||'—')}</span><span class="es-tlt">${esc(en(e))}${dvE(e)?`<span class="es-tdv">${esc(t('es_dv_tag'))}</span>`:''}</span></button>`}).join('')}</div>`).join('');return}}
 
 /* ---------- Mapas Bíblicos (Atlas da thread dos Mapas) ---------- */
 let MAPP=null;
