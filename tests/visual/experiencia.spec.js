@@ -118,3 +118,9 @@ test('Sem internet: aviso aparece e some quando a conexão volta', async ({ page
   await expect(page.locator('#netBar')).toContainText('Conexão de volta');
   await expect(page.locator('#netBar')).toHaveCount(0, { timeout: 6000 });
 });
+
+test('referências: Isaías é reconhecido e não vira 1 Samuel', async ({ page }) => {
+  await abrir(page);
+  const r = await page.evaluate(() => ['Isaías 53:5', 'Is 53', 'Isaias 9:6-7', 'I Samuel 3:10', '1 Samuel 17', 'Hechos 16:9'].map((x) => { const p = mpDS.ref(x); return p && [p.b, p.ch]; }));
+  expect(r).toEqual([[22, 53], [22, 53], [22, 9], [8, 3], [8, 17], [43, 16]]);
+});

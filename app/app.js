@@ -185,7 +185,8 @@ function parseRef(txt){
   const m=r.match(/^((?:[1-3]|i{1,3})\s*)?([a-z]+(?:\s+de\s+los\s+[a-z]+)?)\s+(\d{1,3})(?:\s*[:.]\s*(\d{1,3})((?:\s*[-–,]\s*\d{1,3})*))?$/);
   if(!m)return null;
   const num=m[1]?(ROMAN[m[1].trim()]||m[1].trim()):'';const name=m[2].replace(/\s+/g,'');
-  let b=BMAP[num+name];if(b===undefined&&!num)b=BMAP[name];if(b===undefined)return null;
+  // «Isaías»/«Is»: o «i» do começo é parte do nome, não o número romano I (antes virava 1 Samuel ou não era reconhecido)
+  let b=m[1]&&/^i+$/.test(m[1])?BMAP[m[1]+name]:undefined;if(b===undefined)b=BMAP[num+name];if(b===undefined&&!num)b=BMAP[name];if(b===undefined)return null;
   const ch=+m[3];if(!m[4])return{b,ch,vs:null};
   const vs=[];let last=+m[4];vs.push(last);
   (m[5]||'').replace(/([-–,])\s*(\d{1,3})/g,(_,op,n)=>{n=+n;if(op===','){vs.push(n)}else{for(let x=last+1;x<=n&&x<last+80;x++)vs.push(x)}last=n;return''});
@@ -1092,7 +1093,7 @@ function beat(force){if(!authU||localMode||!window.firebase||document.hidden)ret
   if(!beatDue(now,beat._at||0,!!force,sec,beat._sec))return;beat._at=now;beat._sec=sec;
   try{firebase.firestore().collection('stats').doc(authU.uid).set({on:now,seen:now,sec,ver:APP_VER},{merge:true}).catch(()=>{})}catch(e){}}
 window.mpC3={beatDue,BEAT_MAX,BEAT_MIN,ADMP_EVERY:()=>ADMP_EVERY}; // usado pelos testes automáticos (tests/c3)
-window.mpDS={local:()=>startLocal(),go:t=>go(t),edit:id=>openEditor(id),preach:id=>openPreach(id),newSermon:()=>newSermon(),sermons:()=>sermons.map(s=>s.id),i18n:()=>({pt:Object.keys(I18N.pt),es:Object.keys(I18N.es)}),theme:m=>{prefs.theme=m;applyTheme()},bible:code=>xrGo(code)}; // usado pelos testes visuais (tests/visual)
+window.mpDS={local:()=>startLocal(),ref:x=>parseRef(x),go:t=>go(t),edit:id=>openEditor(id),preach:id=>openPreach(id),newSermon:()=>newSermon(),sermons:()=>sermons.map(s=>s.id),i18n:()=>({pt:Object.keys(I18N.pt),es:Object.keys(I18N.es)}),theme:m=>{prefs.theme=m;applyTheme()},bible:code=>xrGo(code)}; // usado pelos testes visuais (tests/visual)
 setInterval(()=>beat(),60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)beat(true)});
 let planLoaded=false;
 const waitingOk=()=>!!(PCFG.gate&&planLoaded&&!isAdmin()&&!(planState&&(planState.ok||PMON[planState.plan])));
