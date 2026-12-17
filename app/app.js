@@ -1682,22 +1682,21 @@ function homeHtml(){if(!CUR&&!homeHtml._cl){homeHtml._cl=1;loadCur().then(()=>{i
   const ev=up[0];const evS=ev&&sermons.find(s=>s.id===ev.sermonId);
   const r0=getResume();const cid=(r0&&(r0.tSec>0||r0.top>200)&&sermons.some(s=>s.id===r0.id&&!s.deleted))?r0.id:S[0]&&S[0].id;const RS=S.filter(s=>s.id!==cid);
   return`
-  <div class="row topbrand">
+  <div class="row topbrand hd4">
     <span class="mark"><img class="b-d" src="mark.png" alt=""><img class="b-l" src="mark-light.png" alt=""></span>
-    <div class="wordmark" style="flex:1;min-width:0" aria-label="Meu Púlpito"><b><span class="w1">MEU</span> <span class="w2">PÚLPITO</span></b><small>${esc(t('tagline'))}</small></div>
+    <div class="hd4-tx"><span class="wordmark hd4-brand" aria-label="Meu Púlpito"><b><span class="w1">MEU</span> <span class="w2">PÚLPITO</span></b></span><span class="hd4-hi">${esc(greet())} <b>${esc(meta.name||t('pastor'))}</b></span></div>
     <button class="iconbtn bg${meta.photo?' hasph':''}${SUP.uu?' dot':''}" data-act="tab" data-k="profile" aria-label="${esc(t('nav_profile'))}">${meta.photo?`<img src="${esc(meta.photo)}" alt="">`:ic('gear')}</button>
   </div>
-  <div class="hello"><span class="sub">${esc(greet())}</span><b>${esc(meta.name||t('pastor'))}</b></div>
+  <div class="hello hd4-tab"><span class="sub">${esc(greet())}</span><b>${esc(meta.name||t('pastor'))}</b></div>
   <form class="search" data-form="homeSearch" role="search">${ic('search')}<input id="hq" name="q" type="search" placeholder="${esc(t('search_ph'))}" autocomplete="off" enterkeyhint="search"></form>
-  ${bannersHtml()}
-  <div class="h-col">${soonHtml(ev,evS)}
-  ${contHtml(S)}
+  ${(b=>b.trim()?`<div class="notes4">${b}</div>`:'')(bannersHtml())}
+  <div class="h-col">${(f=>f.trim()?`<section class="focus4">${f}</section>`:'')(contHtml(S)+soonHtml(ev,evS))}
   <button class="hero" data-act="new"><span><span class="k">${esc(t('prepare'))}</span><span class="t" style="display:block">${esc(t('new_sermon'))}</span><span class="d">${esc(t('new_desc'))}</span></span><span class="plus">${ic('plus')}</span></button>
   ${scutHtml()}
   ${upHtml(up,soonDays(ev)?ev:null)}
   ${RS.length?`<div style="display:flex;flex-direction:column;gap:10px">
     <div class="between"><span class="sect">${esc(t('recent'))}</span><button class="lnk" data-act="tab" data-k="list">${esc(t('my_sermons'))}</button></div>
-    ${RS.slice(0,3).map(s=>miniCard(s,`<span class="chev">${ic('next')}</span>`)).join('')}</div>`:''}
+    <div class="list4">${RS.slice(0,3).map(s=>miniCard(s,`<span class="chev">${ic('next')}</span>`)).join('')}</div></div>`:''}
   ${favs.length?`<div style="display:flex;flex-direction:column;gap:10px">
     <div class="between"><span class="sect">${esc(t('favorites'))}</span><button class="lnk" data-act="list" data-f="fav">${esc(t('see_all'))}</button></div>
     <div class="favrow">${favs.slice(0,8).map(favCard).join('')}</div></div>`:''}
@@ -1714,17 +1713,17 @@ function homeHtml(){if(!CUR&&!homeHtml._cl){homeHtml._cl=1;loadCur().then(()=>{i
   ${!localMode&&authU&&!ls.get('mp.rfx',0)&&liveS().length>=1?`<div class="rp-card rf-home"><div class="between"><span class="sn-hd">${ic('star')}<span>${esc(t('rf_h_eye'))}</span></span><button class="iconbtn sm" data-act="rfHide" aria-label="${esc(t('close'))}">${ic('x')}</button></div><b class="rp-ref" style="font-family:var(--head);font-size:var(--fs-section,17px)">${esc(t('rf_h_t'))}</b><span class="sub" style="font-size:var(--fs-meta,13px);line-height:1.45">${esc(t('rf_h_d'))}</span><div class="row" style="justify-content:flex-end"><button class="btn sm gold" data-act="refer">${ic('share')}${esc(t('rf_h_go'))}</button></div></div>`:''}
   ${igHomeHtml()}
   <span class="sect" style="margin-top:4px">${esc(t('min_sec'))}</span>
-  <span class="sect sect-sm">${esc(t('min_p'))}</span>
+  <span class="sect sect-sm">${esc(t('min_p'))}</span><div class="list4">
   <button class="cu-card" data-act="video"><span class="dx-gl sm">${ic('video')}</span><span style="flex:1;min-width:0;text-align:left"><b>${esc(t('vd_t'))}${isPremium()?'':` <span class="cu-lock" aria-label="Premium">Premium</span>`}</b><span>${esc(t('vd_home'))}</span></span><span class="dx-go2">${ic('next')}</span></button>
   <button class="cu-card" data-act="tab" data-k="sug"><span class="dx-gl sm">${ic('lectern')}</span><span style="flex:1;min-width:0;text-align:left"><b>${esc(t('sg_t'))}</b><span>${esc(t('sg_home'))}</span></span><span class="dx-go2">${ic('next')}</span></button>
   <button class="cu-card" data-act="tab" data-k="il"><span class="dx-gl sm">${ic('bulb')}</span><span style="flex:1;min-width:0;text-align:left"><b>${esc(t('il_t'))}</b><span>${esc(t('il_home'))}</span></span><span class="dx-go2">${ic('next')}</span></button>
   <button class="cu-card" data-act="mapaLib"><span class="dx-gl sm">${MP_IC}</span><span style="flex:1;min-width:0;text-align:left"><b>${esc(t('mp_t'))}</b><span>${esc(t('mp_home'))}</span></span><span class="dx-go2">${ic('next')}</span></button>
-  <button class="cu-card" data-act="tab" data-k="cur"><span class="dx-gl sm">${ic('chat')}</span><span style="flex:1;min-width:0;text-align:left"><b>${esc(t('cu_t'))}</b><span>${CUR&&CUR.by[curDayId()]?esc(t('cu_home_day',{q:CUR.by[curDayId()].q[cuL()]})):esc(t('cu_d'))}</span></span><span class="dx-go2">${ic('next')}</span></button>
-  <span class="sect sect-sm">${esc(t('min_e'))}</span>
-  <button class="cu-card" data-act="tab" data-k="lic"><span class="dx-gl sm">${ic('bible')}</span><span style="flex:1;min-width:0;text-align:left"><b>${esc(t('lc_t'))}</b><span>${esc(t('lc_home'))}</span></span><span class="dx-go2">${ic('next')}</span></button>
-  <span class="sect sect-sm">${esc(t('min_g'))}</span>
+  <button class="cu-card" data-act="tab" data-k="cur"><span class="dx-gl sm">${ic('chat')}</span><span style="flex:1;min-width:0;text-align:left"><b>${esc(t('cu_t'))}</b><span>${CUR&&CUR.by[curDayId()]?esc(t('cu_home_day',{q:CUR.by[curDayId()].q[cuL()]})):esc(t('cu_d'))}</span></span><span class="dx-go2">${ic('next')}</span></button></div>
+  <span class="sect sect-sm">${esc(t('min_e'))}</span><div class="list4">
+  <button class="cu-card" data-act="tab" data-k="lic"><span class="dx-gl sm">${ic('bible')}</span><span style="flex:1;min-width:0;text-align:left"><b>${esc(t('lc_t'))}</b><span>${esc(t('lc_home'))}</span></span><span class="dx-go2">${ic('next')}</span></button></div>
+  <span class="sect sect-sm">${esc(t('min_g'))}</span><div class="list4">
   <button class="cu-card" data-act="tab" data-k="man"><span class="dx-gl sm">${ic('doc')}</span><span style="flex:1;min-width:0;text-align:left"><b>${esc(t('mn_t'))}</b><span>${esc(t('mn_home'))}</span></span><span class="dx-go2">${ic('next')}</span></button>
-  <button class="cu-card" data-act="tab" data-k="igr"><span class="dx-gl sm">${ic('group')}</span><span style="flex:1;min-width:0;text-align:left"><b>${esc(t('ig_t'))}${planNow().igreja?'':` <span class="cu-lock">${esc(t('ig_pl'))}</span>`}</b><span>${esc(t('ig_home'))}</span></span><span class="dx-go2">${ic('next')}</span></button>
+  <button class="cu-card" data-act="tab" data-k="igr"><span class="dx-gl sm">${ic('group')}</span><span style="flex:1;min-width:0;text-align:left"><b>${esc(t('ig_t'))}${planNow().igreja?'':` <span class="cu-lock">${esc(t('ig_pl'))}</span>`}</b><span>${esc(t('ig_home'))}</span></span><span class="dx-go2">${ic('next')}</span></button></div>
   </div><div class="sync" data-sync style="justify-content:center">${syncHtml()}</div>`;
 }
 /* ---------- recordatorio: la próxima predicación (próximos 7 días) arriba en el Inicio ---------- */
@@ -1747,9 +1746,9 @@ function scutHtml(){const X=[['tab','agenda','cal','nav_agenda'],['tab','bible',
   return`<nav class="scut" aria-label="${esc(t('sc_t'))}">${X.map(([a,k,i,l])=>`<button data-act="${a}"${k?` data-k="${k}"`:''}><span class="sc-ic">${ic(i)}</span><span class="sc-l">${esc(t(l))}</span></button>`).join('')}</nav>`}
 function upHtml(up,skip){const L=up.filter(e=>e!==skip).slice(0,3);if(!L.length&&skip)return'';
   return`<div class="h-sec"><div class="between"><span class="sect">${esc(t('up_t'))}</span><button class="lnk" data-act="tab" data-k="agenda">${esc(t('up_all'))}</button></div>
-   ${L.length?L.map(ev=>{const s=ev.sermonId&&sermons.find(x=>x.id===ev.sermonId&&!x.deleted);
+   ${L.length?'<div class="list4">'+L.map(ev=>{const s=ev.sermonId&&sermons.find(x=>x.id===ev.sermonId&&!x.deleted);
      return`<button class="mini up-it" ${s?`data-act="open" data-id="${esc(s.id)}"`:`data-act="evPick" data-id="${esc(ev.id)}"`}>${dateBox(ev.date,true)}<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
-       <b style="font-size:var(--fs-button,15px)">${esc(evPlace(ev))}${ev.type?' · '+esc(ev.type):''}</b><span class="sub up-s">${esc([ev.time,s?derive(s).title||t('untitled'):(ev.theme||'')].filter(Boolean).join(' · '))}</span></div>${s?`<span class="chev">${ic('next')}</span>`:`<span class="tag warn">${esc(t('up_nos'))}</span>`}</button>`}).join('')
+       <b style="font-size:var(--fs-button,15px)">${esc(evPlace(ev))}${ev.type?' · '+esc(ev.type):''}</b><span class="sub up-s">${esc([ev.time,s?derive(s).title||t('untitled'):(ev.theme||'')].filter(Boolean).join(' · '))}</span></div>${s?`<span class="chev">${ic('next')}</span>`:`<span class="tag warn">${esc(t('up_nos'))}</span>`}</button>`}).join('')+'</div>'
    :`<div class="up-empty"><span class="sub">${esc(t('up_none'))}</span><button class="btn sm ghost" data-act="tab" data-k="agenda">${ic('plus')}${esc(t('up_add'))}</button></div>`}</div>`}
 Object.assign(I18N.pt,{so_t:'Ordenar',so_upd:'Editados por último',so_title:'Título (A–Z)',so_new:'Criados recentemente',so_old:'Mais antigos',lf_clear:'Limpar filtros'});
 Object.assign(I18N.es,{so_t:'Ordenar',so_upd:'Editados por último',so_title:'Título (A–Z)',so_new:'Creados recientemente',so_old:'Más antiguos',lf_clear:'Quitar filtros'});

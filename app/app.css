@@ -1402,34 +1402,88 @@ a.banner,a.banner:visited{text-decoration:none;color:var(--fg)}
 .es-stg .es-stgm{align-self:flex-start;margin-top:6px;min-height:40px}
 .es-stl{background:transparent;border:1px dashed var(--gold-icon);color:var(--muted)}
 
-/* ===== Início · refinamento visual (cabeçalho compacto, avisos mais baixos, títulos longos) ===== */
-@media (max-width:1023px){
-  .view[data-tab=home]{padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
-  .view[data-tab=home] .wrap{gap:14px}
-}
-.view[data-tab=home] .topbrand{gap:10px;min-height:44px}
-.view[data-tab=home] .topbrand .mark,.view[data-tab=home] .topbrand .mark img{height:40px}
-.view[data-tab=home] .topbrand .wordmark b{font-size:var(--fs-sermon)}
-.view[data-tab=home] .topbrand .wordmark small{margin-top:2px;letter-spacing:.1em}
-.view[data-tab=home] .hello{margin-top:-2px;display:flex;flex-direction:column;gap:1px}
-.view[data-tab=home] .hello b{line-height:1.2}
-.view[data-tab=home] .search{height:48px}
-/* avisos (Premium, instalação, plano): mesma informação, menos altura */
-.view[data-tab=home] .banner{padding:12px 14px;gap:8px 12px;line-height:1.4}
-.view[data-tab=home] .banner .tx{font-size:var(--fs-meta);color:var(--muted)}
-.view[data-tab=home] .banner .tx b{font-size:var(--fs-small);color:var(--fg)}
-.view[data-tab=home] .banner.ann .tx b{color:var(--gold-ink)}
-.view[data-tab=home] .banner .row{gap:8px}
-.view[data-tab=home] .banner.inst-bn .row{margin-left:auto}
-/* «Continuar de onde parou»: o destaque da tela */
-.view[data-tab=home] .nextp.cont{box-shadow:var(--card-edge),0 0 0 1.5px color-mix(in srgb,var(--gold) 45%,transparent) inset;padding:16px 16px 14px;gap:10px}
-.view[data-tab=home] .nextp.cont .sn-tx span.serif{font-size:var(--fs-section);line-height:1.28}
-/* títulos longos: duas linhas equilibradas em vez de uma linha cortada */
+/* =========================================================
+   Início v4 · reformulação da tela inicial (DS v3 como base)
+   cabeçalho único, avisos agrupados, painel de foco azul-marinho,
+   listas agrupadas em vez de cartões empilhados, menu inferior translúcido
+   ========================================================= */
+.view[data-tab=home] .wrap{gap:16px}
+.view[data-tab=home] .sect{font-size:var(--fs-button);letter-spacing:-.005em}
+.view[data-tab=home] .lnk{font-size:var(--fs-meta);min-height:36px}
+/* cabeçalho: marca + saudação numa única linha */
+.hd4{gap:12px;align-items:center;min-height:48px}
+.hd4 .mark,.hd4 .mark img{height:42px}
+.hd4-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.hd4-brand b{font-family:var(--head);font-size:var(--fs-caption);font-weight:800;letter-spacing:.16em;line-height:1}
+.hd4-brand .w2{color:var(--gold-ink)}
+.hd4-hi{font-family:var(--head);font-size:var(--fs-sermon);font-weight:600;color:var(--muted);line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.01em}
+.hd4-hi b{color:var(--fg);font-weight:800}
+.hello.hd4-tab{display:none}
+@media (min-width:768px) and (min-height:560px){.hello.hd4-tab{display:flex;flex-direction:column;gap:2px}.hello.hd4-tab b{font-family:var(--head);font-size:var(--fs-hero);letter-spacing:-.02em}}
+/* busca: campo discreto, integrado ao fundo */
+.view[data-tab=home] .search{height:46px;background:var(--surface);border-radius:var(--rd-pill);padding:0 18px}
+/* avisos: um único bloco com faixas compactas */
+.notes4{display:flex;flex-direction:column;background:var(--surface);border-radius:var(--rd-lg);box-shadow:var(--card-edge);overflow:hidden}
+.notes4>.banner{background:none;border-radius:0;box-shadow:none!important;padding:12px 14px 12px 16px;gap:8px 12px;flex-wrap:wrap;position:relative}
+.notes4>.banner+.banner{border-top:1px solid var(--line)}
+.notes4>.banner.pv,.notes4>.banner.ann,.notes4>.banner.adp,.notes4>.banner.trial{box-shadow:inset 3px 0 0 var(--gold)!important}
+.notes4>.banner.pv.warn{box-shadow:inset 3px 0 0 var(--danger)!important}
+.notes4 .banner .tx{flex:1 1 190px;font-size:var(--fs-meta);color:var(--muted);line-height:1.4}
+.notes4 .banner .tx b{font-family:var(--head);font-size:var(--fs-small);color:var(--fg);font-weight:800}
+.notes4 .banner.ann .tx b{color:var(--gold-ink)}
+.notes4 .banner .row{gap:8px;margin-left:auto}
+.notes4 .banner .btn.sm{height:36px;padding:0 14px}
+/* painel de foco: continuar + próxima pregação, em azul-marinho */
+.focus4{background:linear-gradient(160deg,#17223A 0%,#101827 62%);color:#fff;border-radius:var(--rd-xl);box-shadow:0 12px 30px rgba(16,24,39,.18),0 0 0 1px rgba(214,173,85,.18) inset;display:flex;flex-direction:column;overflow:hidden}
+html[data-mode="dark"] .focus4{background:linear-gradient(160deg,#18243C 0%,#111A2B 70%);box-shadow:0 0 0 1px rgba(214,173,85,.32) inset}
+.focus4 .nextp{background:none!important;box-shadow:none!important;border-radius:0;padding:18px 18px 16px;gap:10px;color:#fff}
+.focus4 .nextp+.nextp{border-top:1px solid rgba(255,255,255,.09);padding-top:14px}
+.focus4 .nextp .sn-hd{background:rgba(214,173,85,.16);color:#E7C67C}
+.focus4 .nextp .sn-tx b{color:#fff}
+.focus4 .nextp .sn-tx span{color:#C4C9D4}
+.focus4 .nextp .sn-tx span.serif{color:#fff}
+.focus4 .nextp.cont .sn-tx span.serif{font-size:22px;line-height:1.24;letter-spacing:-.01em}
+.focus4 .nextp:not(.cont) .sn-tx span.serif{font-size:var(--fs-body)}
+.focus4 .btn.ghost{background:rgba(255,255,255,.06);box-shadow:0 0 0 1px rgba(255,255,255,.18) inset;color:#fff}
+.focus4 .btn.ghost svg{stroke:#fff}
+.focus4 .nextp .row .btn{height:40px}
+.focus4 .nextp:not(.cont){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:12px}
+.focus4 .nextp:not(.cont) .sn-hd{grid-column:1/-1}
+.focus4 .nextp:not(.cont) .row .btn.ghost{display:none}
+.focus4 .nextp:not(.cont) .sn-tx{cursor:default}
+.focus4 .nextp.now{background:rgba(214,173,85,.08)!important}
+/* «Novo sermão»: ação principal, mais baixa */
+.view[data-tab=home] .hero{padding:14px 14px 14px 20px;border-radius:var(--rd-lg);box-shadow:0 8px 22px rgba(214,173,85,.2)}
+.view[data-tab=home] .hero .k{display:none}
+.view[data-tab=home] .hero .t{font-size:var(--fs-empty);margin:0 0 2px;letter-spacing:-.015em}
+.view[data-tab=home] .hero .d{font-size:var(--fs-meta);line-height:1.35}
+.view[data-tab=home] .hero .plus{width:48px;height:48px}
+/* atalhos: um bloco único, quatro colunas */
+.view[data-tab=home] .scut{background:var(--surface);border-radius:var(--rd-lg);box-shadow:var(--card-edge);gap:0;padding:6px}
+.view[data-tab=home] .scut button{background:none;box-shadow:none;min-height:76px;border-radius:var(--rd-md)}
+.view[data-tab=home] .scut button:active{background:var(--chip)}
+/* listas agrupadas (próximas pregações, recentes, ferramentas) */
+.list4{display:flex;flex-direction:column;background:var(--surface);border-radius:var(--rd-lg);box-shadow:var(--card-edge);overflow:hidden}
+.list4>.mini,.list4>.cu-card{background:none!important;box-shadow:none!important;border-radius:0;padding:13px 16px;position:relative;min-height:56px}
+.list4>.mini+.mini::before,.list4>.cu-card+.cu-card::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:1px solid var(--line)}
+.list4>.mini:active,.list4>.cu-card:active{background:var(--chip)!important}
+.list4>.mini .ti{font-size:var(--fs-body);line-height:1.3}
+.list4>.mini.up-it .datebox{width:46px;height:50px}
+.list4>.cu-card b{font-size:var(--fs-button)}
+.list4>.cu-card .dx-gl.sm{flex:none}
+.view[data-tab=home] .sect.sect-sm{margin:8px 0 -6px}
+/* favoritos: cartões menores */
+.view[data-tab=home] .favc{flex-basis:min(56%,220px);min-height:124px;padding:14px}
+/* títulos longos: duas linhas equilibradas */
 .nextp .sn-tx span.serif{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
 .nextp .sn-tx span.serif,.mini .ti,.favc .ti,.sm-card .ti{text-wrap:balance;overflow-wrap:anywhere;hyphens:auto}
-.view[data-tab=home] .mini .ti{font-size:var(--fs-sermon);line-height:1.28}
-.view[data-tab=home] .favc .ti{line-height:1.3}
-/* «Novo sermão» um pouco mais baixo */
-.view[data-tab=home] .hero{padding:18px 18px 18px 22px}
-.view[data-tab=home] .hero .t{margin:2px 0 4px}
-@media (max-width:360px){.view[data-tab=home] .topbrand .wordmark small{display:none}.view[data-tab=home] .hero .t{font-size:var(--fs-hero)}}
+/* menu inferior (celular): translúcido, item ativo com pílula dourada */
+@media (max-width:767px),(max-height:559px){
+  .nav{background:color-mix(in srgb,var(--surface) 84%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px)}
+  .nav button svg{box-sizing:content-box;padding:4px 16px;border-radius:var(--rd-pill);transition:background var(--dur) var(--ease)}
+  .nav button[aria-current="page"] svg{background:var(--gold-soft)}
+  .nav button{gap:2px}
+}
+@media (max-width:360px){.hd4-hi{font-size:var(--fs-body)}.focus4 .nextp.cont .sn-tx span.serif{font-size:var(--fs-empty)}}
+.focus4 .nextp:not(.cont) .sn-hd{justify-self:start}
+.cu-card b .cu-lock{display:inline-flex;width:auto;margin-top:0;vertical-align:1px}
