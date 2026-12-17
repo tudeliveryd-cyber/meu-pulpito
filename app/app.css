@@ -1228,3 +1228,6 @@ html[data-mode="dark"] .pk-ic,html[data-mode="dark"] .prem{background:var(--gold
 .ps-d{font-family:var(--ui);font-size:var(--fs-caption);font-weight:500;opacity:.8}
 #psNight{border-radius:var(--rd-lg)}
 @media (prefers-reduced-motion:reduce){.pg-prog i,.pg-text h2{transition:none}}
+/* Manual do ministro: o selo Premium não cobre o título */
+.mn-it:has(.cu-lock)>b{padding-right:76px}
+.mn-it{border-radius:var(--rd-lg)}
