@@ -278,7 +278,7 @@ lugar('betesda', 'Bethesda', 'Tanque de Betesda', 'Estanque de Betesda', tipo='a
 lugar('getsemani', 'Gethsemane', 'Getsêmani', 'Getsemaní', tipo='jardim', hoje=('Getsêmani, ao pé do monte das Oliveiras', 'Getsemaní, al pie del monte de los Olivos'),
       ctx=('Horto ("lagar de azeite") além do vale do Cedrom, ao pé do monte das Oliveiras.', 'Huerto ("prensa de aceite") al otro lado del valle del Cedrón, al pie del monte de los Olivos.'),
       imp=('Jesus orou ali na noite em que foi traído e preso.', 'Jesús oró allí la noche en que fue traicionado y arrestado.'),
-      pes=['Jesus', 'Peter', 'John', 'Judas'], evs=[ev('A oração no Getsêmani', 'La oración en Getsemaní', 'Matt 26:36-46'), ev('A prisão de Jesus', 'El arresto de Jesús', 'John 18:1-12')])
+      pes=['Jesus', 'Peter', 'John', 'Judas'], evs=[ev('A oração no Getsêmani', 'La oración en Getsemaní', 'Matt 26:36-46'), ev('A prisão de Jesus', 'El arresto de Jesús', 'Mark 14:32-50')])
 lugar('oliveiras', 'Mount of Olives', 'Monte das Oliveiras', 'Monte de los Olivos', tipo='monte', hoje=('Monte das Oliveiras, Jerusalém', 'Monte de los Olivos, Jerusalén'),
       ctx=('Elevação a leste de Jerusalém, separada da cidade pelo vale do Cedrom, com vista sobre o Templo.', 'Elevación al este de Jerusalén, separada de la ciudad por el valle del Cedrón, con vista sobre el Templo.'),
       imp=('Jesus chorou sobre Jerusalém, ensinou sobre os últimos tempos e subiu ao céu a partir dali.', 'Jesús lloró sobre Jerusalén, enseñó sobre los últimos tiempos y ascendió al cielo desde allí.'),
@@ -599,7 +599,10 @@ lugar('berseba', 'Beersheba 1', 'Berseba', 'Beerseba', hoje=('Tel Sheva, perto d
       ctx=('Poço e cidade no Neguebe, limite sul da terra ("de Dã a Berseba").', 'Pozo y ciudad en el Néguev, límite sur de la tierra ("desde Dan hasta Beerseba").'),
       imp=('Abraão fez aliança ali e plantou uma tamargueira. Isaque e Jacó também ouviram Deus em Berseba.', 'Abraham hizo pacto allí y plantó un tamarisco. Isaac y Jacob también oyeron a Dios en Beerseba.'),
       pes=['Abraham', 'Isaac', 'Jacob', 'Hagar', 'Elijah'],
-      evs=[ev('Aliança junto ao poço', 'Pacto junto al pozo', 'Gen 21:22-34'), ev('Deus aparece a Isaque', 'Dios se aparece a Isaac', 'Gen 26:23-25'), ev('Jacó desce ao Egito', 'Jacob desciende a Egipto', 'Gen 46:1-5'), ev('Elias foge para Berseba', 'Elías huye a Beerseba', '1Kgs 19:3')])
+      evs=[ev('Aliança junto ao poço', 'Pacto junto al pozo', 'Gen 21:22-34'), ev('Deus aparece a Isaque', 'Dios se aparece a Isaac', 'Gen 26:23-25'), ev('Jacó desce ao Egito', 'Jacob desciende a Egipto', 'Gen 46:1-5'), ev('Elias foge para Berseba', 'Elías huye a Beerseba', '1Kgs 19:3')],
+      disc=('A cidade de Berseba é o tel de Tel Sheva. Os poços de Abraão e Isaque citados no Gênesis podem ficar ali ou em Bir es-Seba, na cidade moderna, a poucos quilômetros.',
+            'La ciudad de Beerseba es el tel de Tel Sheva. Los pozos de Abraham e Isaac citados en Génesis pueden estar allí o en Bir es-Seba, en la ciudad moderna, a pocos kilómetros.'),
+      cert='p')
 lugar('gerar', 'Gerar', 'Gerar', 'Gerar', hoje=('Tel Haror, Israel (proposta)', 'Tel Haror, Israel (propuesta)'),
       ctx=('Cidade no sudoeste de Canaã, entre Gaza e Berseba.', 'Ciudad en el suroeste de Canaán, entre Gaza y Beerseba.'),
       imp=('Abraão e depois Isaque viveram ali como estrangeiros, sob o rei Abimeleque.', 'Abraham y después Isaac vivieron allí como extranjeros, bajo el rey Abimelec.'),
@@ -619,7 +622,7 @@ lugar('babilonia', 'Babylon 1', 'Babilônia', 'Babilonia', hoje=('Ruínas de Bab
       ctx=('Capital do império neobabilônico às margens do Eufrates. Caiu diante de Ciro, o persa, em 539 a.C.', 'Capital del imperio neobabilónico a orillas del Éufrates. Cayó ante Ciro el persa en el 539 a.C.'),
       imp=('Para lá Nabucodonosor levou o povo de Judá ao exílio. Ali Daniel serviu ao rei e os exilados choraram junto aos rios.', 'Allí Nabucodonosor llevó al pueblo de Judá al exilio. Allí Daniel sirvió al rey y los exiliados lloraron junto a los ríos.'),
       pes=['Nebuchadnezzar', 'Daniel', 'Jehoiachin', 'Belshazzar', 'Cyrus', 'Ezekiel'],
-      evs=[ev('Queda de Jerusalém e exílio', 'Caída de Jerusalén y exilio', '2Kgs 25:1-21'), ev('Junto aos rios da Babilônia', 'Junto a los ríos de Babilonia', 'Ps 137:1-6'), ev('A escrita na parede', 'La escritura en la pared', 'Dan 5:1-31'), ev('Decreto de Ciro', 'Decreto de Ciro', 'Ezra 1:1-4')])
+      evs=[ev('Queda de Jerusalém e exílio', 'Caída de Jerusalén y exilio', '2Kgs 25:1-21'), ev('Junto aos rios da Babilônia', 'Junto a los ríos de Babilonia', 'Ps 137:1-6'), ev('A escrita na parede', 'La escritura en la pared', 'Dan 5:1-31'), ev('Decreto de Ciro e volta dos exilados', 'Decreto de Ciro y regreso de los exiliados', 'Ezra 1:1-11')])
 lugar('susa', 'Susa', 'Susã', 'Susa', hoje=('Shush, sudoeste do Irã', 'Shush, suroeste de Irán'),
       ctx=('Antiga capital de Elão e uma das residências dos reis persas.', 'Antigua capital de Elam y una de las residencias de los reyes persas.'),
       imp=('Cenário do livro de Ester. Ali Neemias servia como copeiro do rei Artaxerxes.', 'Escenario del libro de Ester. Allí Nehemías servía como copero del rey Artajerjes.'),
@@ -822,7 +825,7 @@ MAPAS = [
                   ('berseba', 1), ('moria', 1), ('mar_morto', 3), ('jordao', 3)],
          regioes=['caldeia', 'mesopotamia', 'ara', 'cana_r', 'neguebe', 'egito_r'],
          rotas=[dict(arq="001. Abram's Journey to Haran.geojson", t=('Viagens de Abraão (reconstrução)', 'Viajes de Abraham (reconstrucción)'), paradas=[
-                    ('ur', 'Gen 11:31'), ('hara', 'Gen 11:31-12:4'), ('damasco', 'Gen 15:2'), ('siquem', 'Gen 12:6-7'), ('betel', 'Gen 12:8'),
+                    ('ur', 'Gen 11:31'), ('hara', 'Gen 11:31-12:4'), ('siquem', 'Gen 12:6-7'), ('betel', 'Gen 12:8'),
                     ('egito', 'Gen 12:10-20'), ('betel', 'Gen 13:3-4'), ('hebrom', 'Gen 13:18'), ('gerar', 'Gen 20:1'), ('berseba', 'Gen 21:31-33'),
                     ('moria', 'Gen 22:2-14'), ('berseba', 'Gen 22:19'), ('hebrom', 'Gen 23:2-19')]),
                 dict(arq="002. Abram's Journey to Damascus.geojson", t=('', ''), de='hara', paradas=[]),
@@ -863,11 +866,10 @@ MAPAS = [
          bbox=[24.0, 23.0, 60.0, 42.0], zmin=3, zmax=6,
          lugares=[('jerusalem', 1), ('babilonia', 1), ('susa', 1), ('ecbatana', 2), ('ninive', 2), ('hara', 3), ('damasco', 3), ('egito', 3)],
          regioes=['babilonia_r', 'assiria', 'media_r', 'persia_r', 'elao', 'egito_r', 'arabia'],
-         rotas=[dict(arq='151. Babylonian Exile.geojson', t=('Caminho do exílio (reconstrução)', 'Camino del exilio (reconstrucción)'), de='jerusalem', paradas=[
-                    ('jerusalem', '2Kgs 25:8-11'), ('babilonia', '2Kgs 25:11'), ('susa', 'Neh 1:1'), ('ecbatana', 'Ezra 6:2'), ('jerusalem', 'Ezra 1:1-11')])],
+         rotas=[dict(arq='151. Babylonian Exile.geojson', t=('Caminho do exílio pelo Crescente Fértil (reconstrução UBS)', 'Camino del exilio por la Media Luna Fértil (reconstrucción UBS)'), de='jerusalem', paradas=[])],
          poligonos=[('awmc:persia', ('Império Persa em sua maior extensão (cerca de 500 a.C.)', 'Imperio persa en su máxima extensión (hacia el 500 a.C.)'))],
-         nota=('O contorno do Império Persa vem do Ancient World Mapping Center e mostra a extensão máxima, não um ano exato. O caminho do exílio segue as estradas do Crescente Fértil (reconstrução de Leen Ritmeyer, UBS): o texto bíblico não descreve o trajeto.',
-               'El contorno del Imperio persa viene del Ancient World Mapping Center y muestra la extensión máxima, no un año exacto. El camino del exilio sigue los caminos de la Media Luna Fértil (reconstrucción de Leen Ritmeyer, UBS): el texto bíblico no describe el trayecto.'),
+         nota=('O contorno do Império Persa vem do Ancient World Mapping Center e mostra a extensão máxima, não um ano exato. A linha é a reconstrução da UBS (Leen Ritmeyer) para o caminho do exílio pelas estradas do Crescente Fértil; ela começa na região montanhosa de Samaria e termina perto da Babilônia, e o texto bíblico não descreve o trajeto. Susã e Ecbátana aparecem como lugares do período persa, não como paradas de uma viagem.',
+               'El contorno del Imperio persa viene del Ancient World Mapping Center y muestra la extensión máxima, no un año exacto. La línea es la reconstrucción de la UBS (Leen Ritmeyer) del camino del exilio por los caminos de la Media Luna Fértil; comienza en la región montañosa de Samaria y termina cerca de Babilonia, y el texto bíblico no describe el trayecto. Susa y Ecbatana aparecen como lugares del período persa, no como paradas de un viaje.'),
          caps=['2Kgs 24-25', '2Chr 36', 'Jer 39-52', 'Ezra 1-10', 'Neh 1-13', 'Esth 1-10', 'Dan 1-12', 'Ps 137', 'Ezek 1']),
 ]
 
