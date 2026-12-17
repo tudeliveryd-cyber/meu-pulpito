@@ -1249,3 +1249,17 @@ a.banner,a.banner:visited{text-decoration:none;color:var(--fg)}
 .up-it .tag{flex:none}
 .up-empty{background:var(--surface);box-shadow:var(--card-edge);border-radius:var(--r);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .up-empty .sub{font-size:var(--fs-small)}
+/* Editor · organizar pontos */
+.org-row .iconbtn{width:40px;height:40px;flex:none}
+.org-go:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:var(--rd-xs)}
+#ed .org-flash{background:var(--gold-soft);border-radius:var(--rd-xs);transition:background .6s var(--ease)}
+@media (prefers-reduced-motion:reduce){#ed .org-flash{transition:none}}
+/* Pregar · navegação entre pontos */
+.pg-prog{cursor:pointer}
+.pg-prog::before{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}
+.pg-bot .next{min-width:0}
+.pg-bot .next #pgNextL{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pg-ix.cur{color:var(--gold-ink)}
+.pg-ix.past{color:var(--muted)}
+.pg-ix .ix-now{margin-left:auto;flex:none;background:var(--gold-soft);color:var(--gold-ink)}
+@media (max-width:360px){.pg-bot .prev{width:58px;flex:none;font-size:0;gap:0}.pg-bot .prev svg{width:22px;height:22px}}
