@@ -1,6 +1,6 @@
 // Meu Púlpito: guarda o app e as Bíblias para abrir sem sinal.
 // Busca a versão nova primeiro; se a internet estiver lenta (mais de 3 s), abre a cópia guardada.
-const CACHE="pulpito-v182";
+const CACHE="pulpito-v183";
 // Mapas Bíblicos: cache próprio, que sobrevive às versões novas do app e tem limite de tamanho
 const MAPAS="pulpito-mapas",MAPAS_MAX=3000;
 const SHELL=["./","index.html","app.js","igreja.js","app.css","firebase-config.js","moeda.js","licenca.js","estudos.js","manifest.webmanifest","logo.jpg","logo-full.png","logo-name.png","logo-name-light.png","mark.png","mark-light.png","logo-full-light.png","icon-192.png","icon-512.png","apple-touch-icon.png"];
