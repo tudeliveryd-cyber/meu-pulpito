@@ -1084,7 +1084,7 @@ function beat(force){if(!authU||localMode||!window.firebase||document.hidden)ret
   if(!beatDue(now,beat._at||0,!!force,sec,beat._sec))return;beat._at=now;beat._sec=sec;
   try{firebase.firestore().collection('stats').doc(authU.uid).set({on:now,seen:now,sec,ver:APP_VER},{merge:true}).catch(()=>{})}catch(e){}}
 window.mpC3={beatDue,BEAT_MAX,BEAT_MIN,ADMP_EVERY:()=>ADMP_EVERY}; // usado pelos testes automáticos (tests/c3)
-window.mpDS={local:()=>startLocal(),go:t=>go(t),edit:id=>openEditor(id),preach:id=>openPreach(id),newSermon:()=>newSermon(),sermons:()=>sermons.map(s=>s.id),theme:m=>{prefs.theme=m;applyTheme()}}; // usado pelos testes visuais (tests/visual)
+window.mpDS={local:()=>startLocal(),go:t=>go(t),edit:id=>openEditor(id),preach:id=>openPreach(id),newSermon:()=>newSermon(),sermons:()=>sermons.map(s=>s.id),i18n:()=>({pt:Object.keys(I18N.pt),es:Object.keys(I18N.es)}),theme:m=>{prefs.theme=m;applyTheme()}}; // usado pelos testes visuais (tests/visual)
 setInterval(()=>beat(),60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)beat(true)});
 let planLoaded=false;
 const waitingOk=()=>!!(PCFG.gate&&planLoaded&&!isAdmin()&&!(planState&&(planState.ok||PMON[planState.plan])));

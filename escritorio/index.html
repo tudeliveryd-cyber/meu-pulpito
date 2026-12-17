@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0B1220">
+<meta name="theme-color" content="#101827">
 <title>Escritório · Meu Púlpito</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Escritório">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0B1220;--navy2:#111A2E;--navy3:#1A2540;--gold:#C9A24E;--gold2:#D6AD55;--ink:#0F172A;--text:#334155;--muted:#64748B;--line:#E3E6EC;--bg:#F3F4F7;--card:#fff;--ok:#15803D;--warn:#B45309;--bad:#B91C1C;--head:'Inter',system-ui,-apple-system,sans-serif}
-*{box-sizing:border-box}html,body{margin:0}body{font-family:var(--head);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;font-size:15px}
+:root{--navy:#101827;--navy2:#141D2E;--navy3:#1C2638;--gold:#D6AD55;--gold2:#D6AD55;--ink:#101827;--text:#4B5565;--muted:#5F6774;--line:#E3E6EC;--bg:#F1F3F6;--card:#fff;--ok:#15803D;--warn:#B45309;--bad:#B4412F;--head:'Manrope','Inter',system-ui,-apple-system,sans-serif;--body:'Inter',system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:var(--body);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;font-size:15px}
 button,input,select,textarea{font:inherit}a{color:inherit}
 .i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .top{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:12px max(16px,env(safe-area-inset-left));padding-top:max(12px,env(safe-area-inset-top))}
@@ -33,7 +33,7 @@ h2{font-size:20px;color:var(--ink);margin:6px 0 14px}h3{font-size:16px;color:var
 .list{display:flex;flex-direction:column}.it{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.it:first-child{border-top:0}
 .it .b{flex:1;min-width:0}.it b{color:var(--ink)}.it .s{display:block;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
 .tag{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:8px;background:#EEF0F4;color:var(--text)}
-.tag.ok{background:#DCFCE7;color:var(--ok)}.tag.warn{background:#FEF3C7;color:var(--warn)}.tag.bad{background:#FEE2E2;color:var(--bad)}.tag.gold{background:rgba(201,162,78,.16);color:#8A6A22}
+.tag.ok{background:#DCFCE7;color:var(--ok)}.tag.warn{background:#FEF3C7;color:var(--warn)}.tag.bad{background:#FEE2E2;color:var(--bad)}.tag.gold{background:rgba(214,173,85,.16);color:#8A6A22}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 14px;border-radius:11px;border:0;cursor:pointer;font-weight:700;font-size:13.5px;text-decoration:none;white-space:nowrap}
 .btn.dark{background:var(--navy);color:#fff}.btn.gold{background:var(--gold);color:var(--navy)}.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line) inset}.btn.red{background:#fff;color:var(--bad);box-shadow:0 0 0 1px #F3C4C4 inset}
@@ -67,6 +67,27 @@ td .inp{height:38px;min-width:0}
 .two>*{min-width:0}input[type=date].inp{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;line-height:40px}
 input[type=date].inp::-webkit-date-and-time-value{text-align:left;margin:0}
 .top #toapp{display:inline-flex;align-items:center;gap:4px;color:var(--muted);text-decoration:none;font-size:13px;font-weight:600;padding:6px 8px;border-radius:8px}.top #toapp svg{width:18px;height:18px}
+
+/* Design System v3 do Meu Púlpito: mesmos tokens do app (cores, letras, raios) */
+:root{--gold-ink:#8A6A1F;--gold-soft:#F6E7C3;--okbg:#E7F3EC;--warnbg:#FBF1DC;--badbg:#FBEAE7;--ok:#1D6B43;--warn:#7A5A12;--bad:#B4412F;--rd-sm:8px;--rd-md:14px;--rd-lg:18px;--rd-xl:24px;--rd-pill:999px}
+h1,h2,h3,.top b,.k b,.btn,.tabs button,.sheet h3,.login h2{font-family:var(--head)}
+h2{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.k,.card{border-radius:var(--rd-lg)}
+.k b{letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.k.on{box-shadow:0 0 0 1.5px var(--ok) inset}.k.on b{color:var(--ok)}
+.tag{border-radius:var(--rd-sm);font-size:12px;background:var(--bg)}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.warn{background:var(--warnbg);color:var(--warn)}.tag.bad{background:var(--badbg);color:var(--bad)}.tag.gold{background:var(--gold-soft);color:var(--gold-ink)}
+.btn{border-radius:var(--rd-pill);font-size:13px;font-weight:800;transition:transform .2s,filter .2s}
+.btn:active{transform:scale(.98)}
+.btn.gold{color:#101827}
+.btn.red{box-shadow:0 0 0 1px #F0C9C1 inset}
+.inp,input.inp,select.inp,textarea.inp{border-radius:var(--rd-md)!important}
+.inp:focus{outline:none;border-color:var(--gold)!important;box-shadow:0 0 0 3px var(--gold-soft)}
+.sheet,.login{border-radius:var(--rd-xl)}
+.toast{border-radius:var(--rd-pill);font-family:var(--head);font-weight:700}
+.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -535,7 +556,7 @@ function vCfg(m){const C=D.cfg||{};const P=Object.assign({},PDEF,C.p||{}),F=Obje
     const b=$('#cGo');b.disabled=true;try{await db.collection('config').doc('app').set(cfg,{merge:true});D.cfg=Object.assign({},D.cfg,cfg);toast(cfg.test?'Salvo · Modo teste ligado':'Salvo · cada conta usa o seu plano');draw()}catch(err){toast('Não foi possível salvar');b.disabled=false}};
   m.querySelectorAll('[data-qrf]').forEach(inp=>inp.onchange=()=>{const f=inp.files[0];if(!f)return;const k=inp.dataset.qrf;const img=new Image();const u=URL.createObjectURL(f);img.onload=async()=>{let box=null;try{box=await qrBoxOf(img)}catch(e){}qrCropSheet(img,box,d=>{URL.revokeObjectURL(u);if(d.length>110000){toast('Imagem muito grande.');return}const el=$('#qrimg_'+k);el.src=d;el.style.visibility='visible';$('[data-qrx='+k+']').hidden=false;$('[data-qrc='+k+']').hidden=false;toast('Recorte pronto. Toque em «Salvar formas de pagamento».')})};img.src=u});
   (async()=>{let n=0;for(const el of m.querySelectorAll('img[id^=qrimg_]')){if(!el.src.startsWith('data:')||el.dataset.cropped)continue;const img=new Image();await new Promise(ok=>{img.onload=ok;img.onerror=ok;img.src=el.src});if(!img.width)continue;try{const {d,found,part}=await qrCrop(img);if(found&&part<.7){el.src=d;el.dataset.cropped='1';n++}}catch(e){}}
-    if(n){const b=$('#pyGo');if(b){b.textContent='';b.innerHTML=ic('check')+'Salvar formas de pagamento ('+n+' QR recortado'+(n>1?'s':'')+')';b.style.background='var(--gold)';b.style.color='#0B1220'}toast('Recortei '+n+' QR. Toque em «Salvar formas de pagamento» para publicar.')}})();
+    if(n){const b=$('#pyGo');if(b){b.textContent='';b.innerHTML=ic('check')+'Salvar formas de pagamento ('+n+' QR recortado'+(n>1?'s':'')+')';b.style.background='var(--gold)';b.style.color='#101827'}toast('Recortei '+n+' QR. Toque em «Salvar formas de pagamento» para publicar.')}})();
   m.querySelectorAll('[data-qrc]').forEach(b=>b.onclick=async()=>{const el=$('#qrimg_'+b.dataset.qrc);if(!el.src.startsWith('data:'))return;const img=new Image();img.onload=async()=>{let box=null;try{box=await qrBoxOf(img)}catch(e){}qrCropSheet(img,box,d=>{el.src=d;toast('Recorte pronto. Toque em «Salvar formas de pagamento».')})};img.src=el.src});
   m.querySelectorAll('[data-qrx]').forEach(b=>b.onclick=()=>{const el=$('#qrimg_'+b.dataset.qrx);el.src='';el.style.visibility='hidden';b.hidden=true;$('[data-qrc='+b.dataset.qrx+']').hidden=true});
   $('#pyGo').onclick=async()=>{const g=id=>($('#'+id).value||'').trim();const cd={};for(const k of ['m','t','a','mi','ti','ai']){const x=g('cd_'+k);if(x&&!httpsOk(x)){toast('O link de '+PNAME[k]+' deve começar com https://');return}cd[k]=x}
