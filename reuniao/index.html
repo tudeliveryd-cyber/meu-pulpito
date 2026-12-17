@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0B1220">
+<meta name="theme-color" content="#101827">
 <title>Reunião · Meu Púlpito</title>
 <link rel="icon" href="../favicon.ico">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0B1220;--navy2:#111A2E;--navy3:#1A2540;--gold:#D6AD55;--text:#E6EAF2;--muted:#9AA3B2;--line:rgba(255,255,255,.12);--bg:#0E1626}
+:root{--navy:#101827;--navy2:#141D2E;--navy3:#1C2638;--gold:#D6AD55;--text:#E6EAF2;--muted:#A7AFBD;--line:rgba(255,255,255,.12);--bg:#080D16}
 *{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}
 body{background:var(--navy);color:var(--text);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
 button{font:inherit;cursor:pointer}input{font:inherit}
@@ -20,7 +21,7 @@ h1{font-size:26px;font-weight:800;letter-spacing:-.01em;line-height:1.2}.sub{col
 .inp{width:100%;background:var(--navy2);border:1.5px solid var(--line);border-radius:12px;color:#fff;padding:12px 14px;font-size:16px;outline:none}.inp:focus{border-color:var(--gold)}
 .lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid transparent;border-radius:999px;padding:0 18px;height:46px;font-weight:700;font-size:15px;background:var(--navy3);color:#fff}
-.btn.gold{background:var(--gold);color:#0B1220}.btn.ghost{background:transparent;border-color:var(--line)}.btn.block{width:100%}.btn.danger{background:#7F1D1D}
+.btn.gold{background:var(--gold);color:#101827}.btn.ghost{background:transparent;border-color:var(--line)}.btn.block{width:100%}.btn.danger{background:#7F1D1D}
 .btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .err{color:#F87171;font-size:14px}
 /* sala */
@@ -40,11 +41,22 @@ h1{font-size:26px;font-weight:800;letter-spacing:-.01em;line-height:1.2}.sub{col
 #bar{display:flex;justify-content:center;gap:12px;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:#000}
 #bar button{width:56px;height:56px;border-radius:50%;border:0;background:var(--navy3);color:#fff;display:flex;align-items:center;justify-content:center}
 #bar button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-#bar button[aria-pressed=true]{background:#fff;color:#0B1220}#bar button.end{background:#DC2626}
+#bar button[aria-pressed=true]{background:#fff;color:#101827}#bar button.end{background:#DC2626}
 #info{position:absolute;z-index:5;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
 #info span{background:rgba(0,0,0,.5);color:#fff;font-size:12.5px;padding:5px 10px;border-radius:999px;pointer-events:auto}
-.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#fff;color:#0B1220;font-weight:700;padding:10px 16px;border-radius:999px;font-size:14px;z-index:99}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#fff;color:#101827;font-weight:700;padding:10px 16px;border-radius:999px;font-size:14px;z-index:99}
 [hidden]{display:none!important}
+
+/* Design System v3 do Meu Púlpito */
+:root{--rd-sm:8px;--rd-md:14px;--rd-lg:18px;--rd-xl:24px;--rd-pill:999px;--head:'Manrope','Inter',system-ui,sans-serif}
+h1,h2,h3,.btn,.lbl,.tabs button,.seg button{font-family:var(--head)}
+.lbl{font-size:13px;letter-spacing:0;text-transform:none;font-weight:700}
+.btn{font-weight:800}
+.card{border-radius:var(--rd-lg)}
+.inp{border-radius:var(--rd-md);transition:border-color .2s,box-shadow .2s}
+.inp:focus{box-shadow:0 0 0 3px rgba(214,173,85,.22)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>

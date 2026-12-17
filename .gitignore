@@ -2,3 +2,4 @@ _previa/
 node_modules/
 tests/isolamento/test-results/
 tests/isolamento/playwright-report/
+test-results/
