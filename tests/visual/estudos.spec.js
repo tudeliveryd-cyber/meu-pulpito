@@ -343,3 +343,38 @@ test('Auditoria: Isaías abre com texto, nomes traduzidos, Jó sem data inventad
   await expect(page.locator('.es-tly', { hasText: /^\d/ })).toHaveCount(0);
   expect(erros).toEqual([]);
 });
+
+test('internet ruim: se estudos.js falhar, nada de texto técnico nem «carregando» sem fim, e «Tentar de novo» abre a Central', async ({ page }) => {
+  let falhar = true;
+  await page.route('**/*', (r) => {
+    const u = r.request().url();
+    if (!u.startsWith('http://127.0.0.1')) return r.abort();
+    if (falhar && /\/app\/estudos\.js/.test(u)) return r.abort();
+    return r.continue();
+  });
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem('mp.t.seed')) return; sessionStorage.setItem('mp.t.seed', '1');
+    localStorage.setItem('pulpito.local', 'true');
+    localStorage.setItem('pulpito.agenda', '[]');
+    localStorage.setItem('pulpito.meta', JSON.stringify({ name: 'Pr. Teste', welcomed: 1, onb: 1 }));
+    localStorage.setItem('mp.prefs', JSON.stringify({ ui: 'pt' }));
+    localStorage.setItem('mp.tip', 'true'); localStorage.setItem('mp.tipc2', '9'); localStorage.setItem('mp.instx', '1');
+  });
+  await page.goto('/app/index.html');
+  await page.waitForFunction(() => !!window.mpDS && window.mpEstErr === 1);
+  await page.evaluate(() => mpDS.local());
+  // Bíblia: o botão da Central some em vez de mostrar a chave «es_study_ch»
+  await barra(page).locator('[data-k="bible"]').click();
+  await page.waitForTimeout(800);
+  await expect(page.locator('#app')).not.toContainText('es_study_ch');
+  // Estudos: aviso claro com «Tentar de novo»
+  await barra(page).locator('[data-k="est"]').click();
+  await expect(page.locator('.view[data-tab="est"]')).toContainText('Não foi possível abrir os Estudos');
+  await expect(page.locator('#app')).not.toContainText('Carregando o dicionário');
+  falhar = false;
+  await page.locator('[data-es-retry]').click();
+  await expect(page.locator('.view[data-tab="est"]')).toContainText('Central de Estudos Bíblicos', { timeout: 10000 });
+  // de volta à Bíblia, o botão «Estudar o capítulo» aparece
+  await barra(page).locator('[data-k="bible"]').click();
+  await expect(page.locator('.es-chip')).toContainText('Estudar o capítulo');
+});
