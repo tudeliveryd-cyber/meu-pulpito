@@ -528,5 +528,5 @@ window.mpEst={
   addTool:a=>{TOOLS.push(a);if(A.view().tab==='est')A.render()},
   // para os testes: carregar os índices sem a tela
   _idx:idx,_cur:i=>Promise.all([idx(),contOk('pessoas')]).then(([d,P])=>{const p=d.P[+i],it=P&&P[p[0]]&&P[p[0]].it;if(!it)return null;const tr={...curTraj(d,it,trajetoria(d,+i))};return{n:tr.cur.length,ph:tr.ph.length,payload:trajPayload(d,{traj:tr}),fase:g=>trajPayload(d,{traj:tr},g)}}),_book:book,_parse:esParse,_traj:(i)=>idx().then(d=>{const tr=trajetoria(d,+i);return{ids:tr.map(j=>d.L[j][0]),nEv:tr.nEv,payload:trajPayload(d,{traj:tr})}}),_vText:vText,_vNeed:vNeed};
-if(['est','psg','bibl','atlas'].includes(A.view().tab))A.render();
+if(['est','psg','bibl','atlas','bible'].includes(A.view().tab))A.render();
 })();

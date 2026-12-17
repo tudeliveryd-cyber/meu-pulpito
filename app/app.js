@@ -1068,7 +1068,7 @@ function delEvent(id){agenda=agenda.filter(x=>x.id!==id);cacheAll();if(cols)cols
 function putMeta(){meta.updated=Date.now();cacheAll();if(cols)cols.m.set(JSON.parse(JSON.stringify(meta))).catch(cloudFail)}
 
 /* ===== Panel del administrador (solo el dueño) · estadísticas y acceso ===== */
-const ADMIN_EMAIL='tudeliveryd@gmail.com';const APP_VER='v181';
+const ADMIN_EMAIL='tudeliveryd@gmail.com';const APP_VER='v182';
 function isAdmin(){return !!(authU&&(authU.email||'').toLowerCase()===ADMIN_EMAIL)}
 let planState=null,blocked=false;
 function track(k){try{const u=ls.get('mp.uses',{});u[k]=(u[k]||0)+1;ls.set('mp.uses',u)}catch(e){}}
@@ -1540,6 +1540,16 @@ const TABS=[['home','home','nav_home'],['list','doc','nav_list'],['bible','bible
 const EST_TABS=['est','dic','atlas','bibl','psg'];
 const navOn=k=>view.tab===k||(k==='est'&&(EST_TABS.includes(view.tab)||(view.tab==='cur'&&view.prev==='est')))||(k==='home'&&view.tab==='cur'&&view.prev!=='est');
 Object.assign(I18N.es,{nav_est:'Estudios',est_back:'Estudios'});Object.assign(I18N.pt,{nav_est:'Estudos',est_back:'Estudos'});
+// Se app/estudos.js não carregar (internet ruim na primeira abertura), a Central mostra um aviso com «Tentar de novo» em vez de ficar carregando para sempre
+Object.assign(I18N.es,{es_load:'Cargando los estudios…',es_fail:'No fue posible abrir los Estudios. Verifique su conexión a internet e intente de nuevo.',es_retry:'Intentar de nuevo'});
+Object.assign(I18N.pt,{es_load:'Carregando os estudos…',es_fail:'Não foi possível abrir os Estudos. Verifique a internet e tente de novo.',es_retry:'Tentar de novo'});
+let esTry=false;
+function esRetry(){if(window.mpEst||esTry)return;esTry=true;render();
+  loadScript('estudos.js').then(()=>{esTry=false;if(!window.mpEst)window.mpEstErr=1;render()},()=>{esTry=false;if(!window.mpEst)window.mpEstErr=1;render()})}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-es-retry]'))esRetry()});
+window.addEventListener('online',()=>{if(!window.mpEst&&window.mpEstErr)esRetry()});
+const esWait=()=>!window.mpEstErr||esTry?`<div class="empty"><p style="margin:0">${esc(t('es_load'))}</p></div>`
+  :`<div class="empty"><p style="margin:0">${esc(t('es_fail'))}</p><button class="btn dark" data-es-retry>${esc(t('es_retry'))}</button></div>`;
 const WIDE=matchMedia('(min-width:768px) and (min-height:560px)');
 function drawNav(){$('#navIn').innerHTML=`<div class="nav-brand" aria-hidden="true"><span class="mark"><img class="b-d" src="mark.png" alt=""><img class="b-l" src="mark-light.png" alt=""></span><span class="wordmark"><b><span class="w1">MEU</span> <span class="w2">PÚLPITO</span></b><small class="nb-tag">${esc(t('tagline'))}</small></span></div><button class="nav-new" data-act="new">${ic('plus')}<span>${esc(t('new_sermon'))}</span></button>`
   +TABS.map(([k,i,l])=>`<button data-act="tab" data-k="${k}" ${navOn(k)?'aria-current="page"':''}>${ic(i)}<span>${esc(t(l))}</span></button>`).join('')
@@ -1553,7 +1563,7 @@ function go(tab){if(SUBP.includes(tab)&&!SUBP.includes(view.tab))view.prev=view.
 function render(anim){
   if(!ready)return;if(blocked){showBlocked();return}const sub=SUBP.includes(view.tab);$('#nav').hidden=sub&&!WIDE.matches;document.documentElement.classList.toggle('tabs',!sub);document.documentElement.classList.toggle('subp',sub);drawNav();
   const app=$('#app');const keep=app.querySelector('input:focus');const sel=keep?[keep.id,keep.selectionStart]:null;
-  const ES=window.mpEst,esH=()=>ES?ES.html(view.tab):`<div class="empty"><p style="margin:0">${esc(t('dx_load'))}</p></div>`;
+  const ES=window.mpEst,esH=()=>ES?ES.html(view.tab):esWait();
   const html={home:homeHtml,list:listHtml,bible:bibleHtml,dic:dxTabHtml,cur:curHtml,agenda:agendaHtml,profile:profileHtml,devo:devoHtml,sug:sugHtml,man:manHtml,lic:licHtml,il:ilHtml,igr:igrHtml,est:esH,atlas:esH,bibl:esH,psg:esH}[view.tab]();
   app.innerHTML=`<section class="view ${anim?'enter':''}" data-tab="${view.tab}"><div class="wrap">${html}</div></section>`;
   if(sel&&sel[0]){const el=document.getElementById(sel[0]);if(el){el.focus();try{el.setSelectionRange(sel[1],sel[1])}catch(e){}}}
@@ -2916,7 +2926,7 @@ function bibleHtml(){const l=bver();const B=BIB[l];const names=t('books',null,vl
   else{const ch=(B[BV.b]||[])[BV.c-1]||[];
     body=`<div class="verses">${ch.map((v,i)=>v?`<button class="vs" data-act="bSel" data-v="${i+1}" aria-pressed="${BV.sel.has(i+1)}"><sup>${i+1}</sup>${esc(v)}</button>`:'').join('')}</div>`}
   const sel=[...BV.sel];const head=`<div class="between"><h1 class="h">${esc(t('nav_bible'))}</h1><button class="btn sm ghost" data-act="bVer">${esc(verLabel(l))}${ic('down')}</button></div>`;
-  const chips=`<div class="chips"><button class="chip" data-act="bMode" data-f="0" aria-pressed="${!BV.fav}">${esc(t('b_read'))}</button><button class="chip" data-act="bMode" data-f="1" aria-pressed="${BV.fav}">${ic('star')}${esc(t('b_favs_s'))}</button>${!BV.fav&&B?`<button class="chip es-chip" data-es="studyCh">${ic('study')}${esc(t('es_study_ch'))}</button>`:''}</div>`;
+  const chips=`<div class="chips"><button class="chip" data-act="bMode" data-f="0" aria-pressed="${!BV.fav}">${esc(t('b_read'))}</button><button class="chip" data-act="bMode" data-f="1" aria-pressed="${BV.fav}">${ic('star')}${esc(t('b_favs_s'))}</button>${!BV.fav&&B&&window.mpEst?`<button class="chip es-chip" data-es="studyCh">${ic('study')}${esc(t('es_study_ch'))}</button>`:''}</div>`;
   return`${head}
    <form class="search" data-form="bSearch" role="search">${ic('search')}<input id="bq" type="search" value="${esc(BV.q)}" placeholder="${esc(t('b_search'))}" autocomplete="off" enterkeyhint="search" data-input="bQ"></form>
    ${chips}
