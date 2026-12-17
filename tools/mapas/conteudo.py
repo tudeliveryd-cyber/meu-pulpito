@@ -46,7 +46,16 @@ P = {
     'Magi': ('os magos', 'los magos'), 'Rachel': ('Raquel', 'Raquel'), 'Ahab': ('Acabe', 'Acab'),
     'Elisha': ('Eliseu', 'Eliseo'), 'Joab': ('Joabe', 'Joab'), 'Hezekiah': ('Ezequias', 'Ezequías'),
     'Nehemiah': ('Neemias', 'Nehemías'), 'Joshua2': ('Josué', 'Josué'), 'Korah': ('Coré', 'Coré'),
-    'Balaam': ('Balaão', 'Balaam'), 'Joseph2': ('José do Egito', 'José de Egipto'), 'Israelites': ('os israelitas', 'los israelitas'),
+    'Balaam': ('Balaão', 'Balaam'),
+    'Terah': ('Terá', 'Taré'), 'Sarah': ('Sara', 'Sara'), 'Lot': ('Ló', 'Lot'), 'Laban': ('Labão', 'Labán'),
+    'Abimelech': ('Abimeleque', 'Abimelec'), 'Melchizedek': ('Melquisedeque', 'Melquisedec'), 'Hagar': ('Agar', 'Agar'),
+    'Rebekah': ('Rebeca', 'Rebeca'), 'Dinah': ('Diná', 'Dina'), 'Achan': ('Acã', 'Acán'), 'Ezra': ('Esdras', 'Esdras'),
+    'Esther': ('Ester', 'Ester'), 'Mordecai': ('Mardoqueu', 'Mardoqueo'), 'Daniel': ('Daniel', 'Daniel'),
+    'Cyrus': ('Ciro', 'Ciro'), 'Darius': ('Dario', 'Darío'), 'Artaxerxes': ('Artaxerxes', 'Artajerjes'),
+    'Ahasuerus': ('Assuero', 'Asuero'), 'Nebuchadnezzar': ('Nabucodonosor', 'Nabucodonosor'), 'Belshazzar': ('Belsazar', 'Belsasar'),
+    'Jehoiachin': ('Joaquim', 'Joaquín'), 'Zerubbabel': ('Zorobabel', 'Zorobabel'), 'Jeremiah': ('Jeremias', 'Jeremías'),
+    'Sennacherib': ('Senaqueribe', 'Senaquerib'), 'Deborah': ('Débora', 'Débora'), 'Barak': ('Baraque', 'Barac'),
+    'Rehoboam': ('Roboão', 'Roboam'), 'Jeroboam': ('Jeroboão', 'Jeroboam'), 'Samuel': ('Samuel', 'Samuel'), 'Jacob2': ('Jacó', 'Jacob'), 'Joseph2': ('José do Egito', 'José de Egipto'), 'Israelites': ('os israelitas', 'los israelitas'),
 }
 
 
@@ -62,8 +71,8 @@ def ev(pt, es, ref):
 L = {}
 
 
-def lugar(slug, ob, pt, es, tipo='cidade', orig=None, hoje=None, ctx=None, imp=None, pes=(), evs=(), disc=None):
-    L[slug] = dict(ob=ob, pt=pt, es=es, tipo=tipo, orig=orig, hoje=hoje, ctx=ctx, imp=imp, pes=list(pes), ev=list(evs), disc=disc)
+def lugar(slug, ob, pt, es, tipo='cidade', orig=None, hoje=None, ctx=None, imp=None, pes=(), evs=(), disc=None, cert=None):
+    L[slug] = dict(ob=ob, pt=pt, es=es, tipo=tipo, orig=orig, hoje=hoje, ctx=ctx, imp=imp, pes=list(pes), ev=list(evs), disc=disc, cert=cert)
 
 
 # ===== Terra de Israel no tempo de Jesus =====
@@ -551,8 +560,104 @@ lugar('mileto', 'Miletus', 'Mileto', 'Mileto', hoje=('ruínas de Mileto, Turquia
       imp=('Paulo se despediu ali dos presbíteros de Éfeso.', 'Pablo se despidió allí de los ancianos de Éfeso.'),
       pes=['Paul', 'Trophimus'], evs=[ev('Despedida dos presbíteros', 'Despedida de los ancianos', 'Acts 20:17-38')])
 
+# ===== Abraão e os patriarcas =====
+lugar('ur', 'Ur 1', 'Ur dos caldeus', 'Ur de los caldeos', hoje=('Tell el-Muqayyar, sul do Iraque', 'Tell el-Muqayyar, sur de Irak'),
+      ctx=('Cidade suméria junto ao Eufrates, uma das mais antigas e ricas da Mesopotâmia.', 'Ciudad sumeria junto al Éufrates, una de las más antiguas y ricas de Mesopotamia.'),
+      imp=('Terra natal de Abrão, de onde Deus o tirou para levá-lo a Canaã.', 'Tierra natal de Abram, de donde Dios lo sacó para llevarlo a Canaán.'),
+      pes=['Terah', 'Abraham', 'Sarah', 'Lot'],
+      evs=[ev('Terá sai de Ur com a família', 'Taré sale de Ur con su familia', 'Gen 11:27-31'), ev('"Eu te tirei de Ur dos caldeus"', '"Yo te saqué de Ur de los caldeos"', 'Gen 15:7'), ev('Lembrado na oração dos levitas', 'Recordado en la oración de los levitas', 'Neh 9:7')],
+      disc=('A identificação com Tell el-Muqayyar, no sul do Iraque, é a mais aceita. Alguns estudiosos propõem uma "Ur" no norte da Mesopotâmia, mais perto de Harã.',
+            'La identificación con Tell el-Muqayyar, en el sur de Irak, es la más aceptada. Algunos estudiosos proponen una "Ur" en el norte de Mesopotamia, más cerca de Harán.'))
+lugar('hara', 'Haran', 'Harã', 'Harán', hoje=('Harran, sudeste da Turquia', 'Harran, sudeste de Turquía'),
+      ctx=('Cidade de caravanas no alto Eufrates (rio Balikh), na rota entre a Mesopotâmia e a Síria.', 'Ciudad de caravanas en el alto Éufrates (río Balikh), en la ruta entre Mesopotamia y Siria.'),
+      imp=('Lugar onde Terá morreu e de onde Abrão partiu para Canaã. Jacó viveu ali anos com Labão.', 'Lugar donde murió Taré y de donde Abram partió hacia Canaán. Jacob vivió allí años con Labán.'),
+      pes=['Terah', 'Abraham', 'Lot', 'Rebekah', 'Laban', 'Jacob'],
+      evs=[ev('Terá morre em Harã', 'Taré muere en Harán', 'Gen 11:31-32'), ev('Abrão parte com 75 anos', 'Abram parte a los 75 años', 'Gen 12:4-5'), ev('Jacó foge para Harã', 'Jacob huye a Harán', 'Gen 28:10'), ev('Estêvão recorda o chamado', 'Esteban recuerda el llamado', 'Acts 7:2-4')])
+lugar('siquem', 'Shechem', 'Siquém', 'Siquem', hoje=('Tell Balata, Nablus, Cisjordânia', 'Tell Balata, Nablus, Cisjordania'),
+      ctx=('Cidade cananeia no passo entre os montes Ebal e Gerizim, no centro da região montanhosa.', 'Ciudad cananea en el paso entre los montes Ebal y Gerizim, en el centro de la región montañosa.'),
+      imp=('Primeira parada de Abrão em Canaã, onde Deus prometeu dar a terra à sua descendência. Ali Josué renovou a aliança.', 'Primera parada de Abram en Canaán, donde Dios prometió dar la tierra a su descendencia. Allí Josué renovó el pacto.'),
+      pes=['Abraham', 'Jacob', 'Dinah', 'Joshua', 'Rehoboam', 'Jeroboam'],
+      evs=[ev('Promessa e altar de Abrão', 'Promesa y altar de Abram', 'Gen 12:6-7'), ev('Jacó compra um campo', 'Jacob compra un campo', 'Gen 33:18-20'), ev('Renovação da aliança', 'Renovación del pacto', 'Josh 24:1-28'), ev('Divisão do reino', 'División del reino', '1Kgs 12:1-20')])
+lugar('betel', 'Bethel 1', 'Betel', 'Betel', hoje=('Beitin, Cisjordânia (identificação usual)', 'Beitin, Cisjordania (identificación usual)'),
+      ctx=('Cidade cananeia chamada antes Luz, ao norte de Jerusalém.', 'Ciudad cananea llamada antes Luz, al norte de Jerusalén.'),
+      imp=('Abrão levantou um altar entre Betel e Ai. Jacó viu ali a escada e chamou o lugar de "casa de Deus".', 'Abram levantó un altar entre Betel y Hai. Jacob vio allí la escalera y llamó al lugar "casa de Dios".'),
+      pes=['Abraham', 'Jacob', 'Samuel', 'Jeroboam'],
+      evs=[ev('Altar entre Betel e Ai', 'Altar entre Betel y Hai', 'Gen 12:8'), ev('O sonho de Jacó', 'El sueño de Jacob', 'Gen 28:10-22'), ev('Jacó volta a Betel', 'Jacob vuelve a Betel', 'Gen 35:1-15'), ev('Bezerro de ouro de Jeroboão', 'Becerro de oro de Jeroboam', '1Kgs 12:28-33')])
+lugar('ai', 'Ai 1', 'Ai', 'Hai', hoje=('et-Tell, Cisjordânia (identificação tradicional)', 'et-Tell, Cisjordania (identificación tradicional)'),
+      ctx=('Cidade a leste de Betel; o nome significa "a ruína".', 'Ciudad al este de Betel; el nombre significa "la ruina".'),
+      imp=('Abrão acampou entre Betel e Ai. Na conquista, Israel foi derrotado ali por causa do pecado de Acã, e depois venceu.', 'Abram acampó entre Betel y Hai. En la conquista, Israel fue derrotado allí por el pecado de Acán, y después venció.'),
+      pes=['Abraham', 'Joshua', 'Achan'],
+      evs=[ev('Abrão acampa perto de Ai', 'Abram acampa cerca de Hai', 'Gen 12:8'), ev('Derrota e vitória em Ai', 'Derrota y victoria en Hai', 'Josh 7:1-8:29')],
+      disc=('A identificação com et-Tell é tradicional, mas o sítio parece desabitado na época de Josué. Por isso alguns arqueólogos propõem Khirbet el-Maqatir.',
+            'La identificación con et-Tell es tradicional, pero el sitio parece deshabitado en la época de Josué. Por eso algunos arqueólogos proponen Khirbet el-Maqatir.'))
+lugar('hebrom', 'Hebron', 'Hebrom', 'Hebrón', hoje=('Hebron, Cisjordânia', 'Hebrón, Cisjordania'),
+      ctx=('Cidade na parte alta da Judeia, também chamada Quiriate-Arba; perto ficavam os carvalhos de Manre.', 'Ciudad en la parte alta de Judea, también llamada Quiriat-arba; cerca estaban los encinares de Mamre.'),
+      imp=('Abraão morou junto a Manre e comprou ali a caverna de Macpela, sepultura dos patriarcas. Davi reinou em Hebrom sete anos.', 'Abraham vivió junto a Mamre y compró allí la cueva de Macpela, sepultura de los patriarcas. David reinó en Hebrón siete años.'),
+      pes=['Abraham', 'Sarah', 'Isaac', 'Jacob', 'David'],
+      evs=[ev('Abrão muda-se para Manre', 'Abram se muda a Mamre', 'Gen 13:18'), ev('Os três visitantes', 'Los tres visitantes', 'Gen 18:1-15'), ev('Sepultura de Sara em Macpela', 'Sepultura de Sara en Macpela', 'Gen 23:1-20'), ev('Davi ungido rei em Hebrom', 'David ungido rey en Hebrón', '2Sam 2:1-4')])
+lugar('berseba', 'Beersheba 1', 'Berseba', 'Beerseba', hoje=('Tel Sheva, perto de Beer-Sheva, Israel', 'Tel Sheva, cerca de Beerseba, Israel'),
+      ctx=('Poço e cidade no Neguebe, limite sul da terra ("de Dã a Berseba").', 'Pozo y ciudad en el Néguev, límite sur de la tierra ("desde Dan hasta Beerseba").'),
+      imp=('Abraão fez aliança ali e plantou uma tamargueira. Isaque e Jacó também ouviram Deus em Berseba.', 'Abraham hizo pacto allí y plantó un tamarisco. Isaac y Jacob también oyeron a Dios en Beerseba.'),
+      pes=['Abraham', 'Isaac', 'Jacob', 'Hagar', 'Elijah'],
+      evs=[ev('Aliança junto ao poço', 'Pacto junto al pozo', 'Gen 21:22-34'), ev('Deus aparece a Isaque', 'Dios se aparece a Isaac', 'Gen 26:23-25'), ev('Jacó desce ao Egito', 'Jacob desciende a Egipto', 'Gen 46:1-5'), ev('Elias foge para Berseba', 'Elías huye a Beerseba', '1Kgs 19:3')])
+lugar('gerar', 'Gerar', 'Gerar', 'Gerar', hoje=('Tel Haror, Israel (proposta)', 'Tel Haror, Israel (propuesta)'),
+      ctx=('Cidade no sudoeste de Canaã, entre Gaza e Berseba.', 'Ciudad en el suroeste de Canaán, entre Gaza y Beerseba.'),
+      imp=('Abraão e depois Isaque viveram ali como estrangeiros, sob o rei Abimeleque.', 'Abraham y después Isaac vivieron allí como extranjeros, bajo el rey Abimelec.'),
+      pes=['Abraham', 'Sarah', 'Isaac', 'Rebekah', 'Abimelech'],
+      evs=[ev('Abraão em Gerar', 'Abraham en Gerar', 'Gen 20:1-18'), ev('Isaque em Gerar', 'Isaac en Gerar', 'Gen 26:1-22')])
+lugar('moria', 'Mount Moriah', 'Monte Moriá', 'Monte Moriah', tipo='monte', hoje=('Monte do Templo, Jerusalém (segundo 2 Crônicas 3:1)', 'Monte del Templo, Jerusalén (según 2 Crónicas 3:1)'),
+      ctx=('Gênesis fala da "terra de Moriá"; 2 Crônicas chama de monte Moriá o lugar onde Salomão construiu o templo.', 'Génesis habla de la "tierra de Moriah"; 2 Crónicas llama monte Moriah al lugar donde Salomón construyó el templo.'),
+      imp=('Lugar onde Abraão foi provado com Isaque e Deus proveu o cordeiro.', 'Lugar donde Abraham fue probado con Isaac y Dios proveyó el cordero.'),
+      pes=['Abraham', 'Isaac', 'Solomon', 'David'],
+      evs=[ev('O sacrifício de Isaque', 'El sacrificio de Isaac', 'Gen 22:1-19'), ev('Salomão constrói o templo', 'Salomón construye el templo', '2Chr 3:1')],
+      disc=('O texto não diz em qual monte da "terra de Moriá" aconteceu Gênesis 22. A ligação com o monte do templo vem de 2 Crônicas 3:1 e da tradição judaica e cristã.',
+            'El texto no dice en qué monte de la "tierra de Moriah" ocurrió Génesis 22. La relación con el monte del templo viene de 2 Crónicas 3:1 y de la tradición judía y cristiana.'),
+      cert='d')
+
+# ===== Exílio e Império Persa =====
+lugar('babilonia', 'Babylon 1', 'Babilônia', 'Babilonia', hoje=('Ruínas de Babil, perto de Hilla, Iraque', 'Ruinas de Babil, cerca de Hilla, Irak'),
+      ctx=('Capital do império neobabilônico às margens do Eufrates. Caiu diante de Ciro, o persa, em 539 a.C.', 'Capital del imperio neobabilónico a orillas del Éufrates. Cayó ante Ciro el persa en el 539 a.C.'),
+      imp=('Para lá Nabucodonosor levou o povo de Judá ao exílio. Ali Daniel serviu ao rei e os exilados choraram junto aos rios.', 'Allí Nabucodonosor llevó al pueblo de Judá al exilio. Allí Daniel sirvió al rey y los exiliados lloraron junto a los ríos.'),
+      pes=['Nebuchadnezzar', 'Daniel', 'Jehoiachin', 'Belshazzar', 'Cyrus', 'Ezekiel'],
+      evs=[ev('Queda de Jerusalém e exílio', 'Caída de Jerusalén y exilio', '2Kgs 25:1-21'), ev('Junto aos rios da Babilônia', 'Junto a los ríos de Babilonia', 'Ps 137:1-6'), ev('A escrita na parede', 'La escritura en la pared', 'Dan 5:1-31'), ev('Decreto de Ciro', 'Decreto de Ciro', 'Ezra 1:1-4')])
+lugar('susa', 'Susa', 'Susã', 'Susa', hoje=('Shush, sudoeste do Irã', 'Shush, suroeste de Irán'),
+      ctx=('Antiga capital de Elão e uma das residências dos reis persas.', 'Antigua capital de Elam y una de las residencias de los reyes persas.'),
+      imp=('Cenário do livro de Ester. Ali Neemias servia como copeiro do rei Artaxerxes.', 'Escenario del libro de Ester. Allí Nehemías servía como copero del rey Artajerjes.'),
+      pes=['Esther', 'Mordecai', 'Ahasuerus', 'Nehemiah', 'Artaxerxes', 'Daniel'],
+      evs=[ev('Neemias ora em Susã', 'Nehemías ora en Susa', 'Neh 1:1-11'), ev('Ester se torna rainha', 'Ester llega a ser reina', 'Esth 2:1-18'), ev('A visão de Daniel', 'La visión de Daniel', 'Dan 8:1-2')])
+lugar('ecbatana', 'Ecbatana', 'Ecbátana', 'Ecbatana', hoje=('Hamadã, oeste do Irã', 'Hamadán, oeste de Irán'),
+      ctx=('Capital da Média e residência de verão dos reis persas.', 'Capital de Media y residencia de verano de los reyes persas.'),
+      imp=('Ali foi achado o decreto de Ciro que autorizava a reconstrução do templo.', 'Allí se halló el decreto de Ciro que autorizaba la reconstrucción del templo.'),
+      pes=['Darius', 'Cyrus'], evs=[ev('O decreto é encontrado', 'Se encuentra el decreto', 'Ezra 6:1-12')])
+lugar('ninive', 'Nineveh', 'Nínive', 'Nínive', hoje=('Mossul, norte do Iraque', 'Mosul, norte de Irak'),
+      ctx=('Capital do império assírio, destruída em 612 a.C., antes do domínio persa.', 'Capital del imperio asirio, destruida en el 612 a.C., antes del dominio persa.'),
+      imp=('Jonas pregou ali e a cidade se arrependeu. Naum anunciou sua queda.', 'Jonás predicó allí y la ciudad se arrepintió. Nahúm anunció su caída.'),
+      pes=['Jonah', 'Sennacherib'], evs=[ev('Jonas prega em Nínive', 'Jonás predica en Nínive', 'Jonah 3:1-10'), ev('Senaqueribe volta a Nínive', 'Senaquerib vuelve a Nínive', '2Kgs 19:36'), ev('Profecia de Naum', 'Profecía de Nahúm', 'Nah 1:1')])
+
+# ===== Ministério de Jesus =====
+lugar('efraim', 'Ephraim 2', 'Efraim', 'Efraín', hoje=('Taybeh, Cisjordânia (identificação provável)', 'Taybeh, Cisjordania (identificación probable)'),
+      ctx=('Aldeia perto do deserto, ao norte de Jerusalém.', 'Aldea cerca del desierto, al norte de Jerusalén.'),
+      imp=('Jesus retirou-se para lá com os discípulos depois de ressuscitar Lázaro.', 'Jesús se retiró allí con los discípulos después de resucitar a Lázaro.'),
+      pes=['Jesus'], evs=[ev('Jesus se retira para Efraim', 'Jesús se retira a Efraín', 'John 11:54')])
+lugar('tabor', 'Mount Tabor', 'Monte Tabor', 'Monte Tabor', tipo='monte', hoje=('Monte Tabor, Israel', 'Monte Tabor, Israel'),
+      ctx=('Monte isolado de cerca de 575 m na planície de Jezreel.', 'Monte aislado de unos 575 m en la llanura de Jezreel.'),
+      imp=('Ali Débora e Baraque reuniram o exército contra Sísera. Uma tradição antiga situa ali a transfiguração, que os Evangelhos não nomeiam.', 'Allí Débora y Barac reunieron el ejército contra Sísara. Una tradición antigua sitúa allí la transfiguración, que los Evangelios no nombran.'),
+      pes=['Deborah', 'Barak'], evs=[ev('Débora e Baraque', 'Débora y Barac', 'Judg 4:6-16')])
+lugar('carmelo', 'Mount Carmel', 'Monte Carmelo', 'Monte Carmelo', tipo='monte', hoje=('Monte Carmelo, Haifa, Israel', 'Monte Carmelo, Haifa, Israel'),
+      ctx=('Cadeia de montes que desce até o Mediterrâneo.', 'Cadena de montes que desciende hasta el Mediterráneo.'),
+      imp=('Elias desafiou ali os profetas de Baal.', 'Elías desafió allí a los profetas de Baal.'),
+      pes=['Elijah', 'Ahab', 'Elisha'], evs=[ev('Elias no Carmelo', 'Elías en el Carmelo', '1Kgs 18:19-40')])
+
 # Regiões (rótulos). Posição: AWMC (linework de nomes) quando há, senão ponto representativo do OpenBible.
 R = {
+    'neguebe': ('Neguebe', 'Néguev', 'ob', 'Negeb'),
+    'caldeia': ('Caldeia', 'Caldea', 'ob', 'Chaldea'),
+    'ara': ('Arã', 'Aram', 'ob', 'Aram'),
+    'babilonia_r': ('Babilônia', 'Babilonia', 'ob', 'Babylonia'),
+    'assiria': ('Assíria', 'Asiria', 'ob', 'Assyria'),
+    'media_r': ('Média', 'Media', 'ob', 'Media'),
+    'persia_r': ('Pérsia', 'Persia', 'ob', 'Persia'),
+    'elao': ('Elão', 'Elam', 'ob', 'Elam'),
     # slug: (pt, es, fonte, chave)  fonte 'awmc' -> TITLE no regional_names_linework; 'ob' -> friendly_id
     'galileia': ('Galileia', 'Galilea', 'awmc', 'Galilaea'),
     'samaria': ('Samaria', 'Samaria', 'awmc', 'Samaria'),
@@ -638,20 +743,20 @@ MAPAS = [
          caps=['Acts 15-18', 'Phil 1-4', '1Thess 1-5', '2Thess 1-3', '1Cor 1-16']),
     dict(id='exodo', cat='exodo', free=True, cats=['exodo', 'at'],
          t=('O Êxodo: do Egito a Canaã', 'El Éxodo: de Egipto a Canaán'),
-         sub=('Duas hipóteses de rota, lado a lado', 'Dos hipótesis de ruta, lado a lado'),
+         sub=('Uma reconstrução da rota, com os lugares propostos', 'Una reconstrucción de la ruta, con los lugares propuestos'),
          bbox=[30.5, 27.3, 36.5, 32.2], zmin=6, zmax=10,
          lugares=[('ramesses', 1), ('sucote', 2), ('eta', 3), ('pi_hairote', 2), ('mar_vermelho', 1), ('mara', 2), ('elim', 2), ('refidim', 2),
                   ('sinai', 1), ('cades', 1), ('eziom', 2), ('nebo', 1), ('jerico', 1), ('mar_morto', 2), ('jordao', 3)],
          regioes=['gosen_r', 'sinai_r', 'midia_r', 'moabe', 'edom', 'cana_r', 'egito_r'],
-         rotas=[dict(arq='042. Exodus Route1.geojson', t=('Hipótese de rota 1', 'Hipótesis de ruta 1'), hip=True, paradas=[]),
-                dict(arq='043. Exodus Route2.geojson', t=('Hipótese de rota 2', 'Hipótesis de ruta 2'), hip=True, paradas=[]),
-                dict(arq='046. 38 years wandering.geojson', t=('Anos no deserto (hipótese)', 'Años en el desierto (hipótesis)'), hip=True, paradas=[]),
-                dict(arq='047. Transjordan.geojson', t=('Pela Transjordânia (hipótese)', 'Por Transjordania (hipótesis)'), hip=True, paradas=[])],
+         rotas=[dict(arq='042. Exodus Route1.geojson', t=('Do Egito ao Sinai (reconstrução)', 'De Egipto al Sinaí (reconstrucción)'), hip=True, de='ramesses', paradas=[]),
+                dict(arq='043. Exodus Route2.geojson', t=('Do Sinai a Cades (reconstrução)', 'Del Sinaí a Cades (reconstrucción)'), hip=True, de='sinai', paradas=[]),
+                dict(arq='046. 38 years wandering.geojson', t=('Anos no deserto (reconstrução)', 'Años en el desierto (reconstrucción)'), hip=True, de='cades', paradas=[]),
+                dict(arq='047. Transjordan.geojson', t=('Pela Transjordânia (reconstrução)', 'Por Transjordania (reconstrucción)'), hip=True, de='cades', paradas=[])],
          paradas=[('ramesses', 'Ex 12:37'), ('sucote', 'Ex 12:37'), ('eta', 'Ex 13:20'), ('pi_hairote', 'Ex 14:2'), ('mar_vermelho', 'Ex 14:21-31'),
                   ('mara', 'Ex 15:22-26'), ('elim', 'Ex 15:27'), ('refidim', 'Ex 17:1-16'), ('sinai', 'Ex 19:1-2'), ('cades', 'Num 13:26'),
                   ('eziom', 'Num 33:35'), ('nebo', 'Deut 34:1-5'), ('jerico', 'Josh 6:1-27')],
-         nota=('Nenhuma rota do Êxodo é comprovada. As linhas são hipóteses reconstruídas por Leen Ritmeyer (UBS) e os lugares do deserto, em sua maioria, são propostas. Litoral, lagos e rios são os de hoje: o istmo de Suez e o delta do Nilo eram diferentes na Antiguidade.',
-               'Ninguna ruta del Éxodo está comprobada. Las líneas son hipótesis reconstruidas por Leen Ritmeyer (UBS) y los lugares del desierto, en su mayoría, son propuestas. Costa, lagos y ríos son los de hoy: el istmo de Suez y el delta del Nilo eran diferentes en la Antigüedad.'),
+         nota=('Nenhuma rota do Êxodo é comprovada. A linha mostra uma reconstrução de Leen Ritmeyer (UBS) que segue a localização tradicional do monte Sinai, no sul da península (Jebel Musa). Outros estudiosos situam o Sinai no norte da península ou na Arábia. A maioria dos lugares do deserto são propostas. Litoral, lagos e rios são os de hoje: o istmo de Suez e o delta do Nilo eram diferentes na Antiguidade.',
+               'Ninguna ruta del Éxodo está comprobada. La línea muestra una reconstrucción de Leen Ritmeyer (UBS) que sigue la ubicación tradicional del monte Sinaí, en el sur de la península (Jebel Musa). Otros estudiosos sitúan el Sinaí en el norte de la península o en Arabia. La mayoría de los lugares del desierto son propuestas. Costa, lagos y ríos son los de hoy: el istmo de Suez y el delta del Nilo eran diferentes en la Antigüedad.'),
          caps=['Ex 1-40', 'Num 10-36', 'Deut 1-34', 'Josh 1-6']),
     dict(id='imperio-romano', cat='roma', free=True, cats=['roma', 'nt'],
          t=('O Império Romano e o mundo do Novo Testamento', 'El Imperio romano y el mundo del Nuevo Testamento'),
@@ -709,6 +814,61 @@ MAPAS = [
          nota=('A ordem dos portos segue Atos 27 e 28. O trajeto no mar, sobretudo durante os 14 dias de tempestade, é uma reconstrução (Leen Ritmeyer, UBS).',
                'El orden de los puertos sigue Hechos 27 y 28. El trayecto en el mar, sobre todo durante los 14 días de tempestad, es una reconstrucción (Leen Ritmeyer, UBS).'),
          caps=['Acts 27-28', 'Rom 1']),
+    dict(id='abraao', cat='at', free=False, cats=['at', 'israel'],
+         t=('A jornada de Abraão', 'El viaje de Abraham'),
+         sub=('Gênesis 11 a 22: de Ur a Canaã e ao Egito', 'Génesis 11 a 22: de Ur a Canaán y a Egipto'),
+         bbox=[30.5, 29.0, 47.5, 38.0], zmin=4, zmax=8,
+         lugares=[('ur', 1), ('hara', 1), ('damasco', 2), ('siquem', 1), ('betel', 1), ('ai', 2), ('egito', 2), ('hebrom', 1), ('gerar', 2),
+                  ('berseba', 1), ('moria', 1), ('mar_morto', 3), ('jordao', 3)],
+         regioes=['caldeia', 'mesopotamia', 'ara', 'cana_r', 'neguebe', 'egito_r'],
+         rotas=[dict(arq="001. Abram's Journey to Haran.geojson", t=('Viagens de Abraão (reconstrução)', 'Viajes de Abraham (reconstrucción)'), paradas=[
+                    ('ur', 'Gen 11:31'), ('hara', 'Gen 11:31-12:4'), ('damasco', 'Gen 15:2'), ('siquem', 'Gen 12:6-7'), ('betel', 'Gen 12:8'),
+                    ('egito', 'Gen 12:10-20'), ('betel', 'Gen 13:3-4'), ('hebrom', 'Gen 13:18'), ('gerar', 'Gen 20:1'), ('berseba', 'Gen 21:31-33'),
+                    ('moria', 'Gen 22:2-14'), ('berseba', 'Gen 22:19'), ('hebrom', 'Gen 23:2-19')]),
+                dict(arq="002. Abram's Journey to Damascus.geojson", t=('', ''), de='hara', paradas=[]),
+                dict(arq="003. Abram's Journey to Shechem.geojson", t=('', ''), de='damasco', paradas=[]),
+                dict(arq="005. Abram's Journey to Egypt.geojson", t=('', ''), de='berseba', paradas=[]),
+                dict(arq='018. GEN 20 Hebron to Gerar.geojson', t=('', ''), de='hebrom', paradas=[]),
+                dict(arq='019. GEN 22 Gerar to Moriah.geojson', t=('', ''), de='gerar', paradas=[]),
+                dict(arq='021. GEN 22 Moriah to Beersheba.geojson', t=('', ''), de='moria', paradas=[])],
+         nota=('A ordem dos lugares segue Gênesis. O texto não descreve os caminhos: os traçados são reconstruções de Leen Ritmeyer (UBS), e a passagem por Damasco é uma suposição comum (Gênesis 15:2 cita Eliézer de Damasco). A localização de Ur e a de Moriá são discutidas.',
+               'El orden de los lugares sigue Génesis. El texto no describe los caminos: los trazados son reconstrucciones de Leen Ritmeyer (UBS), y el paso por Damasco es una suposición común (Génesis 15:2 menciona a Eliezer de Damasco). La ubicación de Ur y la de Moriah son discutidas.'),
+         caps=['Gen 11-25', 'Josh 24', 'Acts 7', 'Heb 11']),
+    dict(id='jesus-ministerio', cat='jesus', free=False, cats=['jesus', 'nt', 'israel'],
+         t=('As viagens de Jesus', 'Los viajes de Jesús'),
+         sub=('Do batismo a Betânia: Galileia, Samaria e Judeia', 'Del bautismo a Betania: Galilea, Samaria y Judea'),
+         bbox=[34.6, 31.4, 36.0, 33.4], zmin=8, zmax=12,
+         lugares=[('nazare', 1), ('cana', 1), ('cafarnaum', 1), ('mar_galileia', 1), ('jordao', 2), ('betania_jordao', 2), ('sicar', 1), ('jerusalem', 1),
+                  ('betania', 1), ('efraim', 2), ('jerico_nt', 1), ('naim', 2), ('emaus', 2), ('belem', 2), ('tabor', 3), ('carmelo', 3), ('hermom', 3),
+                  ('mar_morto', 3), ('cesareia_filipe', 2), ('betsaida', 3), ('magdala', 3)],
+         regioes=['galileia', 'samaria', 'judeia', 'pereia', 'decapolis'],
+         rotas=[dict(arq='161. First miracle in Cana.geojson', t=('Viagens de Jesus (reconstrução)', 'Viajes de Jesús (reconstrucción)'), paradas=[
+                    ('betania_jordao', 'John 1:28-34'), ('cana', 'John 2:1-11'), ('cafarnaum', 'John 2:12'), ('jerusalem', 'John 2:13-25'), ('sicar', 'John 4:4-42'),
+                    ('cana', 'John 4:46-54'), ('nazare', 'Luke 4:16-30'), ('cafarnaum', 'Luke 4:31-37'), ('naim', 'Luke 7:11-17'), ('cesareia_filipe', 'Matt 16:13-20'),
+                    ('betania', 'John 11:1-44'), ('efraim', 'John 11:54'), ('jerico_nt', 'Luke 19:1-10'), ('jerusalem', 'Luke 19:28-44'), ('emaus', 'Luke 24:13-35'),
+                    ('betania', 'Luke 24:50-51')]),
+                dict(arq='162. Jesus to Samaria.geojson', t=('', ''), de='jerusalem', paradas=[]),
+                dict(arq='165. Nazareth to Capernaum.geojson', t=('', ''), de='nazare', paradas=[]),
+                dict(arq='169. Capernaum to Jerusalem.geojson', t=('', ''), de='cafarnaum', paradas=[]),
+                dict(arq='177. Raising Lazarus.geojson', t=('', ''), de='betania_jordao', paradas=[]),
+                dict(arq='178. Ephraim.geojson', t=('', ''), de='betania', paradas=[]),
+                dict(arq='179. Last Journey to Jerusalem.geojson', t=('', ''), de='efraim', paradas=[]),
+                dict(arq='192. Road to Emmaus.geojson', t=('', ''), de='jerusalem', paradas=[])],
+         nota=('Os Evangelhos não dão um itinerário completo, e a ordem dos acontecimentos varia entre eles. A sequência numerada combina João e os Sinóticos como uma harmonia possível. Os traçados são reconstruções de Leen Ritmeyer (UBS). Emaús e Betânia além do Jordão têm localização incerta.',
+               'Los Evangelios no dan un itinerario completo, y el orden de los acontecimientos varía entre ellos. La secuencia numerada combina Juan y los Sinópticos como una armonía posible. Los trazados son reconstrucciones de Leen Ritmeyer (UBS). Emaús y Betania al otro lado del Jordán tienen ubicación incierta.'),
+         caps=['Matt 4-28', 'Mark 1-16', 'Luke 4-24', 'John 1-21']),
+    dict(id='imperio-persa', cat='at', free=False, cats=['at', 'roma'],
+         t=('Exílio e Império Persa', 'Exilio e Imperio persa'),
+         sub=('De Jerusalém à Babilônia, e o retorno sob os persas', 'De Jerusalén a Babilonia, y el regreso bajo los persas'),
+         bbox=[24.0, 23.0, 60.0, 42.0], zmin=3, zmax=6,
+         lugares=[('jerusalem', 1), ('babilonia', 1), ('susa', 1), ('ecbatana', 2), ('ninive', 2), ('hara', 3), ('damasco', 3), ('egito', 3)],
+         regioes=['babilonia_r', 'assiria', 'media_r', 'persia_r', 'elao', 'egito_r', 'arabia'],
+         rotas=[dict(arq='151. Babylonian Exile.geojson', t=('Caminho do exílio (reconstrução)', 'Camino del exilio (reconstrucción)'), de='jerusalem', paradas=[
+                    ('jerusalem', '2Kgs 25:8-11'), ('babilonia', '2Kgs 25:11'), ('susa', 'Neh 1:1'), ('ecbatana', 'Ezra 6:2'), ('jerusalem', 'Ezra 1:1-11')])],
+         poligonos=[('awmc:persia', ('Império Persa em sua maior extensão (cerca de 500 a.C.)', 'Imperio persa en su máxima extensión (hacia el 500 a.C.)'))],
+         nota=('O contorno do Império Persa vem do Ancient World Mapping Center e mostra a extensão máxima, não um ano exato. O caminho do exílio segue as estradas do Crescente Fértil (reconstrução de Leen Ritmeyer, UBS): o texto bíblico não descreve o trajeto.',
+               'El contorno del Imperio persa viene del Ancient World Mapping Center y muestra la extensión máxima, no un año exacto. El camino del exilio sigue los caminos de la Media Luna Fértil (reconstrucción de Leen Ritmeyer, UBS): el texto bíblico no describe el trayecto.'),
+         caps=['2Kgs 24-25', '2Chr 36', 'Jer 39-52', 'Ezra 1-10', 'Neh 1-13', 'Esth 1-10', 'Dan 1-12', 'Ps 137', 'Ezek 1']),
 ]
 
 CATEGORIAS = [

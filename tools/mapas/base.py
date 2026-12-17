@@ -21,7 +21,8 @@ os.makedirs(CACHE, exist_ok=True)
 
 NE = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/'
 # área coberta pelo mapa base: do Atlântico (Hispânia) ao Golfo Pérsico, do Sudão ao Mar Negro
-BBOX = (-12.0, 12.0, 62.0, 52.0)
+BBOX = (-20.0, 8.0, 80.0, 56.0)
+NUCLEO = (-6.0, 24.0, 50.0, 47.0)
 
 
 def baixar(url, nome):
@@ -71,12 +72,30 @@ def vetores():
     # terra: une continente e ilhas pequenas (Patmos, Samotrácia, Malta…)
     b = box(*BBOX)
     gs = [shape(f['geometry']).intersection(b) for f in land['features'] + ilhas['features'] if shape(f['geometry']).intersects(b)]
-    terra = unary_union([g for g in gs if not g.is_empty]).simplify(0.005, preserve_topology=True)
+    bruto = unary_union([g for g in gs if not g.is_empty])
+    # detalhe fino só no mundo bíblico; fora dele (Índia, Europa do norte) o litoral é mais simples, para o arquivo ficar leve
+    nucleo = box(*NUCLEO)
+    terra = unary_union([bruto.intersection(nucleo).simplify(0.005, preserve_topology=True),
+                         bruto.difference(nucleo).simplify(0.035, preserve_topology=True)])
     polys = [terra] if terra.geom_type == 'Polygon' else list(terra.geoms)
     polys = [p for p in polys if p.area > 0.00008]
     terra_fc = {'type': 'FeatureCollection', 'features': [{'type': 'Feature', 'properties': {}, 'geometry': arred(p)} for p in polys]}
     lagos = recorta(ne('ne_10m_lakes'), 0.004, 0.002, props=['name'])
     rios = recorta(ne('ne_10m_rivers_lake_centerlines'), 0.006, filtro=lambda p: (p.get('scalerank') or 9) <= 6 and 'canal' not in str(p.get('name')).lower(), props=['name', 'scalerank'])
+    # fora do mundo bíblico: só lagos grandes e rios principais, com traço mais simples
+    nuc = box(*NUCLEO)
+    def leve(fc, manter, tol):
+        out = []
+        for f in fc['features']:
+            g = shape(f['geometry'])
+            if g.intersects(nuc):
+                out.append(f)
+            elif manter(f, g):
+                f['geometry'] = arred(g.simplify(tol, preserve_topology=True))
+                out.append(f)
+        return {'type': 'FeatureCollection', 'features': out}
+    lagos = leve(lagos, lambda f, g: g.area > 0.08, 0.02)
+    rios = leve(rios, lambda f, g: (f['properties'].get('scalerank') or 9) <= 4, 0.02)
     fronteiras = recorta(ne('ne_10m_admin_0_boundary_lines_land'), 0.02)
     # canais modernos (Suez etc.) ficam de fora: não existiam nos tempos bíblicos
     base = {'terra': terra_fc, 'lagos': lagos, 'rios': rios}
@@ -92,9 +111,10 @@ def vetores():
 # ---------- relevo ----------
 # Regiões e níveis de zoom (Web Mercator). Cada região guarda blocos só dentro do seu retângulo.
 REGIOES = [
-    ('mundo', (-12, 12, 62, 52), 3, 6),
+    ('mundo', (-20, 8, 80, 56), 3, 6),
     ('mediterraneo', (-6, 26, 48, 47), 7, 7),
     ('levante-egeu', (19, 26, 40, 43), 8, 8),
+    ('mesopotamia', (36, 29, 48, 38.5), 8, 8),
     ('levante', (30.5, 27.5, 38.5, 34.5), 9, 9),
     ('israel', (33.9, 29.3, 36.8, 33.6), 10, 11),
     ('jerusalem', (35.17, 31.73, 35.30, 31.82), 12, 15),
@@ -143,14 +163,14 @@ def sombra(z, x, y, terra):
     lat = y2lat(y + 0.5, z)
     mpp = 156543.03 * math.cos(math.radians(lat)) / 2 ** z  # metros por pixel
     # exagero vertical maior nos zooms baixos para o relevo aparecer em escala de continente
-    exag = 2.2 if z <= 6 else 1.7 if z <= 9 else 1.3
+    exag = 3.6 if z <= 6 else 2.8 if z <= 9 else 1.8
     gy, gx = np.gradient(grande * exag, mpp)
     slope = np.arctan(np.hypot(gx, gy))
     aspect = np.arctan2(-gx, gy)
     az, el = math.radians(315), math.radians(45)
     hs = np.sin(el) * np.cos(slope) + np.cos(el) * np.sin(slope) * np.cos(az - aspect)
     flat = math.sin(el)
-    v = 128 + (hs - flat) * 190
+    v = 128 + (hs - flat) * 235
     v = np.clip(v, 0, 255)[1:-1, 1:-1]
     # fora da terra (mar) fica cinza neutro: some na mistura "overlay"
     mask = Image.new('L', (256, 256), 0)

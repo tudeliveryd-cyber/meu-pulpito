@@ -89,6 +89,27 @@ def r5(x):
     return round(x, 4)
 
 
+def orientar(lines, ini):
+    """Encadeia trechos de rota a partir de ini=[lat, lon]: cada passo pega o trecho com a ponta
+    mais próxima da posição atual e o vira, se preciso, para começar nessa ponta."""
+    from shapely.geometry import MultiLineString
+    lines = [l.simplify(0.004) for l in lines if l.length > 0]
+    if ini is None:
+        return MultiLineString(lines)
+    pos = (ini[1], ini[0])
+    d = lambda a, b: (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2
+    out, resto = [], list(lines)
+    while resto:
+        best = min(resto, key=lambda l: min(d(pos, l.coords[0]), d(pos, l.coords[-1])))
+        resto.remove(best)
+        cs = list(best.coords)
+        if d(pos, cs[-1]) < d(pos, cs[0]):
+            cs.reverse()
+        out.append(cs)
+        pos = cs[-1]
+    return MultiLineString(out)
+
+
 def geo_arred(g, nd=3):
     def r(c):
         if isinstance(c[0], (int, float)):
@@ -115,7 +136,7 @@ def main():
         ids = [i for i in a['identifications'] if i.get('resolutions')]
         res = ids[0]['resolutions'][0]
         lon, lat = map(float, res['lonlat'].split(','))
-        cert = certeza(ids)
+        cert = d.get('cert') or certeza(ids)  # 'cert' no conteúdo só rebaixa (ex.: Moriá de Gênesis 22)
         alt = []
         for i in ids[1:]:
             sc = i['score']['time_total']
@@ -197,6 +218,7 @@ def main():
     POLI = {
         'awmc:herod': lambda: dissolve(awmc('Cultural-Data/political_shading/herod/herods_kingdom.geojson'), 0.005),
         'awmc:rome117': lambda: dissolve(awmc('Cultural-Data/political_shading/roman_empire_ce_117_extent/roman_empire_ce_117_extent.geojson'), 0.03),
+        'awmc:persia': lambda: dissolve(awmc('Cultural-Data/political_shading/persian_extent/extent_of_the_persian_empire.geojson'), 0.03),
         'awmc:rome60': lambda: dissolve(awmc('Cultural-Data/political_shading/roman_empire_bce_60/roman_empire_bce_60.geojson'), 0.03),
     }
     LINHAS = {
@@ -223,8 +245,16 @@ def main():
         for r in m.get('rotas', []):
             gj = json.load(open(baixar(UBS + r['arq'], f'ubs/{UBS_SHA}/' + r['arq'])))
             feats = gj['features'] if gj.get('type') == 'FeatureCollection' else [gj]
-            lines = [shape(f['geometry']) for f in feats if f.get('geometry')]
-            g = unary_union(lines).simplify(0.004)
+            lines = []
+            for f in feats:
+                if not f.get('geometry'):
+                    continue
+                g0 = shape(f['geometry'])
+                lines += list(g0.geoms) if g0.geom_type == 'MultiLineString' else [g0]
+            # o UBS não garante o sentido do traçado: encadeia os trechos a partir do ponto de partida
+            # (primeira parada, ou r['de']) para as setas apontarem no sentido da viagem
+            ini = r.get('de') or (r['paradas'][0][0] if r['paradas'] else None)
+            g = orientar(lines, lugares[ini]['ll'] if ini else None)
             rotas.append({'t': list(r['t']), 'hip': bool(r.get('hip')), 'g': geo_arred(g),
                           'paradas': [[s, ref(x)] for s, x in r['paradas']], 'arq': r['arq']})
             fontes.add('ubs')
