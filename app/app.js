@@ -977,7 +977,7 @@ function getHtml(s){if(s.html)return s.html;const k=s.id+'|'+(s.updated||0);if(!
 /* limpieza: solo las etiquetas del editor */
 const ALLOW={H1:'h1',H2:'h2',H3:'h3',P:'p',DIV:'p',OL:'ol',UL:'ul',LI:'li',BLOCKQUOTE:'blockquote',B:'b',STRONG:'b',I:'i',EM:'i',U:'u',MARK:'mark',BR:'br'};
 const DROP=/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|SVG|IMG|META|LINK|TEMPLATE|NOSCRIPT|BUTTON|INPUT|SELECT|TEXTAREA|VIDEO|AUDIO|CANVAS)$/i;
-const KEEPCLS=new Set(['lg','il','nt','imp']);
+const KEEPCLS=new Set(['lg','il','nt','imp','mapa']);
 const BLOCK=new Set(['h1','h2','h3','p','ol','ul','blockquote']);
 function cleanHtml(html){
   const tp=document.createElement('template');tp.innerHTML=String(html||'');const root=document.createElement('div');
@@ -989,6 +989,8 @@ function cleanHtml(html){
     const el=document.createElement(tag);
     for(const c of n.classList||[])if(KEEPCLS.has(c))el.classList.add(c);
     if(tag==='blockquote'){const r=n.getAttribute('data-ref');if(r)el.setAttribute('data-ref',r.slice(0,80))}
+    // etiqueta de mapa no sermão: guarda só o id do mapa e do lugar (letras, números e hífen)
+    if(tag==='p'&&el.classList.contains('mapa')){for(const a of ['data-mapa','data-lugar']){const v=(n.getAttribute(a)||'').replace(/[^a-z0-9_-]/gi,'').slice(0,40);if(v)el.setAttribute(a,v)}}
     walk(n,el);dst.appendChild(el)}})(tp.content,root);
   // bloques en el primer nivel; texto suelto va dentro de <p>
   const fin=document.createElement('div');let cur=null;
@@ -1066,7 +1068,7 @@ function delEvent(id){agenda=agenda.filter(x=>x.id!==id);cacheAll();if(cols)cols
 function putMeta(){meta.updated=Date.now();cacheAll();if(cols)cols.m.set(JSON.parse(JSON.stringify(meta))).catch(cloudFail)}
 
 /* ===== Panel del administrador (solo el dueño) · estadísticas y acceso ===== */
-const ADMIN_EMAIL='tudeliveryd@gmail.com';const APP_VER='v178';
+const ADMIN_EMAIL='tudeliveryd@gmail.com';const APP_VER='v180';
 function isAdmin(){return !!(authU&&(authU.email||'').toLowerCase()===ADMIN_EMAIL)}
 let planState=null,blocked=false;
 function track(k){try{const u=ls.get('mp.uses',{});u[k]=(u[k]||0)+1;ls.set('mp.uses',u)}catch(e){}}
@@ -1685,6 +1687,7 @@ function homeHtml(){if(!CUR&&!homeHtml._cl){homeHtml._cl=1;loadCur().then(()=>{i
   <button class="cu-card" data-act="video"><span class="dx-gl sm">${ic('video')}</span><span style="flex:1;min-width:0;text-align:left"><b>${esc(t('vd_t'))}${isPremium()?'':` <span class="cu-lock" aria-label="Premium">Premium</span>`}</b><span>${esc(t('vd_home'))}</span></span><span class="dx-go2">${ic('next')}</span></button>
   <button class="cu-card" data-act="tab" data-k="sug"><span class="dx-gl sm">${ic('lectern')}</span><span style="flex:1;min-width:0;text-align:left"><b>${esc(t('sg_t'))}</b><span>${esc(t('sg_home'))}</span></span><span class="dx-go2">${ic('next')}</span></button>
   <button class="cu-card" data-act="tab" data-k="il"><span class="dx-gl sm">${ic('bulb')}</span><span style="flex:1;min-width:0;text-align:left"><b>${esc(t('il_t'))}</b><span>${esc(t('il_home'))}</span></span><span class="dx-go2">${ic('next')}</span></button>
+  <button class="cu-card" data-act="mapaLib"><span class="dx-gl sm">${MP_IC}</span><span style="flex:1;min-width:0;text-align:left"><b>${esc(t('mp_t'))}</b><span>${esc(t('mp_home'))}</span></span><span class="dx-go2">${ic('next')}</span></button>
   <button class="cu-card" data-act="tab" data-k="cur"><span class="dx-gl sm">${ic('chat')}</span><span style="flex:1;min-width:0;text-align:left"><b>${esc(t('cu_t'))}</b><span>${CUR&&CUR.by[curDayId()]?esc(t('cu_home_day',{q:CUR.by[curDayId()].q[cuL()]})):esc(t('cu_d'))}</span></span><span class="dx-go2">${ic('next')}</span></button>
   <span class="sect sect-sm">${esc(t('min_e'))}</span>
   <button class="cu-card" data-act="tab" data-k="lic"><span class="dx-gl sm">${ic('bible')}</span><span style="flex:1;min-width:0;text-align:left"><b>${esc(t('lc_t'))}</b><span>${esc(t('lc_home'))}</span></span><span class="dx-go2">${ic('next')}</span></button>
@@ -1982,6 +1985,20 @@ const igWant=()=>!!planNow().igreja&&!!authU&&!localMode;
 function igLoad(){if(IGM)return Promise.resolve(IGM);
   if(!IGP)IGP=fetch('igreja.js').then(r=>{if(!r.ok)throw new Error('igreja.js '+r.status);return r.text()}).then(src=>{IGM=eval(src+'\n//# sourceURL=igreja.js');IGE=false;return IGM}).catch(e=>{IGP=null;IGE=true;throw e});
   return IGP}
+/* Mapas Bíblicos: mapas.js é baixado só quando o pastor abre um mapa (mesmo padrão do igreja.js).
+   window.mpMapas existe desde o início; outras partes do app (Central de Estudos) chamam por ele. */
+const MP_IC='<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>';
+let MPM=null,MPP=null;
+function mapLoad(){if(MPM)return Promise.resolve(MPM);
+  if(!MPP)MPP=fetch('mapas.js?v='+APP_VER).then(r=>{if(!r.ok)throw new Error('mapas.js '+r.status);return r.text()}).then(src=>{MPM=eval(src+'\n//# sourceURL=mapas.js');return MPM}).catch(e=>{MPP=null;throw e});
+  return MPP}
+const mapFail=e=>{toast(t('mp_err'));throw e};
+window.mpMapas={abrir:o=>mapLoad().then(m=>m.abrir(o),mapFail),render:el=>mapLoad().then(m=>m.render(el),mapFail),lugaresDe:r=>mapLoad().then(m=>m.lugaresDe(r)),
+  temPassagem:(b,c)=>mapLoad().then(m=>m.temPassagem(b,c)),passagem:(b,c)=>mapLoad().then(m=>m.passagem(b,c),mapFail)};
+Object.assign(I18N.pt,{mp_t:'Mapas Bíblicos',mp_home:'Atlas com cidades, rotas e regiões da Bíblia',mp_btn:'Mapas',mp_ed:'Mapa',mp_err:'Não foi possível abrir os mapas. Verifique a internet.'});
+Object.assign(I18N.es,{mp_t:'Mapas Bíblicos',mp_home:'Atlas con ciudades, rutas y regiones de la Biblia',mp_btn:'Mapas',mp_ed:'Mapa',mp_err:'No fue posible abrir los mapas. Verifique la internet.'});
+/* abre o mapa ligado a uma etiqueta "Mapa: …" do sermão (editor ou Modo Pregar) */
+function mapChip(el){if(!el)return;const id=el.getAttribute('data-mapa');if(!id)return;mpMapas.abrir({mapa:id,lugar:el.getAttribute('data-lugar')||undefined})}
 function igrHtml(){if(IGM)return IGM.igrHtml();
   if(!IGE)igLoad().then(()=>{if(view.tab==='igr')render()},()=>{if(view.tab==='igr')render()});
   return minHead(t('ig_t'))+(IGE?`<div class="empty"><p style="margin:0">${esc(t('ig_ld_err'))}</p><button class="btn gold" data-act="igRetry">${esc(t('retry'))}</button></div>`:`<div class="empty"><p style="margin:0">${esc(t('dx_load'))}</p></div>`)}
@@ -2365,6 +2382,7 @@ function openEditor(id,fresh){
        ${aiVis()?`<button data-act="aiOpen" data-keep aria-label="${esc(t('ai'))}" style="color:var(--gold-ink)">${ic('spark')}</button>`:''}
        <button data-act="recE" data-keep aria-label="${esc(t('rec'))}">${ic('mic')}</button>
        <button data-act="dicE" data-keep aria-label="${esc(t('dx_ed'))}">${ic('dict')}</button>
+       <button data-act="mapaEd" data-keep aria-label="${esc(t('mp_ed'))}">${MP_IC}</button>
      </div>
      <div class="big"><button class="v" data-act="edVerse" data-keep>${ic('bible')}${esc(t('tb_verse'))}</button><button class="p" data-act="edPoint" data-keep>${ic('plus')}${esc(t('tb_point'))}</button></div>
    </div></div></div>`;
@@ -2706,6 +2724,7 @@ function pgRender(){if(!PG)return;const s=PG.s,l=PG.lang;const d=docOf(s);const 
     if(tg==='P'){if(!tx)continue;
       if(el.classList.contains('nt')||tx.startsWith('@')){out.push(`<p class="nt" data-l="${esc(t('note',null,l))}">${esc(tx.replace(/^@\s?/,''))}</p>`);continue}
       if(isRef(tx)){const v=bibleText(tx,l);out.push(`<div class="vq"><button class="r" data-act="cmp" data-ref="${esc(cleanRef(tx))}">${esc(cleanRef(tx))} <span class="cv">· ${esc(t('cmp_t',null,l))} ›</span></button>${v?`<span class="x">${esc(v)}</span><span class="src">${esc(verLabel(l))}</span>`:''}</div>`);continue}
+      if(el.classList.contains('mapa')&&el.getAttribute('data-mapa')){out.push(`<p class="mapa-p"><button class="mapa" data-act="mapaChip" data-mapa="${esc(el.getAttribute('data-mapa'))}"${el.getAttribute('data-lugar')?` data-lugar="${esc(el.getAttribute('data-lugar'))}"`:''}>${esc(tx)}</button></p>`);continue}
       const cls=[...el.classList].filter(c=>c==='lg'||c==='il').join(' ');out.push(`<p${cls?` class="${cls}"`:''}>${inner}</p>`);continue}
     out.push(`<${tg.toLowerCase()}>${inner}</${tg.toLowerCase()}>`)}
   PG.npts=n;PG.curI=null;$('#pgText').innerHTML=out.join('');$('#pgText').classList.toggle('outline',!!prefs.p.outline);pgWhere();requestAnimationFrame(pgTicks)}
@@ -2891,6 +2910,7 @@ function bibleHtml(){const l=bver();const B=BIB[l];const names=t('books',null,vl
      <button class="iconbtn" data-act="bFav" aria-label="${esc(t('act_fav'))}">${ic('star')}</button>
      <button class="iconbtn" data-act="bCmp" aria-label="${esc(t('cmp'))}">${ic('lang')}</button>
      <button class="iconbtn" data-act="bXr" aria-label="${esc(t('xr_t'))}">${ic('link')}</button>
+     <button class="iconbtn" data-act="mapaBib" aria-label="${esc(t('mp_btn'))}">${MP_IC}</button>
      <button class="btn sm gold" data-act="bIns">${esc(t('ins_s'))}</button></div>`:''}`}
 function bibleAfter(){const l=bver();if(!BIB[l]&&!BV.err)loadBible(l).then(()=>{if(view.tab==='bible'&&!view.overlay)render()}).catch(()=>{BV.err=true;if(view.tab==='bible')render()});
   const bb=$('#bBook'),bc=$('#bChap');if(bb)bb.onchange=()=>{BV.b=+bb.value;BV.c=1;BV.sel.clear();render()};if(bc)bc.onchange=()=>{BV.c=+bc.value;BV.sel.clear();render()};const bv=$('#bVers');if(bv)bv.onchange=()=>{const v=+bv.value;if(!v)return;BV.sel=new Set([v]);render();setTimeout(()=>{const el=$(`.vs[data-v="${v}"]`);el&&el.scrollIntoView({block:'center',behavior:'smooth'})},60)}}
@@ -3455,6 +3475,11 @@ const ACT={
   pBibleSel:()=>verSheet(prefs.bibleVer||prefs.ui,k=>{prefs.bibleVer=k;BV.ver=null;savePrefs();render()}),
   bMode:b=>{BV.fav=b.dataset.f==='1';render()},
   dicE:()=>dxEditor(),
+  mapaChip:b=>mapChip(b),
+  mapaLib:()=>mpMapas.abrir({}),
+  mapaBib:()=>mpMapas.passagem(BV.b,BV.c),
+  mapaEd:()=>{const s=getSelection();const n=s&&s.anchorNode;const p=n&&(n.nodeType===1?n:n.parentElement);const chip=p&&p.closest&&p.closest('.ed-view p.mapa');
+    if(chip){mapChip(chip);return}try{trackRange();edSave()}catch(e){}mpMapas.abrir({modo:'editor'})},
   bRetry:()=>{BV.err=false;render()},
   bSel:b=>{const v=+b.dataset.v;BV.sel.has(v)?BV.sel.delete(v):BV.sel.add(v);render()},
   bGo:b=>{BV.b=+b.dataset.b;BV.c=+b.dataset.c;BV.q='';BV.sel=new Set([+b.dataset.v]);render();setTimeout(()=>{const el=$(`.vs[data-v="${b.dataset.v}"]`);el&&el.scrollIntoView({block:'center'})},50)},
