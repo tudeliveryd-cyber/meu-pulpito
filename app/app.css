@@ -1188,3 +1188,43 @@ html[data-mode="dark"] .empty>svg.i{stroke:var(--gold)}
 /* selo Premium e cadeado: no escuro ganham fundo dourado suave para não sumir no azul */
 html[data-mode="dark"] .pk-ic,html[data-mode="dark"] .prem{background:var(--gold-soft);color:var(--gold)}
 .pk p{font-size:var(--fs-small)}
+
+/* =========================================================
+   Modo Pregar · DS v3
+   ========================================================= */
+.pg-top{gap:var(--sp-2)}
+/* cronômetro: discreto, números tabulares, sem fundo pesado */
+.pg-timer{height:38px;padding:0 var(--sp-3);background:transparent;box-shadow:0 0 0 1px var(--pchip) inset;font-family:var(--head);font-size:var(--fs-button);font-weight:700;letter-spacing:.02em;color:var(--pfg)}
+.pg-timer svg{width:14px;height:14px;stroke:var(--c-point)}
+.pg-timer small{font-family:var(--ui);font-size:var(--fs-caption);font-weight:500}
+.pg-timer.warn{background:#F2C94C;box-shadow:none}
+.pg-timer.over{background:#E2603F;box-shadow:none}
+.pg-where{font-family:var(--head);font-size:var(--fs-meta);font-weight:700;letter-spacing:.01em}
+/* com o modo limpo, o cronômetro rodando continua visível bem suave */
+.pg.clean.run .pg-top>#pgTimer{opacity:.6;pointer-events:auto}
+/* barra de progresso com uma marca por parte do sermão */
+.pg-prog{position:relative;height:4px;overflow:visible;border-radius:var(--rd-pill);margin-top:2px}
+.pg-prog i{border-radius:var(--rd-pill);background:var(--c-point);transition:width .15s linear}
+.pg-prog b{position:absolute;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--pchip);box-shadow:0 0 0 2px var(--pbg)}
+.pg-prog b.on{background:var(--c-point)}
+.pg-prog b.k-intro.on{background:var(--c-intro)}.pg-prog b.k-dev.on{background:var(--c-dev)}.pg-prog b.k-concl.on{background:var(--c-concl)}.pg-prog b.k-base.on{background:var(--c-base)}
+.pg.clean:not(.show) .pg-prog{opacity:.45}
+/* ponto atual em destaque; o que já passou fica um pouco mais apagado */
+.pg-text h2{transition:color var(--dur) var(--ease)}
+.pg-text h2:not(.sec).cur{color:var(--pfg)}
+.pg-text h2:not(.sec).cur .n{color:var(--pbg);background:var(--c-point);border-radius:var(--rd-pill);min-width:1.5em;height:1.5em;font-size:.68em;display:inline-flex;align-items:center;justify-content:center;align-self:center;padding:0 .35em;font-family:var(--head)}
+.pg-text h2:not(.sec).past{color:var(--pmut)}
+.pg-text h2.sec.cur{color:var(--k,var(--c-sub))}
+.pg-text h2.sec.cur::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--k,var(--c-sub));margin-right:.5em;vertical-align:.05em}
+/* versículos: cartão suave na cor do texto-base */
+.pg-text .vq{border-radius:var(--rd-md);padding:.65em .85em}
+/* controles de baixo */
+.pg-bot button{border-radius:var(--rd-pill);font-family:var(--head)}
+.pg-bot .next{font-weight:800}
+/* atalho de leitura prolongada no painel Aa */
+.ps-long{background:#F4ECD8;color:#3B2F1E;justify-content:flex-start;padding:0 16px;height:56px;box-shadow:0 0 0 1px #E9DDC2 inset;border-radius:var(--rd-lg)}
+.ps-long svg{stroke:#8A5A12}
+.ps-tx{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left}
+.ps-d{font-family:var(--ui);font-size:var(--fs-caption);font-weight:500;opacity:.8}
+#psNight{border-radius:var(--rd-lg)}
+@media (prefers-reduced-motion:reduce){.pg-prog i,.pg-text h2{transition:none}}
