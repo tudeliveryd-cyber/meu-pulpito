@@ -56,13 +56,44 @@ Object.assign(I18N.pt,{es_t:'Central de Estudos Bíblicos',es_d:'Tudo para estud
   es_vc:'{n} versículos',es_hist_clr:'Limpar',es_period_all:'Todos',es_cur_all:'Ver todas as curiosidades',es_book_people:'Pessoas principais do livro',
   es_per:['Origens','Patriarcas','Egito e Êxodo','Conquista e Juízes','Reino unido','Reino dividido','Exílio','Volta do exílio','Entre os Testamentos','Vida de Jesus','Igreja primitiva'],
   es_ft:{City:'Cidade',Region:'Região',Landmark:'Local',Mountain:'Monte',Water:'Rio, mar ou fonte',Valley:'Vale',Island:'Ilha',Path:'Caminho'}});
+/* textos do conteúdo de estudo (fichas detalhadas, introdução dos livros, contexto da passagem) */
+Object.assign(I18N.es,{es_bio:'Biografía',es_bio_auto:'Resumen preparado a partir de los datos bíblicos de este personaje.',es_ctxh:'Contexto histórico',es_lic:'Lecciones y aplicaciones ministeriales',
+  es_main_ev:'Principales acontecimientos',es_places_life:'Lugares relacionados',es_traj:'Trayectoria de {n}',es_traj_b:'Ver la trayectoria en el mapa',es_traj_sub:'Lugares de su vida, en orden de los acontecimientos.',
+  es_refs:'Referencias bíblicas',es_active:'Época de actuación',es_life:'Época de vida',es_dv:'Fecha discutida',es_ctx_b:'Contexto histórico y bíblico',es_per_ctx:'El periodo',es_per_map:'Ver el mapa del periodo',
+  es_ev_map:'Ver en el mapa',es_ev_text:'Lo que dice el texto',es_ev_prev:'Acontecimiento anterior',es_ev_next:'Acontecimiento siguiente',es_rel_ev:'Acontecimientos relacionados',
+  es_auto1:'{n} aparece en {v} versículos, en {c} capítulos de la Biblia, sobre todo en {l}.',es_auto2:'Participa de {k} acontecimientos registrados, entre ellos: {e}.',es_auto3:'Lugares ligados a su historia: {l}.',
+  es_auto4:'Familia registrada: {f}.',es_book_intro:'Introducción al libro',es_author:'Autoría',es_dest:'Destinatarios',es_bdate:'Fecha',es_bmsg:'Mensaje y propósito',es_struct:'Estructura del libro',es_bap:'Aplicaciones ministeriales',
+  es_s_ctx:'Contexto histórico y cultural',es_s_lit:'Contexto anterior y posterior',es_before:'Antes',es_here:'Este pasaje',es_after:'Después',es_s_mean:'Significado e interpretación',es_s_app:'Aplicaciones prácticas y ministeriales',
+  es_mean_sec:'En este bloque del libro',es_mean_book:'El mensaje del libro',es_mean_ev:'Lo que sucede aquí',es_mean_n:'Notas de estudio del Meu Púlpito. Compare siempre con el texto y con buenos comentarios.',
+  es_app_book:'Del libro',es_app_people:'De los personajes',es_s_book:'Libro de {b}',es_chs:'caps. {a}-{z}',es_ch1:'cap. {a}',es_map_psg:'Ver los lugares de este pasaje en el mapa',es_map_err:'No pude abrir el mapa. Revise su internet e intente de nuevo.',
+  es_serm_p:'Llevar al sermón',es_serm_pt:'Personaje: {n}',es_serm_et:'Acontecimiento: {n}',es_period:'Periodo',es_src2:'Textos de estudio del Meu Púlpito. Datos: Theographic Bible Metadata (CC BY-SA 4.0) y STEPBible.org (CC BY 4.0).',
+  es_sem_dv:'Sobre las fechas'});
+Object.assign(I18N.pt,{es_bio:'Biografia',es_bio_auto:'Resumo preparado a partir dos dados bíblicos deste personagem.',es_ctxh:'Contexto histórico',es_lic:'Lições e aplicações ministeriais',
+  es_main_ev:'Principais acontecimentos',es_places_life:'Lugares relacionados',es_traj:'Trajetória de {n}',es_traj_b:'Ver a trajetória no mapa',es_traj_sub:'Lugares da sua vida, na ordem dos acontecimentos.',
+  es_refs:'Referências bíblicas',es_active:'Época de atuação',es_life:'Época de vida',es_dv:'Data discutida',es_ctx_b:'Contexto histórico e bíblico',es_per_ctx:'O período',es_per_map:'Ver o mapa do período',
+  es_ev_map:'Ver no mapa',es_ev_text:'O que diz o texto',es_ev_prev:'Acontecimento anterior',es_ev_next:'Próximo acontecimento',es_rel_ev:'Acontecimentos relacionados',
+  es_auto1:'{n} aparece em {v} versículos, em {c} capítulos da Bíblia, sobretudo em {l}.',es_auto2:'Participa de {k} acontecimentos registrados, entre eles: {e}.',es_auto3:'Lugares ligados à sua história: {l}.',
+  es_auto4:'Família registrada: {f}.',es_book_intro:'Introdução ao livro',es_author:'Autoria',es_dest:'Destinatários',es_bdate:'Data',es_bmsg:'Mensagem e propósito',es_struct:'Estrutura do livro',es_bap:'Aplicações ministeriais',
+  es_s_ctx:'Contexto histórico e cultural',es_s_lit:'Contexto anterior e posterior',es_before:'Antes',es_here:'Esta passagem',es_after:'Depois',es_s_mean:'Significado e interpretação',es_s_app:'Aplicações práticas e ministeriais',
+  es_mean_sec:'Neste bloco do livro',es_mean_book:'A mensagem do livro',es_mean_ev:'O que acontece aqui',es_mean_n:'Notas de estudo do Meu Púlpito. Compare sempre com o texto e com bons comentários.',
+  es_app_book:'Do livro',es_app_people:'Dos personagens',es_s_book:'Livro de {b}',es_chs:'caps. {a}-{z}',es_ch1:'cap. {a}',es_map_psg:'Ver os lugares desta passagem no mapa',es_map_err:'Não consegui abrir o mapa. Verifique a internet e tente de novo.',
+  es_serm_p:'Levar para o sermão',es_serm_pt:'Personagem: {n}',es_serm_et:'Acontecimento: {n}',es_period:'Período',es_src2:'Textos de estudo do Meu Púlpito. Dados: Theographic Bible Metadata (CC BY-SA 4.0) e STEPBible.org (CC BY 4.0).',
+  es_sem_dv:'Sobre as datas'});
 
 /* ---------- dados ---------- */
 let IX=null,IXP=null;const BK={},BKP={};
-function idx(){if(IX)return Promise.resolve(IX);if(!IXP)IXP=fetch('estudos/idx.json?v=1').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+function idx(){if(IX)return Promise.resolve(IX);if(!IXP)IXP=fetch('estudos/idx.json?v=2').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
     d.pn=d.P.map(p=>' '+norm([p[1],p[2],p[3],p[14]].join(' ')).replace(/[^a-z0-9]+/g,' ')+' ');d.ln=d.L.map(p=>' '+norm([p[1],p[2],p[3]].join(' ')).replace(/[^a-z0-9]+/g,' ')+' ');
     d.en=d.E.map(e=>' '+norm([e[0],e[1],e[2]].join(' ')).replace(/[^a-z0-9]+/g,' ')+' ');return IX=d}).catch(e=>{IXP=null;throw e});return IXP}
 function book(b){if(BK[b])return Promise.resolve(BK[b]);if(!BKP[b])BKP[b]=fetch('estudos/b/'+b+'.json?v=1').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>BK[b]=d).catch(e=>{BKP[b]=null;throw e});return BKP[b]}
+/* conteúdo de estudo escrito para o Meu Púlpito (livros, personagens, períodos e acontecimentos): carregado só quando abre uma ficha */
+const CT={},CTP={};
+function cont(n){if(CT[n])return Promise.resolve(CT[n]);if(!CTP[n])CTP[n]=fetch('estudos/conteudo/'+n+'.json?v=1').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>CT[n]=d).catch(e=>{CTP[n]=null;throw e});return CTP[n]}
+const contOk=n=>cont(n).catch(()=>null);
+const lg=o=>o?(PT()?o.pt:o.es)||o.pt:null;
+/* Mapas: tudo passa pelo Atlas (window.mpMapas); se não abrir, avisa */
+function mapa(o){return atlasReady().then(M=>{if(!M||!M.abrir)throw 0;return M.abrir(o)}).catch(()=>toast(t('es_map_err')))}
+const lugarObj=p=>({nome:pn(p),en:p[1],lat:p[4],lon:p[5]});
 const pn=p=>p?(PT()?p[3]:p[2])||p[1]:'';
 const en=e=>e?(PT()?e[2]:e[1])||e[0]:'';
 const books=()=>t('books',null,L());
@@ -100,7 +131,8 @@ const chip=(act,i,label,sub)=>`<button class="es-chip2" data-es="${act}" data-i=
 const row=(attrs,title,sub,lead)=>`<button class="es-row" ${attrs}>${lead||''}<span class="es-rt"><b>${esc(title)}</b>${sub?`<span>${esc(sub)}</span>`:''}</span>${ic('next')}</button>`;
 const loading=()=>`<p class="sub es-wait">${esc(t('es_load'))}</p>`;
 const errBox=()=>`<div class="empty"><p style="margin:0">${esc(t('es_err'))}</p><button class="btn dark sm" data-es="retry">${esc(t('es_retry'))}</button></div>`;
-function pSub(p){return[era(p[5],p[6]),p[16]?t('es_vc',{n:p[7]}):''].filter(Boolean).join(' · ')}
+function pEra(p){return era(p[5],p[6])||(p[18]&&p[18].length?era(p[18][0],p[18][1]):'')}
+function pSub(p){return[pEra(p),p[16]?t('es_vc',{n:p[7]}):''].filter(Boolean).join(' · ')}
 
 /* ---------- página inicial da Central ---------- */
 function homeHtml(){const H=hist().slice(0,8);const s=A.bibleSel();const rr=refOf(s.b,s.c);const dy=A.curDay&&A.curDay();const l=A.cuL();
@@ -160,9 +192,10 @@ function psgHtml(){if(!ES.ref){const s=A.bibleSel();ES.ref={b:s.b,c:s.c,v1:null,
   <div class="row es-pn"><button class="btn sm ghost" data-es="pc" data-d="-1">${ic('back')}${esc(t('es_prev'))}</button><button class="btn sm ghost" data-es="pc" data-d="1">${esc(t('es_next'))}${ic('next')}</button></div>
   <p class="sub es-src">${esc(t('es_src'))}</p>`}
 const PS={};
+function perOf(d,y){if(y==null)return null;let p=null;for(const e of d.E){const v=parseInt(e[3],10);if(isNaN(v))continue;if(v<=y)p=e[8];else break}return p}
 async function psgAfter(){const i=$('#esRef');if(i)i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const p=A.parseRef(i.value);if(!p){toast(t('es_bad'));return}openPsg(p.b,p.ch,p.vs&&p.vs[0],p.vs&&p.vs[p.vs.length-1])}};
   const R=ES.ref,key=JSON.stringify(R),host=$('#esPsg');if(!host)return;
-  let d,bk;try{[d,bk]=await Promise.all([idx(),book(R.b),A.loadBible(L()).catch(()=>null)])}catch(e){if(host.isConnected)host.innerHTML=errBox();return}
+  let d,bk,LV,EV,PSN;try{[d,bk,,LV,EV,PSN]=await Promise.all([idx(),book(R.b),A.loadBible(L()).catch(()=>null),contOk('livros'),contOk('eventos'),contOk('pessoas')])}catch(e){if(host.isConnected)host.innerHTML=errBox();return}
   if(!host.isConnected||JSON.stringify(ES.ref)!==key)return;
   const ch=bk[String(R.c)]||{v:[]};const rows=ch.v.filter(v=>!R.v1||(v[0]>=R.v1&&v[0]<=R.v2));
   const cnt=(k)=>{const m=new Map();rows.forEach(v=>v[k].forEach(i=>m.set(i,(m.get(i)||0)+1)));return[...m.entries()]};
@@ -175,12 +208,26 @@ async function psgAfter(){const i=$('#esRef');if(i)i.onkeydown=e=>{if(e.key==='E
   const more=(id,arr,max,fn)=>arr.slice(0,ES.more[id]?999:max).map(fn).join('')+(arr.length>max&&!ES.more[id]?`<button class="es-chip2 es-more" data-es="more" data-id="${id}">${esc(t('es_all',{n:arr.length}))}</button>`:'');
   const evRow=i=>{const e=d.E[i];return row(`data-es="e" data-i="${i}"`,en(e),yrC(e[3])||t('es_per')[e[8]],`<span class="dx-gl sm">${ic('time')}</span>`)};
   const era0=evs.length?yr(d.E[evs[0]][3]):'';
+  // contexto do livro, do bloco e do período (conteúdo de estudo do Meu Púlpito)
+  const BI=LV&&LV[R.b],bi=lg(BI),secs=BI?BI.sec:[];const k=secs.findIndex(x=>R.c>=x[0]&&R.c<=x[1]);
+  const S=k>=0?secs[k]:null,Sp=k>0?secs[k-1]:null,Sn=k>=0&&k<secs.length-1?secs[k+1]:null;
+  const per=evs.length?d.E[evs[0]][8]:perOf(d,ch.y);const pc=EV&&per!=null?lg(EV.per[per]):null;
+  const sT=x=>PT()?x[2]:x[3],sS=x=>PT()?x[4]:x[5],sC=x=>x[0]===x[1]?t('es_ch1',{a:x[0]}):t('es_chs',{a:x[0],z:x[1]});
+  const secRow=(lbl,x,cur)=>x?`<button class="es-lit${cur?' on':''}" data-es="psg" data-b="${R.b}" data-c="${x[0]}"><span class="lbl">${esc(lbl)}</span><b>${esc(sT(x))} <small>${esc(sC(x))}</small></b><span>${esc(sS(x))}</span></button>`:'';
+  const evCtx=EV?evs.map(j=>[j,lg(EV.ev[d.E[j][0]])]).filter(x=>x[1]).slice(0,3):[];
+  const lesP=PSN?people.filter(j=>PSN[d.P[j][0]]).slice(0,2).map(j=>[j,lg(PSN[d.P[j][0]])]):[];
+  PS.cur.ctx={bi,S,pc,lesP};
+  const dl=(l,v)=>v?`<div><dt>${esc(l)}</dt><dd>${esc(v)}</dd></div>`:'';
   host.innerHTML=
     sec(t('es_s_text'),tx?`<blockquote class="es-q"><span>${esc(tx)}${!R.v1&&ch.v.length>3?' …':''}</span><small>${esc(txRef)}</small></blockquote>`:`<p class="sub">${esc(t('es_nodata'))}</p>`)
-   +sec(t('es_s_maps'),`<div id="esMaps"></div>${places.length?`<div class="es-chips">${more('l',places,16,i=>chip('l',i,pn(d.L[i]),t('es_ft')[d.L[i][6]]||''))}</div>`:`<p class="sub" style="margin:0">${esc(t('es_nodata'))}</p>`}`)
+   +(bi?sec(t('es_s_ctx'),`<dl class="es-dl">${dl(t('es_author'),bi.a)}${dl(t('es_dest'),bi.d)}${dl(t('es_bdate'),bi.dt)}</dl>${dvBox(bi.dv)}<p class="sd-p">${esc(bi.ctx)}</p>${pc?`<p class="sd-p"><b>${esc(t('es_period'))}: ${esc(pc.t)}.</b> ${esc(pc.ctx)}</p>`:''}<button class="lnk" data-es="book" data-b="${R.b}">${esc(t('es_book_intro'))} ›</button>`):'')
+   +(S?sec(t('es_s_lit'),`<div class="es-lits">${secRow(t('es_before'),Sp)}${secRow(t('es_here'),S,1)}${secRow(t('es_after'),Sn)}</div>`):'')
+   +(bi?sec(t('es_s_mean'),`${S?`<p class="sd-p"><b>${esc(t('es_mean_sec'))}:</b> ${esc(sS(S))}</p>`:''}${evCtx.map(([j,c])=>`<p class="sd-p"><b>${esc(en(d.E[j]))}:</b> ${esc(c.ctx)}</p>`).join('')}<p class="sd-p"><b>${esc(t('es_mean_book'))}:</b> ${esc(bi.msg)}</p><p class="dx-sm">${esc(t('es_mean_n'))}</p>`):'')
+   +sec(t('es_s_words'),`<div id="esWords">${loading()}</div>`)
+   +sec(t('es_s_maps'),`<div id="esMaps"></div>${places.length?`<div class="es-chips">${more('l',places,16,i=>chip('l',i,pn(d.L[i]),t('es_ft')[d.L[i][6]]||''))}</div>`:`<p class="sub" style="margin:0">${esc(t('es_nodata'))}</p>`}<button class="btn gold block es-mapbtn" data-es="mapr">${ic('map')}${esc(t('es_map_psg'))}</button>`)
    +sec(t('es_s_people'),people.length?`<div class="es-chips">${more('p',people,16,i=>chip('p',i,pn(d.P[i]),''))}</div>`:`<p class="sub" style="margin:0">${esc(t('es_nodata'))}</p>`)
    +sec(t('es_s_events'),`${era0?`<p class="es-era">${ic('time')}${esc(t('es_era',{y:era0}))} · ${esc(t('es_per')[d.E[evs[0]][8]])}</p>`:''}${evs.length?`<div class="es-list">${more('e',evs,5,evRow)}</div>`:`<p class="sub" style="margin:0">${esc(t('es_nodata'))}</p>`}${evs.length?`<p class="dx-sm">${esc(t('es_dates_n'))}</p>`:''}`)
-   +sec(t('es_s_words'),`<div id="esWords">${loading()}</div>`)
+   +(bi&&bi.ap||lesP.length?sec(t('es_s_app'),`${bi&&bi.ap?`<span class="lbl">${esc(t('es_app_book'))}</span>${lics(bi.ap)}`:''}${lesP.map(([j,c])=>`<span class="lbl">${esc(pn(d.P[j]))}</span>${lics(c.lic)}`).join('')}`):'')
    +`<div id="esCur"></div><div id="esXr"></div>`;
   // mapas: Atlas (thread dos Mapas) quando existir
   const mapsBox=$('#esMaps',host);
@@ -205,42 +252,98 @@ async function wordsPaint(rows,k){const box=$('#esWords');if(!box)return;let d;t
 
 /* «Levar para o sermão»: resumo em HTML simples, num sermão novo ou existente */
 function psgSermon(){const c=PS.cur;if(!c||!IX)return;const r=refOf(c.R.b,c.R.c,c.R.v1,c.R.v2);const d=IX;const P=[];
-  P.push(`<h2>${esc(t('es_serm_t',{r}))}</h2>`);
+  P.push(`<h2>${esc(t('es_serm_t',{r}))}</h2>`);const X=c.ctx||{};
+  if(X.bi)P.push(`<p><b>${esc(t('es_s_ctx'))}:</b> ${esc(X.bi.ctx)}</p>`);
+  if(X.S)P.push(`<p><b>${esc(t('es_mean_sec'))}:</b> ${esc(PT()?X.S[4]:X.S[5])}</p>`);
   if(c.people.length)P.push(`<p><b>${esc(t('es_s_people'))}:</b> ${esc(c.people.slice(0,12).map(i=>pn(d.P[i])).join(', '))}</p>`);
   if(c.places.length)P.push(`<p><b>${esc(t('es_r_places'))}:</b> ${esc(c.places.slice(0,12).map(i=>pn(d.L[i])).join(', '))}</p>`);
   if(c.evs.length){const y=yrC(d.E[c.evs[0]][3]);P.push(`<p><b>${esc(t('es_evs'))}:</b> ${esc(c.evs.slice(0,6).map(i=>en(d.E[i])).join('; '))}${y?` (${esc(y)})`:''}</p>`)}
   if(c.words.length)P.push(`<p><b>${esc(t('es_s_words'))}:</b> ${esc(c.words.slice(0,8).map(e=>`${e[1]} (${String(e[2]).replace(/\./g,'')}) — ${(PT()?e[6]||e[5]:e[5]||e[6])||e[4]}`).join('; '))}</p>`);
+  const ap=[...(X.bi&&X.bi.ap||[]),...(X.lesP||[]).flatMap(x=>x[1].lic||[])].slice(0,5);
+  if(ap.length)P.push(`<p><b>${esc(t('es_s_app'))}:</b></p><ul>${ap.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`);
   const html=P.join('');A.chooseSermon(id=>A.insertHtmlInto(id,html))}
 
 /* ---------- fichas ---------- */
 const sheet=(kind,title,body)=>openSheet(`<div class="dx-entry es-sheet"><div class="sd-head"><span class="sd-num">${esc(kind)}</span><button class="iconbtn" style="margin-left:auto" data-es="close" aria-label="${esc(t('close'))}">${ic('x')}</button></div><h3 class="sd-name">${esc(title)}</h3>${body}</div>`,{cls:'tall'});
 const dsec=(title,body)=>`<section class="dx-sec"><h4>${esc(title)}</h4>${body}</section>`;
 const chRefs=arr=>`<div class="sd-es">${arr.map(k=>{const r=chRef(k);return`<button class="tag eref" data-es="psg" data-b="${r.b}" data-c="${r.c}">${esc(r.lbl)}</button>`}).join('')}</div>`;
-async function openPerson(i){const d=await idx();const p=d.P[i];if(!p)return;histAdd({k:'p',i:+i});
+const paras=s=>String(s||'').split(/\n+/).filter(Boolean).map(x=>`<p class="sd-p">${esc(x)}</p>`).join('');
+const lics=a=>`<ul class="es-lic">${(a||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+const dvBox=s=>s?`<div class="es-dv"><b>${esc(t('es_dv'))}</b><span>${esc(s)}</span></div>`:'';
+const evRef=e=>{const m=String(e[7]).match(/^(\d+)\.(\d+)\.(\d+)(?:-(\d+))?$/);return m?{b:+m[1],c:+m[2],v1:+m[3],v2:+(m[4]||m[3])}:null};
+const evLbl=(d,j)=>{const e=d.E[j];return yrC(e[3])||t('es_per')[e[8]]};
+const nameList=(arr,max)=>{const a=arr.slice(0,max);return a.length>1?a.slice(0,-1).join(', ')+(PT()?' e ':' y ')+a[a.length-1]:a.join('')};
+/* fichas abertas: guardadas para «Levar para o sermão» e para o mapa */
+const FX={};
+/* resumo automático, quando o personagem não tem biografia escrita */
+function autoBio(d,i){const p=d.P[i],nm=pn(p);const out=[];
+  const bk={};(p[15]||[]).forEach(k=>{const b=+k.split('.')[0];bk[b]=(bk[b]||0)+1});const bs=Object.keys(bk).sort((a,b)=>bk[b]-bk[a]).slice(0,3).map(b=>books()[b]);
+  if(p[7])out.push(t('es_auto1',{n:nm,v:p[7],c:p[16]||0,l:nameList(bs,3)}));
+  const fam=[...(p[9]||[]),...(p[10]||[]),...(p[11]||[]),...(p[12]||[])].slice(0,6).map(j=>pn(d.P[j]));
+  if(fam.length)out.push(t('es_auto4',{f:fam.join(', ')}));
+  const evs=d.E.map((e,j)=>[e,j]).filter(([e])=>e[5].includes(i));
+  if(evs.length)out.push(t('es_auto2',{k:evs.length,e:evs.slice(0,4).map(([e])=>en(e)).join('; ')}));
+  if(p[17]&&p[17].length)out.push(t('es_auto3',{l:nameList(p[17].slice(0,5).map(j=>pn(d.L[j])),5)}));
+  return out.join(' ')}
+/* trajetória: lugares dos acontecimentos em ordem cronológica e, depois, os lugares citados com a pessoa */
+function trajetoria(d,i){const seen=new Set(),out=[];
+  d.E.forEach(e=>{if(e[5].includes(i))e[6].forEach(j=>{if(!seen.has(j)){seen.add(j);out.push(j)}})});
+  (d.P[i][17]||[]).forEach(j=>{if(!seen.has(j)&&out.length<16){seen.add(j);out.push(j)}});
+  return out.filter(j=>d.L[j]&&d.L[j][4]!=null)}
+async function openPerson(i){const d=await idx();const p=d.P[i];if(!p)return;i=+i;histAdd({k:'p',i});
+  const [PS2,EV]=await Promise.all([contOk('pessoas'),contOk('eventos')]);const c=PS2&&lg(PS2[p[0]]);
   const fam=[[t('es_father'),p[9]],[t('es_mother'),p[10]],[t('es_spouse'),p[11]],[t('es_children'),p[12]],[t('es_sib'),p[13]]].filter(x=>x[1]&&x[1].length);
-  const evs=d.E.map((e,j)=>[e,j]).filter(([e])=>e[5].includes(+i)).map(x=>x[1]);const nm=pn(p);
+  const evs=d.E.map((e,j)=>[e,j]).filter(([e])=>e[5].includes(i)).map(x=>x[1]);const nm=pn(p);
+  const life=era(p[5],p[6]),act=p[18]&&p[18].length?era(p[18][0],p[18][1]):'';
+  const per=evs.length?d.E[evs[0]][8]:null;const pc=per!=null&&EV?lg(EV.per[per]):null;
+  const traj=trajetoria(d,i);FX.p={i,nm,c,traj};
   sheet(t('et_people'),nm,
     (p[14]?`<p class="sub" style="margin:0">${esc(t('es_also'))}: ${esc(p[14].split(',').join(', '))}</p>`:'')
-   +(era(p[5],p[6])?dsec(t('es_time'),`<p class="sd-p">${esc(era(p[5],p[6]))}</p><p class="dx-sm">${esc(t('es_dates_n'))}</p>`):'')
+   +dsec(t('es_bio'),c?paras(c.bio):`<p class="sd-p">${esc(autoBio(d,i))}</p><p class="dx-sm">${esc(t('es_bio_auto'))}</p>`)
+   +(life||act?dsec(t('es_time'),`<p class="sd-p">${esc(life?t('es_life')+': '+life:t('es_active')+': '+act)}${pc?` · ${esc(pc.t)}`:''}</p><p class="dx-sm">${esc(t('es_dates_n'))}</p>`):'')
+   +(c&&c.ctx||pc?dsec(t('es_ctxh'),(c&&c.ctx?paras(c.ctx):'')+(pc&&!c?`<p class="sd-p">${esc(pc.ctx)}</p>`:'')):'')
    +(fam.length?dsec(t('es_fam'),fam.map(([l,ids])=>`<div class="es-fam"><span class="lbl">${esc(l)}</span><div class="es-chips">${ids.slice(0,14).map(j=>chip('p',j,pn(d.P[j]),'')).join('')}</div></div>`).join('')):'')
-   +(evs.length?dsec(t('es_evs'),`<div class="es-list">${evs.slice(0,12).map(j=>row(`data-es="e" data-i="${j}"`,en(d.E[j]),yrC(d.E[j][3])||t('es_per')[d.E[j][8]])).join('')}</div>`):'')
-   +(p[15]&&p[15].length?dsec(t('es_where'),`<p class="dx-sm" style="margin-top:0">${esc(t('es_where_n',{n:p[16]}))}</p>${chRefs(p[15])}`):'')
-   +(p[8]?`<button class="btn ghost block" data-es="art" data-id="${esc(p[8])}">${ic('dict')}${esc(t('es_art'))}</button>`:'')
-   +`<p class="dx-src">${esc(t('es_src'))}</p>`)}
-async function openPlace(i){const d=await idx();const p=d.L[i];if(!p)return;histAdd({k:'l',i:+i});const M=window.mpMapas;
+   +(evs.length?dsec(t('es_main_ev'),`<div class="es-list">${evs.slice(0,12).map(j=>row(`data-es="e" data-i="${j}"`,en(d.E[j]),evLbl(d,j))).join('')}</div>`):'')
+   +(traj.length?dsec(t('es_places_life'),`<div class="es-chips">${traj.slice(0,12).map(j=>chip('l',j,pn(d.L[j]),t('es_ft')[d.L[j][6]]||'')).join('')}</div><button class="btn gold block" data-es="mapp">${ic('map')}${esc(t('es_traj_b'))}</button>`):'')
+   +(p[15]&&p[15].length?dsec(t('es_refs'),`<p class="dx-sm" style="margin-top:0">${esc(t('es_where_n',{n:p[16]}))}</p>${chRefs(p[15])}`):'')
+   +(c&&c.lic?dsec(t('es_lic'),lics(c.lic)):'')
+   +`<div class="es-sheet-acts"><button class="btn ghost block" data-es="sermp">${ic('plus')}${esc(t('es_serm_p'))}</button>${p[8]?`<button class="btn ghost block" data-es="art" data-id="${esc(p[8])}">${ic('dict')}${esc(t('es_art'))}</button>`:''}</div>`
+   +`<p class="dx-src">${esc(c?t('es_src2'):t('es_src'))}</p>`)}
+function personSermon(){const f=FX.p;if(!f||!IX)return;const d=IX,p=d.P[f.i];const P=[`<h2>${esc(t('es_serm_pt',{n:f.nm}))}</h2>`];
+  P.push(`<p>${esc(f.c?f.c.bio:autoBio(d,f.i))}</p>`);
+  if(f.c&&f.c.lic)P.push(`<p><b>${esc(t('es_lic'))}:</b></p><ul>${f.c.lic.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`);
+  if(p[15]&&p[15].length)P.push(`<p><b>${esc(t('es_refs'))}:</b> ${esc(p[15].map(k=>chRef(k).lbl).join('; '))}</p>`);
+  A.chooseSermon(id=>A.insertHtmlInto(id,P.join('')))}
+async function openPlace(i){const d=await idx();const p=d.L[i];if(!p)return;histAdd({k:'l',i:+i});
+  const evs=d.E.map((e,j)=>[e,j]).filter(([e])=>e[6].includes(+i)).map(x=>x[1]);
   sheet(t('et_places'),pn(p),
     dsec(t('es_type'),`<p class="sd-p">${esc(t('es_ft')[p[6]]||'—')}</p>`)
+   +(p[4]!=null?`<button class="btn gold block" data-es="mapl" data-i="${i}">${ic('map')}${esc(t('es_open_atlas'))}</button>`:'')
+   +(evs.length?dsec(t('es_evs'),`<div class="es-list">${evs.slice(0,10).map(j=>row(`data-es="e" data-i="${j}"`,en(d.E[j]),evLbl(d,j))).join('')}</div>`):'')
    +(p[9]&&p[9].length?dsec(t('es_where'),`<p class="dx-sm" style="margin-top:0">${esc(t('es_where_n',{n:p[10]}))}</p>${chRefs(p[9])}`):'')
-   +(M&&p[4]!=null?`<button class="btn gold block" data-es="mapl" data-i="${i}">${ic('map')}${esc(t('es_open_atlas'))}</button>`:'')
    +(p[8]?`<button class="btn ghost block" data-es="art" data-id="${esc(p[8])}">${ic('dict')}${esc(t('es_art'))}</button>`:'')
    +`<p class="dx-src">${esc(t('es_src'))}</p>`)}
-async function openEvent(i){const d=await idx();const e=d.E[i];if(!e)return;histAdd({k:'e',i:+i});const m=String(e[7]).match(/^(\d+)\.(\d+)\.(\d+)(?:-(\d+))?$/);
+async function openEvent(i){const d=await idx();i=+i;const e=d.E[i];if(!e)return;histAdd({k:'e',i});
+  const EV=await contOk('eventos');const c=EV&&EV.ev[e[0]],cc=lg(c),pc=EV?lg(EV.per[e[8]]):null;
+  const dv=c&&c.dv?lg(c.dv):(pc&&pc.dv)||'';const R=evRef(e);
+  let tx='';if(R){try{await A.loadBible(L())}catch(_){}const vs=range(R.v1,Math.min(R.v2,R.v1+4));tx=A.bibleText(A.refName(R.b,R.c,vs,L()),L())||''}
+  const pl=e[6].filter(j=>d.L[j]&&d.L[j][4]!=null);FX.e={i,c:cc,pc,dv,R,pl};
+  const rel=[i-1,i+1].filter(j=>j>=0&&j<d.E.length);
   sheet(t('et_time'),en(e),
-    dsec(t('es_date'),`<p class="sd-p">${esc(yrC(e[3])||t('es_nodate'))} · ${esc(t('es_per')[e[8]])}</p><p class="dx-sm">${esc(t('es_dates_n'))}</p>`)
+    dsec(t('es_date'),`<p class="sd-p">${esc(yrC(e[3])||t('es_nodate'))} · ${esc(t('es_per')[e[8]])}</p>${dvBox(dv)}<p class="dx-sm">${esc(t('es_dates_n'))}</p>`)
+   +dsec(t('es_ctx_b'),(cc?paras(cc.ctx):'')+(pc?`<p class="sd-p"><b>${esc(t('es_per_ctx'))}:</b> ${esc(pc.ctx)}</p>`:''))
+   +(tx?dsec(t('es_ev_text'),`<blockquote class="es-q"><span>${esc(tx)}${R.v2>R.v1+4?' …':''}</span><small>${esc(refOf(R.b,R.c,R.v1,R.v2))}</small></blockquote>`):'')
    +(e[5].length?dsec(t('es_who'),`<div class="es-chips">${e[5].slice(0,16).map(j=>chip('p',j,pn(d.P[j]),'')).join('')}</div>`):'')
-   +(e[6].length?dsec(t('es_wherev'),`<div class="es-chips">${e[6].slice(0,10).map(j=>chip('l',j,pn(d.L[j]),'')).join('')}</div>`):'')
-   +(m?dsec(t('es_psg'),`<button class="btn gold block" data-es="psg" data-b="${m[1]}" data-c="${m[2]}" data-v1="${m[3]}" data-v2="${m[4]||m[3]}">${ic('study')}${esc(t('es_study_psg'))} · ${esc(refOf(+m[1],+m[2],+m[3],+(m[4]||m[3])))}</button>`):'')
-   +`<p class="dx-src">${esc(t('es_src'))}</p>`)}
+   +dsec(t('es_wherev'),`${e[6].length?`<div class="es-chips">${e[6].slice(0,10).map(j=>chip('l',j,pn(d.L[j]),'')).join('')}</div>`:''}<div class="es-sheet-acts">${pl.length?`<button class="btn gold block" data-es="mape">${ic('map')}${esc(t('es_ev_map'))}</button>`:''}<button class="btn ghost block" data-es="mapper" data-p="${e[8]}">${ic('map')}${esc(t('es_per_map'))}</button></div>`)
+   +(R?dsec(t('es_refs'),`<button class="btn gold block" data-es="psg" data-b="${R.b}" data-c="${R.c}" data-v1="${R.v1}" data-v2="${R.v2}">${ic('study')}${esc(t('es_study_psg'))} · ${esc(refOf(R.b,R.c,R.v1,R.v2))}</button>`):'')
+   +dsec(t('es_rel_ev'),`<div class="es-list">${rel.map(j=>row(`data-es="e" data-i="${j}"`,(j<i?'‹ ':'')+en(d.E[j])+(j>i?' ›':''),(j<i?t('es_ev_prev'):t('es_ev_next'))+' · '+evLbl(d,j))).join('')}</div>`)
+   +`<div class="es-sheet-acts"><button class="btn ghost block" data-es="serme">${ic('plus')}${esc(t('es_serm_p'))}</button></div>`
+   +`<p class="dx-src">${esc(cc?t('es_src2'):t('es_src'))}</p>`)}
+function eventSermon(){const f=FX.e;if(!f||!IX)return;const e=IX.E[f.i];const P=[`<h2>${esc(t('es_serm_et',{n:en(e)}))}</h2>`];
+  const y=yrC(e[3]);if(y)P.push(`<p><b>${esc(t('es_date'))}:</b> ${esc(y)} · ${esc(t('es_per')[e[8]])}${f.dv?` (${esc(f.dv)})`:''}</p>`);
+  if(f.c)P.push(`<p>${esc(f.c.ctx)}</p>`);if(f.pc)P.push(`<p><b>${esc(t('es_per_ctx'))}:</b> ${esc(f.pc.ctx)}</p>`);
+  if(f.R)P.push(`<p><b>${esc(t('es_psg'))}:</b> ${esc(refOf(f.R.b,f.R.c,f.R.v1,f.R.v2))}</p>`);
+  A.chooseSermon(id=>A.insertHtmlInto(id,P.join('')))}
 
 /* ---------- Biblioteca de Estudos ---------- */
 const LIB=[{k:'people',ic:'group',t:'et_people',d:'et_people_d'},{k:'books',ic:'bible',t:'et_books',d:'et_books_d'},{k:'themes',ic:'bulb',t:'et_themes',d:'et_themes_d'},
@@ -255,7 +358,7 @@ function biblHtml(){const v=ES.lib;
     <button class="btn ghost block" data-es="area" data-i="2">${ic('chat')}${esc(t('es_cur_all'))}</button>`;
   if(v==='books'){const B=books();const g=(a,z)=>`<div class="es-books">${B.slice(a,z).map((n,i)=>`<button class="es-bk" data-es="book" data-b="${a+i}">${esc(n)}</button>`).join('')}</div>`;
     return hd('et_books')+`<span class="sect">${esc(t('es_ot'))}</span>${g(0,39)}<span class="sect">${esc(t('es_nt'))}</span>${g(39,66)}`}
-  if(v==='book'){const b=ES.book;return`${crumb('books',t('et_books'))}<h1 class="h">${esc(books()[b])}</h1><span class="sect">${esc(t('es_chaps'))}</span><div id="esLib">${loading()}</div>`}
+  if(v==='book'){const b=ES.book;return`${crumb('books',t('et_books'))}<h1 class="h">${esc(books()[b])}</h1><div id="esBkIntro"></div><span class="sect">${esc(t('es_chaps'))}</span><div id="esLib">${loading()}</div>`}
   if(v==='time')return hd('et_time')+`<div class="chips es-per"><button class="chip" data-es="per" data-p="-1" aria-pressed="${ES.per<0}">${esc(t('es_period_all'))}</button>${t('es_per').map((n,i)=>i===8?'':`<button class="chip" data-es="per" data-p="${i}" aria-pressed="${ES.per===i}">${esc(n)}</button>`).join('')}</div>
     <p class="dx-sm">${esc(t('es_dates_n'))}</p><div id="esLib">${loading()}</div>`;
   return''}
@@ -271,12 +374,20 @@ async function biblAfter(){const v=ES.lib,box=$('#esLib');if(!box)return;
       ids=q?ids.map(i=>[i,score(H[i],q)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]||P[b[0]][7]-P[a[0]][7]).map(x=>x[0]):ids.sort((a,b)=>P[b][7]-P[a][7]);
       const el=$('#esLib');if(!el)return;el.innerHTML=`${q?'':`<span class="sect">${esc(t('es_top'))}</span>`}<div class="es-list">${ids.slice(0,80).map(i=>v==='people'?row(`data-es="p" data-i="${i}"`,pn(P[i]),pSub(P[i])):row(`data-es="l" data-i="${i}"`,pn(P[i]),[t('es_ft')[P[i][6]],P[i][7]?t('es_vc',{n:P[i][7]}):''].filter(Boolean).join(' · '))).join('')}</div>`};
     paint();wire(v==='people'?'#esPq':'#esLq',key,paint);return}
-  if(v==='book'){const b=ES.book;let bk;try{bk=await book(b)}catch(e){box.innerHTML=errBox();return}if(!box.isConnected)return;
+  if(v==='book'){const b=ES.book;contOk('livros').then(LV=>{const el=$('#esBkIntro');const x=LV&&LV[b],bi=lg(x);if(!el||!bi)return;
+      const dl=(l,v)=>v?`<div><dt>${esc(l)}</dt><dd>${esc(v)}</dd></div>`:'';
+      el.innerHTML=`<section class="es-sec es-intro"><h2 class="es-h">${esc(t('es_book_intro'))}</h2><dl class="es-dl">${dl(t('es_author'),bi.a)}${dl(t('es_dest'),bi.d)}${dl(t('es_bdate'),bi.dt)}</dl>${dvBox(bi.dv)}
+        <h3 class="es-h3">${esc(t('es_s_ctx'))}</h3><p class="sd-p">${esc(bi.ctx)}</p><h3 class="es-h3">${esc(t('es_bmsg'))}</h3><p class="sd-p">${esc(bi.msg)}</p>
+        <h3 class="es-h3">${esc(t('es_struct'))}</h3><div class="es-lits">${x.sec.map(z=>`<button class="es-lit" data-es="psg" data-b="${b}" data-c="${z[0]}"><b>${esc(PT()?z[2]:z[3])} <small>${esc(z[0]===z[1]?t('es_ch1',{a:z[0]}):t('es_chs',{a:z[0],z:z[1]}))}</small></b><span>${esc(PT()?z[4]:z[5])}</span></button>`).join('')}</div>
+        ${bi.ap?`<h3 class="es-h3">${esc(t('es_bap'))}</h3>${lics(bi.ap)}`:''}<p class="dx-sm">${esc(t('es_mean_n'))}</p></section>`}).catch(()=>{});
+    let bk;try{bk=await book(b)}catch(e){box.innerHTML=errBox();return}if(!box.isConnected)return;
     const N=Object.keys(bk).length;const m=new Map();Object.values(bk).forEach(c=>c.v.forEach(r=>r[2].forEach(i=>m.set(i,(m.get(i)||0)+1))));
     const top=[...m.entries()].sort((a,b)=>b[1]-a[1]).slice(0,16).map(x=>x[0]);
     box.innerHTML=`<div class="es-chaps">${range(1,N).map(c=>`<button class="es-bk es-c" data-es="psg" data-b="${b}" data-c="${c}">${c}</button>`).join('')}</div>${top.length?`<span class="sect">${esc(t('es_book_people'))}</span><div class="es-chips">${top.map(i=>chip('p',i,pn(d.P[i]),'')).join('')}</div>`:''}`;return}
   if(v==='time'){const per=t('es_per');const groups=[];d.E.forEach((e,i)=>{if(ES.per>=0&&e[8]!==ES.per)return;let g=groups[groups.length-1];if(!g||g.p!==e[8])groups.push(g={p:e[8],ev:[]});g.ev.push(i)});
-    box.innerHTML=groups.map(g=>`<div class="es-tl"><h2 class="es-h es-tlh">${esc(per[g.p])}</h2>${g.ev.map(i=>{const e=d.E[i];return`<button class="es-tli" data-es="e" data-i="${i}"><span class="es-tly">${esc(yr(e[3]))}</span><span class="es-tlt">${esc(en(e))}</span></button>`}).join('')}</div>`).join('');return}}
+    const EV=await contOk('eventos');if(!box.isConnected)return;
+    const pcx=g=>{const pc=EV?lg(EV.per[g]):null;return pc?`<div class="es-pctx"><p class="sd-p">${esc(pc.ctx)}</p>${pc.dv?`<details class="es-pdv"><summary>${esc(t('es_sem_dv'))}</summary><p class="dx-sm">${esc(pc.dv)}</p></details>`:''}<button class="btn sm ghost" data-es="mapper" data-p="${g}">${ic('map')}${esc(t('es_per_map'))}</button></div>`:''};
+    box.innerHTML=groups.map(g=>`<div class="es-tl"><h2 class="es-h es-tlh">${esc(per[g.p])}</h2>${pcx(g.p)}${g.ev.map(i=>{const e=d.E[i];return`<button class="es-tli" data-es="e" data-i="${i}"><span class="es-tly">${esc(yr(e[3]))}</span><span class="es-tlt">${esc(en(e))}</span></button>`}).join('')}</div>`).join('');return}}
 
 /* ---------- Mapas Bíblicos (Atlas da thread dos Mapas) ---------- */
 let MAPP=null;
@@ -317,7 +428,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-es]');if(!
   if(a==='per'){ES.per=+D.p;A.render();return}
   if(a==='retry'){A.render();return}
   if(a==='map'){atlasReady().then(M=>M&&Promise.resolve(M.abrir({mapa:D.id,ref:ES.ref?{b:ES.ref.b,c:ES.ref.c,v1:ES.ref.v1,v2:ES.ref.v2}:null})).catch(()=>toast(t('es_err'))));return}
-  if(a==='mapl'){idx().then(d=>{const p=d.L[+D.i];const M=window.mpMapas;if(M&&p)M.abrir({lugar:{nome:pn(p),en:p[1],lat:p[4],lon:p[5]}})});return}});
+  if(a==='mapl'){idx().then(d=>{const p=d.L[+D.i];if(p)mapa({lugar:lugarObj(p)})});return}
+  if(a==='mapp'){const f=FX.p;if(f&&IX)mapa({lugares:f.traj.map(j=>lugarObj(IX.L[j])),titulo:t('es_traj',{n:f.nm}),sub:t('es_traj_sub')});return}
+  if(a==='mape'){const f=FX.e;if(f&&IX)mapa({lugares:f.pl.map(j=>lugarObj(IX.L[j])),titulo:en(IX.E[f.i]),sub:yrC(IX.E[f.i][3])||t('es_per')[IX.E[f.i][8]]});return}
+  if(a==='mapper'){mapa({periodo:+D.p});return}
+  if(a==='mapr'){const R=ES.ref;if(R)mapa({ref:refOf(R.b,R.c,R.v1,R.v2)});return}
+  if(a==='sermp'){personSermon();return}if(a==='serme'){eventSermon();return}});
 
 /* ---------- registro no app ---------- */
 const PAGES={est:[homeHtml,homeAfter],psg:[psgHtml,psgAfter],bibl:[biblHtml,biblAfter],atlas:[atlasHtml,atlasAfter]};
