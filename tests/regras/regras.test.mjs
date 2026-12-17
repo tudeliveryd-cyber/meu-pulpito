@@ -54,6 +54,16 @@ caso('sala: abrir pelo código funciona', () => assertSucceeds(anon.doc('sala/SA
 caso('sala: listar todas é recusado', () => assertFails(anon.collection('sala').get()));
 caso('sala: participantes da sala continuam listáveis (a reunião usa)', () => assertSucceeds(anon.collection('sala/SALA12345678/p').get()));
 
+// regras v2: página pública abre pelo endereço, mas a lista de pastores fica fechada
+caso('pub: pastor publica a própria página', () => assertSucceeds(pastor.doc('pub/pastorA').set({ on: true, n: 'Pr. A', ch: 'Igreja', city: 'Cidade', msg: 'Olá', wa: '', ig: '', photo: '', ev: [], lang: 'pt', upd: 1 })));
+caso('pub: qualquer um abre uma página pelo endereço', () => assertSucceeds(anon.doc('pub/pastorA').get()));
+caso('pub: listar todas as páginas sem conta é recusado', () => assertFails(anon.collection('pub').get()));
+caso('pub: outro pastor também não lista', () => assertFails(outro.collection('pub').get()));
+caso('pub: o administrador lista', () => assertSucceeds(admin.collection('pub').get()));
+caso('stats: pedido de pagamento gigante é recusado', () => {
+  const big = {}; for (let i = 0; i < 30; i++) big['k' + i] = i;
+  return assertFails(pastor.doc('stats/pastorA').set({ payReq: big }, { merge: true })); });
+
 // o que não mudou
 caso('pulpito: dono lê os próprios sermões', () => assertSucceeds(pastor.doc('pulpito/pastorA/s/1').get()));
 caso('pulpito: outro pastor e o administrador não leem', async () => { await assertFails(outro.doc('pulpito/pastorA/s/1').get()); await assertFails(admin.doc('pulpito/pastorA/s/1').get()); });
