@@ -116,12 +116,13 @@ for p in places:
 
 # ---------- versículos: pessoas, lugares, acontecimentos, ano ----------
 verses = J('verses'); VREF = {}
-CH = collections.defaultdict(lambda: collections.defaultdict(dict))
+CH = collections.defaultdict(lambda: collections.defaultdict(dict)); VT = {}
 for v in verses:
     f = v['fields']; b, c, n = f['osisRef'].split('.'); b = BI[b]; c = int(c); n = int(n)
     VREF[v['id']] = (b, c, n)
     CH[b][c][n] = {'p': [PI[x] for x in f.get('people') or [] if x in PI], 'l': [LI[x] for x in f.get('places') or [] if x in LI],
                    'e': f.get('event') or [], 'y': f.get('yearNum')}
+    VT[(b, c, n)] = (f.get('verseText') or '').lower()
 
 # ---------- acontecimentos ----------
 events = sorted(J('events'), key=lambda e: float(e['fields'].get('sortKey') or 0)); EI = {e['id']: i for i, e in enumerate(events)}
@@ -147,10 +148,13 @@ for b in CH:
         for n in CH[b][c]: CH[b][c][n]['e'] = [EI[x] for x in CH[b][c][n]['e'] if x in EI]
 # referências corrigidas à mão (tools/estudos-conteudo/eventos.py, campo r) quando a fonte aponta outro trecho
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'estudos-conteudo')); import eventos as EVC
+EVX = {k: {**EVC.EVENTOS.get(k, {}), **EVC.AJUSTES.get(k, {})} for k in set(EVC.EVENTOS) | set(EVC.AJUSTES)}
 for row in E:
-    r = EVC.EVENTOS.get(row[0], {}).get('r')
+    r = EVX.get(row[0], {}).get('r')
     if r: row[7] = r
-    tt = EVC.EVENTOS.get(row[0], {}).get('t')  # título revisado (ex.: «Origem de Abraão em Ur dos Caldeus»)
+    yy = EVX.get(row[0], {}).get('y')  # ano corrigido quando a fonte põe o acontecimento fora da sequência do texto
+    if yy: row[3] = yy
+    tt = EVX.get(row[0], {}).get('t')  # título revisado (ex.: «Origem de Abraão em Ur dos Caldeus»)
     if tt: row[1], row[2] = tt['es'], tt['pt']
 
 # lugares de cada acontecimento na ordem em que aparecem no texto (primeira menção dentro da referência);
@@ -164,10 +168,14 @@ def _ordena(row):
     # primeiro o trecho do acontecimento; depois o resto do mesmo capítulo (ex.: Ur em Gn 11:28, logo após o nascimento de Abraão)
     for v in [v for v in vs if v1 <= v <= v2] + [v for v in vs if v > v2] + [v for v in vs if v < v1]:
         x = CH[b][c][v]
-        for j in x['l']: first.setdefault(j, (0 if v1 <= v <= v2 else 1 if v > v2 else 2, v))
-    row[6] = sorted(row[6], key=lambda j: (first.get(j, (9, 0)), row[6].index(j)))
+        tx = VT.get((b, c, v), '')
+        for j in x['l']:
+            # no mesmo versículo, vale a posição do nome no texto (KJV): «took him to Caesarea, and sent him forth to Tarsus»
+            nm = re.sub(r'\s*\(.*?\)', '', L[j][1]).lower(); pos = tx.find(nm) if nm else -1
+            first.setdefault(j, (0 if v1 <= v <= v2 else 1 if v > v2 else 2, v, pos if pos >= 0 else 9999))
+    row[6] = sorted(row[6], key=lambda j: (first.get(j, (9, 0, 0)), row[6].index(j)))
     VV.append([first[j][1] if j in first else 0 for j in row[6]])
-    return sum(1 for j in row[6] if j in first)
+    return sum(1 for j in row[6] if j in first and first[j][0] == 0)  # só os citados dentro do trecho do acontecimento
 VV = []
 NIN = []
 for row in E:
@@ -183,7 +191,7 @@ PSLUG = {p[0]: k for k, p in enumerate(P)}; LSLUG = {l[0]: k for k, l in enumera
 for i, row in enumerate(E):
     # [9] lugares no trecho; [10] lugares que não são etapa da trajetória de certa pessoa (ex.: Sodoma é destino de Ló, não de Abraão);
     # [11] versículo em que cada lugar aparece (0 = fora do capítulo)
-    xl = EVC.EVENTOS.get(row[0], {}).get('xl') or {}
+    xl = EVX.get(row[0], {}).get('xl') or {}
     row += [NIN[i], {str(PSLUG[k]): [LSLUG[x] for x in v] for k, v in xl.items()} or 0, VV[i]]
 assert sorted(set(x[8] for x in E)) == [0, 1, 2, 3, 4, 5, 6, 7, 9, 10], sorted(set(x[-1] for x in E))
 

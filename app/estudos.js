@@ -87,7 +87,7 @@ Object.assign(I18N.pt,{es_bio:'Biografia',es_bio_auto:'Resumo preparado a partir
 
 /* ---------- dados ---------- */
 let IX=null,IXP=null;const BK={},BKP={};
-function idx(){if(IX)return Promise.resolve(IX);if(!IXP)IXP=fetch('estudos/idx.json?v=5').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+function idx(){if(IX)return Promise.resolve(IX);if(!IXP)IXP=fetch('estudos/idx.json?v=6').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
     d.pn=d.P.map(p=>' '+norm([p[1],p[2],p[3],p[14]].join(' ')).replace(/[^a-z0-9]+/g,' ')+' ');d.ln=d.L.map(p=>' '+norm([p[1],p[2],p[3]].join(' ')).replace(/[^a-z0-9]+/g,' ')+' ');
     d.en=d.E.map(e=>' '+norm([e[0],e[1],e[2]].join(' ')).replace(/[^a-z0-9]+/g,' ')+' ');return IX=d}).catch(e=>{IXP=null;throw e});return IXP}
 function book(b){if(BK[b])return Promise.resolve(BK[b]);if(!BKP[b])BKP[b]=fetch('estudos/b/'+b+'.json?v=1').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>BK[b]=d).catch(e=>{BKP[b]=null;throw e});return BKP[b]}
@@ -321,16 +321,21 @@ function kmL(a,b){if(a[4]==null||b[4]==null)return 1e9;const r=Math.PI/180,dl=(b
    Sem repetição: o mesmo nome ou o mesmo ponto (menos de 2 km) entra uma vez só. Cada etapa guarda o primeiro acontecimento no lugar. */
 function trajetoria(d,i){const out=[],ev={},vv={};
   const add=(j,e,v)=>{const A0=d.L[j];if(!A0||A0[4]==null)return;const nm=norm(pn(A0));
-    const k=out.find(k=>{const km=kmL(A0,d.L[k]);return k===j||km<2||(norm(pn(d.L[k]))===nm&&km<50)});if(k!=null){if(e!=null&&ev[k]==null){ev[k]=e;vv[k]=v}return}out.push(j);if(e!=null){ev[j]=e;vv[j]=v}};
+    // uma região usada como etapa (ex.: Itália) não absorve a cidade que fica no mesmo ponto (Roma)
+    const k=out.find(k=>{if(k===j)return true;if((d.L[k][6]==='Region')!==(A0[6]==='Region'))return false;const km=kmL(A0,d.L[k]);return km<2||(norm(pn(d.L[k]))===nm&&km<50)});if(k!=null){
+      // mesmo ponto: fica a cidade (Siquém), não o marco ao lado (carvalho de Moré)
+      if(k!==j&&A0[6]==='City'&&d.L[k][6]!=='City'&&ev[k]===e){const n=out.indexOf(k);out[n]=j;ev[j]=ev[k]!=null?ev[k]:e;vv[j]=v||vv[k];delete ev[k];delete vv[k];return}
+      if(e!=null&&ev[k]==null){ev[k]=e;vv[k]=v}return}out.push(j);if(e!=null){ev[j]=e;vv[j]=v}};
   // etapas numeradas só com pontos concretos (cidades, montes, marcos); regiões, mares e ilhas vão para «outros lugares»
   const ponto=j=>!/^(Region|Water|Island)$/.test(d.L[j][6]||'');const reg=[];
-  d.E.forEach((e,ei)=>{if(!e[5].includes(i))return;const xl=(e[10]&&e[10][i])||[];const vs=e[11]||[];
+  const yN=e=>{const y=parseInt(e[3],10);return isNaN(y)?1e9:y};
+  d.E.map((e,ei)=>[e,ei]).sort((a,b)=>yN(a[0])-yN(b[0])||a[1]-b[1]).forEach(([e,ei])=>{if(!e[5].includes(i))return;const xl=(e[10]&&e[10][i])||[];const vs=e[11]||[];
     const inT=e[6].map((j,n)=>[j,vs[n]||0,n]).filter(([j,,n])=>(e[9]==null||n<e[9])&&!xl.includes(j));const pts=inT.filter(([j])=>ponto(j));
     // se o acontecimento só cita uma região (ex.: «Abraão vai ao Egito»), a região vira a etapa
     (pts.length?pts:inT.filter(([j])=>d.L[j][6]==='Region').slice(0,1)).forEach(([j,v])=>add(j,ei,v));e[6].forEach(j=>{if(!xl.includes(j))reg.push(j)})});
   const nEv=out.length;reg.forEach(j=>add(j,null));(d.P[i][17]||[]).forEach(j=>{if(out.length<nEv+12)add(j,null)});
   out.ev=ev;out.vv=vv;out.nEv=nEv;return out}
-const ROTAS={abraham_58:['abraao'],moses_2108:['exodo'],jesus_904:['jesus-ministerio'],paul_2479:['paulo-1','paulo-2','paulo-roma']};
+const ROTAS={abraham_58:['abraao'],moses_2108:['exodo'],jesus_905:['jesus-ministerio'],paul_2479:['paulo-1','paulo-2','paulo-roma']};
 /* referência de uma etapa: o versículo em que o lugar aparece; sem ele, o trecho do acontecimento */
 function stRef(d,tr,j){const e=d.E[tr.ev[j]],R=evRef(e),v=tr.vv[j];return R&&v?{b:R.b,c:R.c,v1:v,v2:v}:R}
 /* etapas agrupadas por acontecimento: o acontecimento aparece uma vez, e cada lugar traz o próprio versículo */

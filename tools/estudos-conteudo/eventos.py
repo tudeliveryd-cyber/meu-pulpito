@@ -219,3 +219,16 @@ EVENTOS = {
    es=dict(ctx="Pablo llega a Roma por la Vía Apia y vive dos años en casa alquilada, bajo custodia, predicando el Reino «con toda libertad y sin impedimento» (Hch 28:31)."),
    dv=dict(pt="Geralmente datada em c. 60 d.C.", es="Generalmente fechada en c. 60 d. C.")),
 }
+
+# Ajustes técnicos da trajetória e da cronologia (sem texto próprio), conferidos com o texto bíblico na auditoria.
+# xl: lugares citados no trecho que não são etapa daquela pessoa; y: ano na mesma cronologia da fonte, quando a fonte põe o acontecimento fora da sequência.
+AJUSTES = {
+ "Ezra reads the Law": dict(y="-453", xl={'nehemiah_2172': ['water_gate_1230']}),  # Ne 8 vem depois da conclusão do muro (Ne 6:15; 7:73); a fonte datava em -535
+ "Sermon on the Mount": dict(xl={'jesus_905': ['jerusalem_636']}),  # Jerusalém só é citada no ensino (Mt 5:35)
+ "Joseph and Mary return from Egypt": dict(xl={'jesus_905': ['jerusalem_636'], 'mary_1938': ['jerusalem_636']}),
+ "Zedekiah goes to Babylon": dict(xl={'jeremiah_853': ['babylon_151']}),  # quem vai é Seraías (Jr 51:59)
+ "Chaldeans withdraw from Jerusalem": dict(xl={'jeremiah_853': ['egypt_362']}),  # o Egito aparece na lembrança da aliança (Jr 34:13)
+ "Voyage from Miletus to Jerusalem": dict(xl={'philip_2347': ['coos_308', 'rhodes_1000', 'patara_924', 'phenicia_944', 'cyprus_316', 'syria_1122', 'tyre_1184', 'jerusalem_636', 'ptolemais_959', 'judea_657']}),  # Filipe só recebe Paulo em Cesareia (At 21:8)
+ "Return from Second Missionary Journey": dict(xl={'priscilla_2370': ['caesarea_266', 'antioch_68', 'galatia_431', 'phrygia_946', 'syria_1122']}),  # Priscila fica em Éfeso (At 18:19)
+ "Saul proclaims Jesus": dict(xl={'barnabas_1722': ['damascus_322', 'caesarea_266', 'tarsus_1140']}),  # Barnabé aparece só em Jerusalém (At 9:27)
+}
