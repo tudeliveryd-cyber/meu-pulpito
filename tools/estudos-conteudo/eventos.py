@@ -51,6 +51,14 @@ PERIODOS = [
 
 # Acontecimentos: chave = título inglês do Theographic. r = referência corrigida (livro.cap.v-v) quando a fonte aponta errado.
 EVENTOS = {
+ "Birth of Job": dict(pt=dict(ctx="O livro de Jó apresenta um homem íntegro da terra de Uz (Jó 1:1). A Bíblia não informa quando ele nasceu nem quando viveu."),
+   es=dict(ctx="El libro de Job presenta a un hombre íntegro de la tierra de Uz (Job 1:1). La Biblia no informa cuándo nació ni cuándo vivió."),
+   dv=dict(pt="Data desconhecida. A cronologia tradicional usada aqui coloca Jó no tempo dos patriarcas por identificá-lo com Jó, filho de Issacar (Gn 46:13 na versão inglesa KJV), uma identificação sem apoio no texto. Muitos estudiosos situam a história no período patriarcal pelo estilo de vida descrito, mas sem data segura.",
+     es="Fecha desconocida. La cronología tradicional usada aquí ubica a Job en el tiempo de los patriarcas al identificarlo con Job, hijo de Isacar (Gn 46:13 en la versión inglesa KJV), una identificación sin apoyo en el texto. Muchos estudiosos sitúan la historia en el período patriarcal por el estilo de vida descrito, pero sin fecha segura."), r="17.1.1"),
+ "Lifetime of Job": dict(pt=dict(ctx="Jó perde bens, filhos e saúde, dialoga com os amigos sobre o sofrimento e é confrontado por Deus. No fim, Deus restaura sua sorte (Jó 42:10-17)."),
+   es=dict(ctx="Job pierde bienes, hijos y salud, dialoga con sus amigos sobre el sufrimiento y es confrontado por Dios. Al final, Dios restaura su suerte (Job 42:10-17)."),
+   dv=dict(pt="Data desconhecida: veja a observação em «Nascimento de Jó». Os 140 anos vêm de Jó 42:16, contados depois da restauração.",
+     es="Fecha desconocida: vea la observación en «Nacimiento de Job». Los 140 años vienen de Job 42:16, contados después de la restauración."), r="17.1.1-22"),
  "Creation of all things": dict(pt=dict(ctx="Deus cria o universo pela sua palavra, com ordem e propósito, e declara tudo «muito bom». Diferente dos mitos vizinhos, não há luta entre deuses: o sol e a lua são apenas criaturas."),
    es=dict(ctx="Dios crea el universo por su palabra, con orden y propósito, y declara todo «bueno en gran manera». A diferencia de los mitos vecinos, no hay lucha entre dioses: el sol y la luna son solo criaturas."),
    dv=dict(pt="A idade da criação não é dada pela Bíblia; há leituras de dias literais, de longas eras e de estrutura literária.", es="La Biblia no da la edad de la creación; hay lecturas de días literales, de largas eras y de estructura literaria."), r="0.1.1-31"),

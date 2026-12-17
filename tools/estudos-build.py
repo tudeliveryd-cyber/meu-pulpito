@@ -44,9 +44,37 @@ for k, v in N0.items(): NAMES[k.strip()] = v
 for k, v in json.load(open(os.path.join(ROOT, 'tools', 'estudos-nomes.json'), encoding='utf-8')).items():
     if k != '_': NAMES[k] = tuple(v)
 def strip(x): return re.sub(r'\s*\(.*?\)\s*', ' ', x or '').strip()
+# nomes compostos do inglês KJV (montes, vales, portas, mares): traduz o termo geográfico e o nome próprio separadamente
+FIX = {'Great Sea': ('Mar Grande', 'Mar Grande'), 'Salt Sea': ('Mar Salado', 'Mar Salgado'), 'Most Holy': ('Lugar Santísimo', 'Santo dos Santos'),
+       'Most Holy Place': ('Lugar Santísimo', 'Santo dos Santos'), 'River': ('Río', 'Rio'), 'East Manasseh': ('Media tribu de Manasés (este)', 'Meia tribo de Manassés (leste)'),
+       'Sea of the Philistines': ('Mar de los filisteos', 'Mar dos filisteus'), 'Sea of the Plain': ('Mar del Arabá', 'Mar da Campina'),
+       'Corner Gate': ('Puerta del Ángulo', 'Porta da Esquina'), 'Dung Gate': ('Puerta del Muladar', 'Porta do Monturo'), 'East Gate': ('Puerta Oriental', 'Porta Oriental'),
+       'Fish Gate': ('Puerta del Pescado', 'Porta do Peixe'), 'Gate Miphkad': ('Puerta del Juicio', 'Porta de Mifcade'), 'Horse Gate': ('Puerta de los Caballos', 'Porta dos Cavalos'),
+       'New Gate': ('Puerta Nueva', 'Porta Nova'), 'Old Gate': ('Puerta Vieja', 'Porta Velha'), 'Prison Gate': ('Puerta de la Cárcel', 'Porta da Prisão'),
+       'Sheep Gate': ('Puerta de las Ovejas', 'Porta das Ovelhas'), 'Gate of the Children of the People': ('Puerta de los hijos del pueblo', 'Porta dos filhos do povo'),
+       'Gate of the Foundation': ('Puerta del Fundamento', 'Porta do Fundamento'), 'Gate of the Fountain': ('Puerta de la Fuente', 'Porta da Fonte'),
+       'Gate of the Valley': ('Puerta del Valle', 'Porta do Vale'), 'Sin': ('Sin', 'Sim'), 'Country of the Gerasenes': ('Región de los gerasenos', 'Terra dos gerasenos'), "Egypt's": ('Egipto', 'Egito'),
+       'Forest of Ephraim': ('Bosque de Efraín', 'Bosque de Efraim'), 'Kingdom of Judah': ('Reino de Judá', 'Reino de Judá'), 'City of the Lord': ('Ciudad del Señor', 'Cidade do Senhor'),
+       'Northern Kingdom of Israel': ('Reino del norte (Israel)', 'Reino do norte (Israel)'), 'Rock of Escape': ('Sela-hama-lecot', 'Sela-Hamalecote'),
+       'United Kingdom of Israel': ('Reino unido de Israel', 'Reino unido de Israel'), 'Ur of the Chaldees': ('Ur de los caldeos', 'Ur dos caldeus'), 'Way of Holiness': ('Camino de Santidad', 'Caminho Santo'), 'Brook of Egypt': ('Torrente de Egipto', 'Rio do Egito'), 'Plain': ('Llanura', 'Planície'),
+       'Plain of Jordan': ('Llanura del Jordán', 'Planície do Jordão'), 'Valley of Salt': ('Valle de la Sal', 'Vale do Sal'),
+       'Valley of Slaughter': ('Valle de la Matanza', 'Vale da Matança'), 'Valley of the Passengers': ('Valle de los que pasan', 'Vale dos Viajantes'),
+       'Valley of the Son of Hinnom': ('Valle del hijo de Hinom', 'Vale do Filho de Hinom'), 'Ram': ('Ram', 'Rão'), 'So': ('So', 'Sô'), 'Ephah': ('Efa', 'Efá'),
+       'Ephod': ('Efod', 'Éfode'), 'Amorite': ('Amorreo', 'Amorreu'), 'Jebusite': ('Jebuseo', 'Jebuseu'), 'Cherub': ('Querub', 'Querube'), 'Mortar': ('Mactes', 'Mactés')}
+PFX = [(r'^Mount of (.+)$', 'Monte de {}', 'Monte de {}'), (r'^Mount (.+)$', 'Monte {}', 'Monte {}'), (r'^Hill (.+)$', 'Monte {}', 'Monte {}'),
+       (r'^Valley of (.+)$', 'Valle de {}', 'Vale de {}'), (r'^Vale of (.+)$', 'Valle de {}', 'Vale de {}'), (r'^Plain of (.+)$', 'Llanura de {}', 'Planície de {}'),
+       (r'^Sea of (.+)$', 'Mar de {}', 'Mar de {}'), (r'^River of (.+)$', 'Río {}', 'Rio {}'), (r'^Brook (.+)$', 'Arroyo {}', 'Ribeiro {}'),
+       (r'^Gate of (.+)$', 'Puerta de {}', 'Porta de {}')]
 def tr(en):
     en = re.sub(r'\s*\(.*?\)\s*', ' ', en or '').strip()
-    return NAMES.get(en, (en, en))
+    if en in FIX: return FIX[en]
+    if en in NAMES: return NAMES[en]
+    for rx, fes, fpt in PFX:
+        m = re.match(rx, en)
+        if m:
+            b = NAMES.get(m[1], (m[1], m[1]))
+            return (fes.format(b[0]), fpt.format(b[1]))
+    return (en, en)
 
 # artigos do Dicionário Bíblico do app (Easton/Smith/Hitchcock), por nome
 BIX = {r[0].lower(): r[0] for r in json.load(open(os.path.join(BIB, 'idx.json'), encoding='utf-8'))['e']}
@@ -69,7 +97,7 @@ PI = {p['id']: i for i, p in enumerate(people)}
 P = []
 for p in people:
     f = p['fields']; en = f.get('displayTitle') or f.get('name')
-    en = strip(en); es, pt = tr(en) if en in NAMES else tr(f.get('name') or en)  # "Joseph (son of Jacob)" -> "Joseph" (a ficha mostra família e época)
+    en = strip(en); es, pt = tr(en) if (en in NAMES or en in FIX or ' ' in en) else tr(f.get('name') or en)  # "Joseph (son of Jacob)" -> "Joseph" (a ficha mostra família e época)
     fam = lambda key: [PI[x] for x in (f.get(key) or []) if x in PI]
     P.append([f.get('slug'), en, es, pt, (f.get('gender') or ' ')[0].strip(), yr(f.get('birthYear')), yr(f.get('deathYear')),  # minYear/maxYear contam citações (genealogias, profecias): não servem como época de vida
               f.get('verseCount') or 0, art(f), fam('father'), fam('mother'), fam('partners'), fam('children'), fam('siblings'),
@@ -79,7 +107,7 @@ for p in people:
 places = J('places'); LI = {p['id']: i for i, p in enumerate(places)}
 L = []
 for p in places:
-    f = p['fields']; en = strip(f.get('displayTitle') or f.get('kjvName')); es, pt = tr(en) if en in NAMES else tr(f.get('kjvName') or en)
+    f = p['fields']; en = strip(f.get('displayTitle') or f.get('kjvName')); es, pt = tr(en) if (en in NAMES or en in FIX or ' ' in en) else tr(f.get('kjvName') or en)
     def num(x):
         try: return round(float(x), 4)
         except Exception: return None
