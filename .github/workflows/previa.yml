@@ -1,0 +1,93 @@
+# Prévia de testes: publica cada PR num canal temporário do projeto
+# meu-pulpito-dev (Firebase Hosting) e roda o teste de isolamento.
+# NUNCA publica em produção: produção continua sendo o GitHub Pages da main.
+name: Prévia (ambiente de testes)
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+concurrency:
+  group: previa-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  id-token: write
+  pull-requests: write
+
+env:
+  PROJETO: meu-pulpito-dev
+
+jobs:
+  previa:
+    # PRs de forks não recebem credenciais
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Montar a prévia (troca de config + varredura)
+        run: bash tools/ambiente/preparar-previa.sh
+
+      - name: Entrar no projeto de TESTES (OIDC, sem chave)
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/646087584020/locations/global/workloadIdentityPools/github/providers/meu-pulpito
+          service_account: github-previa@meu-pulpito-dev.iam.gserviceaccount.com
+
+      - name: Publicar regras do Firestore no projeto de testes
+        run: npx --yes firebase-tools@16 deploy --only firestore:rules --project "$PROJETO" --non-interactive
+
+      - name: Publicar canal de prévia
+        id: canal
+        run: |
+          CANAL="pr-${{ github.event.pull_request.number || 'manual' }}"
+          case "$CANAL" in live|"") echo "Canal inválido"; exit 1;; esac
+          npx --yes firebase-tools@16 hosting:channel:deploy "$CANAL" --expires 7d \
+            --project "$PROJETO" --json --non-interactive > canal.json
+          URL=$(jq -r --arg p "$PROJETO" '.result[$p].url // (.result | to_entries[0].value.url)' canal.json)
+          case "$URL" in https://meu-pulpito-dev--*.web.app) ;; *) echo "URL inesperada: $URL"; exit 1;; esac
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+          echo "### Prévia: $URL" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Instalar navegadores de teste
+        working-directory: tests/isolamento
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium webkit
+
+      - name: Teste de isolamento (prévia não toca em produção)
+        working-directory: tests/isolamento
+        env:
+          PREVIA_URL: ${{ steps.canal.outputs.url }}
+          MP_DEV_SENHA_TESTE: ${{ secrets.MP_DEV_SENHA_TESTE }}
+          CI: '1'
+        run: npx playwright test --trace off
+
+      - name: Comentar o endereço da prévia no PR
+        if: always() && github.event_name == 'pull_request' && steps.canal.outputs.url
+        uses: actions/github-script@v9
+        env:
+          URL: ${{ steps.canal.outputs.url }}
+          RESULTADO: ${{ job.status }}
+        with:
+          script: |
+            const marca = '<!-- previa-meu-pulpito -->';
+            const ok = process.env.RESULTADO === 'success';
+            const body = `${marca}\n**Prévia (ambiente de testes):** ${process.env.URL}\n\n` +
+              `Teste de isolamento: ${ok ? '✅ passou' : '❌ falhou (veja o log da Action)'}\n\n` +
+              `Projeto: meu-pulpito-dev · dados fictícios · expira em 7 dias. Produção não foi alterada.`;
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const { data } = await github.rest.issues.listComments({ owner, repo, issue_number, per_page: 100 });
+            const meu = data.find(c => c.body && c.body.includes(marca));
+            if (meu) await github.rest.issues.updateComment({ owner, repo, comment_id: meu.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number, body });
