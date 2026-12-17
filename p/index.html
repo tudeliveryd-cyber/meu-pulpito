@@ -65,9 +65,11 @@ var uid=(location.hash||'').slice(1).replace(/[^A-Za-z0-9_-]/g,'');
 var root=document.getElementById('root');
 function fail(){document.documentElement.lang=L;root.innerHTML='<div class="empty"><b style="font:800 22px Manrope,sans-serif">'+esc(t('nf'))+'</b><p>'+esc(t('nf2'))+'</p><a class="btn gold" href="https://meupulpito.com/">Meu Púlpito</a></div>'}
 if(!uid){fail()}else{
-var FBC={apiKey:'AIzaSyAuOBVdU5-bcFuaVEsGv4iK8H2krFU9Un8',authDomain:'meu-pulpito-app.firebaseapp.com',projectId:'meu-pulpito-app'};
+var FBC={apiKey:'AIzaSyAuOBVdU5-bcFuaVEsGv4iK8H2krFU9Un8',authDomain:'meu-pulpito-app.firebaseapp.com',projectId:'meu-pulpito-app',appId:'1:470479497085:web:2b0456467548e2702dce14'};
 var FBV='https://www.gstatic.com/firebasejs/10.12.2/';
-Promise.all([import(FBV+'firebase-app.js'),import(FBV+'firebase-firestore-lite.js')]).then(function(m){M=m;var F=m[1],db=F.getFirestore(m[0].initializeApp(FBC,'pub'));return F.getDoc(F.doc(db,'pub',uid))}).then(function(d){
+var AC='';// App Check (opcional): chave do site reCAPTCHA v3, a mesma de app/firebase-config.js. Vazia = desligado.
+function mpAC(app){return AC?import(FBV+'firebase-app-check.js').then(function(k){k.initializeAppCheck(app,{provider:new k.ReCaptchaV3Provider(AC),isTokenAutoRefreshEnabled:true})}).catch(function(){}):Promise.resolve()}
+Promise.all([import(FBV+'firebase-app.js'),import(FBV+'firebase-firestore-lite.js')]).then(function(m){M=m;var F=m[1],app=m[0].initializeApp(FBC,'pub');return mpAC(app).then(function(){return F.getDoc(F.doc(F.getFirestore(app),'pub',uid))})}).then(function(d){
   var p=d.exists()?d.data():null;if(!p||!p.on){fail();return}L=p.lang==='pt'?'pt':'es';document.documentElement.lang=L==='pt'?'pt-BR':'es';render(p);dhLoad();rpLoad(p)}).catch(function(){fail()});}
 function ini(n){return String(n||'').trim().split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w[0]}).join('').toUpperCase()||'·'}
 function dayParts(iso){var d=new Date(iso+'T12:00:00');return{d:d.getDate(),m:d.toLocaleDateString(L==='pt'?'pt-BR':'es',{month:'short'}).replace('.',''),w:d.toLocaleDateString(L==='pt'?'pt-BR':'es',{weekday:'long'})}}

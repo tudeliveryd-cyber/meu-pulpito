@@ -117,6 +117,7 @@ h2{font-size:20px;font-weight:800;letter-spacing:-.01em}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="../app/appcheck.js"></script>
 <script id="escMain">
 /* Escritório do Meu Púlpito — só para o administrador. Lê números e planos; nunca o conteúdo dos sermões (as regras do Firebase não deixam). */
 (function(){'use strict';
@@ -143,7 +144,8 @@ const fsv=v=>v==null?{nullValue:null}:typeof v==='boolean'?{booleanValue:v}:type
 async function restSave(col,id,data,U,I){const u=firebase.auth().currentUser;if(!u)throw{code:'unauthenticated'};const tk=await tmo(u.getIdToken(),10000);const pid=window.FIREBASE_CONFIG.projectId;
   const tf=[...Object.entries(U||{}).map(([f,a])=>({fieldPath:f,appendMissingElements:{values:a.map(fsv)}})),...Object.entries(I||{}).map(([f,n])=>({fieldPath:f,increment:fsv(n)}))];
   const w={update:{name:`projects/${pid}/databases/(default)/documents/${col}/${id}`,fields:fsv(data).mapValue.fields},updateMask:{fieldPaths:Object.keys(data).map(k=>/^[A-Za-z_][A-Za-z_0-9]*$/.test(k)?k:'`'+k+'`')}};if(tf.length)w.updateTransforms=tf;
-  const r=await tmo(fetch(`https://firestore.googleapis.com/v1/projects/${pid}/databases/(default)/documents:commit`,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify({writes:[w]})}),15000);
+  const ac=window.mpAppCheck?await window.mpAppCheck.cabecalho():{};
+  const r=await tmo(fetch(`https://firestore.googleapis.com/v1/projects/${pid}/databases/(default)/documents:commit`,{method:'POST',headers:Object.assign({'Content-Type':'application/json',Authorization:'Bearer '+tk},ac),body:JSON.stringify({writes:[w]})}),15000);
   if(!r.ok){let j={};try{j=await r.json()}catch(e){}const st=((j.error||{}).status||'').toLowerCase().replace(/_/g,'-');throw{code:st||('http-'+r.status),message:(j.error||{}).message}}}
 async function save(col,id,data,U,I){const d=Object.assign({},data),FV=firebase.firestore.FieldValue;Object.entries(U||{}).forEach(([f,a])=>d[f]=FV.arrayUnion(...a));Object.entries(I||{}).forEach(([f,n])=>d[f]=FV.increment(n));
   try{await tmo(db.collection(col).doc(id).set(d,{merge:true}),7000)}catch(e){if(e&&(e.code==='timeout'||e.code==='unavailable')){console.warn('SDK sem resposta; gravando pela API REST');await restSave(col,id,data,U,I)}else throw e}}
