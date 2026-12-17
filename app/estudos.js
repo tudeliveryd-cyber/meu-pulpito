@@ -7,6 +7,11 @@
 const A=window.mpApp;if(!A)return;
 const {$,$$,esc,ic,norm,t,I18N,toast,openSheet,closeSheet}=A;
 const L=()=>A.lang(),PT=()=>L()==='pt';
+/* Texto bíblico: usa o leitor do app e, se a referência não for reconhecida pelo núcleo (ex.: Isaías), lê o arquivo da Bíblia padrão do idioma */
+const BF={},BFP={},BFILE={pt:'pt-livre',es:'es-rv1909'};
+function bibRaw(l){if(BF[l])return Promise.resolve(BF[l]);return BFP[l]||(BFP[l]=fetch('biblia/'+BFILE[l]+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(x=>BF[l]=x).catch(e=>{BFP[l]=null;throw e}))}
+function vText(b,c,vs,l){l=l||L();const tx=A.bibleText(A.refName(b,c,vs,l),l)||'';if(tx)return tx;const ch=BF[l]&&BF[l][b]&&BF[l][b][c-1];return ch?vs.filter(v=>ch[v-1]).map(v=>v+' '+ch[v-1]).join(' '):''}
+async function vNeed(b,c,l){l=l||L();if(A.bibleText(A.refName(b,c,[1],l),l))return;try{await bibRaw(l)}catch(_){}}
 
 Object.assign(I18N.es,{es_t:'Central de Estudios Bíblicos',es_d:'Todo para estudiar la Palabra y preparar la predicación, en un solo lugar.',es_ph:'Pasaje, palabra, persona o lugar',
   es_areas:'Áreas de estudio',es_more:'Más herramientas',es_cont:'Siga estudiando',es_reading:'Estudie lo que está leyendo',es_reading_d:'Personas, lugares, mapas y palabras originales de {r}.',
@@ -104,6 +109,25 @@ const refOf=(b,c,v1,v2)=>A.refName(b,c,v1?range(v1,v2||v1):null,L());
 const range=(a,z)=>{const o=[];for(let i=a;i<=z&&o.length<200;i++)o.push(i);return o};
 const chRef=k=>{const [b,c]=k.split('.').map(Number);return{b,c,lbl:`${books()[b]} ${c}`}};
 
+
+/* ---------- referências bíblicas: leitura própria da Central ----------
+   Aceita nome completo (com ou sem acento) ou abreviação, em PT e ES: «Isaías 40:31», «Is 40:31», «1 Pe 5:13», «He 11:7», «Ob 21».
+   Livros de um só capítulo aceitam só o versículo («Jd 24» = Judas 1:24). Se não reconhecer, usa a leitura do app. */
+const AB={
+  pt:'gn gen|ex êx exo|lv lev|nm num|dt deut|js jos|jz jui|rt rut|1sm 1s 1sam|2sm 2s 2sam|1rs 1re|2rs 2re|1cr 1cro|2cr 2cro|ed esd|ne nee|et est|jó|sl sal|pv pr prov|ec ecl|ct cnt cant|is isa|jr jer|lm lam|ez eze|dn dan|os|jl|am|ob abd|jn jon|mq miq|na naum|hc hab|sf sof|ag|zc zac|ml mal|mt|mc mr|lc|jo joa|at|rm rom|1co|2co|gl gal|ef|fp fil|cl col|1ts|2ts|1tm 1ti|2tm 2ti|tt tit|fm flm|hb heb|tg tia|1pe 1p|2pe 2p|1jo|2jo|3jo|jd jud|ap',
+  es:'gn gen|ex éx exo|lv lev|nm num|dt deut|jos js|jue jc|rt rut|1s 1sm 1sam|2s 2sm 2sam|1r 1re 1rs|2r 2re 2rs|1cr 1cro|2cr 2cro|esd ed|neh ne|est et|job|sal sl|pr prov pv|ec ecl|cnt cant ct|is isa|jer jr|lm lam|ez eze|dn dan|os|jl|am|abd ab ob|jon|miq mq|nah na|hab hc|sof sf|hag ag|zac zc|mal ml|mt|mr mc|lc|jn juan|hch hech|ro rom|1co|2co|gá ga gal|ef|fil flp|col|1ts|2ts|1ti 1tm|2ti 2tm|tit tt|flm fm|he heb|stg sant|1p 1pe|2p 2pe|1jn|2jn|3jn|jud jd|ap'};
+const ONE=new Set([30,56,62,63,64]);let BKM=null;
+function bkMap(){if(BKM&&BKM.l===L())return BKM;const m=new Map();const add=(k,b)=>{k=k.replace(/\s+/g,'');if(k&&!m.has(k))m.set(k,b)};
+  AB[L()].split('|').forEach((g,b)=>g.split(' ').forEach(k=>add(k,b)));
+  for(const lg of [L(),L()==='pt'?'es':'pt'])(t('books',null,lg)||[]).forEach((n,b)=>add(n.toLowerCase(),b));
+  for(const lg of [L(),L()==='pt'?'es':'pt'])(t('books',null,lg)||[]).forEach((n,b)=>add(norm(n),b));
+  return BKM={l:L(),m}}
+function esParse(q){const s=String(q||'').trim().toLowerCase().replace(/\./g,' ').replace(/\s+/g,' ');
+  const m=s.match(/^([1-3]?\s?[a-zà-ÿ]+(?:\s(?:de|dos|das|los|las)\s[a-zà-ÿ]+)?)\s(\d+)(?:\s?:\s?(\d+)(?:\s?-\s?(\d+))?)?$/);
+  if(m){const M=bkMap().m;const k=m[1].replace(/\s+/g,'');const b=M.has(k)?M.get(k):M.get(norm(k));
+    if(b!=null){let c=+m[2],v1=m[3]?+m[3]:null,v2=m[4]?+m[4]:v1;if(ONE.has(b)&&!m[3]&&c>1){v1=v2=c;c=1}
+      return{b,ch:c,vs:v1?range(v1,Math.max(v1,v2)):null}}}
+  return A.parseRef(q)}
 /* ---------- histórico neste aparelho ---------- */
 const HK='mp.esHist';
 const hist=()=>{try{return JSON.parse(localStorage.getItem(HK)||'[]')}catch(e){return[]}};
@@ -150,7 +174,7 @@ function homeHtml(){const H=hist().slice(0,8);const s=A.bibleSel();const rr=refO
   </div>`}
 function homeAfter(){const i=$('#esQ');if(!i)return;
   i.oninput=()=>{ES.q=i.value;clearTimeout(i._t);i._t=setTimeout(searchPaint,220)};
-  i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const p=A.parseRef(i.value);if(p){openPsg(p.b,p.ch,p.vs&&p.vs[0],p.vs&&p.vs[p.vs.length-1]);return}i.blur()}};
+  i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const p=esParse(i.value);if(p){openPsg(p.b,p.ch,p.vs&&p.vs[0],p.vs&&p.vs[p.vs.length-1]);return}i.blur()}};
   if(ES.q.trim())searchPaint();
   if(!A.cur())A.loadCur().then(()=>{if(A.view().tab==='est'&&!ES.q.trim()&&!$('.cu-day'))A.render()}).catch(()=>{});
   if(hist().some(h=>h.k!=='psg')&&!IX)idx().then(()=>$$('.es-hl').forEach(s=>{const h=hist()[+s.dataset.h];if(h)s.textContent=histLbl(h)||'…'})).catch(()=>{})}
@@ -160,10 +184,10 @@ function score(hay,q){const i=hay.indexOf(' '+q);if(i<0)return 0;return hay.inde
 async function searchPaint(){const box=$('#esRes'),home=$('.es-home');if(!box)return;const q=ES.q.trim();if(home)home.hidden=!!q;
   if(!q){box.innerHTML='';return}
   const qn=norm(q).replace(/[^a-z0-9]+/g,' ').trim();const out=[];
-  const p=A.parseRef(q);
+  const p=esParse(q);
   if(p){const r=refOf(p.b,p.ch,p.vs&&p.vs[0],p.vs&&p.vs[p.vs.length-1]);
     out.push(sec(t('es_r_psg'),`<div class="es-list">${row(`data-es="psg" data-b="${p.b}" data-c="${p.ch}"${p.vs?` data-v1="${p.vs[0]}" data-v2="${p.vs[p.vs.length-1]}"`:''}`,t('es_study_x',{r}),t('et_psg_d'),`<span class="dx-gl sm">${ic('study')}</span>`)}${row(`data-es="bible" data-b="${p.b}" data-c="${p.ch}"${p.vs?` data-v1="${p.vs[0]}" data-v2="${p.vs[p.vs.length-1]}"`:''}`,t('es_open_b'),r,`<span class="dx-gl sm">${ic('bible')}</span>`)}</div>`))}
-  else{const bk=A.parseRef(q+' 1');if(bk&&qn.length>=2)out.push(sec(t('es_r_book'),`<div class="es-list">${row(`data-es="book" data-b="${bk.b}"`,books()[bk.b],t('et_books_d'),`<span class="dx-gl sm">${ic('bible')}</span>`)}</div>`))}
+  else{const bk=esParse(q+' 1');if(bk&&qn.length>=2)out.push(sec(t('es_r_book'),`<div class="es-list">${row(`data-es="book" data-b="${bk.b}"`,books()[bk.b],t('et_books_d'),`<span class="dx-gl sm">${ic('bible')}</span>`)}</div>`))}
   box.innerHTML=out.join('')+(qn.length>=2?loading():'');
   if(qn.length<2)return;
   let d;try{d=await idx()}catch(e){if(ES.q.trim()===q)box.innerHTML=out.join('')+errBox();return}
@@ -193,9 +217,9 @@ function psgHtml(){if(!ES.ref){const s=A.bibleSel();ES.ref={b:s.b,c:s.c,v1:null,
   <p class="sub es-src">${esc(t('es_src'))}</p>`}
 const PS={};
 function perOf(d,y){if(y==null)return null;let p=null;for(const e of d.E){const v=parseInt(e[3],10);if(isNaN(v))continue;if(v<=y)p=e[8];else break}return p}
-async function psgAfter(){const i=$('#esRef');if(i)i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const p=A.parseRef(i.value);if(!p){toast(t('es_bad'));return}openPsg(p.b,p.ch,p.vs&&p.vs[0],p.vs&&p.vs[p.vs.length-1])}};
+async function psgAfter(){const i=$('#esRef');if(i)i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const p=esParse(i.value);if(!p){toast(t('es_bad'));return}openPsg(p.b,p.ch,p.vs&&p.vs[0],p.vs&&p.vs[p.vs.length-1])}};
   const R=ES.ref,key=JSON.stringify(R),host=$('#esPsg');if(!host)return;
-  let d,bk,LV,EV,PSN;try{[d,bk,,LV,EV,PSN]=await Promise.all([idx(),book(R.b),A.loadBible(L()).catch(()=>null),contOk('livros'),contOk('eventos'),contOk('pessoas')])}catch(e){if(host.isConnected)host.innerHTML=errBox();return}
+  let d,bk,LV,EV,PSN;try{[d,bk,,LV,EV,PSN]=await Promise.all([idx(),book(R.b),A.loadBible(L()).catch(()=>null).then(()=>vNeed(R.b,R.c)),contOk('livros'),contOk('eventos'),contOk('pessoas')])}catch(e){if(host.isConnected)host.innerHTML=errBox();return}
   if(!host.isConnected||JSON.stringify(ES.ref)!==key)return;
   const ch=bk[String(R.c)]||{v:[]};const rows=ch.v.filter(v=>!R.v1||(v[0]>=R.v1&&v[0]<=R.v2));
   const cnt=(k)=>{const m=new Map();rows.forEach(v=>v[k].forEach(i=>m.set(i,(m.get(i)||0)+1)));return[...m.entries()]};
@@ -204,7 +228,7 @@ async function psgAfter(){const i=$('#esRef');if(i)i.onkeydown=e=>{if(e.key==='E
   const evs=cnt(4).map(x=>x[0]).sort((a,b)=>a-b);
   PS.cur={R,people,places,evs,words:[]};
   // texto
-  const vs=R.v1?range(R.v1,R.v2):range(1,Math.min(3,ch.v.length||3));const txRef=A.refName(R.b,R.c,vs,L());const tx=A.bibleText(txRef,L());
+  const vs=R.v1?range(R.v1,R.v2):range(1,Math.min(3,ch.v.length||3));const txRef=A.refName(R.b,R.c,vs,L());const tx=vText(R.b,R.c,vs);
   const more=(id,arr,max,fn)=>arr.slice(0,ES.more[id]?999:max).map(fn).join('')+(arr.length>max&&!ES.more[id]?`<button class="es-chip2 es-more" data-es="more" data-id="${id}">${esc(t('es_all',{n:arr.length}))}</button>`:'');
   const evRow=i=>{const e=d.E[i];return row(`data-es="e" data-i="${i}"`,en(e),yrC(e[3])||t('es_per')[e[8]],`<span class="dx-gl sm">${ic('time')}</span>`)};
   const era0=evs.length?yr(d.E[evs[0]][3]):'';
@@ -217,12 +241,12 @@ async function psgAfter(){const i=$('#esRef');if(i)i.onkeydown=e=>{if(e.key==='E
   const evCtx=EV?evs.map(j=>[j,lg(EV.ev[d.E[j][0]])]).filter(x=>x[1]).slice(0,3):[];
   const lesP=PSN?people.filter(j=>PSN[d.P[j][0]]).slice(0,2).map(j=>[j,lg(PSN[d.P[j][0]])]):[];
   PS.cur.ctx={bi,S,pc,lesP};
-  const dl=(l,v)=>v?`<div><dt>${esc(l)}</dt><dd>${esc(v)}</dd></div>`:'';
+  const dl=(l,v)=>v?`<div><dt>${esc(l)}</dt><dd>${linkRefs(v)}</dd></div>`:'';
   host.innerHTML=
     sec(t('es_s_text'),tx?`<blockquote class="es-q"><span>${esc(tx)}${!R.v1&&ch.v.length>3?' …':''}</span><small>${esc(txRef)}</small></blockquote>`:`<p class="sub">${esc(t('es_nodata'))}</p>`)
-   +(bi?sec(t('es_s_ctx'),`<dl class="es-dl">${dl(t('es_author'),bi.a)}${dl(t('es_dest'),bi.d)}${dl(t('es_bdate'),bi.dt)}</dl>${dvBox(bi.dv)}<p class="sd-p">${esc(bi.ctx)}</p>${pc?`<p class="sd-p"><b>${esc(t('es_period'))}: ${esc(pc.t)}.</b> ${esc(pc.ctx)}</p>`:''}<button class="lnk" data-es="book" data-b="${R.b}">${esc(t('es_book_intro'))} ›</button>`):'')
+   +(bi?sec(t('es_s_ctx'),`<dl class="es-dl">${dl(t('es_author'),bi.a)}${dl(t('es_dest'),bi.d)}${dl(t('es_bdate'),bi.dt)}</dl>${dvBox(bi.dv)}<p class="sd-p">${linkRefs(bi.ctx)}</p>${pc?`<p class="sd-p"><b>${esc(t('es_period'))}: ${esc(pc.t)}.</b> ${linkRefs(pc.ctx)}</p>`:''}<button class="lnk" data-es="book" data-b="${R.b}">${esc(t('es_book_intro'))} ›</button>`):'')
    +(S?sec(t('es_s_lit'),`<div class="es-lits">${secRow(t('es_before'),Sp)}${secRow(t('es_here'),S,1)}${secRow(t('es_after'),Sn)}</div>`):'')
-   +(bi?sec(t('es_s_mean'),`${S?`<p class="sd-p"><b>${esc(t('es_mean_sec'))}:</b> ${esc(sS(S))}</p>`:''}${evCtx.map(([j,c])=>`<p class="sd-p"><b>${esc(en(d.E[j]))}:</b> ${esc(c.ctx)}</p>`).join('')}<p class="sd-p"><b>${esc(t('es_mean_book'))}:</b> ${esc(bi.msg)}</p><p class="dx-sm">${esc(t('es_mean_n'))}</p>`):'')
+   +(bi?sec(t('es_s_mean'),`${S?`<p class="sd-p"><b>${esc(t('es_mean_sec'))}:</b> ${linkRefs(sS(S))}</p>`:''}${evCtx.map(([j,c])=>`<p class="sd-p"><b>${esc(en(d.E[j]))}:</b> ${linkRefs(c.ctx)}</p>`).join('')}<p class="sd-p"><b>${esc(t('es_mean_book'))}:</b> ${linkRefs(bi.msg)}</p><p class="dx-sm">${esc(t('es_mean_n'))}</p>`):'')
    +sec(t('es_s_words'),`<div id="esWords">${loading()}</div>`)
    +sec(t('es_s_maps'),`<div id="esMaps"></div>${places.length?`<div class="es-chips">${more('l',places,16,i=>chip('l',i,pn(d.L[i]),t('es_ft')[d.L[i][6]]||''))}</div>`:`<p class="sub" style="margin:0">${esc(t('es_nodata'))}</p>`}<button class="btn gold block es-mapbtn" data-es="mapr">${ic('map')}${esc(t('es_map_psg'))}</button>`)
    +sec(t('es_s_people'),people.length?`<div class="es-chips">${more('p',people,16,i=>chip('p',i,pn(d.P[i]),''))}</div>`:`<p class="sub" style="margin:0">${esc(t('es_nodata'))}</p>`)
@@ -267,9 +291,14 @@ function psgSermon(){const c=PS.cur;if(!c||!IX)return;const r=refOf(c.R.b,c.R.c,
 const sheet=(kind,title,body)=>openSheet(`<div class="dx-entry es-sheet"><div class="sd-head"><span class="sd-num">${esc(kind)}</span><button class="iconbtn" style="margin-left:auto" data-es="close" aria-label="${esc(t('close'))}">${ic('x')}</button></div><h3 class="sd-name">${esc(title)}</h3>${body}</div>`,{cls:'tall'});
 const dsec=(title,body)=>`<section class="dx-sec"><h4>${esc(title)}</h4>${body}</section>`;
 const chRefs=arr=>`<div class="sd-es">${arr.map(k=>{const r=chRef(k);return`<button class="tag eref" data-es="psg" data-b="${r.b}" data-c="${r.c}">${esc(r.lbl)}</button>`}).join('')}</div>`;
-const paras=s=>String(s||'').split(/\n+/).filter(Boolean).map(x=>`<p class="sd-p">${esc(x)}</p>`).join('');
-const lics=a=>`<ul class="es-lic">${(a||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
-const dvBox=s=>s?`<div class="es-dv"><b>${esc(t('es_dv'))}</b><span>${esc(s)}</span></div>`:'';
+/* referências citadas nos textos viram botões que abrem o Estudo da passagem */
+const RX_REF=/(^|[(;]\s?|\s)((?:[1-3]\s?)?[A-ZÁÉÍÓÚÂÊÔ][a-záéíóúâêôãõç]{0,8}\s\d+(?::\d+(?:-\d+)?)?)/g;
+function linkRefs(txt){return esc(txt).replace(RX_REF,(all,pre,ref)=>{const lead=pre.trim();if(!/:/.test(ref)&&!/[(;]/.test(lead))return all;
+  const p=esParse(ref);if(!p)return all;const v1=p.vs&&p.vs[0],v2=p.vs&&p.vs[p.vs.length-1];
+  return`${pre}<button class="es-rl" data-es="psg" data-b="${p.b}" data-c="${p.ch}"${v1?` data-v1="${v1}" data-v2="${v2}"`:''}>${ref}</button>`})}
+const paras=s=>String(s||'').split(/\n+/).filter(Boolean).map(x=>`<p class="sd-p">${linkRefs(x)}</p>`).join('');
+const lics=a=>`<ul class="es-lic">${(a||[]).map(x=>`<li>${linkRefs(x)}</li>`).join('')}</ul>`;
+const dvBox=s=>s?`<div class="es-dv"><b>${esc(t('es_dv'))}</b><span>${linkRefs(s)}</span></div>`:'';
 const evRef=e=>{const m=String(e[7]).match(/^(\d+)\.(\d+)\.(\d+)(?:-(\d+))?$/);return m?{b:+m[1],c:+m[2],v1:+m[3],v2:+(m[4]||m[3])}:null};
 const evLbl=(d,j)=>{const e=d.E[j];return yrC(e[3])||t('es_per')[e[8]]};
 const nameList=(arr,max)=>{const a=arr.slice(0,max);return a.length>1?a.slice(0,-1).join(', ')+(PT()?' e ':' y ')+a[a.length-1]:a.join('')};
@@ -301,7 +330,7 @@ async function openPerson(i){const d=await idx();const p=d.P[i];if(!p)return;i=+
     (p[14]?`<p class="sub" style="margin:0">${esc(t('es_also'))}: ${esc(p[14].split(',').join(', '))}</p>`:'')
    +dsec(t('es_bio'),c?paras(c.bio):`<p class="sd-p">${esc(autoBio(d,i))}</p><p class="dx-sm">${esc(t('es_bio_auto'))}</p>`)
    +(life||act?dsec(t('es_time'),`<p class="sd-p">${esc(life?t('es_life')+': '+life:t('es_active')+': '+act)}${pc?` · ${esc(pc.t)}`:''}</p><p class="dx-sm">${esc(t('es_dates_n'))}</p>`):'')
-   +(c&&c.ctx||pc?dsec(t('es_ctxh'),(c&&c.ctx?paras(c.ctx):'')+(pc&&!c?`<p class="sd-p">${esc(pc.ctx)}</p>`:'')):'')
+   +(c&&c.ctx||pc?dsec(t('es_ctxh'),(c&&c.ctx?paras(c.ctx):'')+(pc&&!c?`<p class="sd-p">${linkRefs(pc.ctx)}</p>`:'')):'')
    +(fam.length?dsec(t('es_fam'),fam.map(([l,ids])=>`<div class="es-fam"><span class="lbl">${esc(l)}</span><div class="es-chips">${ids.slice(0,14).map(j=>chip('p',j,pn(d.P[j]),'')).join('')}</div></div>`).join('')):'')
    +(evs.length?dsec(t('es_main_ev'),`<div class="es-list">${evs.slice(0,12).map(j=>row(`data-es="e" data-i="${j}"`,en(d.E[j]),evLbl(d,j))).join('')}</div>`):'')
    +(traj.length?dsec(t('es_places_life'),`<div class="es-chips">${traj.slice(0,12).map(j=>chip('l',j,pn(d.L[j]),t('es_ft')[d.L[j][6]]||'')).join('')}</div><button class="btn gold block" data-es="mapp">${ic('map')}${esc(t('es_traj_b'))}</button>`):'')
@@ -326,12 +355,12 @@ async function openPlace(i){const d=await idx();const p=d.L[i];if(!p)return;hist
 async function openEvent(i){const d=await idx();i=+i;const e=d.E[i];if(!e)return;histAdd({k:'e',i});
   const EV=await contOk('eventos');const c=EV&&EV.ev[e[0]],cc=lg(c),pc=EV?lg(EV.per[e[8]]):null;
   const dv=c&&c.dv?lg(c.dv):(pc&&pc.dv)||'';const R=evRef(e);
-  let tx='';if(R){try{await A.loadBible(L())}catch(_){}const vs=range(R.v1,Math.min(R.v2,R.v1+4));tx=A.bibleText(A.refName(R.b,R.c,vs,L()),L())||''}
+  let tx='';if(R){try{await A.loadBible(L())}catch(_){}await vNeed(R.b,R.c);const vs=range(R.v1,Math.min(R.v2,R.v1+4));tx=vText(R.b,R.c,vs)}
   const pl=e[6].filter(j=>d.L[j]&&d.L[j][4]!=null);FX.e={i,c:cc,pc,dv,R,pl};
   const rel=[i-1,i+1].filter(j=>j>=0&&j<d.E.length);
   sheet(t('et_time'),en(e),
     dsec(t('es_date'),`<p class="sd-p">${esc(yrC(e[3])||t('es_nodate'))} · ${esc(t('es_per')[e[8]])}</p>${dvBox(dv)}<p class="dx-sm">${esc(t('es_dates_n'))}</p>`)
-   +dsec(t('es_ctx_b'),(cc?paras(cc.ctx):'')+(pc?`<p class="sd-p"><b>${esc(t('es_per_ctx'))}:</b> ${esc(pc.ctx)}</p>`:''))
+   +dsec(t('es_ctx_b'),(cc?paras(cc.ctx):'')+(pc?`<p class="sd-p"><b>${esc(t('es_per_ctx'))}:</b> ${linkRefs(pc.ctx)}</p>`:''))
    +(tx?dsec(t('es_ev_text'),`<blockquote class="es-q"><span>${esc(tx)}${R.v2>R.v1+4?' …':''}</span><small>${esc(refOf(R.b,R.c,R.v1,R.v2))}</small></blockquote>`):'')
    +(e[5].length?dsec(t('es_who'),`<div class="es-chips">${e[5].slice(0,16).map(j=>chip('p',j,pn(d.P[j]),'')).join('')}</div>`):'')
    +dsec(t('es_wherev'),`${e[6].length?`<div class="es-chips">${e[6].slice(0,10).map(j=>chip('l',j,pn(d.L[j]),'')).join('')}</div>`:''}<div class="es-sheet-acts">${pl.length?`<button class="btn gold block" data-es="mape">${ic('map')}${esc(t('es_ev_map'))}</button>`:''}<button class="btn ghost block" data-es="mapper" data-p="${e[8]}">${ic('map')}${esc(t('es_per_map'))}</button></div>`)
@@ -375,9 +404,9 @@ async function biblAfter(){const v=ES.lib,box=$('#esLib');if(!box)return;
       const el=$('#esLib');if(!el)return;el.innerHTML=`${q?'':`<span class="sect">${esc(t('es_top'))}</span>`}<div class="es-list">${ids.slice(0,80).map(i=>v==='people'?row(`data-es="p" data-i="${i}"`,pn(P[i]),pSub(P[i])):row(`data-es="l" data-i="${i}"`,pn(P[i]),[t('es_ft')[P[i][6]],P[i][7]?t('es_vc',{n:P[i][7]}):''].filter(Boolean).join(' · '))).join('')}</div>`};
     paint();wire(v==='people'?'#esPq':'#esLq',key,paint);return}
   if(v==='book'){const b=ES.book;contOk('livros').then(LV=>{const el=$('#esBkIntro');const x=LV&&LV[b],bi=lg(x);if(!el||!bi)return;
-      const dl=(l,v)=>v?`<div><dt>${esc(l)}</dt><dd>${esc(v)}</dd></div>`:'';
+      const dl=(l,v)=>v?`<div><dt>${esc(l)}</dt><dd>${linkRefs(v)}</dd></div>`:'';
       el.innerHTML=`<section class="es-sec es-intro"><h2 class="es-h">${esc(t('es_book_intro'))}</h2><dl class="es-dl">${dl(t('es_author'),bi.a)}${dl(t('es_dest'),bi.d)}${dl(t('es_bdate'),bi.dt)}</dl>${dvBox(bi.dv)}
-        <h3 class="es-h3">${esc(t('es_s_ctx'))}</h3><p class="sd-p">${esc(bi.ctx)}</p><h3 class="es-h3">${esc(t('es_bmsg'))}</h3><p class="sd-p">${esc(bi.msg)}</p>
+        <h3 class="es-h3">${esc(t('es_s_ctx'))}</h3><p class="sd-p">${linkRefs(bi.ctx)}</p><h3 class="es-h3">${esc(t('es_bmsg'))}</h3><p class="sd-p">${linkRefs(bi.msg)}</p>
         <h3 class="es-h3">${esc(t('es_struct'))}</h3><div class="es-lits">${x.sec.map(z=>`<button class="es-lit" data-es="psg" data-b="${b}" data-c="${z[0]}"><b>${esc(PT()?z[2]:z[3])} <small>${esc(z[0]===z[1]?t('es_ch1',{a:z[0]}):t('es_chs',{a:z[0],z:z[1]}))}</small></b><span>${esc(PT()?z[4]:z[5])}</span></button>`).join('')}</div>
         ${bi.ap?`<h3 class="es-h3">${esc(t('es_bap'))}</h3>${lics(bi.ap)}`:''}<p class="dx-sm">${esc(t('es_mean_n'))}</p></section>`}).catch(()=>{});
     let bk;try{bk=await book(b)}catch(e){box.innerHTML=errBox();return}if(!box.isConnected)return;
@@ -386,7 +415,7 @@ async function biblAfter(){const v=ES.lib,box=$('#esLib');if(!box)return;
     box.innerHTML=`<div class="es-chaps">${range(1,N).map(c=>`<button class="es-bk es-c" data-es="psg" data-b="${b}" data-c="${c}">${c}</button>`).join('')}</div>${top.length?`<span class="sect">${esc(t('es_book_people'))}</span><div class="es-chips">${top.map(i=>chip('p',i,pn(d.P[i]),'')).join('')}</div>`:''}`;return}
   if(v==='time'){const per=t('es_per');const groups=[];d.E.forEach((e,i)=>{if(ES.per>=0&&e[8]!==ES.per)return;let g=groups[groups.length-1];if(!g||g.p!==e[8])groups.push(g={p:e[8],ev:[]});g.ev.push(i)});
     const EV=await contOk('eventos');if(!box.isConnected)return;
-    const pcx=g=>{const pc=EV?lg(EV.per[g]):null;return pc?`<div class="es-pctx"><p class="sd-p">${esc(pc.ctx)}</p>${pc.dv?`<details class="es-pdv"><summary>${esc(t('es_sem_dv'))}</summary><p class="dx-sm">${esc(pc.dv)}</p></details>`:''}<button class="btn sm ghost" data-es="mapper" data-p="${g}">${ic('map')}${esc(t('es_per_map'))}</button></div>`:''};
+    const pcx=g=>{const pc=EV?lg(EV.per[g]):null;return pc?`<div class="es-pctx"><p class="sd-p">${linkRefs(pc.ctx)}</p>${pc.dv?`<details class="es-pdv"><summary>${esc(t('es_sem_dv'))}</summary><p class="dx-sm">${linkRefs(pc.dv)}</p></details>`:''}<button class="btn sm ghost" data-es="mapper" data-p="${g}">${ic('map')}${esc(t('es_per_map'))}</button></div>`:''};
     box.innerHTML=groups.map(g=>`<div class="es-tl"><h2 class="es-h es-tlh">${esc(per[g.p])}</h2>${pcx(g.p)}${g.ev.map(i=>{const e=d.E[i];return`<button class="es-tli" data-es="e" data-i="${i}"><span class="es-tly">${esc(yr(e[3]))}</span><span class="es-tlt">${esc(en(e))}</span></button>`}).join('')}</div>`).join('');return}}
 
 /* ---------- Mapas Bíblicos (Atlas da thread dos Mapas) ---------- */
@@ -446,6 +475,6 @@ window.mpEst={
   addArea:a=>{AREAS.push(a);if(A.view().tab==='est')A.render()},
   addTool:a=>{TOOLS.push(a);if(A.view().tab==='est')A.render()},
   // para os testes: carregar os índices sem a tela
-  _idx:idx,_book:book};
+  _idx:idx,_book:book,_parse:esParse,_vText:vText,_vNeed:vNeed};
 if(['est','psg','bibl','atlas'].includes(A.view().tab))A.render();
 })();
