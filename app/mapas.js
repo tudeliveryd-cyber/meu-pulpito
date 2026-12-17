@@ -346,7 +346,7 @@ async function lugaresDe(r){await carregar();await caps();const p=parseRefAny(r)
   return {lugares:ls.map(k=>{const l=D.lug[k];return {id:k,nome:nm(l),certeza:l.cert,lat:l.ll[0],lon:l.ll[1]}}),
     mapas:(e.m||[]).map(id=>{const m=mInfo(id);return m&&{id,titulo:tt(m.t),premium:!m.free,bloqueado:!m.free&&!prem()}}).filter(Boolean)}}
 async function temPassagem(b,c){try{await caps();const e=D.caps[b+'.'+c];return !!(e&&(e.m||e.l))}catch(e){return false}}
-async function passagemSheet(b,c,hostEl){await carregar();const r=await lugaresDe({b,c});cssMapas();
+async function passagemSheet(b,c,hostEl,v){await carregar();if(v==null){try{v=BV.b===b&&BV.c===c&&BV.sel&&BV.sel.size?Math.min(...BV.sel):0}catch(e){v=0}}const r=await lugaresDe({b,c});cssMapas();
   const cap=`${t('books',null,LANG())[b]} ${c}`;
   openSheet(`<div class="sh-head"><b>${esc(tx('passagem'))} · ${esc(cap)}</b><button class="x" data-x="close" aria-label="${esc(tx('fechar'))}">${IC.close}</button></div>
    ${r.mapas.length?`<div class="mpm-pmap">${r.mapas.map(m=>`<button class="mpl-card sm${m.bloqueado?' lk':''}" data-mp="mapa" data-id="${m.id}"><span class="mpl-th" style="background-image:url('mapas/capas/${m.id}.webp?v=${VER}')"></span><span class="mpl-tx"><b>${esc(m.titulo)}</b></span><span class="mpl-badge ${m.premium?'prem':'free'}">${m.bloqueado?IC.lock:''}${esc(m.premium?tx('premium'):tx('gratis'))}</span></button>`).join('')}</div>`:`<p class="sub">${esc(tx('nada_pass'))}</p>`}
@@ -354,7 +354,7 @@ async function passagemSheet(b,c,hostEl){await carregar();const r=await lugaresD
    <p class="sub mpm-src">${esc(tx('src_l'))}</p>`,{host:hostEl});
   const sh=[...document.querySelectorAll('.sheet')].pop();if(!sh)return;
   sh.addEventListener('click',e=>{if(e.target.closest('[data-x=close]')){closeSheet();return}const b2=e.target.closest('[data-mp]');if(!b2)return;closeSheet();
-    if(b2.dataset.mp==='mapa'){const m=mInfo(b2.dataset.id);const st=D.mapas[b2.dataset.id];abrir({mapa:b2.dataset.id,passagem:{b,c}})}
+    if(b2.dataset.mp==='mapa'){abrir({mapa:b2.dataset.id,passagem:{b,c,v}})}
     else abrir({lugar:b2.dataset.k})})}
 
 /* lugar vindo de outra fonte ({nome, en, lat, lon}): nome inglês do OpenBible, nome PT/ES, ou o ponto mais próximo (até 5 km) */
@@ -382,10 +382,12 @@ async function abrir(o){o=o||{};try{await carregar()}catch(e){toast(tx('erro'));
   if(o.periodo!=null){const id=mapaDoPeriodo(o.periodo);if(!id){toast(tx('sem_periodo'));await abrirBiblioteca(o);return}o.mapa=id}
   if(Array.isArray(o.lugares)){await abrirLista(o);if(H)H.onInsert=o.onInsert;return}
   if(o.lugar&&typeof o.lugar==='object'){o.lugar=acharLugar(o.lugar);if(!o.lugar){toast(tx('sem_res'));return}}
-  if(o.ref&&o.mapa&&!o.passagem){const p=parseRefAny(o.ref);if(p)o.passagem={b:p.b,c:p.c}}
+  if(o.ref&&o.mapa&&!o.passagem){const p=parseRefAny(o.ref);if(p)o.passagem={b:p.b,c:p.c,v:p.v1}}
   if(o.mapa){if(!podeAbrir(o.mapa)){planGate('mapa');return}let passo=null;
     if(o.passagem){const m=await mapa(o.mapa).catch(()=>null);const ps=m&&((m.rotas||[]).find(r=>r.paradas.length)||{}).paradas||m&&(m.paradas||m.ordem)||[];
-      const i=ps.findIndex(([,r])=>r[0]===o.passagem.b&&(r[1]===o.passagem.c||(r[4]&&r[1]<=o.passagem.c&&r[4]>=o.passagem.c)));if(i>=0)passo=i}
+      const pc=o.passagem,noCap=([,r])=>r[0]===pc.b&&(r[1]===pc.c||(r[4]&&r[1]<=pc.c&&r[4]>=pc.c));
+      // com versículo (ex.: Atos 16:12): a parada cujo trecho contém o versículo; senão a primeira do capítulo
+      let i=pc.v?ps.findIndex(([,r])=>r[0]===pc.b&&r[1]===pc.c&&r[2]&&r[2]<=pc.v&&(r[3]||r[2])>=pc.v&&!r[4]):-1;if(i<0)i=ps.findIndex(noCap);if(i>=0)passo=i}
     await abrirMapa(o.mapa,{lugar:o.lugar,modo:o.modo,passo});if(H)H.onInsert=o.onInsert;return}
   if(o.lugar){// abre no primeiro mapa (grátis primeiro) que contém o lugar
     await Promise.all(D.idx.mapas.map(m=>mapa(m.id).catch(()=>null)));
