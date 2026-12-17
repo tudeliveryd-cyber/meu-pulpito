@@ -1263,3 +1263,11 @@ a.banner,a.banner:visited{text-decoration:none;color:var(--fg)}
 .pg-ix.past{color:var(--muted)}
 .pg-ix .ix-now{margin-left:auto;flex:none;background:var(--gold-soft);color:var(--gold-ink)}
 @media (max-width:360px){.pg-bot .prev{width:58px;flex:none;font-size:0;gap:0}.pg-bot .prev svg{width:22px;height:22px}}
+/* Sermões · ordenar e limpar filtros */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.l-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.l-sort{position:relative;display:inline-flex;align-items:center;gap:6px;background:var(--surface);box-shadow:var(--card-edge);border-radius:var(--rd-pill);padding:0 12px;height:38px;color:var(--muted)}
+.l-sort svg{width:16px;height:16px;flex:none}
+.l-sort select{appearance:none;-webkit-appearance:none;background:none;border:0;font:inherit;font-family:var(--head);font-size:var(--fs-meta);font-weight:700;color:var(--fg);padding:0 2px;max-width:200px}
+.l-sort:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+.l-tools .lnk{display:inline-flex;align-items:center;gap:4px}.l-tools .lnk svg{width:14px;height:14px}
