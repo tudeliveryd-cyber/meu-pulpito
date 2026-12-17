@@ -1689,8 +1689,8 @@ function homeHtml(){if(!CUR&&!homeHtml._cl){homeHtml._cl=1;loadCur().then(()=>{i
   </div>
   <div class="hello hd4-tab"><span class="sub">${esc(greet())}</span><b>${esc(meta.name||t('pastor'))}</b></div>
   <form class="search" data-form="homeSearch" role="search">${ic('search')}<input id="hq" name="q" type="search" placeholder="${esc(t('search_ph'))}" autocomplete="off" enterkeyhint="search"></form>
-  ${(b=>b.trim()?`<div class="notes4">${b}</div>`:'')(bannersHtml())}
   <div class="h-col">${(f=>f.trim()?`<section class="focus4">${f}</section>`:'')(contHtml(S)+soonHtml(ev,evS))}
+  ${(b=>b.trim()?`<div class="notes4">${b}</div>`:'')(bannersHtml())}
   <button class="hero" data-act="new"><span><span class="k">${esc(t('prepare'))}</span><span class="t" style="display:block">${esc(t('new_sermon'))}</span><span class="d">${esc(t('new_desc'))}</span></span><span class="plus">${ic('plus')}</span></button>
   ${scutHtml()}
   ${upHtml(up,soonDays(ev)?ev:null)}
