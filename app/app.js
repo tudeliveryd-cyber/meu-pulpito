@@ -597,7 +597,7 @@ async function dxOpenBib(name){if(!dicQuota())return;const L=lxLang();let d,ch;t
   if(deep.length)loadBible(L).then(()=>$$('.dx-ext',sh).forEach(p=>{p.textContent=bibleText(p.dataset.ref,L)||''})).catch(()=>{});
   const ot=$('#dxOt',sh);if(ot)ot.onclick=async()=>{ot.disabled=true;const v=await lxGet('bs'+e[0],other.slice(0,2500),L);if(v){$('#dxO',sh).textContent=v;ot.textContent=t('lx_auto')}else{ot.disabled=false;toast(t('dict_tr_err'))}};
   const [tt,nm]=await Promise.all([lxGet('bt'+e[0],e[0],L),e[2]?lxGet('bn'+e[0],e[2],L):Promise.resolve('')]);if(!sh.isConnected)return;
-  if(tt&&norm(tt)!==norm(e[0]))$('#dxT',sh).innerHTML=`${esc(tt)} <span class="sub" style="font-size:15px;font-weight:600">· ${esc(e[0])}</span>`;if(nm&&$('#dxNm',sh))$('#dxNm',sh).textContent=nm;
+  if(tt&&norm(tt)!==norm(e[0]))$('#dxT',sh).innerHTML=`${esc(tt)} <span class="sub" style="font-size:var(--fs-button,15px);font-weight:600">· ${esc(e[0])}</span>`;if(nm&&$('#dxNm',sh))$('#dxNm',sh).textContent=nm;
   if(main){const v=await dxTrInto(sh,'#dxD','b'+e[0],head,L);const mb=$('#dxMore',sh);if(mb&&v!==head){mb.hidden=false;mb.onclick=async()=>{mb.disabled=true;const rest=await lxGet('b'+e[0]+'r',main.slice(head.length-1,head.length+4000),L);if(rest){$('#dxD',sh).textContent=v.replace(/…$/,'')+' '+rest;mb.remove()}else{mb.disabled=false;toast(t('dict_tr_err'))}}}}}
 
 async function dxOpenPreg(i){if(!dicQuota())return;try{await loadPreg()}catch(e){toast(t('dx_err'));return}const e=PREG.e[i];if(!e)return;const L=lxLang();const pt=L==='pt';const [wpt,wes,mpt,mes,o,vs]=e;const X=e[8]||{};const xs=k=>X[k]?(pt?X[k][0]:X[k][1]):'';
@@ -728,7 +728,7 @@ function curOpen(id){const e=CUR.by[id];if(!e)return;if(!curFree(id)){planGate('
     ${dxSec(t('cu_exp'),`<p class="sd-p">${esc(e.x[l])}</p>`)}
     ${refs.length?dxSec(t('cu_refs'),refTags(refs,L)+`<div class="dx-exi" style="margin-top:4px"><p class="sd-p dx-ext" id="cuV" data-ref="${esc(refStr(refs[0],L))}">…</p><span class="dx-sm">${esc(refStr(refs[0],L))} · ${esc(verLabel(L))}</span></div>`):''}
     ${e.c?dxSec(t('cu_more'),`<p class="sd-p">${esc(e.c[l])}</p>`,'cu-more'):''}
-    ${e.crit?dxSec(t('cu_crit'),`<p class="dx-sm" style="font-size:13.5px">${esc(e.crit[l])}</p>`):''}
+    ${e.crit?dxSec(t('cu_crit'),`<p class="dx-sm" style="font-size:var(--fs-meta,13.5px)">${esc(e.crit[l])}</p>`):''}
     <p class="cu-ok">${ic('check')}${esc(t('cu_ok'))}</p></div>`,{cls:'tall'});
   sh.addEventListener('click',ev=>{const r=ev.target.closest('[data-eref]');if(r){compareRef(r.dataset.eref,null,L);return}const x=ev.target.closest('[data-x]');if(!x)return;const a=x.dataset.x;
     if(a==='close')closeSheet();
@@ -752,8 +752,8 @@ function compareRef(ref,host,lang){lang=vl(lang);const p=parseRef(ref);if(!p||!p
     $('#cmpBody',sh).outerHTML=`<div style="display:flex;flex-direction:column;gap:14px">${keys.map(k=>{const tx=bibleText(ref,k);const orig=k===og;
       return`<div style="display:flex;flex-direction:column;gap:4px;${orig?'border-top:1px solid var(--line);padding-top:12px':''}">
         <span class="lbl" style="color:var(--gold-ink)">${esc(orig?`${t('orig')} · ${t(og==='grc'?'orig_g':'orig_h')}`:VNAME[k])}</span>
-        ${tx?`<span ${orig&&og==='hbo'?'dir="rtl" lang="he"':orig?'lang="grc"':''} style="font-family:var(--read);font-size:${orig?19:16.5}px;line-height:1.6">${orig?origWords(tx,og==='grc'?'g':'h'):esc(tx)}</span>${orig?`<span class="sub" style="font-size:12px">${ic('search')} ${esc(t('dict_tap'))}</span>`:''}
-        ${orig?`<span class="sub" style="font-style:italic">${esc(og==='grc'?translitGr(tx):translitHe(tx))}</span><span class="sub" style="font-size:11px">${esc(t('translit'))} · ${esc(VNAME[k])}</span>`:''}`
+        ${tx?`<span ${orig&&og==='hbo'?'dir="rtl" lang="he"':orig?'lang="grc"':''} style="font-family:var(--read);font-size:${orig?19:16.5}px;line-height:1.6">${orig?origWords(tx,og==='grc'?'g':'h'):esc(tx)}</span>${orig?`<span class="sub" style="font-size:var(--fs-caption,12px)">${ic('search')} ${esc(t('dict_tap'))}</span>`:''}
+        ${orig?`<span class="sub" style="font-style:italic">${esc(og==='grc'?translitGr(tx):translitHe(tx))}</span><span class="sub" style="font-size:var(--fs-nav,11px)">${esc(t('translit'))} · ${esc(VNAME[k])}</span>`:''}`
         :`<span class="sub">${esc(t('cmp_none'))}</span>`}</div>`}).join('')}</div>${lockN?`<button class="pk-card" data-pkc="1">${ic('lock')}<span><b>${esc(t('pk_cmp_more',{n:lockN}))} <span class="prem sm">PREMIUM</span></b><span>${esc(t('pk_bv'))}</span></span></button>`:''}<div id="cmpXr"></div>`;
     const pc=$('[data-pkc]',sh);if(pc)pc.onclick=()=>planGate('bv');
     xrLoad(p.b).then(()=>{const box=$('#cmpXr',sh);if(!box)return;const L=xrList(p.b,p.ch,p.vs[0]);if(!L.length)return;
@@ -773,7 +773,7 @@ function xrItemsHtml(list,lang,max){return list.slice(0,max).map(o=>{const r=ref
 async function xrSheet(b,c,v,lang){lang=lang||lxLang();const sh=openSheet(`<div class="between"><h3>${esc(t('xr_t'))} · ${esc(refName(b,c,[v],lang))}</h3><button class="iconbtn" data-x="close" aria-label="${esc(t('close'))}">${ic('x')}</button></div><div id="xrBody"><p class="sub">${esc(t('dx_load'))}</p></div>`,{cls:'big ns'});
   try{await Promise.all([xrLoad(b),loadBible(lang)])}catch(e){const el=$('#xrBody',sh);if(el)el.innerHTML=`<p class="sub">${esc(t('dx_err'))}</p>`;return}
   const L=xrList(b,c,v);const el=$('#xrBody',sh);if(!el)return;
-  const FR=isPremium()?40:3;el.innerHTML=L.length?`<p class="sub" style="margin:0 0 10px;font-size:13px">${esc(t('xr_d',{n:L.length}))}</p><div class="xr-list">${xrItemsHtml(L,lang,FR)}</div>${L.length>FR?`<button class="pk-card" data-pk="xr">${ic('lock')}<span><b>${esc(t('pk_more',{n:L.length-FR}))} <span class="prem sm">PREMIUM</span></b><span>${esc(t('pk_xr'))}</span></span></button>`:''}<p class="sub" style="font-size:11.5px;margin:12px 0 0">${esc(t('xr_src'))}</p>`:`<p class="sub">${esc(t('xr_none'))}</p>`;
+  const FR=isPremium()?40:3;el.innerHTML=L.length?`<p class="sub" style="margin:0 0 10px;font-size:var(--fs-meta,13px)">${esc(t('xr_d',{n:L.length}))}</p><div class="xr-list">${xrItemsHtml(L,lang,FR)}</div>${L.length>FR?`<button class="pk-card" data-pk="xr">${ic('lock')}<span><b>${esc(t('pk_more',{n:L.length-FR}))} <span class="prem sm">PREMIUM</span></b><span>${esc(t('pk_xr'))}</span></span></button>`:''}<p class="sub" style="font-size:var(--fs-caption,11.5px);margin:12px 0 0">${esc(t('xr_src'))}</p>`:`<p class="sub">${esc(t('xr_none'))}</p>`;
   sh.addEventListener('click',e=>{if(e.target.closest('[data-x=close]')){closeSheet();return}if(e.target.closest('[data-pk]')){planGate('xr');return}const it=e.target.closest('[data-xr]');if(!it)return;xrGo(it.dataset.xr)})}
 function xrGo(code){const [b,c,vs]=code.split('.');[...$$('.ov')].filter(o=>!o._lock).forEach(o=>closeSheet(o));BV.fav=false;BV.b=+b;BV.c=+c;BV.sel=new Set(vs.split(',').map(Number));
   if(view.overlay==='editor'||view.overlay==='preach'){toast(refName(+b,+c,[...BV.sel],lxLang()));return}
@@ -894,7 +894,7 @@ const hashStr=x=>{let h=5381;for(let i=0;i<x.length;i++)h=((h<<5)+h+x.charCodeAt
 const trCached=(s,to)=>{const c=s.tr&&s.tr[to];return c&&c.h===hashStr(getHtml(s))?c.html:null};
 async function translateSermon(id){const s=sermons.find(x=>x.id===id);if(!s)return;if(!canNewSermon())return;closeSheet();const from=sLang(s),to=from==='pt'?'es':'pt';
   const d=docOf(s);const chars=d.textContent.length;
-  const sh=openSheet(`<h3>${esc(t('tr_t'))}</h3><p style="margin:0;font-size:15px;line-height:1.5">${esc(t('tr_d'))}</p><p class="sub" style="margin:0">${esc(aiKey()?t('ai_tr_ai'):t('tr_lim',{n:chars.toLocaleString()}))}</p>
+  const sh=openSheet(`<h3>${esc(t('tr_t'))}</h3><p style="margin:0;font-size:var(--fs-button,15px);line-height:1.5">${esc(t('tr_d'))}</p><p class="sub" style="margin:0">${esc(aiKey()?t('ai_tr_ai'):t('tr_lim',{n:chars.toLocaleString()}))}</p>
     <div class="sub" id="trProg" hidden></div><div class="two"><button class="btn ghost" data-act="sheetClose">${esc(t('cancel'))}</button><button class="btn gold" id="trGo">${ic('lang')}${esc(t('tr_go'))}</button></div>`);
   $('#trGo',sh).onclick=async()=>{const go=$('#trGo',sh);go.disabled=true;const pr=$('#trProg',sh);pr.hidden=false;
     try{await loadBible(to)}catch(e){}
@@ -1111,12 +1111,12 @@ function waDefCC(){const c=MC.code();return c==='PYG'?'595':c==='BRL'?'55':c==='
 function waNorm(cc,n){n=String(n||'').replace(/\D/g,'');if(n.startsWith(cc)&&n.length>cc.length+7)n=n.slice(cc.length);n=n.replace(/^0+/,'');return n.length>=6&&n.length<=13?'+'+cc+n:''}
 function waShow(v){const m=String(v||'').match(/^\+(\d+)$/);return m?v:''}
 function waSheet(required,done){const cur=meta.wa||'';const cc0=(WA_CC.find(([c])=>cur.startsWith('+'+c))||[waDefCC()])[0];const num0=cur?cur.slice(cc0.length+1):'';
-  const sh=openSheet(`<div class="wa-ask"><span class="pk-ic">${ic('chat')}</span><h3>${esc(t('wa_t'))}</h3><p class="sub" style="margin:0;font-size:14.5px;line-height:1.5">${esc(t('wa_d'))}</p>
+  const sh=openSheet(`<div class="wa-ask"><span class="pk-ic">${ic('chat')}</span><h3>${esc(t('wa_t'))}</h3><p class="sub" style="margin:0;font-size:var(--fs-small,14.5px);line-height:1.5">${esc(t('wa_d'))}</p>
     <div class="wa-row"><select class="inp" id="waCC" aria-label="${esc(t('wa_cc'))}">${WA_CC.map(([c,n])=>`<option value="${c}" ${c===cc0?'selected':''}>+${c} ${esc(n)}</option>`).join('')}</select>
     <input class="inp" id="waN" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="${esc(t('wa_ph'))}" value="${esc(num0)}"></div>
     <p class="err" id="waErr" hidden></p>
     <button class="btn gold block" id="waOk">${esc(t('wa_save'))}</button>${required?'':`<button class="btn ghost block" id="waNo">${esc(t('wa_later'))}</button>`}
-    <p class="sub" style="margin:0;font-size:12.5px;text-align:center">${esc(t('wa_priv'))}</p></div>`,{lock:required});
+    <p class="sub" style="margin:0;font-size:var(--fs-caption,12.5px);text-align:center">${esc(t('wa_priv'))}</p></div>`,{lock:required});
   $('#waOk',sh).onclick=()=>{const v=waNorm($('#waCC',sh).value,$('#waN',sh).value);const e=$('#waErr',sh);if(!v){e.textContent=t('wa_bad');e.hidden=false;return}
     meta.wa=v;putMeta();pushStats(true);closeSheet(sh.parentNode);waCheck._t=0;toast(t('wa_ok'));done&&done();if(view.tab==='profile')render()};
   const no=$('#waNo',sh);if(no)no.onclick=()=>{ls.set('mp.wa.later',Date.now());closeSheet(sh.parentNode);waCheck._t=0;done&&done()};
@@ -1158,7 +1158,7 @@ function trialTick(){const N=planNow();if(!N.trial)return;const left=N.trialEnd-
   [[24,'tw24'],[3,'tw3']].forEach(([h,k])=>{if(left<=h*3600e3&&!ls.get('mp.'+k+'.'+N.trialEnd,0)){ls.set('mp.'+k+'.'+N.trialEnd,1);setTimeout(()=>toast(t(h===3?'tw_3':'tw_24')),1500)}});
   clearTimeout(trialTick._t);if(left>0)trialTick._t=setTimeout(()=>{applyPlan&&applyPlan();trialTick();if(ready&&!view.overlay)refreshBg()},Math.min(left+1000,30*60e3))}
 function showBlocked(){$('#nav').hidden=true;document.documentElement.classList.remove('tabs');const w=!(planState&&planState.blocked);const wa=String(PCFG.wa||'').replace(/\D/g,'');const em=(authU&&authU.email)||'';
-  $('#app').innerHTML=`<div class="login"><div class="brand"><img class="b-d" src="logo-name.png" alt="Meu Púlpito"><img class="b-l" src="logo-name-light.png" alt="Meu Púlpito"><div class="tagline"><i></i><span>${esc(t('tagline'))}</span><i></i></div></div><h2>${esc(t(w?'wt_t':'blk_t'))}</h2><p class="sub" style="font-size:15px;line-height:1.55">${esc(t(w?'wt_d':'blk_d'))}</p>${w&&em?`<p class="sub" style="margin:0;font-size:14px">${esc(t('wt_acc'))}: <b>${esc(em)}</b></p>`:''}${w&&wa?`<a class="btn gold block" href="https://wa.me/${wa}?text=${encodeURIComponent(t('wt_msg',{e:em}))}" target="_blank" rel="noopener">${ic('chat')}${esc(t('wt_wa'))}</a>`:''}<button class="btn ghost block" data-act="logout">${esc(t('logout'))}</button></div>`}
+  $('#app').innerHTML=`<div class="login"><div class="brand"><img class="b-d" src="logo-name.png" alt="Meu Púlpito"><img class="b-l" src="logo-name-light.png" alt="Meu Púlpito"><div class="tagline"><i></i><span>${esc(t('tagline'))}</span><i></i></div></div><h2>${esc(t(w?'wt_t':'blk_t'))}</h2><p class="sub" style="font-size:var(--fs-button,15px);line-height:1.55">${esc(t(w?'wt_d':'blk_d'))}</p>${w&&em?`<p class="sub" style="margin:0;font-size:var(--fs-small,14px)">${esc(t('wt_acc'))}: <b>${esc(em)}</b></p>`:''}${w&&wa?`<a class="btn gold block" href="https://wa.me/${wa}?text=${encodeURIComponent(t('wt_msg',{e:em}))}" target="_blank" rel="noopener">${ic('chat')}${esc(t('wt_wa'))}</a>`:''}<button class="btn ghost block" data-act="logout">${esc(t('logout'))}</button></div>`}
 /* =========================================================
    Planes: Gratis · Premium mensual · trimestral · anual
    El plan de cada cuenta está en planos/{uid} y SOLO el administrador puede cambiarlo (reglas de Firestore).
@@ -1219,7 +1219,7 @@ function plansSheet(reason,retried){if(!retried&&!MC.fixed()&&!MC.local(1e5)){le
       ${k==='mi'?feat([t('pl_i0'),t('ig_f10'),t('ig_f11'),t('ig_f1'),t('ig_f2'),t('ig_f3'),t('ig_f4'),t('ig_f6'),t('ig_f7'),t('ig_f8'),t('ig_f9'),t('ig_f5')]):''}${k==='m'?feat([t('pl_p1'),t('pl_p7'),t('pl_p2'),t('pl_p3'),t('pl_p4'),t('pl_p8'),t('pl_p5'),t('pl_p6')]):''}
       <button class="btn ${k==='a'?'gold':'dark'} block" data-pl-go="${k}">${esc(t('pl_go_'+k))}</button></div>`};
   const sh=openSheet(`<div class="pl-wrap"><div class="between"><h3 class="pl-t">${esc(t('pl_choose'))}</h3><button class="iconbtn" data-pl-x aria-label="${esc(t('close'))}">${ic('x')}</button></div>
-    ${reason?`<p class="pl-why">${esc(reason)}</p>`:`<p class="sub" style="margin:0;font-size:14.5px">${esc(t('pl_sub'))}</p>`}
+    ${reason?`<p class="pl-why">${esc(reason)}</p>`:`<p class="sub" style="margin:0;font-size:var(--fs-small,14.5px)">${esc(t('pl_sub'))}</p>`}
     ${meta.refBy&&!ROL&&!planNow().pays.length&&authU&&!localMode?`<button class="pk-card" data-pl-rl>${ic('star')}<span><b>${esc(t('rl_t'))}</b><span>${esc(t('rl_d'))}</span></span></button>`:''}
     ${rolDisc()?`<p class="pl-testn">${ic('check')}${esc(t('rl_have',{p:rolDisc()}))}</p>`:''}
     ${N.test?`<p class="pl-testn">${ic('check')}${esc(t('pl_test'))}</p>`:N.trial?`<p class="pl-testn">${ic('check')}${esc(t('tr_on',{d:fmtDay(N.trialEnd)}))}</p>`:''}
@@ -1229,10 +1229,10 @@ function plansSheet(reason,retried){if(!retried&&!MC.fixed()&&!MC.local(1e5)){le
       ${feat([t('pl_f1',{n:F.serm}),t('pl_f7'),t('pl_f2'),t('pl_f3'),t('pl_f4',{n:F.dic}),t('pl_f5',{n:F.cur}),t('pl_f6')])}
       <button class="btn ghost block" data-pl-x>${esc(t('pl_go_free'))}</button></div>
     ${card('m')}${card('t')}${card('a')}</div>
-    <div class="pl-sec"><span class="prem">${esc(t('ig_pl').toUpperCase())}</span><p class="sub" style="margin:0;font-size:14px;line-height:1.5">${esc(t('pl_i_d'))}</p></div>
+    <div class="pl-sec"><span class="prem">${esc(t('ig_pl').toUpperCase())}</span><p class="sub" style="margin:0;font-size:var(--fs-small,14px);line-height:1.5">${esc(t('pl_i_d'))}</p></div>
     <div class="pl-grid">${card('mi')}${card('ti')}${card('ai')}</div>
-    ${fx?`<p class="sub" style="margin:0;font-size:12.5px;line-height:1.5">${esc(t('pl_fx',{c:MC.name(MC.code(),prefs.ui)}))}</p>`:''}
-    <p class="sub" style="margin:0;font-size:12.5px;line-height:1.5">${esc(t('pl_cond'))} <a href="/legal.html#terminos" target="_blank" rel="noopener" style="text-decoration:underline">${esc(t('pl_terms'))}</a></p></div>`,{cls:'tall'});
+    ${fx?`<p class="sub" style="margin:0;font-size:var(--fs-caption,12.5px);line-height:1.5">${esc(t('pl_fx',{c:MC.name(MC.code(),prefs.ui)}))}</p>`:''}
+    <p class="sub" style="margin:0;font-size:var(--fs-caption,12.5px);line-height:1.5">${esc(t('pl_cond'))} <a href="/legal.html#terminos" target="_blank" rel="noopener" style="text-decoration:underline">${esc(t('pl_terms'))}</a></p></div>`,{cls:'tall'});
   sh.addEventListener('click',e=>{if(e.target.closest('[data-pl-x]')){closeSheet();return}if(e.target.closest('[data-pl-rl]')){closeSheet();rolSheet();return}const b=e.target.closest('[data-pl-go]');if(b)planContact(b.dataset.plGo)})}
 /* ---------- Formas de pago (datos que el administrador carga en el panel) ---------- */
 function payCfg(){const P=PCFG.pay||{};const bk=P.bk||{},pix=P.pix||{},card=P.card||{};
@@ -1248,7 +1248,7 @@ function castPush(force){if(!CAST.on||!PG||CAST.view)return;const now=Date.now()
 function castStart(){if(!isPremium()){planGate('preg');return}const d=castDoc();if(!d){toast(t('pb_need_acc'));return}CAST.on=true;CAST._sig=null;castPush(true);toast(t('cs_on_t'))}
 function castStop(){CAST.on=false;const d=castDoc();if(d)d.set({id:null,at:Date.now()}).catch(()=>{})}
 function castView(){const d=castDoc();if(!d){toast(t('pb_need_acc'));return}if(!isPremium()){planGate('preg');return}closeSheet();if(E)closeEditor();
-  const w=document.createElement('div');w.className='pg negro';w.id='castWait';w.innerHTML=`<div class="pg-top"><button class="iconbtn" data-cast="exit" aria-label="${esc(t('cs_exit'))}">${ic('x')}</button></div><div class="pg-scroll" style="display:flex;align-items:center;justify-content:center;text-align:center;padding:24px"><div><p style="font-size:22px;font-weight:800;margin:0 0 8px">${esc(t('cs_wait'))}</p><p class="sub" style="font-size:15px;margin:0;max-width:360px">${esc(t('cs_wait_d'))}</p></div></div>`;
+  const w=document.createElement('div');w.className='pg negro';w.id='castWait';w.innerHTML=`<div class="pg-top"><button class="iconbtn" data-cast="exit" aria-label="${esc(t('cs_exit'))}">${ic('x')}</button></div><div class="pg-scroll" style="display:flex;align-items:center;justify-content:center;text-align:center;padding:24px"><div><p style="font-size:var(--fs-empty,22px);font-weight:800;margin:0 0 8px">${esc(t('cs_wait'))}</p><p class="sub" style="font-size:var(--fs-button,15px);margin:0;max-width:360px">${esc(t('cs_wait_d'))}</p></div></div>`;
   document.body.appendChild(w);document.body.style.overflow='hidden';CAST.view=true;
   w.addEventListener('click',e=>{if(e.target.closest('[data-cast=exit]'))castViewStop()});
   CAST.un=d.onSnapshot(snap=>{const x=snap.exists?snap.data():null;const wait=$('#castWait');
@@ -1269,15 +1269,15 @@ function pubSync(force){if(!authU||localMode)return Promise.resolve();const d=pu
   try{return firebase.firestore().collection('pub').doc(authU.uid).set(d).catch(()=>{})}catch(e){return Promise.resolve()}}
 function pubTouch(){clearTimeout(pubTouch._t);pubTouch._t=setTimeout(()=>{if(pubCfg().on)pubSync()},4000)}
 function pubSheet(){if(!authU||localMode){toast(t('pb_need_acc'));return}const c=Object.assign({on:false,ev:true,theme:false,wa:true,rp:true,ch:'',city:'',msg:'',ig:''},pubCfg());const url=pubUrl();
-  const chk=(id,lb,on)=>`<label class="row" style="gap:10px;align-items:flex-start"><input type="checkbox" id="${id}" ${on?'checked':''} style="width:22px;height:22px;flex:none;margin-top:1px"><span style="font-size:14px;line-height:1.4">${esc(lb)}</span></label>`;
-  const sh=openSheet(`<h3>${esc(t('pb_t'))}</h3><p class="sub" style="margin:0;font-size:14px;line-height:1.5">${esc(t('pb_d'))}</p>
+  const chk=(id,lb,on)=>`<label class="row" style="gap:10px;align-items:flex-start"><input type="checkbox" id="${id}" ${on?'checked':''} style="width:22px;height:22px;flex:none;margin-top:1px"><span style="font-size:var(--fs-small,14px);line-height:1.4">${esc(lb)}</span></label>`;
+  const sh=openSheet(`<h3>${esc(t('pb_t'))}</h3><p class="sub" style="margin:0;font-size:var(--fs-small,14px);line-height:1.5">${esc(t('pb_d'))}</p>
     <div class="pk-card" style="cursor:default"><label class="row" style="gap:10px;align-items:flex-start;width:100%"><input type="checkbox" id="pbOn" ${c.on?'checked':''} style="width:22px;height:22px;flex:none;margin-top:1px"><span style="display:flex;flex-direction:column;gap:2px"><b>${esc(t('pb_sw'))}</b><span class="s">${esc(t('pb_sw_d'))}</span></span></label></div>
     <label class="s">${esc(t('pb_ch'))}<input class="inp" id="pbCh" value="${esc(c.ch)}" autocomplete="off"></label>
     <label class="s">${esc(t('pb_city'))}<input class="inp" id="pbCity" value="${esc(c.city)}" autocomplete="off"></label>
     <label class="s">${esc(t('pb_msg'))}<textarea class="inp" id="pbMsg" rows="2" maxlength="300" placeholder="${esc(t('pb_msg_ph'))}">${esc(c.msg)}</textarea></label>
     <label class="s">${esc(t('pb_ign'))}<input class="inp" id="pbIg" value="${esc(c.ig)}" placeholder="@" autocomplete="off" autocapitalize="off"></label>
     ${chk('pbEv',t('pb_ev'),c.ev!==false)}${chk('pbTh',t('pb_theme'),!!c.theme)}${chk('pbWa',t('pb_wa'),c.wa!==false)}${chk('pbRp',t('pb_rp'),c.rp!==false)}
-    ${meta.wa?'':`<p class="sub" style="margin:0;font-size:12.5px">${esc(t('pb_need_wa'))}</p>`}
+    ${meta.wa?'':`<p class="sub" style="margin:0;font-size:var(--fs-caption,12.5px)">${esc(t('pb_need_wa'))}</p>`}
     <div class="pk-card" style="cursor:default;flex-direction:column;align-items:stretch;gap:8px"><span class="s">${esc(t('pb_link'))}</span><b style="overflow-wrap:anywhere;user-select:all;-webkit-user-select:all">${esc(url)}</b>
       <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm ghost" data-pb="copy">${ic('copy')}${esc(t('pb_copy'))}</button><button class="btn sm ghost" data-pb="share">${ic('share')}${esc(t('pb_share'))}</button><a class="btn sm ghost" href="${esc(url)}" target="_blank" rel="noopener">${esc(t('pb_open'))}</a></div></div>
     <button class="btn gold block" data-pb="save">${ic('check')}${esc(t('save'))}</button>`,{cls:'tall'});
@@ -1309,18 +1309,18 @@ function projRenew(){const old=projDoc();const oldPid=projCfg().pid;meta.proj=Ob
   const p=d.set(base).then(()=>{if(!old)return;return old.collection('itens').get().then(s=>Promise.all(s.docs.map(x=>d.collection('itens').doc(x.id).set(x.data()).then(()=>x.ref.delete().catch(()=>{}))))).then(()=>old.delete().catch(()=>{}))}).catch(()=>{});
   if(pubCfg().on)pubSync(true);return p}
 function projSheet(){if(!authU||localMode){toast(t('pb_need_acc'));return}if(!igGate())return;const IG=true;const c=projCfg();
-  const sh=openSheet(`<h3>${esc(t('pj_t'))}</h3><p class="sub" style="margin:0;font-size:14px;line-height:1.5">${esc(t('pj_d_ig'))}</p>
+  const sh=openSheet(`<h3>${esc(t('pj_t'))}</h3><p class="sub" style="margin:0;font-size:var(--fs-small,14px);line-height:1.5">${esc(t('pj_d_ig'))}</p>
     <div class="pk-card" style="cursor:default;flex-direction:column;align-items:stretch;gap:8px" id="pjBox"><b>${esc(t('pj_acc'))}</b><span class="s">${esc(t('pj_acc_d'))}</span>
       <label class="s">${esc(t('pj_email'))}<input class="inp" id="pjEm" type="email" inputmode="email" autocapitalize="off" autocomplete="off" value="${esc(c.acce||authU.email||'')}"></label>
       <label class="s">${esc(t('pj_pw'))}<input class="inp" id="pjPw" type="text" autocapitalize="off" autocomplete="off" placeholder="${esc(c.acck?t('pj_pw_set'):t('pj_pw_ph'))}"></label>
       <button class="btn sm gold" data-pj="acc" style="align-self:flex-start">${esc(c.acck?t('pj_acc_upd'):t('pj_acc_save'))}</button>
       <span class="s" style="overflow-wrap:anywhere;user-select:all;-webkit-user-select:all">meupulpito.com/projetar</span>
       <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm ghost" data-pj="copy">${ic('copy')}${esc(t('pb_copy'))}</button><button class="btn sm ghost" data-pj="share">${ic('share')}${esc(t('pb_share'))}</button><a class="btn sm ghost" data-ext="1" href="${esc(projUrl()||'#')}" id="pjOpen" target="_blank" rel="noopener">${esc(t('pj_open'))}</a></div>
-      <p class="sub" style="margin:0;font-size:12.5px">${esc(t('pj_how'))}</p></div>
+      <p class="sub" style="margin:0;font-size:var(--fs-caption,12.5px)">${esc(t('pj_how'))}</p></div>
     ${IG?`<label class="s">${esc(t('pj_ch'))}<input class="inp" id="pjCh" value="${esc(c.ch||pubCfg().ch||'')}" autocomplete="off"></label>
     <label class="s">${esc(t('pj_sub'))}<input class="inp" id="pjSub" value="${esc(c.sub||'')}" autocomplete="off" placeholder="${esc(t('pj_sub_ph'))}"></label>
     <div class="row" style="gap:10px;align-items:center"><img id="pjLogo" src="${esc(c.logo||'')}" alt="" style="width:56px;height:56px;object-fit:contain;border-radius:12px;background:#0B1220;${c.logo?'':'display:none'}"><label class="btn sm ghost" style="cursor:pointer">${ic('img')}${esc(c.logo?t('pj_logo_ch'):t('pj_logo'))}<input type="file" accept="image/*" id="pjLogoF" hidden></label>${c.logo?`<button class="btn sm ghost" data-pj="nologo">${esc(t('pj_logo_rm'))}</button>`:''}</div>
-    <p class="sub" style="margin:0;font-size:12.5px">${esc(t('pj_tela_d'))}</p>`:''}
+    <p class="sub" style="margin:0;font-size:var(--fs-caption,12.5px)">${esc(t('pj_tela_d'))}</p>`:''}
     ${IG?`<div class="pk-card" style="cursor:default;flex-direction:column;align-items:stretch;gap:6px"><b>${esc(t('sl_t'))}</b><span class="s">${esc(t('sl_d'))}</span><button class="btn sm ghost" data-act="salaSheet" style="align-self:flex-start">${ic('group')}${esc(t('sl_open'))}</button></div>`:''}
     <button class="btn gold block" data-pj="save">${ic('check')}${esc(t('save'))}</button>
 `,{cls:'tall'});
@@ -1344,11 +1344,11 @@ function salaUrl(){const c=salaCfg();return c.rid?'https://meupulpito.com/reunia
 function salaDoc(){try{const c=salaCfg();if(!authU||localMode||!c.rid)return null;return firebase.firestore().collection('sala').doc(c.rid)}catch(e){return null}}
 function salaSheet(){if(!authU||localMode){toast(t('pb_need_acc'));return}if(!igGate())return;let c=salaCfg();
   if(!c.rid){c={rid:projCode().slice(0,12),code:String(Math.floor(1000+Math.random()*9000)),on:false};meta.sala=c;putMeta()}
-  const sh=openSheet(`<h3>${esc(t('sl_t'))}</h3><p class="sub" style="margin:0;font-size:14px;line-height:1.5">${esc(t('sl_d'))}</p>
-    <div class="pk-card" style="cursor:default;flex-direction:column;align-items:stretch;gap:8px"><span class="s">${esc(t('pb_link'))}</span><b style="overflow-wrap:anywhere;user-select:all;-webkit-user-select:all">${esc(salaUrl())}</b><span class="s">${esc(t('sl_code'))}</span><b id="slCode" style="letter-spacing:.2em;font-size:22px">${esc(c.code)}</b>
+  const sh=openSheet(`<h3>${esc(t('sl_t'))}</h3><p class="sub" style="margin:0;font-size:var(--fs-small,14px);line-height:1.5">${esc(t('sl_d'))}</p>
+    <div class="pk-card" style="cursor:default;flex-direction:column;align-items:stretch;gap:8px"><span class="s">${esc(t('pb_link'))}</span><b style="overflow-wrap:anywhere;user-select:all;-webkit-user-select:all">${esc(salaUrl())}</b><span class="s">${esc(t('sl_code'))}</span><b id="slCode" style="letter-spacing:.2em;font-size:var(--fs-empty,22px)">${esc(c.code)}</b>
       <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm ghost" data-sl="copy">${ic('copy')}${esc(t('pb_copy'))}</button><button class="btn sm ghost" data-sl="share">${ic('share')}${esc(t('pb_share'))}</button><button class="btn sm ghost" data-sl="newcode">${esc(t('sl_newcode'))}</button></div></div>
     <label class="s">${esc(t('sl_name'))}<input class="inp" id="slN" value="${esc(c.n||meta.name||'')}" autocomplete="off" maxlength="40"></label>
-    <p class="sub" style="margin:0;font-size:12.5px">${esc(t('sl_how'))}</p><p class="sub" style="margin:0;font-size:12.5px">${esc(t('sl_lim'))}</p>
+    <p class="sub" style="margin:0;font-size:var(--fs-caption,12.5px)">${esc(t('sl_how'))}</p><p class="sub" style="margin:0;font-size:var(--fs-caption,12.5px)">${esc(t('sl_lim'))}</p>
     ${c.on?`<p class="sub" style="margin:0;font-weight:700;color:var(--gold)">${esc(t('sl_on'))}</p><a class="btn gold block" data-ext="1" href="${esc(salaUrl())}" target="_blank" rel="noopener">${esc(t('sl_enter'))}</a><button class="btn ghost block" data-sl="off">${esc(t('sl_off'))}</button>`:`<button class="btn gold block" data-sl="on">${esc(t('sl_start'))}</button>`}`,{cls:'tall'});
   const save=on=>{const prev=salaCfg();const n=$('#slN',sh).value.trim().slice(0,40);c=Object.assign({},prev,{n,on});meta.sala=c;putMeta();const d=salaDoc();if(!d)return Promise.resolve();return d.set({uid:authU.uid,code:c.code,n,on,max:6,at:Date.now()}).catch(e=>{meta.sala=prev;c=prev;putMeta();throw e})};
   if(c.on){const d=salaDoc();if(d)d.set({uid:authU.uid,code:c.code,n:c.n||'',on:true,max:6,at:Date.now()}).catch(()=>{meta.sala=Object.assign({},c,{on:false});putMeta();closeSheet();salaSheet()})}
@@ -1368,37 +1368,37 @@ function planContact(k,loaded){if(!loaded&&!PAYQR)return payQrLoad(()=>planConta
   const row=(lb,v,cp)=>v?`<div class="py-r"><span>${esc(lb)}</span><b>${esc(v)}</b>${cp?`<button class="iconbtn" data-cp="${esc(typeof cp==='string'?cp:v)}" aria-label="${esc(t('copy_txt'))}">${ic('copy')}</button>`:''}</div>`:'';
   const secs=[];
   if(C.bk)secs.push(['bk',`<div class="py-c"><div class="py-h">${ic('copy')}<b>${esc(t('py_bk'))}</b><span class="py-v">${esc(money(x.pyg,'pyg'))}</span></div>
-    ${row(t('py_bank'),C.bk.bank,0)}${row(t('py_holder'),C.bk.name,0)}${row(t('py_acc'),C.bk.acc,1)}${row(/^\d{6,9}-\d$/.test(C.bk.alias||'')?'Alias (RUC)':'Alias',C.bk.alias,1)}${row(t('py_doc'),C.bk.doc,1)}${row(t('py_cur'),'Guaraní (₲)',0)}${C.bk.obs?`<p class="sub" style="margin:0;font-size:13px;line-height:1.45;border-top:1px solid var(--line);padding-top:8px">${esc(C.bk.obs)}</p>`:''}</div>`]);
-  if(C.tigo)secs.push(['tigo',`<div class="py-c"><div class="py-h">${ic('phone')}<b>${esc(t('py_tigo'))}</b><span class="py-v">${esc(money(x.pyg,'pyg'))}</span></div><p class="sub" style="margin:0;font-size:13px;line-height:1.45">${esc(t('py_tigo_d'))}</p>
+    ${row(t('py_bank'),C.bk.bank,0)}${row(t('py_holder'),C.bk.name,0)}${row(t('py_acc'),C.bk.acc,1)}${row(/^\d{6,9}-\d$/.test(C.bk.alias||'')?'Alias (RUC)':'Alias',C.bk.alias,1)}${row(t('py_doc'),C.bk.doc,1)}${row(t('py_cur'),'Guaraní (₲)',0)}${C.bk.obs?`<p class="sub" style="margin:0;font-size:var(--fs-meta,13px);line-height:1.45;border-top:1px solid var(--line);padding-top:8px">${esc(C.bk.obs)}</p>`:''}</div>`]);
+  if(C.tigo)secs.push(['tigo',`<div class="py-c"><div class="py-h">${ic('phone')}<b>${esc(t('py_tigo'))}</b><span class="py-v">${esc(money(x.pyg,'pyg'))}</span></div><p class="sub" style="margin:0;font-size:var(--fs-meta,13px);line-height:1.45">${esc(t('py_tigo_d'))}</p>
     ${row(t('py_num'),C.tigo.num,C.tigo.num.replace(/\D/g,''))}${row(t('py_holder'),C.tigo.name,0)}${row(t('py_doc'),C.tigo.doc,1)}</div>`]);
-  const qrBox=(img,v)=>`<div class="py-c"><div class="py-h">${ic('qr')}<b>${esc(t('py_qr'))}</b><span class="py-v">${esc(v)}</span></div><img class="py-qr" src="${img}" alt="QR" width="220" height="220"><p class="sub" style="margin:0;font-size:12.5px;line-height:1.45">${esc(t('py_qr_d'))}</p><a class="btn sm ghost" href="${img}" download="qr-meupulpito.png">${ic('dl')}${esc(t('py_qr_save'))}</a></div>`;
+  const qrBox=(img,v)=>`<div class="py-c"><div class="py-h">${ic('qr')}<b>${esc(t('py_qr'))}</b><span class="py-v">${esc(v)}</span></div><img class="py-qr" src="${img}" alt="QR" width="220" height="220"><p class="sub" style="margin:0;font-size:var(--fs-caption,12.5px);line-height:1.45">${esc(t('py_qr_d'))}</p><a class="btn sm ghost" href="${img}" download="qr-meupulpito.png">${ic('dl')}${esc(t('py_qr_save'))}</a></div>`;
   const qp=(PAYQR&&/^data:image\/(png|jpeg|webp);base64,/.test(PAYQR['py_'+k]||'')&&PAYQR['py_'+k].length<200000)?PAYQR['py_'+k]:C.qrPy;
   if(qp)secs.push(['qrpy',qrBox(qp,money(x.pyg,'pyg'))]);
   if(C.qrBr)secs.push(['qrbr',qrBox(C.qrBr,money(x.brl,'brl'))]);
   if(C.pix)secs.push(['pix',`<div class="py-c"><div class="py-h">${ic('copy')}<b>Pix</b><span class="py-v">${esc(money(x.brl,'brl'))}</span></div>
     ${row(t('py_pixkey'),C.pix.key,/^\d{3}\.\d{3}\.\d{3}-\d{2}$/.test(C.pix.key)?C.pix.key.replace(/\D/g,''):1)}${row(t('py_holder'),C.pix.name,0)}${row(t('py_bank'),C.pix.bank,0)}${row(t('py_cur'),'Real (R$)',0)}</div>`]);
   if(C.card&&/^https:\/\//.test(C.card[k]||''))secs.push(['card',`<div class="py-c"><div class="py-h">${ic('lock')}<b>${esc(t('py_card'))}</b><span class="py-v">${esc(money(x.pyg,'pyg'))}</span></div>
-    <p class="sub" style="margin:0;font-size:13px">${esc(t('py_card_d'))}</p><a class="btn dark block" href="${esc(C.card[k])}" target="_blank" rel="noopener">${esc(t('py_card_go'))}</a></div>`]);
+    <p class="sub" style="margin:0;font-size:var(--fs-meta,13px)">${esc(t('py_card_d'))}</p><a class="btn dark block" href="${esc(C.card[k])}" target="_blank" rel="noopener">${esc(t('py_card_go'))}</a></div>`]);
   const PY=['qrpy','bk','tigo','card'],BR=['pix','qrbr','card'];const ord=ctry==='br'?BR:PY;const shown=secs.filter(x=>ord.includes(x[0])).sort((a,b)=>ord.indexOf(a[0])-ord.indexOf(b[0]));const hasOther=secs.some(x=>!ord.includes(x[0])&&x[0]!=='card');
   const sel=`<div class="py-ctry"><span>${esc(t('py_ctry'))}</span><div class="seg"><button data-pyc="py" aria-pressed="${ctry==='py'}">${esc(t('py_py'))}</button><button data-pyc="br" aria-pressed="${ctry==='br'}">${esc(t('py_br'))}</button></div></div>`;
   const pend=ls.get('mp.payreq',null);const pendTxt=pend&&pend.plan===k&&Date.now()-pend.at<10*864e5&&!planNow().paid?`<p class="pl-testn">${ic('check')}${esc(t('py_pend',{d:fmtDay(pend.at)}))}</p>`:'';
   const pcur=ctry==='br'?'brl':'pyg';const lm=PAY_CTRY?null:locMoney(x.pyg);const vtxt=lm?lm+' ('+money(x.pyg,'pyg')+')':money(x[pcur],pcur);
   const lm0=PAY_CTRY?null:locMoney(x0.pyg);const vtxt0=lm0?lm0+' ('+money(x0.pyg,'pyg')+')':money(x0[pcur],pcur);
   const msg=t('py_sent_msg',{p:planName(k),v:vtxt+' '+(DS?t('rl_first'):t('pl_per_'+k)),e:em})+(DS?'\n'+t('rl_msg',{p:DS}):'');
-  const sh=openSheet(`<h3>${esc(t('pl_pay_t',{p:planName(k)}))}</h3>${DS?`<p class="rl-old">${esc(vtxt0)}</p>`:''}<p class="pl-price" style="margin:0">${esc(vtxt)} <small>${esc(DS?t('rl_first'):t('pl_per_'+k))}</small></p>${DS?`<p class="sub" style="margin:-4px 0 0;font-size:13px">${esc(t('rl_after',{v:vtxt0+' '+t('pl_per_'+k)}))}</p>`:''}
+  const sh=openSheet(`<h3>${esc(t('pl_pay_t',{p:planName(k)}))}</h3>${DS?`<p class="rl-old">${esc(vtxt0)}</p>`:''}<p class="pl-price" style="margin:0">${esc(vtxt)} <small>${esc(DS?t('rl_first'):t('pl_per_'+k))}</small></p>${DS?`<p class="sub" style="margin:-4px 0 0;font-size:var(--fs-meta,13px)">${esc(t('rl_after',{v:vtxt0+' '+t('pl_per_'+k)}))}</p>`:''}
     ${DS?`<div class="rl-pay">${ic('check')}<span><b>${esc(t('rl_pay',{p:DS,v:vtxt}))}</b><span>${esc(t('rl_pay_d'))}</span></span></div>`:''}
-    <p class="sub" style="margin:0;font-size:14px;line-height:1.5">${esc(t('py_how'))}</p>${pendTxt}${(hasOther||secs.some(x=>!ord.includes(x[0])))?sel:''}
-    ${shown.length?shown.map(x=>x[1]).join(''):secs.map(x=>x[1]).join('')}${DS&&secs.some(x=>x[0]==='card')?`<p class="sub" style="margin:0;font-size:12.5px">${esc(t('rl_card_note'))}</p>`:''}
+    <p class="sub" style="margin:0;font-size:var(--fs-small,14px);line-height:1.5">${esc(t('py_how'))}</p>${pendTxt}${(hasOther||secs.some(x=>!ord.includes(x[0])))?sel:''}
+    ${shown.length?shown.map(x=>x[1]).join(''):secs.map(x=>x[1]).join('')}${DS&&secs.some(x=>x[0]==='card')?`<p class="sub" style="margin:0;font-size:var(--fs-caption,12.5px)">${esc(t('rl_card_note'))}</p>`:''}
     ${wa?`<a class="btn gold block" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" data-paid="${k}">${ic('chat')}${esc(t('py_sent'))}</a>`:`<button class="btn gold block" data-paid="${k}">${ic('check')}${esc(t('py_sent'))}</button>`}
     ${wa?`<a class="btn ghost block" href="https://wa.me/${wa}?text=${encodeURIComponent(t('pl_pay_msg',{p:planName(k),v:vtxt,e:em}))}" target="_blank" rel="noopener">${esc(t('py_other'))}</a>`:''}
-    <p class="sub" style="margin:0;font-size:12.5px">${esc(t('pl_cond'))}</p>`,{cls:'tall'});
+    <p class="sub" style="margin:0;font-size:var(--fs-caption,12.5px)">${esc(t('pl_cond'))}</p>`,{cls:'tall'});
   sh.addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(b){copyTxt(b.dataset.cp);return}const c=e.target.closest('[data-pyc]');if(c){PAY_CTRY=c.dataset.pyc;closeSheet();planContact(k);return}const pd=e.target.closest('[data-paid]');if(pd){payReqSend(k,ctry,vtxt);toast(t('py_req_ok'));if(pd.tagName==='BUTTON')closeSheet()}})}
 function planContactWa(k){const c=curOrder()[0];const lm=locMoney(PCFG.p[k].pyg);const v=(lm?lm+' ('+money(PCFG.p[k].pyg,'pyg')+')':money(PCFG.p[k][c],c))+' '+t('pl_per_'+k);const em=(authU&&authU.email)||'';
   const msg=t('pl_pay_msg',{p:planName(k),v,e:em});const wa=String(PCFG.wa||'').replace(/\D/g,'');
   const sh=openSheet(`<h3>${esc(t('pl_pay_t',{p:planName(k)}))}</h3><p class="pl-price" style="margin:0">${esc(v)}</p><p style="margin:0;line-height:1.5">${esc(t('pl_pay_d'))}</p>
     ${wa?`<a class="btn gold block" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ic('chat')}${esc(t('pl_pay_wa'))}</a>`:''}
     <a class="btn ${wa?'ghost':'gold'} block" href="mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent('Meu Púlpito · '+planName(k))}&body=${encodeURIComponent(msg)}">${esc(t('pl_pay_mail'))}</a>
-    <p class="sub" style="margin:0;font-size:12.5px">${esc(t('pl_cond'))}</p>`)}
+    <p class="sub" style="margin:0;font-size:var(--fs-caption,12.5px)">${esc(t('pl_cond'))}</p>`)}
 /* bloqueo con explicación (los datos nunca se tocan) */
 function planGate(kind){if(isPremium())return true;const F=PCFG.free;
   const msg={sug:t('pk_sug'),man:t('pk_man'),lic:t('pk_lic'),il:t('pk_il'),serm:t('pl_lock_s',{n:F.serm}),dic:t('pl_lock_d',{n:F.dic}),cur:t('pl_lock_c'),preg:t('pl_lock_p'),rec:t('pk_rec'),aud:t('pk_aud'),vid:t('pk_vid'),ser:t('pk_ser'),pdf:t('pk_pdf'),xr:t('pk_xr'),bq:t('pk_bq'),bv:t('pk_bv')}[kind]||'';
@@ -1426,7 +1426,7 @@ function subHtml(){const N=planNow();const L=prefs.ui;const left=N.paid?Math.max
     ${N.test?`<p class="pl-testn" style="margin:0">${ic('check')}${esc(t('pl_test'))}</p>`:''}
     ${pays.length?`<span class="s">${esc(t('sub_pays'))}</span>${pays.map(p=>`<div class="sub-pay"><span>${esc(fmtDay(p.at))} · ${esc(planName(p.plan))}</span><b>${esc(p.amt?money(+p.amt,p.cur||'pyg'):'')}</b></div>`).join('')}`:''}
     ${(()=>{const q=ls.get('mp.payreq',null);return q&&Date.now()-q.at<10*864e5&&!planNow().paid?`<p class="pl-testn" style="margin:0">${ic('check')}${esc(t('py_pend',{d:fmtDay(q.at)}))}</p>`:''})()}
-    <button class="btn sm gold block" data-act="plans">${esc(t('sub_change'))}</button><p class="sub" style="margin:0;font-size:12.5px">${esc(t('sub_cancel_d'))}</p>
+    <button class="btn sm gold block" data-act="plans">${esc(t('sub_change'))}</button><p class="sub" style="margin:0;font-size:var(--fs-caption,12.5px)">${esc(t('sub_cancel_d'))}</p>
   </div></div>`}
 /* administración */
 
@@ -1572,7 +1572,7 @@ function pickPhoto(){const inp=document.createElement('input');inp.type='file';i
   inp.click()}
 // Recortar la foto: mover con un dedo, acercar con dos dedos o con la barra; queda solo lo que está dentro del círculo
 function cropPhoto(img,url){const W=img.naturalWidth,H=img.naturalHeight;
-  const sh=openSheet(`<h3>${esc(t('crop_t'))}</h3><p class="sub" style="margin:-6px 0 0;font-size:14px">${esc(t('crop_d'))}</p>
+  const sh=openSheet(`<h3>${esc(t('crop_t'))}</h3><p class="sub" style="margin:-6px 0 0;font-size:var(--fs-small,14px)">${esc(t('crop_d'))}</p>
     <div class="crop" id="cropSt"><img src="${url}" alt="" draggable="false"><div class="crop-mask"></div></div>
     <div class="crop-z">${ic('search')}<input class="rng" type="range" min="1" max="4" step="0.01" value="1" id="cropZ" aria-label="Zoom"></div>
     <div class="row" style="gap:10px"><button class="btn ghost" style="flex:1" id="cropNo">${esc(t('cancel'))}</button><button class="btn gold" style="flex:1" id="cropOk">${esc(t('use_photo'))}</button></div>`,{onClose:()=>URL.revokeObjectURL(url)});
@@ -1610,7 +1610,7 @@ function rpCardHtml(){const x=rpToday();const L=lxLang();
   if(x.fin)return`<button class="cu-card" data-act="rpOpen"><span class="dx-gl sm">${ic('check')}</span><span style="flex:1;min-width:0;text-align:left"><b>${esc(t('rp_fin'))}</b><span>${esc(t('rp_'+x.R.k))}</span></span><span class="dx-go2">${ic('next')}</span></button>`;
   const chs=rpDay(x.R.k,x.day);
   return`<div class="rp-card"><div class="between"><span class="sn-hd">${ic('bible')}<span>${esc(t('rp_today',{d:x.day+1,n:x.N}))}</span></span><button class="lnk" data-act="rpOpen">${esc(t('rp_plan'))}</button></div>
-   <b class="serif rp-ref">${esc(rpLabel(chs,L))}</b>${x.behind?`<span class="sub" style="font-size:12.5px">${esc(t('rp_behind',{n:x.behind}))}</span>`:''}
+   <b class="serif rp-ref">${esc(rpLabel(chs,L))}</b>${x.behind?`<span class="sub" style="font-size:var(--fs-caption,12.5px)">${esc(t('rp_behind',{n:x.behind}))}</span>`:''}
    <span class="ser-bar"><i style="width:${Math.round(x.done.size/x.N*100)}%"></i></span>
    <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn sm ghost" data-act="rpRead" data-d="${x.day}">${ic('bible')}${esc(t('rp_read'))}</button><button class="btn sm gold" data-act="rpDone" data-d="${x.day}">${ic('check')}${esc(t('rp_mark'))}</button></div></div>`}
 function rpMark(d,on){const R=rpGet();if(!R)return;const S=new Set(R.done||[]);on?S.add(+d):S.delete(+d);R.done=[...S].sort((a,b)=>a-b);putMeta()}
@@ -1625,8 +1625,8 @@ function rpSheet(){const L=lxLang();const R=rpGet();
   const sh=openSheet(`<div class="between"><h3>${esc(t('rp_'+R.k))}</h3><button class="iconbtn" data-x="close" aria-label="${esc(t('close'))}">${ic('x')}</button></div>
     <p class="sub" style="margin:0">${esc(t('rp_prog',{d:x.done.size,n:N}))}</p><span class="ser-bar"><i style="width:${Math.round(x.done.size/N*100)}%"></i></span>
     <div class="rp-list">${Array.from({length:N},(_,d)=>{const ok=x.done.has(d);return`<div class="rp-row${ok?' ok':''}${d===x.day?' cur':''}" data-d="${d}"><button class="rp-ck" data-y="mark" aria-pressed="${ok}" aria-label="${esc(t('rp_mark'))}">${ic('check')}</button><button class="rp-tx" data-y="read"><small>${esc(t('rp_dayn',{d:d+1}))}</small><span>${esc(rpLabel(rpDay(R.k,d),L))}</span></button><button class="iconbtn" data-y="serm" aria-label="${esc(t('rp_serm'))}">${ic('pen')}</button></div>`}).join('')}</div>
-    <p class="sub" style="font-size:12px;margin:0">${ic('pen')} ${esc(t('rp_serm_d'))}</p>
-    <button class="btn gold block" data-y="share">${ic('share')}${esc(t('rp_share'))}</button><p class="sub" style="font-size:12px;margin:-4px 0 0;text-align:center">${esc(t('rp_share_d'))}</p>
+    <p class="sub" style="font-size:var(--fs-caption,12px);margin:0">${ic('pen')} ${esc(t('rp_serm_d'))}</p>
+    <button class="btn gold block" data-y="share">${ic('share')}${esc(t('rp_share'))}</button><p class="sub" style="font-size:var(--fs-caption,12px);margin:-4px 0 0;text-align:center">${esc(t('rp_share_d'))}</p>
     <button class="btn ghost block" data-y="stop" style="color:var(--danger)">${esc(t('rp_stop'))}</button>`,{cls:'big ns'});
   setTimeout(()=>{const c=$('.rp-row.cur',sh);c&&c.scrollIntoView({block:'center'})},60);
   sh.addEventListener('click',e=>{if(e.target.closest('[data-x=close]')){closeSheet();return}const b=e.target.closest('[data-y]');if(!b)return;const y=b.dataset.y;const row=b.closest('[data-d]');const d=row?+row.dataset.d:0;
@@ -1661,7 +1661,7 @@ function homeHtml(){if(!CUR&&!homeHtml._cl){homeHtml._cl=1;loadCur().then(()=>{i
     <button class="stat" data-act="list" data-f="fav"><b>${favs.length}</b><span>${esc(t('st_fav'))}</span></button>
   </div>
   ${rpCardHtml()}
-  ${!localMode&&authU&&!ls.get('mp.rfx',0)&&liveS().length>=1?`<div class="rp-card rf-home"><div class="between"><span class="sn-hd">${ic('star')}<span>${esc(t('rf_h_eye'))}</span></span><button class="iconbtn sm" data-act="rfHide" aria-label="${esc(t('close'))}">${ic('x')}</button></div><b class="rp-ref" style="font-family:var(--head);font-size:17px">${esc(t('rf_h_t'))}</b><span class="sub" style="font-size:13px;line-height:1.45">${esc(t('rf_h_d'))}</span><div class="row" style="justify-content:flex-end"><button class="btn sm gold" data-act="refer">${ic('share')}${esc(t('rf_h_go'))}</button></div></div>`:''}
+  ${!localMode&&authU&&!ls.get('mp.rfx',0)&&liveS().length>=1?`<div class="rp-card rf-home"><div class="between"><span class="sn-hd">${ic('star')}<span>${esc(t('rf_h_eye'))}</span></span><button class="iconbtn sm" data-act="rfHide" aria-label="${esc(t('close'))}">${ic('x')}</button></div><b class="rp-ref" style="font-family:var(--head);font-size:var(--fs-section,17px)">${esc(t('rf_h_t'))}</b><span class="sub" style="font-size:var(--fs-meta,13px);line-height:1.45">${esc(t('rf_h_d'))}</span><div class="row" style="justify-content:flex-end"><button class="btn sm gold" data-act="refer">${ic('share')}${esc(t('rf_h_go'))}</button></div></div>`:''}
   ${igHomeHtml()}
   <span class="sect" style="margin-top:4px">${esc(t('min_sec'))}</span>
   <span class="sect sect-sm">${esc(t('min_p'))}</span>
@@ -1682,7 +1682,7 @@ function homeHtml(){if(!CUR&&!homeHtml._cl){homeHtml._cl=1;loadCur().then(()=>{i
     <div class="favrow">${favs.slice(0,8).map(favCard).join('')}</div></div>`:''}
   ${ev&&!soonDays(ev)?`<div style="display:flex;flex-direction:column;gap:10px"><span class="sect">${esc(t('next_preach'))}</span>
     <button class="mini" data-act="tab" data-k="agenda">${dateBox(ev.date,true)}<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
-    <b style="font-size:15px">${esc(evPlace(ev))}${ev.type?' · '+esc(ev.type):''}</b><span class="sub">${esc([ev.time,evS?derive(evS).title:(ev.theme||t('tbd'))].filter(Boolean).join(' · '))}</span></div></button></div>`:''}
+    <b style="font-size:var(--fs-button,15px)">${esc(evPlace(ev))}${ev.type?' · '+esc(ev.type):''}</b><span class="sub">${esc([ev.time,evS?derive(evS).title:(ev.theme||t('tbd'))].filter(Boolean).join(' · '))}</span></div></button></div>`:''}
   </div><div class="sync" data-sync style="justify-content:center">${syncHtml()}</div>`;
 }
 /* ---------- recordatorio: la próxima predicación (próximos 7 días) arriba en el Inicio ---------- */
@@ -1754,14 +1754,14 @@ const HELP={es:[['Proyección en el culto','En Configuración → Proyección y 
 function helpSheet(){const L=lxLang();
   openSheet(`<div class="between"><h3>${esc(t('hp_t'))}</h3><button class="iconbtn" data-act="sheetClose" aria-label="${esc(t('close'))}">${ic('x')}</button></div>
    <div class="hp-list">${HELP[L].map(([q,a])=>`<details class="hp-i"><summary>${esc(q)}${ic('down')}</summary><p>${esc(a)}</p></details>`).join('')}</div>
-   <p class="sub" style="margin:4px 0 0;font-size:13.5px">${esc(t('hp_more'))}</p>
+   <p class="sub" style="margin:4px 0 0;font-size:var(--fs-meta,13.5px)">${esc(t('hp_more'))}</p>
    <div class="two"><button class="btn ghost" data-act="report">${ic('chat')}${esc(t('hp_contact'))}</button><button class="btn ghost" data-act="onb">${ic('play')}${esc(t('ob_btn'))}</button></div>`,{cls:'big ns'})}
 Object.assign(I18N.es,{nw_t:'Novedades de Meu Púlpito',hp_t:'Ayuda',hp_d:'Cómo usar cada función',hp_more:'¿No encontró lo que buscaba? Escríbanos y le respondemos.',hp_contact:'Hablar con nosotros',nw_btn:'Novedades'});
 Object.assign(I18N.pt,{nw_t:'Novidades do Meu Púlpito',hp_t:'Ajuda',hp_d:'Como usar cada função',hp_more:'Não encontrou o que procurava? Escreva para nós que respondemos.',hp_contact:'Falar com a gente',nw_btn:'Novidades'});
 function reportSheet(){const wa=String(PCFG.wa||'').replace(/\D/g,'');
-  const sh=openSheet(`<h3>${esc(t('rp_t'))}</h3><p class="sub" style="margin:0;font-size:14px;line-height:1.5">${esc(t('rp_d'))}</p>
+  const sh=openSheet(`<h3>${esc(t('rp_t'))}</h3><p class="sub" style="margin:0;font-size:var(--fs-small,14px);line-height:1.5">${esc(t('rp_d'))}</p>
     <textarea class="inp" id="rpTx" rows="5" placeholder="${esc(t('rp_ph'))}" style="height:auto;padding:12px;line-height:1.45;resize:vertical"></textarea>
-    <p class="sub" style="margin:0;font-size:12.5px">${esc(t('rp_tip'))}</p>
+    <p class="sub" style="margin:0;font-size:var(--fs-caption,12.5px)">${esc(t('rp_tip'))}</p>
     <button class="btn gold block" id="rpGo">${ic(wa?'chat':'share')}${esc(t(wa?'rp_wa':'rp_mail'))}</button>`);
   $('#rpGo',sh).onclick=()=>{const tx=$('#rpTx',sh).value.trim();if(!tx){$('#rpTx',sh).focus();return}
     const ua=navigator.userAgent;const dev=/iPhone/.test(ua)?'iPhone':/iPad/.test(ua)?'iPad':/Android/.test(ua)?'Android':/Mac/.test(ua)?'Mac':/Windows/.test(ua)?'Windows':'otro';
@@ -1816,7 +1816,7 @@ async function dvImage(n,fmt){const L=lxLang(),l=mL();const e=MIN.dv&&MIN.dv.e[n
   return shareCanvas(cv,`devocional-${n}-${fmt==='st'?'status':'instagram'}.png`,e.t[l]+' — meupulpito.com',t('dv_img_t'))}
 async function shareCanvas(cv,name,text,title){const blob=await new Promise(ok=>cv.toBlob(ok,'image/png'));const file=new File([blob],name,{type:'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text})}catch(x){}return}
-  const url=URL.createObjectURL(blob);openSheet(`<h3>${esc(title)}</h3><img src="${url}" alt="" style="width:100%;border-radius:14px"><p class="sub" style="margin:0;font-size:13px">${esc(t('dv_img_save'))}</p><a class="btn gold block" href="${url}" download="${name}">${ic('dl')}${esc(t('dv_img_dl'))}</a><button class="btn ghost block" data-act="sheetClose">${esc(t('close'))}</button>`)}
+  const url=URL.createObjectURL(blob);openSheet(`<h3>${esc(title)}</h3><img src="${url}" alt="" style="width:100%;border-radius:14px"><p class="sub" style="margin:0;font-size:var(--fs-meta,13px)">${esc(t('dv_img_save'))}</p><a class="btn gold block" href="${url}" download="${name}">${ic('dl')}${esc(t('dv_img_dl'))}</a><button class="btn ghost block" data-act="sheetClose">${esc(t('close'))}</button>`)}
 /* Imagem de divulgação com o link de indicação (Status 1080×1920 / Instagram 1080×1350) */
 async function refImage(fmt){const l=mL(),link=refLink();const W=1080,H=fmt==='st'?1920:1350,st=fmt==='st';
   try{await Promise.all(['800 64px Manrope','600 32px Inter','700 38px Manrope'].map(f=>document.fonts.load(f)))}catch(x){}
@@ -1854,13 +1854,13 @@ function devoHtml(){const L=lxLang(),l=mL();if(!MIN.dv)return minHead(t('dv_t'))
    <div class="dv-box pray"><span class="lbl">${esc(t('dv_pray'))}</span><p>${esc(e.o[l])}</p></div>
    <div class="row" style="gap:8px;flex-wrap:wrap">${!today?`<button class="btn sm ghost" data-dv="today">${esc(t('dv_go_today'))}</button>`:''}<button class="btn sm ghost" data-dv="share">${ic('share')}${esc(t('cu_share'))}</button><button class="btn sm ghost" data-dv="st">${ic('cam')}${esc(t('dv_img_st'))}</button><button class="btn sm ghost" data-dv="ig">${ic('cam')}${esc(t('dv_img_ig'))}</button><button class="btn sm ghost" data-dv="vid">${ic('video')}${esc(t('vd_act'))}</button><button class="btn sm gold" data-dv="serm">${ic('pen')}${esc(t('dv_serm'))}</button></div>
    <a class="dv-ch" href="https://whatsapp.com/channel/0029Vb9d3dXFHWpvOk3CTm3J" target="_blank" rel="noopener">${ic('chat')}<span><b>${esc(t('dv_ch_t'))}</b><span>${esc(t('dv_ch_d'))}</span></span>${ic('next')}</a>
-   <p class="sub" style="font-size:12px;margin:0">${esc(t('dv_day',{n}))}</p></div>`}
+   <p class="sub" style="font-size:var(--fs-caption,12px);margin:0">${esc(t('dv_day',{n}))}</p></div>`}
 /* Sugestões de pregação */
 function sugHtml(){const L=lxLang(),l=mL();if(!MIN.sg)return minHead(t('sg_t'))+`<div class="empty"><p style="margin:0">${esc(t('dx_load'))}</p></div>`;
   const O=MIN.sg.occ;const o=SG.k&&O.find(x=>x.k===SG.k);
   const sq=ilNorm(SG.q.trim());
   if(!o&&sq){const hits=[];O.forEach(oc=>oc.s.forEach((x,i)=>{if(ilNorm([oc.n[l],x.t[l],refStr(x.v,L),x.i[l],x.a[l],...x.p.map(p=>p.t[l]+' '+refStr(p.v,L))].join(' ')).includes(sq))hits.push({oc,x,i})}));
-    return minHead(t('sg_t'))+ctBox('sgQ',t('sg_ph'),SG.q)+`<p class="sub" style="margin:0;font-size:12px">${esc(t(hits.length===1?'ct_res1':'ct_res',{n:hits.length}))}</p><div class="sg-list">${hits.length?hits.map(h=>`<button class="sg-card lc-it" data-sg="occ" data-k="${esc(h.oc.k)}" data-i="${h.i}"><span class="il-tag">${esc(h.oc.n[l])}</span><div class="between"><b>${esc(h.x.t[l])}</b>${isPremium()||h.i===0?'':`<span class="cu-lock">Premium</span>`}</div><span class="sg-v">${esc(refStr(h.x.v,L))}</span><span class="sub" style="font-size:13px;line-height:1.45">${esc(h.x.p.map(p=>p.t[l]).join(' · '))}</span></button>`).join(''):`<div class="empty"><p style="margin:0">${esc(t('sg_none'))}</p></div>`}</div>`}
+    return minHead(t('sg_t'))+ctBox('sgQ',t('sg_ph'),SG.q)+`<p class="sub" style="margin:0;font-size:var(--fs-caption,12px)">${esc(t(hits.length===1?'ct_res1':'ct_res',{n:hits.length}))}</p><div class="sg-list">${hits.length?hits.map(h=>`<button class="sg-card lc-it" data-sg="occ" data-k="${esc(h.oc.k)}" data-i="${h.i}"><span class="il-tag">${esc(h.oc.n[l])}</span><div class="between"><b>${esc(h.x.t[l])}</b>${isPremium()||h.i===0?'':`<span class="cu-lock">Premium</span>`}</div><span class="sg-v">${esc(refStr(h.x.v,L))}</span><span class="sub" style="font-size:var(--fs-meta,13px);line-height:1.45">${esc(h.x.p.map(p=>p.t[l]).join(' · '))}</span></button>`).join(''):`<div class="empty"><p style="margin:0">${esc(t('sg_none'))}</p></div>`}</div>`}
   if(!o)return minHead(t('sg_t'))+`<p class="sub" style="margin:0 0 4px;line-height:1.5">${esc(t('sg_d'))}</p>`+ctBox('sgQ',t('sg_ph'),SG.q)+`<div class="mn-grid">${O.map(x=>`<button class="mn-it" data-sg="occ" data-k="${esc(x.k)}"><b>${esc(x.n[l])}</b><span>${esc(x.d[l])}</span></button>`).join('')}</div>`;
   return minHead(o.n[l])+`<button class="lnk dx-back" data-sg="back">${ic('back')}${esc(t('sg_all'))}</button><p class="sub" style="margin:0;line-height:1.5">${esc(o.d[l])}</p>
    <div class="sg-list">${o.s.map((x,i)=>{const free=isPremium()||i===0;return`<div class="sg-card${free?'':' sg-lk'}" id="sg${i}"><div class="between"><b>${esc(x.t[l])}</b>${free?'':`<span class="cu-lock">Premium</span>`}</div><span class="sg-v">${eref(x.v,L)}</span>
@@ -1870,7 +1870,7 @@ function manHtml(){const L=lxLang(),l=mL();if(!MIN.mn)return minHead(t('mn_t'))+
   const C=MIN.mn.c;const c=MN.k&&C.find(x=>x.k===MN.k);
   const mq=ilNorm(MN.q.trim());
   if(!c&&mq){const hits=C.filter(x=>ilNorm(x.n[l]+' '+x.d[l]+' '+t('mn_cat_'+x.cat)+' '+x.ordem.map(o=>o.t[l]).join(' ')).includes(mq));
-    return minHead(t('mn_t'))+ctBox('mnQ',t('mn_ph'),MN.q)+`<p class="sub" style="margin:0;font-size:12px">${esc(t(hits.length===1?'ct_res1':'ct_res',{n:hits.length}))}</p><div class="mn-grid">${hits.length?hits.map(x=>`<button class="mn-it" data-mn="open" data-k="${esc(x.k)}"><span class="il-tag">${esc(t('mn_cat_'+x.cat))}</span><b>${esc(x.n[l])}</b><span>${esc(x.d[l])}</span>${isPremium()||MAN_FREE.includes(x.k)?'':`<span class="cu-lock">Premium</span>`}</button>`).join(''):`<div class="empty"><p style="margin:0">${esc(t('mn_none'))}</p></div>`}</div>`}
+    return minHead(t('mn_t'))+ctBox('mnQ',t('mn_ph'),MN.q)+`<p class="sub" style="margin:0;font-size:var(--fs-caption,12px)">${esc(t(hits.length===1?'ct_res1':'ct_res',{n:hits.length}))}</p><div class="mn-grid">${hits.length?hits.map(x=>`<button class="mn-it" data-mn="open" data-k="${esc(x.k)}"><span class="il-tag">${esc(t('mn_cat_'+x.cat))}</span><b>${esc(x.n[l])}</b><span>${esc(x.d[l])}</span>${isPremium()||MAN_FREE.includes(x.k)?'':`<span class="cu-lock">Premium</span>`}</button>`).join(''):`<div class="empty"><p style="margin:0">${esc(t('mn_none'))}</p></div>`}</div>`}
   if(!c){const cats=[...new Set(C.map(x=>x.cat))];return minHead(t('mn_t'))+`<p class="sub" style="margin:0 0 4px;line-height:1.5">${esc(t('mn_d'))}</p>`+ctBox('mnQ',t('mn_ph'),MN.q)+cats.map(k=>`<span class="sect">${esc(t('mn_cat_'+k))}</span><div class="mn-grid">${C.filter(x=>x.cat===k).map(x=>`<button class="mn-it" data-mn="open" data-k="${esc(x.k)}"><b>${esc(x.n[l])}</b><span>${esc(x.d[l])}</span>${isPremium()||MAN_FREE.includes(x.k)?'':`<span class="cu-lock">Premium</span>`}</button>`).join('')}</div>`).join('')}
   return minHead(c.n[l])+`<button class="lnk dx-back" data-mn="back">${ic('back')}${esc(t('mn_all'))}</button><div class="mn-page">
    <p class="mn-d">${esc(c.d[l])}</p>
@@ -1880,7 +1880,7 @@ function manHtml(){const L=lxLang(),l=mL();if(!MIN.mn)return minHead(t('mn_t'))+
    <span class="lbl">${esc(t('mn_fal'))}</span>${c.falas.map((f,i)=>`<details class="mn-f"${i===0?' open':''}><summary>${esc(f.t[l])}</summary><p>${esc(f.x[l]).replace(/\n/g,'<br>')}</p><button class="btn sm ghost" data-mn="copy" data-i="${i}">${ic('copy')}${esc(t('copy_txt'))}</button></details>`).join('')}
    <span class="lbl">${esc(t('mn_obs'))}</span><ul class="mn-obs">${c.obs.map(x=>`<li>${esc(x[l])}</li>`).join('')}</ul>
    <button class="btn gold block" data-mn="doc">${ic('pen')}${esc(t('mn_doc'))}</button>
-   <p class="sub" style="margin:0;font-size:12px;text-align:center">${esc(t('mn_model'))}</p></div>`}
+   <p class="sub" style="margin:0;font-size:var(--fs-caption,12px);text-align:center">${esc(t('mn_model'))}</p></div>`}
 /* Lições para células e Escola Dominical: a 1ª lição de cada série é grátis */
 let LC={s:null,i:null,q:''},IL={tema:'',q:'',lim:30};
 function licOk(i){return isPremium()||i===0}
@@ -1891,11 +1891,11 @@ function licHtml(){const L=lxLang(),l=mL();if(!MIN.lc)return minHead(t('lc_t'))+
   const SS=MIN.lc.series;const sr=LC.s&&SS.find(x=>x.k===LC.s);
   const lq=ilNorm(LC.q.trim());
   if(!sr&&lq){const hits=[];SS.forEach(se=>se.l.forEach((y,i)=>{if(ilNorm([se.n[l],y.t[l],refStr(y.v,L),y.obj[l],...y.pts.map(p=>p.t[l])].join(' ')).includes(lq))hits.push({se,y,i})}));
-    return minHead(t('lc_t'))+ctBox('lcQ',t('lc_ph'),LC.q)+`<p class="sub" style="margin:0;font-size:12px">${esc(t(hits.length===1?'ct_res1':'ct_res',{n:hits.length}))}</p><div class="sg-list">${hits.length?hits.map(h=>`<button class="sg-card lc-it" data-lc="go" data-k="${esc(h.se.k)}" data-i="${h.i}"><span class="il-tag">${esc(h.se.n[l])} · ${esc(t('lc_les',{n:h.i+1,m:h.se.l.length}))}</span><div class="between"><b>${esc(h.y.t[l])}</b>${licOk(h.i)?'':`<span class="cu-lock">Premium</span>`}</div><span class="sg-v">${esc(refStr(h.y.v,L))}</span><span class="sub" style="font-size:13px;line-height:1.45">${esc(h.y.obj[l])}</span></button>`).join(''):`<div class="empty"><p style="margin:0">${esc(t('lc_none'))}</p></div>`}</div>`}
-  if(!sr)return minHead(t('lc_t'))+`<p class="sub" style="margin:0 0 4px;line-height:1.5">${esc(t('lc_d'))}</p>`+ctBox('lcQ',t('lc_ph'),LC.q)+`<div class="mn-grid">${SS.map(x=>`<button class="mn-it" data-lc="ser" data-k="${esc(x.k)}"><b>${esc(x.n[l])}</b><span>${esc(x.d[l])}</span><span class="sub" style="font-size:12px">${esc(t('lc_n',{n:x.l.length}))}</span></button>`).join('')}</div>`;
+    return minHead(t('lc_t'))+ctBox('lcQ',t('lc_ph'),LC.q)+`<p class="sub" style="margin:0;font-size:var(--fs-caption,12px)">${esc(t(hits.length===1?'ct_res1':'ct_res',{n:hits.length}))}</p><div class="sg-list">${hits.length?hits.map(h=>`<button class="sg-card lc-it" data-lc="go" data-k="${esc(h.se.k)}" data-i="${h.i}"><span class="il-tag">${esc(h.se.n[l])} · ${esc(t('lc_les',{n:h.i+1,m:h.se.l.length}))}</span><div class="between"><b>${esc(h.y.t[l])}</b>${licOk(h.i)?'':`<span class="cu-lock">Premium</span>`}</div><span class="sg-v">${esc(refStr(h.y.v,L))}</span><span class="sub" style="font-size:var(--fs-meta,13px);line-height:1.45">${esc(h.y.obj[l])}</span></button>`).join(''):`<div class="empty"><p style="margin:0">${esc(t('lc_none'))}</p></div>`}</div>`}
+  if(!sr)return minHead(t('lc_t'))+`<p class="sub" style="margin:0 0 4px;line-height:1.5">${esc(t('lc_d'))}</p>`+ctBox('lcQ',t('lc_ph'),LC.q)+`<div class="mn-grid">${SS.map(x=>`<button class="mn-it" data-lc="ser" data-k="${esc(x.k)}"><b>${esc(x.n[l])}</b><span>${esc(x.d[l])}</span><span class="sub" style="font-size:var(--fs-caption,12px)">${esc(t('lc_n',{n:x.l.length}))}</span></button>`).join('')}</div>`;
   const x=LC.i!=null&&sr.l[LC.i];
   if(!x)return minHead(sr.n[l])+`<button class="lnk dx-back" data-lc="back">${ic('back')}${esc(t('lc_all'))}</button><p class="sub" style="margin:0;line-height:1.5">${esc(sr.d[l])}</p>
-   <div class="sg-list">${sr.l.map((y,i)=>`<button class="sg-card lc-it" data-lc="open" data-i="${i}"><div class="between"><b>${i+1}. ${esc(y.t[l])}</b>${licOk(i)?'':`<span class="cu-lock">Premium</span>`}</div><span class="sg-v">${esc(refStr(y.v,L))}</span><span class="sub" style="font-size:13px;line-height:1.45">${esc(y.obj[l])}</span></button>`).join('')}</div>`;
+   <div class="sg-list">${sr.l.map((y,i)=>`<button class="sg-card lc-it" data-lc="open" data-i="${i}"><div class="between"><b>${i+1}. ${esc(y.t[l])}</b>${licOk(i)?'':`<span class="cu-lock">Premium</span>`}</div><span class="sg-v">${esc(refStr(y.v,L))}</span><span class="sub" style="font-size:var(--fs-meta,13px);line-height:1.45">${esc(y.obj[l])}</span></button>`).join('')}</div>`;
   minNeedBible();const vt=vText(x.v,L);
   return minHead(sr.n[l])+`<button class="lnk dx-back" data-lc="list">${ic('back')}${esc(t('lc_back'))}</button><div class="mn-page lc-page">
    <span class="lbl">${esc(t('lc_les',{n:LC.i+1,m:sr.l.length}))}</span><h2 class="dv-title">${esc(x.t[l])}</h2>
@@ -1921,11 +1921,11 @@ function ilHtml(){const L=lxLang(),l=mL();if(!MIN.il)return minHead(t('il_t'))+`
   return minHead(t('il_t'))+`<p class="sub" style="margin:0 0 4px;line-height:1.5">${esc(t('il_d'))}</p>
    <label class="search">${ic('search')}<input id="ilQ" type="search" placeholder="${esc(t('il_ph'))}" value="${esc(IL.q)}" autocomplete="off" enterkeyhint="search"></label>
    <div class="chips"><button class="chip" data-il="tema" data-k="" aria-pressed="${!IL.tema}">${esc(t('il_all'))}</button>${temas.map(k=>`<button class="chip" data-il="tema" data-k="${k}" aria-pressed="${IL.tema===k}">${esc(t('ilt_'+k))}</button>`).join('')}</div>
-   <p class="sub" style="margin:0;font-size:12px">${esc(t('il_cnt',{n:list.length}))}</p>
+   <p class="sub" style="margin:0;font-size:var(--fs-caption,12px)">${esc(t('il_cnt',{n:list.length}))}</p>
    <div class="sg-list">${list.length?list.slice(0,IL.lim).map(x=>{const ok=ilOk(x);const i=A.indexOf(x);return`<div class="sg-card il-card${ok?'':' sg-lk'}"><div class="between"><b>${esc(x.t[l])}</b>${ok?'':`<span class="cu-lock">Premium</span>`}</div><span class="il-tag">${esc(t('ilt_'+x.tema))} · ${esc(t('ilk_'+x.tipo))}</span>
      ${ok?`<p>${esc(x.x[l])}</p><p class="sg-ap"><b>${esc(t('il_ap'))}:</b> ${esc(x.ap[l])}</p><span class="sg-v">${x.v.map(r=>eref(r,L)).join('')}</span><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm ghost" data-il="copy" data-i="${i}">${ic('copy')}${esc(t('copy_txt'))}</button><button class="btn sm gold" data-il="use" data-i="${i}">${ic('pen')}${esc(t('il_use'))}</button></div>`:`<button class="btn sm ghost" data-il="lock">${ic('lock')}${esc(t('il_unlock'))}</button>`}</div>`}).join(''):`<div class="empty"><p style="margin:0">${esc(t('il_none'))}</p></div>`}</div>
    ${list.length>IL.lim?`<button class="btn ghost block" data-il="more">${esc(t('il_more',{n:list.length-IL.lim}))}</button>`:''}
-   <p class="sub" style="margin:0;font-size:12px;text-align:center">${esc(t('il_note'))}</p>`}
+   <p class="sub" style="margin:0;font-size:var(--fs-caption,12px);text-align:center">${esc(t('il_note'))}</p>`}
 document.addEventListener('input',e=>{const M={ilQ:['il',IL],sgQ:['sug',SG],lcQ:['lic',LC],mnQ:['man',MN]}[e.target.id];if(!M||view.tab!==M[0])return;M[1].q=e.target.value;if(M[1]===IL)IL.lim=30;clearTimeout(ilHtml._t);ilHtml._t=setTimeout(()=>{if(view.tab===M[0])render()},250)});
 document.addEventListener('click',e=>{const L=lxLang(),l=mL();
   const lc=e.target.closest('[data-lc]');if(lc&&view.tab==='lic'){const a=lc.dataset.lc;const sr=MIN.lc&&LC.s&&MIN.lc.series.find(x=>x.k===LC.s);const x=sr&&LC.i!=null&&sr.l[LC.i];
@@ -1995,12 +1995,12 @@ function supWatch(u){try{unsubs.push(firebase.firestore().collection('suporte').
   const g=$('.topbrand .iconbtn');if(g)g.classList.toggle('dot',n>0);if(SUP.open&&n)supRef().set({uu:0},{merge:true}).catch(()=>{})},()=>{}))}catch(e){}}
 function supSheet(){if(localMode||!authU){toLogin();return}SUP.open=true;let msgs=[],tm=0;
   const sh=openSheet(`<div class="between"><h3>${esc(t('su_t'))}</h3><button class="iconbtn" data-x="close" aria-label="${esc(t('close'))}">${ic('x')}</button></div>
-    <p class="sub" style="margin:0;font-size:13.5px;line-height:1.45">${esc(t('su_d'))}</p>
+    <p class="sub" style="margin:0;font-size:var(--fs-meta,13.5px);line-height:1.45">${esc(t('su_d'))}</p>
     <div class="su-list" id="suL"><p class="sub" style="margin:auto;text-align:center">${esc(t('dx_load'))}</p></div>
     <form class="su-form" id="suF"><textarea class="inp" id="suT" rows="2" maxlength="2000" placeholder="${esc(t('su_ph'))}"></textarea><button class="btn gold" aria-label="${esc(t('su_send'))}">${ic('next')}</button></form>`,
     {cls:'big ns',onClose:()=>{SUP.open=false;try{tm&&tm()}catch(e){}}});
   const L=$('#suL',sh);
-  const draw=()=>{if(!msgs.length){L.innerHTML=`<p class="sub" style="margin:auto;text-align:center;font-size:13.5px">${esc(t('su_empty'))}</p>`;return}
+  const draw=()=>{if(!msgs.length){L.innerHTML=`<p class="sub" style="margin:auto;text-align:center;font-size:var(--fs-meta,13.5px)">${esc(t('su_empty'))}</p>`;return}
     const atB=L.scrollHeight-L.scrollTop-L.clientHeight<40;
     L.innerHTML=msgs.map(m=>`<div class="su-m ${m.f==='a'?'a':'u'}"><span>${esc(m.t).replace(/\n/g,'<br>')}</span><small>${m.f==='a'?esc(t('su_team'))+' · ':''}${esc(new Date(m.at).toLocaleString(prefs.ui==='pt'?'pt-BR':'es-PY',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))}</small></div>`).join('');
     if(atB||!draw._d){L.scrollTop=L.scrollHeight;draw._d=1}};
@@ -2022,14 +2022,14 @@ function refIn(){const r=ls.get('mp.ref',null);if(!r||!REF_RX.test(r.c||'')||Dat
 const refN=()=>Math.max(1,+PCFG.refN||3);
 function refSheet(){if(localMode||!authU){toLogin();return}const L=refLink();const n=refN();const P=planState||{};const got=+P.refMonths||0,buy=+P.refBuy||0;const msg=t('rf_msg',{l:L});
   const left=n-(buy%n);
-  const sh=openSheet(`<h3>${esc(t('rf_t'))}</h3><p class="sub" style="margin:0;font-size:14px;line-height:1.5">${esc(t('rf_d',{n}))}</p>
+  const sh=openSheet(`<h3>${esc(t('rf_t'))}</h3><p class="sub" style="margin:0;font-size:var(--fs-small,14px);line-height:1.5">${esc(t('rf_d',{n}))}</p>
     <div class="rf-steps">${Array.from({length:n},(_,i)=>`<span class="${i<buy%n?'on':''}">${ic(i<buy%n?'check':'user')}</span>`).join('')}</div>
-    <p class="sub" style="margin:0;font-size:13px;text-align:center">${esc(t('rf_prog',{b:buy%n,n,l:left}))}</p>
+    <p class="sub" style="margin:0;font-size:var(--fs-meta,13px);text-align:center">${esc(t('rf_prog',{b:buy%n,n,l:left}))}</p>
     <div class="rf-link"><span>${esc(L.replace('https://',''))}</span><button class="btn sm ghost" id="rfCp">${ic('copy')}${esc(t('rf_copy'))}</button></div>
     <div class="two"><a class="btn dark" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ic('chat')}WhatsApp</a><button class="btn gold" id="rfSh">${ic('share')}${esc(t('rf_share'))}</button></div>
     <span class="lbl" style="margin-top:4px">${esc(t('ri_lbl'))}</span><div class="two"><button class="btn ghost" data-ri="st">${ic('cam')}${esc(t('ri_st'))}</button><button class="btn ghost" data-ri="ig">${ic('cam')}${esc(t('ri_ig'))}</button></div>
     ${got?`<p class="pl-testn" style="margin:0">${ic('check')}${esc(t('rf_got',{n:got}))}</p>`:''}
-    <p class="sub" style="margin:0;font-size:12.5px;line-height:1.45">${esc(t('rf_how',{n}))}</p>`);
+    <p class="sub" style="margin:0;font-size:var(--fs-caption,12.5px);line-height:1.45">${esc(t('rf_how',{n}))}</p>`);
   $('#rfCp',sh).onclick=()=>copyText(L).then(()=>toast(t('rf_copied')));
   $$('[data-ri]',sh).forEach(b=>b.onclick=()=>{b.disabled=true;refImage(b.dataset.ri).finally(()=>{b.disabled=false})});
   $('#rfSh',sh).onclick=()=>{if(navigator.share)navigator.share({title:'Meu Púlpito',text:t('rf_msg0'),url:L}).catch(()=>{});else copyText(msg).then(()=>toast(t('rf_copied')))}}
@@ -2049,10 +2049,10 @@ function rolWheel(){const n=RL_P.length,R=120,cx=130,cy=130;const seg=(i)=>{cons
     ${RL_P.map((p,i)=>{const[x,y,r]=lab(i);return`<text class="${i%2?'a':'b'}" x="${x}" y="${y}" transform="rotate(${r} ${x} ${y})" text-anchor="middle" dominant-baseline="middle">${p}%</text>`}).join('')}
     <circle cx="130" cy="130" r="${R}" class="rl-rim"/></g><circle cx="130" cy="130" r="22" class="rl-hub"/></svg></div>`}
 async function rolSheet(demo){if(!demo&&(!authU||localMode||!meta.refBy))return;if(!demo)await rolGet();const SV=demo?null:ROL;
-  const done=p=>`<p class="rl-res">${esc(t('rl_won',{p}))}</p><p class="sub" style="margin:0;font-size:13.5px;line-height:1.5;text-align:center">${esc(t('rl_use'))}</p><button class="btn gold block" data-rl="plans">${esc(t('rl_see'))}</button>`;
-  const sh=openSheet(`<h3 style="text-align:center">${esc(t('rl_t'))}</h3><p class="sub" style="margin:0;text-align:center;font-size:14px;line-height:1.5">${esc(t('rl_d'))}</p>
+  const done=p=>`<p class="rl-res">${esc(t('rl_won',{p}))}</p><p class="sub" style="margin:0;font-size:var(--fs-meta,13.5px);line-height:1.5;text-align:center">${esc(t('rl_use'))}</p><button class="btn gold block" data-rl="plans">${esc(t('rl_see'))}</button>`;
+  const sh=openSheet(`<h3 style="text-align:center">${esc(t('rl_t'))}</h3><p class="sub" style="margin:0;text-align:center;font-size:var(--fs-small,14px);line-height:1.5">${esc(t('rl_d'))}</p>
     ${demo?`<p class="pl-why" style="margin:0;text-align:center">${esc(t('rl_demo'))}</p>`:''}${rolWheel()}<div id="rlOut">${SV?done(SV.p):`<button class="btn gold block" id="rlGo">${esc(t('rl_go'))}</button>`}</div>
-    <p class="sub" style="margin:0;font-size:11.5px;text-align:center">${esc(t('rl_note'))}</p>`,{cls:'ns'});
+    <p class="sub" style="margin:0;font-size:var(--fs-caption,11.5px);text-align:center">${esc(t('rl_note'))}</p>`,{cls:'ns'});
   const g=$('.rl-g',sh);const n=RL_P.length;const angle=i=>-(i*360/n);
   if(SV){g.style.transform=`rotate(${angle(RL_P.indexOf(+SV.p))}deg)`}
   let turns=0;
@@ -2068,7 +2068,7 @@ function rolCheck(){if(rolCheck._t)return;let n=0;rolCheck._t=setInterval(()=>{i
   if($('.ov')||view.overlay)return;clearInterval(rolCheck._t);ls.set('mp.rol.seen.'+authU.uid,1);rolSheet()},3000)}
 /* ---------- Depoimentos ---------- */
 function depoSheet(auto){if(localMode||!authU){toLogin();return}let sent=false;
-  const sh=openSheet(`<h3>${esc(t(auto?'dp_ask':'dp_t'))}</h3><p class="sub" style="margin:0;font-size:14px;line-height:1.5">${esc(t('dp_d'))}</p>
+  const sh=openSheet(`<h3>${esc(t(auto?'dp_ask':'dp_t'))}</h3><p class="sub" style="margin:0;font-size:var(--fs-small,14px);line-height:1.5">${esc(t('dp_d'))}</p>
     <textarea class="inp" id="dpQ" rows="5" maxlength="600" placeholder="${esc(t('dp_ph'))}" style="height:auto;padding:12px;line-height:1.45;resize:vertical"></textarea>
     <input class="inp" id="dpN" maxlength="80" value="${esc(meta.name||'')}" placeholder="${esc(t('dp_n'))}">
     <input class="inp" id="dpR" maxlength="120" placeholder="${esc(t('dp_r'))}">
@@ -2250,8 +2250,8 @@ function notesHtml(){const q=norm(listState.q.trim());
 function noteSheet(id){let n=id?notes.find(x=>x.id===id):null;const isNew=!n;if(!n)n={id:uid(),type:listState.nt||'idea',title:'',text:'',ref:'',created:Date.now()};
   const w=JSON.parse(JSON.stringify(n));
   const sh=openSheet(`<div class="fld"><span class="lb">${esc(t('n_type'))}</span><select class="inp" id="nTy">${NTYPES.map(k=>`<option value="${k}" ${w.type===k?'selected':''}>${esc(t('nt_'+k))}</option>`).join('')}</select></div>
-    <input class="inp" id="nTi" placeholder="${esc(t('n_title'))}" value="${esc(w.title)}" style="font-family:var(--read);font-size:19px;font-weight:700">
-    <textarea class="inp" id="nTx" rows="9" placeholder="${esc(t('n_text'))}" style="font-family:var(--read);font-size:17px">${esc(w.text)}</textarea>
+    <input class="inp" id="nTi" placeholder="${esc(t('n_title'))}" value="${esc(w.title)}" style="font-family:var(--read);font-size:var(--fs-sermon,19px);font-weight:700">
+    <textarea class="inp" id="nTx" rows="9" placeholder="${esc(t('n_text'))}" style="font-family:var(--read);font-size:var(--fs-section,17px)">${esc(w.text)}</textarea>
     <input class="inp" id="nRf" placeholder="${esc(t('n_ref'))}" value="${esc(w.ref||'')}">
     ${w.audioId?`<div id="nAud"></div>`:''}
     <div class="two"><button class="btn ghost" id="nConv">${ic('doc')}${esc(t('n_to_s'))}</button><button class="btn gold" id="nOk">${esc(t('save'))}</button></div>
@@ -2323,7 +2323,7 @@ function openEditor(id,fresh){
        <button data-act="fmtU" data-keep aria-label="${esc(t('tb_under'))}" id="tbU" style="text-decoration:underline;font-weight:600">U</button>
        <button data-act="fmtOl" data-keep aria-label="${esc(t('tb_list'))}">${ic('ol')}</button>
        <button data-act="fmtHl" data-keep aria-label="${esc(t('tb_hl'))}">${ic('hl')}</button>
-       <button data-act="fmtNote" data-keep aria-label="${esc(t('tb_note'))}" style="font-size:18px">@</button>
+       <button data-act="fmtNote" data-keep aria-label="${esc(t('tb_note'))}" style="font-size:var(--fs-sermon,18px)">@</button>
        <button data-act="fmtImp" data-keep aria-label="${esc(t('imp'))}">${ic('star')}</button>
        ${aiVis()?`<button data-act="aiOpen" data-keep aria-label="${esc(t('ai'))}" style="color:var(--gold-ink)">${ic('spark')}</button>`:''}
        <button data-act="recE" data-keep aria-label="${esc(t('rec'))}">${ic('mic')}</button>
@@ -2351,7 +2351,7 @@ function drawEdMeta(){if(!E)return;const s=E.s;const c=catOf(s);const l=sLang(s)
    <button class="tag add" data-act="edLang" aria-label="${esc(t('lang_msg'))}">${l==='pt'?'PT':'ES'}</button>
    <button class="tag add" data-act="edInfo">${esc(t('details'))}</button>
    ${empty?`<button class="tag add" data-act="edTpl" style="box-shadow:0 0 0 1.5px var(--gold) inset;color:var(--fg)">${esc(t('models'))}</button>`:`<button class="tag add" data-act="edOrg">${esc(t('organize'))}</button>`}
-   <span class="sub" id="edWc" style="margin-left:auto;align-self:center;font-size:12.5px"></span>${longTitleHtml()}`;updWc()
+   <span class="sub" id="edWc" style="margin-left:auto;align-self:center;font-size:var(--fs-caption,12.5px)"></span>${longTitleHtml()}`;updWc()
   $$('#edMeta svg').forEach(s=>{s.style.width='16px';s.style.height='16px'})}
 function splitLongTitle(){const h1=$('#ed h1');if(!h1)return null;const tx=h1.textContent.trim();if(tx.length<=120)return null;
   const parts=(tx.match(/[^.!?…]+[.!?…]*/g)||[tx]).map(x=>x.trim()).filter(Boolean);let title=parts.length>1?parts[parts.length-1]:'';
@@ -2430,7 +2430,7 @@ function bpClose(){const el=$('#bp');if(el)el.remove();const v=$('.ed-view');if(
 function bpDraw(){const el=$('#bp');if(!el)return;if(!vOk(BP.ver))BP.ver=vl(BP.ver);const l=BP.ver;const B=BIB[vkey(l)];const names=t('books',null,vl(l));let body='';
   if(!B)body=`<p class="sub">${esc(t('b_loading'))}</p>`;
   else if(BP.q&&!parseRef(BP.q)&&BP.q.trim().length>=3){const hits=bibleSearch(BP.q,vkey(l));body=`<div class="res">${hits.slice(0,40).map(h=>`<button data-bpgo="${h.b},${h.c},${h.v}"><b>${esc(names[h.b])} ${h.c}:${h.v}</b><span>${h.html}</span></button>`).join('')||`<p class="sub">${esc(t('b_none'))}</p>`}</div>`}
-  else{const ch=(B[BP.b]||[])[BP.c-1]||[];body=`<p class="sub" style="margin:0 0 4px">${esc(t('bp_pick'))}</p><div class="verses" style="padding:6px;font-size:16px">${ch.map((v,i)=>v?`<button class="vs" data-bpv="${i+1}" aria-pressed="${BP.sel.has(i+1)}"><sup>${i+1}</sup>${esc(v)}</button>`:'').join('')}</div>`}
+  else{const ch=(B[BP.b]||[])[BP.c-1]||[];body=`<p class="sub" style="margin:0 0 4px">${esc(t('bp_pick'))}</p><div class="verses" style="padding:6px;font-size:var(--fs-body,16px)">${ch.map((v,i)=>v?`<button class="vs" data-bpv="${i+1}" aria-pressed="${BP.sel.has(i+1)}"><sup>${i+1}</sup>${esc(v)}</button>`:'').join('')}</div>`}
   const chN=B?(B[BP.b]||[]).length:1;const scroll=el.querySelector('.bp-body')?.scrollTop||0;
   el.innerHTML=`<div class="bp-head"><b>${esc(t('bp_t'))}</b><button class="btn sm ghost" data-bpver>${esc(VNAME[vkey(l)])}</button><button class="iconbtn" data-bpclose aria-label="${esc(t('close'))}">${ic('x')}</button></div>
    <input class="inp" id="bpQ" type="search" value="${esc(BP.q)}" placeholder="${esc(t('b_search'))}" autocomplete="off">
@@ -2453,7 +2453,7 @@ function edVerse(){bpOpen()}
 function edVerseQuick(){const sel=getSelection();savedRange=sel.rangeCount?sel.getRangeAt(0).cloneRange():null;const l=sLang(E.s);
   const sh=openSheet(`<h3>${esc(t('verse_t'))}</h3><p class="sub" style="margin:0">${esc(t(l==='pt'?'verse_hint_pt':'verse_hint'))}</p>
    <input class="inp" id="vRef" placeholder="${esc(t('ref_ph'))}" autocomplete="off" autocapitalize="words" enterkeyhint="done">
-   <div id="vPrev" class="serif" style="font-style:italic;font-size:16px;line-height:1.55;min-height:24px;color:var(--muted)"></div>
+   <div id="vPrev" class="serif" style="font-style:italic;font-size:var(--fs-body,16px);line-height:1.55;min-height:24px;color:var(--muted)"></div>
    <button class="btn gold block" data-act="vIns">${esc(t('insert'))}</button>`);
   loadBible(l).catch(()=>{});const inp=$('#vRef',sh);
   inp.addEventListener('input',()=>{const v=inp.value;const p=parseRef(v);$('#vPrev',sh).textContent=p&&p.vs?(bibleText(v,l)||''):''});
@@ -2477,7 +2477,7 @@ function orgSheet(){if(!E)return;closeSheet();let mode='p';
   function groups(){const kids=[...ed.children].filter(x=>x.tagName!=='H1');if(mode==='b')return kids.filter(x=>x.textContent.trim()).map(x=>[x]);
     const g=[];let cur=null;kids.forEach(x=>{if(x.tagName==='H2'){cur=[x];g.push(cur)}else if(cur)cur.push(x)});return g}
   function draw(){const G=groups();$('#orgList',sh).innerHTML=G.length?G.map((g,i)=>{const h=g[0];const tx=h.textContent.trim().slice(0,70)||'—';const isH=h.tagName==='H2';
-      return`<div class="row" style="background:var(--bg);border-radius:12px;padding:6px 6px 6px 12px"><span style="flex:1;min-width:0;font-size:14.5px;${isH?'font-weight:800':''};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(tx)}${mode==='p'&&g.length>1?` <span class="sub">· ${g.length-1}</span>`:''}</span>
+      return`<div class="row" style="background:var(--bg);border-radius:12px;padding:6px 6px 6px 12px"><span style="flex:1;min-width:0;font-size:var(--fs-small,14.5px);${isH?'font-weight:800':''};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(tx)}${mode==='p'&&g.length>1?` <span class="sub">· ${g.length-1}</span>`:''}</span>
       <button class="iconbtn" data-o="up" data-i="${i}" aria-label="${esc(t('up'))}" ${i===0?'disabled style="opacity:.3"':''}><svg class="i" aria-hidden="true" style="transform:rotate(180deg)"><use href="#i-down"/></svg></button>
       <button class="iconbtn" data-o="dn" data-i="${i}" aria-label="${esc(t('down'))}" ${i===G.length-1?'disabled style="opacity:.3"':''}>${ic('down')}</button></div>`}).join(''):`<p class="sub">—</p>`}
   sh.addEventListener('click',e=>{const sg=e.target.closest('#orgSeg button');if(sg){mode=sg.dataset.m;$$('#orgSeg button',sh).forEach(x=>x.setAttribute('aria-pressed',x===sg));draw();return}
@@ -2508,7 +2508,7 @@ function versSheet(){if(!E)return;closeSheet();edSave();commitHist();const s=ser
   const sh=openSheet(`<h3>${esc(t('versions'))}</h3>${H.length?`<div class="acts">${H.map((v,i)=>{const d=new Date(v.at);const tx=(()=>{const x=document.createElement('div');x.innerHTML=v.html;return[...x.children].map(c=>c.textContent.trim()).filter(Boolean).join(' · ').slice(0,90)})();
       return`<button class="act" data-vi="${i}" style="flex-direction:column;align-items:flex-start;gap:2px;padding:10px 0"><b>${esc(d.toLocaleDateString(prefs.ui==='pt'?'pt-BR':'es'))} ${esc(d.toTimeString().slice(0,5))} · ${wcount(v.html)} ${esc(t('words'))}</b><span class="sub">${esc(tx)}</span></button>`}).join('')}</div>`:`<p class="sub">${esc(t('ver_none'))}</p>`}`);
   sh.addEventListener('click',e=>{const b=e.target.closest('[data-vi]');if(!b)return;const v=H[+b.dataset.vi];closeSheet();
-    const pv=openSheet(`<h3>${esc(t('versions'))}</h3><div class="doc" style="padding:0;max-height:50vh;overflow:auto;font-size:15px">${cleanHtml(v.html)}</div><div class="two"><button class="btn ghost" data-act="sheetClose">${esc(t('cancel'))}</button><button class="btn gold" id="vRest">${esc(t('ver_restore'))}</button></div>`);
+    const pv=openSheet(`<h3>${esc(t('versions'))}</h3><div class="doc" style="padding:0;max-height:50vh;overflow:auto;font-size:var(--fs-button,15px)">${cleanHtml(v.html)}</div><div class="two"><button class="btn ghost" data-act="sheetClose">${esc(t('cancel'))}</button><button class="btn gold" id="vRest">${esc(t('ver_restore'))}</button></div>`);
     $('#vRest',pv).onclick=()=>{const ed=$('#ed');snap();ed.innerHTML=cleanHtml(v.html);placeholders();onEdInput();snap();edSave(true);commitHist();closeSheet();toast(t('ver_restored'));drawEdMeta()}})}
 function fitToolbar(){const tb=$('#tb');if(!tb||!window.visualViewport)return;const vv=visualViewport;
   const off=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);tb.style.bottom=off+'px';tb.style.paddingBottom=off>0?'8px':''}
@@ -2595,7 +2595,7 @@ function histSheet(id,pre){const s=sermons.find(x=>x.id===id)||(E&&E.s.id===id?E
   const L=(s.log||[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   const sh=openSheet(`<h3>${esc(t('act_hist'))}</h3>
    ${L.length?L.map(x=>`<div style="border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:4px">
-     <b style="font-size:15px">${esc(placeName(x))} · ${esc(fmtD(x.date))}${x.min?` · ${x.min} min`:''}</b>${x.notes?`<span style="white-space:pre-wrap;font-size:14.5px;line-height:1.5">${esc(x.notes)}</span>`:''}</div>`).join(''):`<p class="sub" style="margin:0">${esc(t('no_hist'))}</p>`}
+     <b style="font-size:var(--fs-button,15px)">${esc(placeName(x))} · ${esc(fmtD(x.date))}${x.min?` · ${x.min} min`:''}</b>${x.notes?`<span style="white-space:pre-wrap;font-size:var(--fs-small,14.5px);line-height:1.5">${esc(x.notes)}</span>`:''}</div>`).join(''):`<p class="sub" style="margin:0">${esc(t('no_hist'))}</p>`}
    <button class="btn gold block" id="hAdd">${ic('plus')}${esc(t('register'))}</button>`);
   $('#hAdd',sh).onclick=()=>regSheet(id,{})}
 function regSheet(id,pre){closeSheet();let place=pre.place||'sede';
@@ -2629,7 +2629,7 @@ async function openPreach(id,{resume,want}={}){track('pregar');
      <button class="pg-where" id="pgWhere" data-act="pgIdx" aria-label="${esc(t('index'))}"></button>
      <button class="pg-rec${PREC?' on':''}${isPremium()?'':' lk'}" id="pgRec" data-act="pgRec" aria-label="${esc(t('rc_btn'))}">${ic(isPremium()?'mic':'lock')}<span id="pgRecT"></span></button>
      <button class="pg-lang" data-act="pgLang" id="pgLang" aria-label="${esc(t('pgl_t'))}">${lang==='pt'?'PT':'ES'}</button>
-     <button class="iconbtn" data-act="pgSet" aria-label="${esc(t('p_set'))}" style="color:var(--pfg);font-weight:800;font-size:16px">Aa</button></div>
+     <button class="iconbtn" data-act="pgSet" aria-label="${esc(t('p_set'))}" style="color:var(--pfg);font-weight:800;font-size:var(--fs-body,16px)">Aa</button></div>
    <div class="pg-prog"><i id="pgProg"></i></div>
    <div class="pg-scroll" id="pgScroll"><article class="pg-text" id="pgText"></article></div>
    <div class="pg-dim" id="pgDim" aria-hidden="true"></div>
@@ -2704,7 +2704,7 @@ function pgTap(e){if(!PG||PG.cast||e.target.closest('button,a,input'))return;if(
 function pgShowCtl(){const el=$('#pg');if(!el||!prefs.p.clean)return;el.classList.add('show');clearTimeout(pgShowCtl._t);pgShowCtl._t=setTimeout(()=>{const e=$('#pg');if(e&&!e.querySelector('.ov'))e.classList.remove('show')},5000)}
 function pgIndex(){if(!PG)return;const cur=pgCur();const l=PG.lang;
   const sh=openSheet(`<h3>${esc(t('index',null,l))}</h3><div class="acts"><button class="act" data-ix="top">${ic('home')}${esc(t('from_start',null,l))}</button>
-    ${(PG.secs||[]).map((x,i)=>`<button class="act" data-ix="${x.id}" ${i===cur?'style="color:var(--gold)"':''}>${x.pt?`<b style="color:var(--gold);min-width:26px">${x.pt}.</b>`:`<span style="min-width:26px"></span>`}<span style="flex:1;${x.pt?'':'font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:800'}">${esc(x.label)}</span>${x.imp?`<svg class="i" style="fill:var(--gold);stroke:var(--gold)" aria-label="${esc(t('imp',null,l))}" role="img"><use href="#i-star"/></svg>`:''}</button>`).join('')}</div>`,{host:$('#pg')});
+    ${(PG.secs||[]).map((x,i)=>`<button class="act" data-ix="${x.id}" ${i===cur?'style="color:var(--gold)"':''}>${x.pt?`<b style="color:var(--gold);min-width:26px">${x.pt}.</b>`:`<span style="min-width:26px"></span>`}<span style="flex:1;${x.pt?'':'font-size:var(--fs-meta,13px);letter-spacing:.08em;text-transform:uppercase;font-weight:800'}">${esc(x.label)}</span>${x.imp?`<svg class="i" style="fill:var(--gold);stroke:var(--gold)" aria-label="${esc(t('imp',null,l))}" role="img"><use href="#i-star"/></svg>`:''}</button>`).join('')}</div>`,{host:$('#pg')});
   sh.addEventListener('click',e=>{const b=e.target.closest('[data-ix]');if(!b)return;closeSheet();const sc=$('#pgScroll');if(b.dataset.ix==='top'){sc.scrollTo({top:0,behavior:'smooth'});return}const h=document.getElementById(b.dataset.ix);if(h)sc.scrollTo({top:Math.max(0,h.offsetTop-16),behavior:'smooth'})})}
 document.addEventListener('keydown',e=>{if(!PG||$('.ov')||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||''))return;
   if(['ArrowRight','PageDown',' ','ArrowDown'].includes(e.key)){e.preventDefault();pgGo(1)}else if(['ArrowLeft','PageUp','ArrowUp'].includes(e.key)){e.preventDefault();pgGo(-1)}});
@@ -2723,11 +2723,11 @@ function pgShow(lang){if(!PG)return;const sc=$('#pgScroll');const ratio=sc?sc.sc
   PG.lang=lang;$('#pgLang').textContent=lang.toUpperCase();loadBible(lang).catch(()=>{}).then(()=>{pgRender();if(sc)sc.scrollTop=ratio*sc.scrollHeight});return true}
 function pgLang(){if(!PG)return;if(!isPremium()){planGate('preg');return}const o=sLang(PG.orig),other=o==='pt'?'es':'pt';const L=PG.lang;const nm=x=>x==='pt'?'Português':'Español';
   const has=!!trCached(PG.orig,other);const old=PG.orig.tr&&PG.orig.tr[other];
-  const sh=openSheet(`<h3>${esc(t('pgl_t',null,L))}</h3><p class="sub" style="margin:0;font-size:14px;line-height:1.5">${esc(t('pl_d',null,L))}</p>
+  const sh=openSheet(`<h3>${esc(t('pgl_t',null,L))}</h3><p class="sub" style="margin:0;font-size:var(--fs-small,14px);line-height:1.5">${esc(t('pl_d',null,L))}</p>
     <div class="seg" style="align-self:stretch"><button data-pl="${o}" aria-pressed="${PG.lang===o}">${esc(nm(o))} · ${esc(t('pl_orig',null,L))}</button><button data-pl="${other}" aria-pressed="${PG.lang===other}">${esc(nm(other))}${has?'':' · '+esc(t('pl_new',null,L))}</button></div>
     ${old&&!has?`<p class="sub" style="margin:0">${esc(t('pl_changed',null,L))}</p>`:''}
     <p class="sub" id="plProg" style="margin:0" hidden></p>
-    <p class="sub" style="margin:0;font-size:12.5px">${esc(aiKey()?t('ai_tr_ai',null,L):t('pl_mm',null,L))}</p>`,{host:$('#pg')});
+    <p class="sub" style="margin:0;font-size:var(--fs-caption,12.5px)">${esc(aiKey()?t('ai_tr_ai',null,L):t('pl_mm',null,L))}</p>`,{host:$('#pg')});
   sh.addEventListener('click',async ev=>{const b=ev.target.closest('[data-pl]');if(!b||b.disabled)return;const to=b.dataset.pl;
     if(to===PG.lang){closeSheet();return}
     if(pgShow(to)){closeSheet();return}
@@ -2738,14 +2738,14 @@ function pgLang(){if(!PG)return;if(!isPremium()){planGate('preg');return}const o
     catch(e){$$('[data-pl]',sh).forEach(x=>x.disabled=false);pr.textContent=t(e&&e.code==='quota'?'tr_quota':'tr_err',null,L)}})}
 function pgSettings(){if(!PG)return;const p=prefs.p,l=PG.lang;const seg=(k,opts)=>`<div class="seg" data-pk="${k}">${opts.map(([v,lab])=>`<button data-v="${v}" aria-pressed="${String(p[k])===String(v)}">${esc(lab)}</button>`).join('')}</div>`;
   const colors=p.bg==='claro'||p.bg==='sepia'?[['auto',t('c_auto')],['#101827','●'],['#3B2F1E','●'],['#1F3A6B','●']]:[['auto',t('c_auto')],['#FFFFFF','●'],['#F3E9D2','●'],['#FFE08A','●']];
-  const sw=k=>`<div class="seg" data-pk="color">${colors.map(([v,l])=>`<button data-v="${v}" aria-pressed="${p.color===v}" ${v!=='auto'?`style="color:${v};font-size:22px" aria-label="${v}"`:''}>${esc(l)}</button>`).join('')}</div>`;
+  const sw=k=>`<div class="seg" data-pk="color">${colors.map(([v,l])=>`<button data-v="${v}" aria-pressed="${p.color===v}" ${v!=='auto'?`style="color:${v};font-size:var(--fs-empty,22px)" aria-label="${v}"`:''}>${esc(l)}</button>`).join('')}</div>`;
   const rng=(id,k,min,max,step,lab,fmt)=>`<div class="fld"><span class="lb">${esc(lab)} · <span id="${id}V">${fmt(p[k])}</span></span><input class="rng" type="range" min="${min}" max="${max}" step="${step}" value="${p[k]}" data-rk="${k}" data-fmt="${id}" aria-label="${esc(lab)}"></div>`;
   const sh=openSheet(`<h3>${esc(t('p_set'))}</h3>
-   <button class="btn block" id="psNight" style="background:#080D16;color:#fff;justify-content:flex-start;padding:0 16px;height:56px;box-shadow:0 0 0 1px rgba(214,173,85,.5) inset"><svg class="i" aria-hidden="true" style="stroke:#D6AD55"><use href="#i-spark"/></svg><span style="display:flex;flex-direction:column;align-items:flex-start;gap:1px"><span>${esc(t('night'))}</span><span style="font-size:12px;font-weight:500;opacity:.75">${esc(t('night_d'))}</span></span></button>
+   <button class="btn block" id="psNight" style="background:#080D16;color:#fff;justify-content:flex-start;padding:0 16px;height:56px;box-shadow:0 0 0 1px rgba(214,173,85,.5) inset"><svg class="i" aria-hidden="true" style="stroke:#D6AD55"><use href="#i-spark"/></svg><span style="display:flex;flex-direction:column;align-items:flex-start;gap:1px"><span>${esc(t('night'))}</span><span style="font-size:var(--fs-caption,12px);font-weight:500;opacity:.75">${esc(t('night_d'))}</span></span></button>
    <button class="btn block ps-long" id="psLong"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg><span class="ps-tx"><span>${esc(t('longread'))}</span><span class="ps-d">${esc(t('longread_d'))}</span></span></button>
-   <div class="fld"><span class="lb">${esc(t('clean'))}</span>${seg('clean',[[true,t('yes')],[false,t('no')]])}<span class="sub" style="font-size:12px">${esc(t('clean_d'))}</span></div>
+   <div class="fld"><span class="lb">${esc(t('clean'))}</span>${seg('clean',[[true,t('yes')],[false,t('no')]])}<span class="sub" style="font-size:var(--fs-caption,12px)">${esc(t('clean_d'))}</span></div>
    <span class="lbl">${esc(t('g_read'))}</span>
-   ${rng('psFs','fs',20,60,1,t('p_size'),v=>v)}<span class="sub" style="font-size:12px;margin-top:-6px">${esc(t('pinch'))}</span>
+   ${rng('psFs','fs',20,60,1,t('p_size'),v=>v)}<span class="sub" style="font-size:var(--fs-caption,12px);margin-top:-6px">${esc(t('pinch'))}</span>
    <div class="fld"><span class="lb">${esc(t('p_font'))}</span>${seg('font',[['serif',t('f_serif')],['sans',t('f_sans')],['wide',t('f_wide')]])}</div>
    <div class="fld"><span class="lb">${esc(t('p_lh'))}</span>${seg('lh',[[1.35,'S'],[1.5,'M'],[1.7,'L'],[1.95,'XL']])}</div>
    <div class="fld"><span class="lb">${esc(t('p_pspace'))}</span>${seg('ps',[[.4,'S'],[.75,'M'],[1.1,'L'],[1.5,'XL']])}</div>
@@ -2756,7 +2756,7 @@ function pgSettings(){if(!PG)return;const p=prefs.p,l=PG.lang;const seg=(k,opts)
    <div class="fld"><span class="lb">${esc(t('p_bg'))}</span>${seg('bg',[['negro',t('bg_negro')],['azul',t('bg_azul')],['claro',t('bg_claro')],['sepia',t('bg_sepia')]])}</div>
    <div class="fld"><span class="lb">${esc(t('p_color'))}</span>${sw()}</div>
    ${rng('psDim','dim',0,.6,.05,t('p_dim'),v=>Math.round((1-v)*100)+'%')}
-   ${PG.cast?'':`<span class="lbl">${esc(t('cs_t'))}</span><p class="sub" style="font-size:12.5px;margin:-4px 0 0">${esc(t('cs_d'))} ${esc(t('cs_how'))}</p><button class="btn ${CAST.on?'ghost':'dark'} block" data-cast="${CAST.on?'off':'on'}">${ic('tab')}${esc(CAST.on?t('cs_off'):t('cs_on'))}</button>`}
+   ${PG.cast?'':`<span class="lbl">${esc(t('cs_t'))}</span><p class="sub" style="font-size:var(--fs-caption,12.5px);margin:-4px 0 0">${esc(t('cs_d'))} ${esc(t('cs_how'))}</p><button class="btn ${CAST.on?'ghost':'dark'} block" data-cast="${CAST.on?'off':'on'}">${ic('tab')}${esc(CAST.on?t('cs_off'):t('cs_on'))}</button>`}
    <span class="lbl">${esc(t('g_nav'))}</span>
    ${rng('psSp','speed',1,10,1,t('p_scroll')+' · '+t('p_speed'),v=>v)}
    <div class="fld"><span class="lb">${esc(t('p_timer'))}</span>${seg('timer',[[true,t('show')],[false,t('hide')]])}</div>
@@ -2798,9 +2798,9 @@ function pRecStop(){if(!PREC)return Promise.resolve();const R=PREC;PREC=null;cle
 function pRecExt(type){return /mp4|aac|m4a/.test(type)?'m4a':/webm/.test(type)?'webm':/ogg/.test(type)?'ogg':'audio'}
 async function pRecSheet(sid){let L=[];try{L=(await pRecAll()).filter(r=>!sid||r.sid===sid).sort((a,b)=>b.at-a.at)}catch(e){}
   const sh=openSheet(`<div class="between"><h3>${esc(t('rc_t'))}</h3><button class="iconbtn" data-x="close" aria-label="${esc(t('close'))}">${ic('x')}</button></div>
-   <p class="sub" style="margin:0;font-size:13px">${esc(t('rc_d'))}</p><div id="rcL" class="rc-list"></div>`,{cls:'big ns'});
-  const urls=[];const draw=()=>{$('#rcL',sh).innerHTML=L.length?L.map(r=>{const u=URL.createObjectURL(r.blob);urls.push(u);return`<div class="rc-i" data-id="${esc(r.id)}"><div class="between"><b>${esc(r.title||t('untitled'))}</b><span class="sub" style="font-size:12.5px">${esc(fmtSec(r.dur))}</span></div>
-     <span class="sub" style="font-size:12.5px">${esc(new Date(r.at).toLocaleString(prefs.ui==='pt'?'pt-BR':'es-PY',{dateStyle:'medium',timeStyle:'short'}))} · ${(r.blob.size/1048576).toFixed(1)} MB</span>
+   <p class="sub" style="margin:0;font-size:var(--fs-meta,13px)">${esc(t('rc_d'))}</p><div id="rcL" class="rc-list"></div>`,{cls:'big ns'});
+  const urls=[];const draw=()=>{$('#rcL',sh).innerHTML=L.length?L.map(r=>{const u=URL.createObjectURL(r.blob);urls.push(u);return`<div class="rc-i" data-id="${esc(r.id)}"><div class="between"><b>${esc(r.title||t('untitled'))}</b><span class="sub" style="font-size:var(--fs-caption,12.5px)">${esc(fmtSec(r.dur))}</span></div>
+     <span class="sub" style="font-size:var(--fs-caption,12.5px)">${esc(new Date(r.at).toLocaleString(prefs.ui==='pt'?'pt-BR':'es-PY',{dateStyle:'medium',timeStyle:'short'}))} · ${(r.blob.size/1048576).toFixed(1)} MB</span>
      <audio controls preload="metadata" src="${u}"></audio>
      <div class="row" style="gap:8px"><button class="btn sm ghost" data-rx="share">${ic('share')}${esc(t('cu_share'))}</button><button class="btn sm ghost" data-rx="del" style="color:var(--danger)">${ic('trash')}${esc(t('rc_del'))}</button></div></div>`}).join(''):`<div class="empty"><p style="margin:0;max-width:34ch">${esc(t('rc_none'))}</p></div>`};draw();
   sh.addEventListener('click',async e=>{if(e.target.closest('[data-x=close]')){closeSheet();return}const b=e.target.closest('[data-rx]');if(!b)return;const it=b.closest('[data-id]');const r=L.find(x=>x.id===it.dataset.id);if(!r)return;
@@ -2869,7 +2869,7 @@ function dateBox(iso,gold){const d=new Date(iso+'T12:00:00');return`<div class="
 const evPlace=e=>e.place==='sede'?t('sede'):e.place==='anexo'?t('anexo'):(e.placeName||t('other'));
 function evCard(e,first){const s=e.sermonId&&sermons.find(x=>x.id===e.sermonId);
   return`<div class="ev"><button class="hd" data-act="evEdit" data-id="${esc(e.id)}">${dateBox(e.date,first)}<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
-    <b style="font-size:15px">${esc(evPlace(e))}${e.time?' · '+esc(e.time):''}</b><span class="sub">${esc([e.type,e.theme||(!s?t('tbd'):'')].filter(Boolean).join(' · '))}</span>${e.desc?`<span class="sub ev-desc">${esc(e.desc)}</span>`:''}</div></button><button class="iconbtn ev-cal" data-act="evCal" data-id="${esc(e.id)}" aria-label="${esc(t('ev_cal'))}">${ic('cal')}</button>
+    <b style="font-size:var(--fs-button,15px)">${esc(evPlace(e))}${e.time?' · '+esc(e.time):''}</b><span class="sub">${esc([e.type,e.theme||(!s?t('tbd'):'')].filter(Boolean).join(' · '))}</span>${e.desc?`<span class="sub ev-desc">${esc(e.desc)}</span>`:''}</div></button><button class="iconbtn ev-cal" data-act="evCal" data-id="${esc(e.id)}" aria-label="${esc(t('ev_cal'))}">${ic('cal')}</button>
     ${s?`<button class="link" data-act="preach" data-id="${esc(s.id)}">${ic('doc')}<span>${esc(derive(s).title||t('untitled'))}</span>${ic('lectern')}</button>`:`<button class="pick" data-act="evPick" data-id="${esc(e.id)}">${esc(t('pick_s'))}</button>`}</div>`}
 let agMode='up';
 function histAllHtml(){const L=[];liveS().forEach(s=>(s.log||[]).forEach(l=>L.push({s,l})));L.sort((a,b)=>(b.l.date||'').localeCompare(a.l.date||''));
@@ -2940,7 +2940,7 @@ function evForm(id,day){const e=id?Object.assign({},agenda.find(x=>x.id===id)):{
 function profileHtml(){const lb=ls.get(BAK,null);const seg=(act,cur,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-act="${act}" data-v="${v}" aria-pressed="${cur===v}">${esc(l)}</button>`).join('')}</div>`;
   return`<div class="subhead"><button class="iconbtn" data-act="back" aria-label="${esc(t('close'))}">${ic('back')}</button><h1 class="h">${esc(t('nav_profile'))}</h1></div>
   <div class="card row" style="gap:14px"><button class="avatar avbtn" data-act="photo" aria-label="${esc(t(meta.photo?'photo':'photo_add'))}">${avatarIn()}<span class="avcam">${ic('cam')}</span></button>
-    <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><b style="font-size:16px">${esc(meta.name||t('pastor'))}</b><span class="sub" style="overflow-wrap:anywhere">${esc(localMode?t('local_only'):authU?authU.email:'')}</span>${localMode?`<button class="linkbtn" data-act="toLogin">${esc(t('login_btn'))}</button>`:''}${meta.photo?`<button class="linkbtn" data-act="photoRm">${esc(t('photo_rm'))}</button>`:''}</div></div>
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><b style="font-size:var(--fs-body,16px)">${esc(meta.name||t('pastor'))}</b><span class="sub" style="overflow-wrap:anywhere">${esc(localMode?t('local_only'):authU?authU.email:'')}</span>${localMode?`<button class="linkbtn" data-act="toLogin">${esc(t('login_btn'))}</button>`:''}${meta.photo?`<button class="linkbtn" data-act="photoRm">${esc(t('photo_rm'))}</button>`:''}</div></div>
   <div class="pgrp">
     <div class="prow"><label class="k" for="pName">${esc(t('your_name'))}</label><input class="inp" id="pName" value="${esc(meta.name||'')}" placeholder="${esc(t('pastor'))}" style="max-width:220px;height:42px" data-input="pName"></div>
     ${!localMode?`<div class="prow"><span class="k">WhatsApp</span><button class="btn sm ghost" data-act="waEdit">${meta.wa?esc(waShow(meta.wa)):esc(t('wa_add'))}</button></div>`:''}
@@ -2973,7 +2973,7 @@ function profileHtml(){const lb=ls.get(BAK,null);const seg=(act,cur,opts)=>`<div
     <button class="prow plink" data-act="privacy"><span><span class="k">${esc(t('priv'))}</span><span class="s">${esc(t('priv_d'))}</span></span>${ic('next')}</button>
     ${!localMode&&authU?`<button class="prow plink" data-act="delAcc"><span><span class="k" style="color:var(--danger)">${esc(t('del_acc'))}</span><span class="s">${esc(t('del_acc_d'))}</span></span>${ic('next')}</button>`:''}
   </div>
-  <details class="credits"><summary>${esc(t('src_t'))}</summary><p class="sub" style="margin:8px 0 0;font-size:12px;line-height:1.5">${esc(t('credits'))}</p></details>
+  <details class="credits"><summary>${esc(t('src_t'))}</summary><p class="sub" style="margin:8px 0 0;font-size:var(--fs-caption,12px);line-height:1.5">${esc(t('credits'))}</p></details>
   ${!localMode&&authU?`<div class="pgrp"><button class="prow plink" data-act="castView"><span><span class="k">${ic('tab')} ${esc(t('cs_t'))}</span><span class="s">${esc(t('cs_view'))}</span></span>${ic('next')}</button><button class="prow plink" data-act="projPage"><span><span class="k">${ic('tv')} ${esc(t('pj_t'))}</span><span class="s">${esc(t('pj_home'))}</span></span>${ic('next')}</button><button class="prow plink" data-act="pubPage"><span><span class="k">${ic('globe')} ${esc(t('pb_t'))}</span><span class="s">${esc(pubCfg().on?t('pb_on'):t('pb_d'))}</span></span>${ic('next')}</button><button class="prow plink" data-act="refer"><span><span class="k">${ic('share')} ${esc(t('rf_btn'))}</span><span class="s">${esc(t('rf_btn_d'))}</span></span>${ic('next')}</button>${isAdmin()?'':`<button class="prow plink" data-act="depo"><span><span class="k">${ic('star')} ${esc(t('dp_btn'))}</span><span class="s">${esc(t('dp_btn_d'))}</span></span>${ic('next')}</button>`}</div>`:''}
   <div class="pgrp"><button class="prow plink" data-act="recAll"><span><span class="k">${ic('mic')} ${esc(t('rc_all'))}</span></span>${ic('next')}</button><button class="prow plink" data-act="video"><span><span class="k">${ic('video')} ${esc(t('vd_t'))}</span><span class="s">${esc(t('vd_home'))}</span></span>${ic('next')}</button></div>
   ${!localMode&&authU?`<div class="pgrp"><button class="prow plink" data-act="support"><span><span class="k">${ic('chat')} ${esc(t('su_btn'))} <span class="su-badge" id="supBadge" ${SUP.uu?'':'hidden'}>${SUP.uu}</span></span><span class="s">${esc(t('su_btn_d'))}</span></span>${ic('next')}</button></div>`:''}
@@ -3009,7 +3009,7 @@ const PRIV={es:[['Sus sermones son suyos','Todo lo que escribe en Meu Púlpito (
  ['Apagar sua conta','Você pode apagar sua conta e todos os seus dados quando quiser, em Configurações → Apagar minha conta. Eles são apagados da nuvem e do celular e não podem ser recuperados. Se também quiser apagar suas conversas com o suporte, peça pelo próprio suporte ou por e-mail.'],
  ['Contato','Para qualquer dúvida sobre seus dados, escreva para contato@meupulpito.com.'],
  ['Mudanças','Se esta política mudar, avisaremos no app. A versão completa também está em meupulpito.com/legal.html.']]};
-function privacySheet(){const L=prefs.ui==='pt'?'pt':'es';openSheet(`<h3>${esc(t('priv'))}</h3><p class="sub" style="margin:-6px 0 0;font-size:12.5px">${esc(t('priv_date'))}</p>${PRIV[L].map(([h,p])=>`<div class="fld"><span class="k" style="font-weight:800">${esc(h)}</span><p class="sd-p" style="margin:2px 0 0;font-family:var(--ui);font-size:15px">${esc(p)}</p></div>`).join('')}<button class="btn dark block" data-act="sheetClose">${esc(t('got_it'))}</button>`)}
+function privacySheet(){const L=prefs.ui==='pt'?'pt':'es';openSheet(`<h3>${esc(t('priv'))}</h3><p class="sub" style="margin:-6px 0 0;font-size:var(--fs-caption,12.5px)">${esc(t('priv_date'))}</p>${PRIV[L].map(([h,p])=>`<div class="fld"><span class="k" style="font-weight:800">${esc(h)}</span><p class="sd-p" style="margin:2px 0 0;font-family:var(--ui);font-size:var(--fs-button,15px)">${esc(p)}</p></div>`).join('')}<button class="btn dark block" data-act="sheetClose">${esc(t('got_it'))}</button>`)}
 async function deleteAccount(){const sh=openSheet(`<h3 style="color:var(--danger)">${esc(t('del_acc'))}</h3><p style="margin:0;line-height:1.5">${esc(t('del_warn'))}</p>
     <label class="s" for="delC">${esc(t('del_type'))}</label><input class="inp" id="delC" autocomplete="off" autocapitalize="characters">
     <p class="err" id="delErr" hidden></p><button class="btn block" id="delGo" style="background:var(--danger);color:#fff" disabled>${esc(t('del_go'))}</button><button class="btn ghost block" data-act="sheetClose">${esc(t('cancel'))}</button>`);
@@ -3047,7 +3047,7 @@ function backupFileSheet(){
     const name='meu-pulpito-'+todayISO()+'.json';const file=new File([JSON.stringify(o)],name,{type:'application/json'});
     const row=(l,v)=>`<div class="ig-ri"><span>${esc(l)}</span><b>${v}</b></div>`;
     box.innerHTML=`<div class="ig-rel"><span class="lbl">${esc(t('bk_has'))}</span>${row(t('bk_s'),S)}${row(t('bk_a'),A)}${row(t('bk_n'),N)}${ig?row(t('bk_i'),I):''}</div>
-      <button class="btn gold block" id="bkGo">${ic('dl')}${esc(t('bk_save'))}</button><p class="sub" style="margin:0;font-size:12.5px;line-height:1.5">${esc(t('bk_tip'))}</p>`;
+      <button class="btn gold block" id="bkGo">${ic('dl')}${esc(t('bk_save'))}</button><p class="sub" style="margin:0;font-size:var(--fs-caption,12.5px);line-height:1.5">${esc(t('bk_tip'))}</p>`;
     const dl=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)};
     const ok=()=>{ls.set(BAK,Date.now());closeSheet();toast(t('bk_all_ok'));render()};
     $('#bkGo',sh).onclick=async()=>{if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});ok()}catch(e){if(e&&e.name==='AbortError')return;dl();ok()}}else{dl();ok()}}})}
@@ -3133,7 +3133,7 @@ function videoSheet(txt){if(!isPremium()){planGate('vid');return}const pr=ls.get
    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm ghost" id="vdDv">${ic('cal')}${esc(t('vd_from_dv'))}</button>${liveS().length?`<button class="btn sm ghost" id="vdS">${ic('doc')}${esc(t('vd_from_s'))}</button>`:''}</div>
    <textarea class="inp" id="vdT" rows="8" placeholder="${esc(t('vd_ph'))}">${esc(txt||pr.last||'')}</textarea>
    <button class="btn gold block" id="vdGo">${ic('video')}${esc(t('vd_open'))}</button>
-   <p class="sub" style="margin:0;font-size:12.5px;line-height:1.5">${esc(t('vd_tip'))}</p>`,{cls:'tall'});
+   <p class="sub" style="margin:0;font-size:var(--fs-caption,12.5px);line-height:1.5">${esc(t('vd_tip'))}</p>`,{cls:'tall'});
   const ta=$('#vdT',sh);
   $('#vdDv',sh).onclick=async()=>{try{await minLoad('dv','devocional.json');await loadBible(prefs.bibleVer||lxLang())}catch(e){}const e=MIN.dv&&MIN.dv.e[doy()-1];if(e)ta.value=vdDevo(e);else toast(t('dict_err'))};
   const sb=$('#vdS',sh);if(sb)sb.onclick=()=>{const L=liveS().slice().sort((a,b)=>(b.updated||0)-(a.updated||0)).slice(0,40);
@@ -3190,11 +3190,11 @@ async function vdOpen(text){
     if(!blob.size){toast(t('vd_err'));start();return}
     const ext=/mp4/.test(type)?'mp4':'webm';const nw=new Date();const name='meu-pulpito-'+todayISO()+'-'+String(nw.getHours()).padStart(2,'0')+String(nw.getMinutes()).padStart(2,'0')+'.'+ext;
     const file=new File([blob],name,{type:type.split(';')[0]});url=URL.createObjectURL(blob);const dur=fmt(Date.now()-t0),mb=(blob.size/1048576).toFixed(1).replace('.',prefs.ui==='pt'?',':',');
-    ov.classList.add('done');ov.innerHTML=`<div class="vr-res"><div class="between"><b style="font-size:18px">${esc(t('vd_ready'))}</b><span class="sub">${esc(dur)} · ${mb} MB</span></div>
+    ov.classList.add('done');ov.innerHTML=`<div class="vr-res"><div class="between"><b style="font-size:var(--fs-sermon,18px)">${esc(t('vd_ready'))}</b><span class="sub">${esc(dur)} · ${mb} MB</span></div>
       <video class="vr-pv" src="${url}" playsinline controls></video>
       <button class="btn gold block" data-v="share">${ic('share')}${esc(t('vd_share'))}</button>
       <div class="two"><button class="btn ghost" data-v="again">${ic('video')}${esc(t('vd_again'))}</button><button class="btn ghost" data-v="x2">${esc(t('close'))}</button></div>
-      <p class="sub" style="margin:0;font-size:12.5px;line-height:1.5">${esc(t('vd_tip'))}</p></div>`;
+      <p class="sub" style="margin:0;font-size:var(--fs-caption,12.5px);line-height:1.5">${esc(t('vd_tip'))}</p></div>`;
     ov._file=file}
   ov.addEventListener('click',async e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=b.dataset.v;
     if(v==='x'){if(mr&&mr.state==='recording'&&!confirmTap(b))return;close()}
@@ -3240,16 +3240,16 @@ let REC=null;const urls=[];
 const AUD_FREE=2;const audLeft=()=>isPremium()?Infinity:Math.max(0,AUD_FREE-(+ls.get('mp.aud.n',0)||0));
 function recSheet(owner){closeSheet();if(!audLeft()){planGate('aud');return}const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const sh=openSheet(`<h3>${esc(t('rec'))}</h3><p class="sub" style="margin:0">${esc(t('aud_d'))}</p>${isPremium()?'':`<p class="pl-why" id="rcFree" style="margin:0">${esc(t('aud_free',{n:audLeft(),m:AUD_FREE}))}</p>`}
-   <div class="row" style="justify-content:center;gap:14px;padding:6px 0"><button class="btn gold" id="rcGo" style="height:64px;padding:0 26px;font-size:17px">${ic('mic')}<span id="rcL">${esc(t('rec_start'))}</span></button><b id="rcT" style="font-size:22px;font-variant-numeric:tabular-nums;min-width:70px">00:00</b></div>
-   ${SR?`<label class="row" style="gap:10px;align-items:flex-start"><input type="checkbox" id="rcTr" ${ls.get('mp.rctr',false)?'checked':''} style="width:22px;height:22px;flex:none;margin-top:1px"><span style="font-size:14px;line-height:1.4"><b>${esc(t('rc_tr'))}</b>${isPremium()?'':` <span class="cu-lock">${esc(t('rc_tr_prem'))}</span>`}<span class="s" style="display:block">${esc(t('rc_tr_d'))}</span></span></label>`:''}
+   <div class="row" style="justify-content:center;gap:14px;padding:6px 0"><button class="btn gold" id="rcGo" style="height:64px;padding:0 26px;font-size:var(--fs-section,17px)">${ic('mic')}<span id="rcL">${esc(t('rec_start'))}</span></button><b id="rcT" style="font-size:var(--fs-empty,22px);font-variant-numeric:tabular-nums;min-width:70px">00:00</b></div>
+   ${SR?`<label class="row" style="gap:10px;align-items:flex-start"><input type="checkbox" id="rcTr" ${ls.get('mp.rctr',false)?'checked':''} style="width:22px;height:22px;flex:none;margin-top:1px"><span style="font-size:var(--fs-small,14px);line-height:1.4"><b>${esc(t('rc_tr'))}</b>${isPremium()?'':` <span class="cu-lock">${esc(t('rc_tr_prem'))}</span>`}<span class="s" style="display:block">${esc(t('rc_tr_d'))}</span></span></label>`:''}
    <button class="btn ghost block" id="dcGo">${ic('text')}${esc(t('dict'))}</button>
    <div id="dcBox" hidden><textarea class="inp" id="dcTx" rows="5" placeholder="${esc(t('dict_ph'))}"></textarea><p class="sub" id="dcSt" style="margin:6px 0"></p>
      <div class="two">${E?`<button class="btn dark" id="dcIns">${esc(t('dict_ins'))}</button>`:''}<button class="btn ghost" id="dcNote">${esc(t('dict_note'))}</button></div></div>
    <div id="rcList" style="display:flex;flex-direction:column;gap:8px"></div>`,{onClose:()=>{recStop(true);dictStop();urls.splice(0).forEach(u=>URL.revokeObjectURL(u))}});
   const drawList=async()=>{const L=await audList(owner);const box=$('#rcList',sh);if(!box)return;
     box.innerHTML=L.length?L.map(a=>{const u=URL.createObjectURL(a.blob);urls.push(u);return`<div style="background:var(--bg);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px">
-      <b style="font-size:14px">${esc(a.title)} · ${fmtSec(Math.round(a.dur||0))}</b><audio controls preload="metadata" src="${u}" style="width:100%"></audio>
-      ${a.text?`<details class="mn-f"><summary>${esc(t('rc_txt'))}</summary><p style="font-size:14px;line-height:1.5;margin:6px 0">${esc(a.text)}</p><button class="btn sm gold" data-rs="${a.id}">${ic('pen')}${esc(t('rc_serm'))}</button></details>`:''}
+      <b style="font-size:var(--fs-small,14px)">${esc(a.title)} · ${fmtSec(Math.round(a.dur||0))}</b><audio controls preload="metadata" src="${u}" style="width:100%"></audio>
+      ${a.text?`<details class="mn-f"><summary>${esc(t('rc_txt'))}</summary><p style="font-size:var(--fs-small,14px);line-height:1.5;margin:6px 0">${esc(a.text)}</p><button class="btn sm gold" data-rs="${a.id}">${ic('pen')}${esc(t('rc_serm'))}</button></details>`:''}
       <div class="row"><button class="btn sm ghost" data-rn="${a.id}">${ic('doc')}${esc(t('rec_to_note'))}</button><button class="iconbtn" data-rd="${a.id}" aria-label="${esc(t('rec_del'))}" style="color:var(--danger);margin-left:auto">${ic('trash')}</button></div></div>`}).join(''):`<p class="sub" style="margin:0">${esc(t(owner?'rec_none':'rec_none_g'))}</p>`};
   drawList();
   $('#rcGo',sh).onclick=async()=>{if(REC&&REC.mr){recStop(false);return}if(!audLeft()){closeSheet();planGate('aud');return}
@@ -3296,7 +3296,7 @@ async function installApp(){if(INSTP){INSTP.prompt();try{await INSTP.userChoice}
   const ios=isIOS();const safari=ios&&/Safari/.test(navigator.userAgent)&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA/.test(navigator.userAgent);
   const steps=ios?[t('in_i1'),t('in_i2'),t('in_i3')]:[t('in_a1'),t('in_a2'),t('in_a3')];
   openSheet(`<div class="inst"><span class="ob-logo"><img class="b-d" src="mark.png" alt=""><img class="b-l" src="mark-light.png" alt=""></span><h3 class="ob-t">${esc(t('in_t'))}</h3>
-    <p class="sub" style="margin:0;text-align:center;font-size:14.5px;line-height:1.5">${esc(t('in_d'))}</p>
+    <p class="sub" style="margin:0;text-align:center;font-size:var(--fs-small,14.5px);line-height:1.5">${esc(t('in_d'))}</p>
     ${ios&&!safari?`<p class="pl-why" style="margin:0">${esc(t('in_saf'))}</p>`:''}
     <ol class="inst-st">${steps.map((x,i)=>`<li><span class="n">${i+1}</span><span>${x}</span></li>`).join('')}</ol>
     <button class="btn gold block" data-act="sheetClose">${esc(t('got_it'))}</button></div>`)}
@@ -3314,11 +3314,11 @@ function showLogin(mode){window.__fromLogin=true;view.tab='home';ready=false;vie
   const keepE=(($('#lgE')||{}).value||showLogin._e||'').trim();
   if(mode==='rec'||mode==='sent'){
     $('#app').innerHTML=`<div class="login"><div class="brand"><img class="b-d" src="logo-name.png" alt="Meu Púlpito"><img class="b-l" src="logo-name-light.png" alt="Meu Púlpito"><div class="tagline"><i></i><span>${esc(t('tagline'))}</span><i></i></div></div>
-     ${mode==='rec'?`<h2>${esc(t('rec_t'))}</h2><p class="sub" style="margin:0;font-size:15px;line-height:1.5">${esc(t('rec_d'))}</p>
+     ${mode==='rec'?`<h2>${esc(t('rec_t'))}</h2><p class="sub" style="margin:0;font-size:var(--fs-button,15px);line-height:1.5">${esc(t('rec_d'))}</p>
      <div class="fld"><label for="lgE">${esc(t('email'))}</label><input class="inp" id="lgE" type="email" autocomplete="username" inputmode="email" autocapitalize="off" value="${esc(keepE)}" placeholder="${prefs.ui==='pt'?'seu@email.com':'tu@correo.com'}"></div>
      <p class="err" id="lgErr" hidden></p>
      <button class="btn gold block" id="lgSend">${esc(t('rec_send'))}</button>`
-     :`<div class="okmark">${ic('check')}</div><h2>${esc(t('rec_ok_t'))}</h2><p class="sub" style="margin:0;font-size:15px;line-height:1.55">${esc(t('rec_ok_d',{e:keepE}))}</p>
+     :`<div class="okmark">${ic('check')}</div><h2>${esc(t('rec_ok_t'))}</h2><p class="sub" style="margin:0;font-size:var(--fs-button,15px);line-height:1.55">${esc(t('rec_ok_d',{e:keepE}))}</p>
      <button class="btn ghost block" id="lgAgain">${esc(t('rec_again'))}</button>`}
      <button class="btn ${mode==='sent'?'gold':'ghost'} block" id="lgBack">${ic('back')}${esc(t('rec_back'))}</button></div>`;
     showLogin._e=keepE;
@@ -3330,7 +3330,7 @@ function showLogin(mode){window.__fromLogin=true;view.tab='home';ready=false;vie
       try{await firebase.auth().sendPasswordResetEmail(em);showLogin._e=em;showLogin('sent')}
       catch(e){const c=e&&e.code||'';err(t(c.includes('invalid-email')?'e_email':c.includes('too-many')?'e_many':c.includes('network')?'e_net':'e_gen'));b.disabled=false;b.textContent=t('rec_send')}};
     $('#lgSend').onclick=send;$('#lgE').addEventListener('keydown',e=>{if(e.key==='Enter')send()});setTimeout(()=>{try{$('#lgE').focus()}catch(e){}},50);return}
-  $('#app').innerHTML=`<div class="login"><div class="brand"><img class="b-d" src="logo-name.png" alt="Meu Púlpito"><img class="b-l" src="logo-name-light.png" alt="Meu Púlpito"><div class="tagline"><i></i><span>${esc(t('tagline'))}</span><i></i></div></div><h2>${esc(t('login_t'))}</h2><p class="sub" style="margin:0;font-size:15px;line-height:1.5">${esc(t('login_d'))}</p>
+  $('#app').innerHTML=`<div class="login"><div class="brand"><img class="b-d" src="logo-name.png" alt="Meu Púlpito"><img class="b-l" src="logo-name-light.png" alt="Meu Púlpito"><div class="tagline"><i></i><span>${esc(t('tagline'))}</span><i></i></div></div><h2>${esc(t('login_t'))}</h2><p class="sub" style="margin:0;font-size:var(--fs-button,15px);line-height:1.5">${esc(t('login_d'))}</p>
    <div class="fld"><label for="lgE">${esc(t('email'))}</label><input class="inp" id="lgE" type="email" autocomplete="username" inputmode="email" autocapitalize="off" value="${esc(keepE)}" placeholder="${prefs.ui==='pt'?'seu@email.com':'tu@correo.com'}"></div>
    <div class="fld"><label for="lgP">${esc(t('pass'))}</label><div class="pwbox"><input class="inp" id="lgP" type="password" autocomplete="current-password" placeholder="${esc(t('pass_ph'))}"><button class="iconbtn" id="lgEye" type="button" aria-label="${esc(t('show_pw'))}" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
    <button class="lnk" id="lgF" style="align-self:flex-end;margin-top:-6px">${esc(t('forgot'))}</button>
@@ -3368,7 +3368,7 @@ const ACT={
   trans:b=>{if(E){const id=b.dataset.id;edSave(true);closeEditor(()=>{render();translateSermon(id)})}else translateSermon(b.dataset.id)},
   cmp:b=>compareRef(b.dataset.ref,PG?$('#pg'):null,PG?PG.lang:bver()),
   hist:b=>histSheet(b.dataset.id),video:b=>{const x=b.dataset.id&&sermons.find(y=>y.id===b.dataset.id);if(b.closest('.ov'))closeSheet();videoSheet(x?vdClean(sermonText(x)):'')},
-  delAsk:b=>{closeSheet();const id=b.dataset.id;const sh=openSheet(`<h3>${esc(t('del_q'))}</h3><p class="serif" style="margin:0;font-size:17px">${esc(derive(sermons.find(x=>x.id===id)||{}).title||'')}</p><div class="two"><button class="btn ghost" data-act="sheetClose">${esc(t('cancel'))}</button><button class="btn danger" id="dYes">${ic('trash')}${esc(t('to_trash'))}</button></div>`);
+  delAsk:b=>{closeSheet();const id=b.dataset.id;const sh=openSheet(`<h3>${esc(t('del_q'))}</h3><p class="serif" style="margin:0;font-size:var(--fs-section,17px)">${esc(derive(sermons.find(x=>x.id===id)||{}).title||'')}</p><div class="two"><button class="btn ghost" data-act="sheetClose">${esc(t('cancel'))}</button><button class="btn danger" id="dYes">${ic('trash')}${esc(t('to_trash'))}</button></div>`);
     $('#dYes',sh).onclick=()=>{closeSheet();if(E&&E.s.id===id){document.removeEventListener('selectionchange',tbState);E=null;view.overlay=null}delSermon(id);render();toast(t('moved_trash'))}},
   sheetClose:()=>closeSheet(),
   lf:b=>{listState.f=b.dataset.f;listState.ser='';render()},
@@ -3414,7 +3414,7 @@ const ACT={
   bFav:()=>{const x=bSelText();const i=meta.favVerses.findIndex(f=>f.ref===x.ref&&f.v===x.v);if(i>=0){meta.favVerses.splice(i,1);toast(t('fav_rm'))}else{meta.favVerses.unshift(x);toast(t('fav_add'))}putMeta();BV.sel.clear();render()},
   bCmp:()=>{const x=bSelText();compareRef(x.ref,null,x.v)},bXr:()=>{const v=Math.min(...BV.sel);xrSheet(BV.b,BV.c,v,vl(bver()))},
   bIns:()=>{const x=bSelText();chooseSermon(id=>{BV.sel.clear();insertVerseInto(id,x.ref,x.text)})},
-  bFavOpen:b=>{const f=meta.favVerses[+b.dataset.i];if(!f)return;const sh=openSheet(`<h3>${esc(f.ref)}</h3><p class="serif" style="margin:0;font-size:17px;line-height:1.6;font-style:italic">${esc(f.text)}</p>
+  bFavOpen:b=>{const f=meta.favVerses[+b.dataset.i];if(!f)return;const sh=openSheet(`<h3>${esc(f.ref)}</h3><p class="serif" style="margin:0;font-size:var(--fs-section,17px);line-height:1.6;font-style:italic">${esc(f.text)}</p>
      <div class="acts"><button class="act" id="fvC">${ic('copy')}${esc(t('copy_txt'))}</button><button class="act" id="fvI">${ic('doc')}${esc(t('ins_s'))}</button><button class="act" id="fvK">${ic('lang')}${esc(t('cmp'))}</button><button class="act red" id="fvD">${ic('trash')}${esc(t('act_unfav'))}</button></div>`);
     $('#fvC',sh).onclick=()=>copyText(`${f.text}\n— ${f.ref} (${verLabel(f.v)})`).then(()=>{toast(t('copied'));closeSheet()});
     $('#fvI',sh).onclick=()=>{closeSheet();chooseSermon(id=>insertVerseInto(id,f.ref,f.text))};
