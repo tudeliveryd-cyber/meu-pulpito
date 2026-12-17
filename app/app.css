@@ -1536,3 +1536,41 @@ html[data-mode="dark"] .focus4{background:linear-gradient(160deg,#18243C 0%,#111
   .view[data-tab=list] .l-grp:not(.list)>.sm-card:nth-child(2)::before{display:none}
   .view[data-tab=list] .l-grp:not(.list)>.sm-card:nth-child(even){border-left:1px solid var(--line)}
 }
+
+/* =========================================================
+   Agenda v4 · mesma linguagem da Início v4
+   semana num bloco só, próxima pregação no painel azul-marinho, eventos em lista agrupada
+   ========================================================= */
+.view[data-tab=agenda] .wrap{gap:14px}
+.view[data-tab=agenda] h1.h{font-size:var(--fs-hero)}
+.view[data-tab=agenda] .sub:first-letter{text-transform:uppercase}
+.view[data-tab=agenda] .seg{background:var(--chip);border-radius:var(--rd-pill);padding:3px}
+.view[data-tab=agenda] .seg button{height:36px;border-radius:var(--rd-pill)}
+.view[data-tab=agenda] .sect{font-size:var(--fs-button)}
+.view[data-tab=agenda] .week{background:var(--surface);border-radius:var(--rd-lg);box-shadow:var(--card-edge);padding:6px;gap:2px}
+.view[data-tab=agenda] .day{background:none;padding:8px 0 6px;border-radius:var(--rd-md)}
+.view[data-tab=agenda] .day.today{background:var(--hero);color:#fff}
+.view[data-tab=agenda] .day.today span{color:#C4C9D4;opacity:1}
+.view[data-tab=agenda] .day.today.has i{background:var(--gold)}
+/* próxima pregação: painel de foco */
+.ag-focus .ev{background:linear-gradient(160deg,#17223A 0%,#101827 62%)!important;color:#fff;border-radius:var(--rd-xl);box-shadow:0 12px 30px rgba(16,24,39,.18),0 0 0 1px rgba(214,173,85,.18) inset!important;padding:18px}
+html[data-mode="dark"] .ag-focus .ev{background:linear-gradient(160deg,#18243C 0%,#111A2B 70%)!important;box-shadow:0 0 0 1px rgba(214,173,85,.32) inset!important}
+.ag-focus .ev .hd b{color:#fff}
+.ag-focus .ev .sub{color:#C4C9D4}
+.ag-focus .ev .ev-cal{color:#fff}
+.ag-focus .ev .link{background:rgba(255,255,255,.07);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.12) inset;min-height:52px}
+.ag-focus .ev .link span{font-size:var(--fs-sermon);line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance}
+.ag-focus .ev .link svg:last-child{stroke:#D6AD55}
+.ag-focus .ev .pick{border-color:rgba(214,173,85,.5);color:#E7C67C}
+/* demais eventos: lista agrupada */
+.ag-grp{display:flex;flex-direction:column;gap:0!important;background:var(--surface);border-radius:var(--rd-lg);box-shadow:var(--card-edge);overflow:hidden}
+.ag-grp>.ev{background:none!important;box-shadow:none!important;border-radius:0;padding:14px 16px;gap:10px}
+.ag-grp>.ev+.ev::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:1px solid var(--line)}
+.ag-grp>.ev .link{background:var(--chip);padding:10px 12px}
+.ag-grp>.ev .link span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ag-grp>.ev .pick{height:40px}
+.ev .ev-cal{width:44px;height:44px;top:4px;right:4px}
+.view[data-tab=agenda] .ev .hd{padding-right:40px}
+.view[data-tab=agenda] .list4>.mini .ti{font-family:var(--read)}
+.view[data-tab=agenda] .mgrid{box-shadow:var(--card-edge);border-radius:var(--rd-lg)}
+.view[data-tab=agenda] .mc{min-height:40px}

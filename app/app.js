@@ -1070,7 +1070,7 @@ function delEvent(id){agenda=agenda.filter(x=>x.id!==id);cacheAll();if(cols)cols
 function putMeta(){meta.updated=Date.now();cacheAll();if(cols)cols.m.set(JSON.parse(JSON.stringify(meta))).catch(cloudFail)}
 
 /* ===== Panel del administrador (solo el dueño) · estadísticas y acceso ===== */
-const ADMIN_EMAIL='tudeliveryd@gmail.com';const APP_VER='v186';
+const ADMIN_EMAIL='tudeliveryd@gmail.com';const APP_VER='v187';
 function isAdmin(){return !!(authU&&(authU.email||'').toLowerCase()===ADMIN_EMAIL)}
 let planState=null,blocked=false;
 function track(k){try{const u=ls.get('mp.uses',{});u[k]=(u[k]||0)+1;ls.set('mp.uses',u)}catch(e){}}
@@ -2976,7 +2976,7 @@ function evCard(e,first){const s=e.sermonId&&sermons.find(x=>x.id===e.sermonId);
     ${s?`<button class="link" data-act="preach" data-id="${esc(s.id)}">${ic('doc')}<span>${esc(derive(s).title||t('untitled'))}</span>${ic('lectern')}</button>`:`<button class="pick" data-act="evPick" data-id="${esc(e.id)}">${esc(t('pick_s'))}</button>`}</div>`}
 let agMode='up';
 function histAllHtml(){const L=[];liveS().forEach(s=>(s.log||[]).forEach(l=>L.push({s,l})));L.sort((a,b)=>(b.l.date||'').localeCompare(a.l.date||''));
-  return`<span class="sub">${esc(t('hist_n',{n:L.length}))}</span><div class="list">${L.length?L.map(({s,l})=>{const d=derive(s);return`<button class="mini" data-act="hist" data-id="${esc(s.id)}">${dateBox(l.date,false)}<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span class="ti">${esc(d.title||t('untitled'))}</span><span class="sub">${esc([placeName(l),d.passage,l.min?l.min+' min':''].filter(Boolean).join(' · '))}</span></div></button>`}).join(''):`<div class="empty"><p style="margin:0;max-width:34ch">${esc(t('hist_none'))}</p></div>`}</div>`}
+  return`<span class="sub">${esc(t('hist_n',{n:L.length}))}</span><div class="list${L.length?' list4':''}">${L.length?L.map(({s,l})=>{const d=derive(s);return`<button class="mini" data-act="hist" data-id="${esc(s.id)}">${dateBox(l.date,false)}<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span class="ti">${esc(d.title||t('untitled'))}</span><span class="sub">${esc([placeName(l),d.passage,l.min?l.min+' min':''].filter(Boolean).join(' · '))}</span></div></button>`}).join(''):`<div class="empty"><p style="margin:0;max-width:34ch">${esc(t('hist_none'))}</p></div>`}</div>`}
 function agendaHtml(){const td=todayISO();const d0=new Date(td+'T12:00:00');const mon=addDays(td,-((d0.getDay()+6)%7));
   const days=Array.from({length:7},(_,i)=>addDays(mon,i));const up=upcoming();const past=agenda.filter(e=>e.date<td).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,10);
   const M=t('months');
@@ -2985,8 +2985,8 @@ function agendaHtml(){const td=todayISO();const d0=new Date(td+'T12:00:00');cons
    <div class="week">${days.map(d=>{const x=new Date(d+'T12:00:00');return`<div class="day ${d===td?'today':''} ${agenda.some(e=>e.date===d)?'has':''}"><span>${esc(t('wd')[x.getDay()])}</span><b>${x.getDate()}</b><i></i></div>`}).join('')}</div>
    <div class="seg"><button data-act="agMode" data-m="up" aria-pressed="${agMode==='up'}">${esc(t('next_tab'))}</button><button data-act="agMode" data-m="month" aria-pressed="${agMode==='month'}">${esc(t('ag_month'))}</button><button data-act="agMode" data-m="hist" aria-pressed="${agMode==='hist'}">${esc(t('hist_all'))}</button></div>
    ${agMode==='month'?monthHtml():agMode==='hist'?histAllHtml():`<span class="sect">${esc(t('upcoming'))}</span>
-   <div class="list">${up.length?up.map((e,i)=>evCard(e,i===0)).join(''):`<div class="empty"><p style="margin:0;max-width:34ch">${esc(t('no_ev'))}</p></div>`}</div>
-   ${past.length?`<span class="sect">${esc(t('past'))}</span><div class="list">${past.map(e=>evCard(e,false)).join('')}</div>`:''}`}`}
+   <div class="list">${up.length?`<div class="ag-focus">${evCard(up[0],true)}</div>${up.length>1?`<div class="ag-grp">${up.slice(1).map(e=>evCard(e,false)).join('')}</div>`:''}`:`<div class="empty"><p style="margin:0;max-width:34ch">${esc(t('no_ev'))}</p></div>`}</div>
+   ${past.length?`<span class="sect">${esc(t('past'))}</span><div class="list ag-grp">${past.map(e=>evCard(e,false)).join('')}</div>`:''}`}`}
 
 /* ---------- Agenda: recordatorio en el calendario del celular (.ics) y vista mensual ---------- */
 function evSaved(e){if(!+e.rem){toast(t('ev_saved'));return}
@@ -3016,7 +3016,7 @@ function monthHtml(){const td=todayISO();if(!agMonth)agMonth=td.slice(0,7);const
   return`<div class="mwrap"><div class="mcal"><div class="mhead"><button class="iconbtn" data-act="agMon" data-n="-1" aria-label="${esc(t('ag_prev'))}">${ic('back')}</button><b>${esc(M[Mo-1])} ${Y}</b><button class="iconbtn" data-act="agMon" data-n="1" aria-label="${esc(t('ag_next'))}">${ic('next')}</button></div>
    <div class="mgrid">${hd}${cells}</div></div><div class="mday">
    <div class="between"><span class="sect">${esc(fmtDay(new Date(pick+'T12:00:00').getTime()))}</span><button class="lnk" data-act="evNewDay" data-d="${pick}">${ic('plus')} ${esc(t('schedule'))}</button></div>
-   <div class="list">${evs.length?evs.map(e=>evCard(e,false)).join(''):`<div class="empty"><p style="margin:0">${esc(t('ag_none_day'))}</p></div>`}</div></div></div>`}
+   <div class="list${evs.length?' ag-grp':''}">${evs.length?evs.map(e=>evCard(e,false)).join(''):`<div class="empty"><p style="margin:0">${esc(t('ag_none_day'))}</p></div>`}</div></div></div>`}
 Object.assign(I18N.es,{ev_desc:'Descripción',ev_desc_ph:'Ej.: llevar la Biblia de estudio, culto con Santa Cena…',ev_rem:'Recordatorio',ev_r0:'Sin recordatorio',ev_r60:'1 hora antes',ev_r180:'3 horas antes',ev_r1440:'1 día antes',ev_cal:'Agregar al calendario del celular',ev_cal_d:'Para recibir el aviso en el celular, agregue esta predicación al calendario. El calendario le avisará a la hora elegida.',ev_ics_t:'Predicación',ag_month:'Mes',ag_prev:'Mes anterior',ag_next:'Mes siguiente',ag_none_day:'No hay predicaciones este día.',ev_add_cal:'Calendario'});
 Object.assign(I18N.pt,{ev_desc:'Descrição',ev_desc_ph:'Ex.: levar a Bíblia de estudo, culto com Santa Ceia…',ev_rem:'Lembrete',ev_r0:'Sem lembrete',ev_r60:'1 hora antes',ev_r180:'3 horas antes',ev_r1440:'1 dia antes',ev_cal:'Adicionar ao calendário do celular',ev_cal_d:'Para receber o aviso no celular, adicione esta pregação ao calendário. O calendário vai avisar no horário escolhido.',ev_ics_t:'Pregação',ag_month:'Mês',ag_prev:'Mês anterior',ag_next:'Próximo mês',ag_none_day:'Não há pregações neste dia.',ev_add_cal:'Calendário'});
 function evForm(id,day){const e=id?Object.assign({},agenda.find(x=>x.id===id)):{id:uid(),date:day||addDays(todayISO(),(7-new Date().getDay())%7||7),time:'19:00',place:'sede',placeName:'',type:'',theme:'',sermonId:'',desc:'',rem:60};
