@@ -1496,3 +1496,43 @@ html[data-mode="dark"] .focus4{background:linear-gradient(160deg,#18243C 0%,#111
 .hd4 .iconbtn{flex:none}
 .focus4 .nextp .row .btn{min-width:44px}
 .view[data-tab=home] .lnk{display:inline-flex;align-items:center;padding:0 2px}
+
+/* =========================================================
+   Sermões v4 · mesma linguagem da Início v4
+   cabeçalho compacto, busca + ordenar numa linha, lista agrupada por mês
+   ========================================================= */
+.view[data-tab=list] .wrap{gap:14px}
+.view[data-tab=list] h1.h{font-size:var(--fs-hero)}
+.view[data-tab=list] .seg{background:var(--chip);border-radius:var(--rd-pill);padding:3px}
+.view[data-tab=list] .seg button{height:36px;border-radius:var(--rd-pill)}
+.l-bar{display:flex;gap:8px;align-items:center}
+.l-bar .search{flex:1;min-width:0}
+.view[data-tab=list] .search{height:46px;border-radius:var(--rd-pill);padding:0 18px}
+.l-bar .l-sort{width:46px;height:46px;flex:none;padding:0;justify-content:center;color:var(--fg)}
+.l-bar .l-sort svg{width:19px;height:19px}
+.l-bar .l-sort select{position:absolute;inset:0;width:100%;max-width:none;opacity:0;cursor:pointer}
+.l-bar .l-sort.on{box-shadow:0 0 0 1.5px var(--gold) inset;color:var(--gold-ink)}
+.view[data-tab=list] .chips{gap:6px}
+.view[data-tab=list] .chip{height:34px}
+.view[data-tab=list] .l-tools{margin-top:-4px}
+.view[data-tab=list] .list{gap:14px}
+.l-mon{display:flex;flex-direction:column;gap:8px}
+.l-mh{margin:4px 2px 0;font-family:var(--head);font-size:var(--fs-caption);font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.l-grp{display:flex;flex-direction:column;gap:0!important;background:var(--surface);border-radius:var(--rd-lg);box-shadow:var(--card-edge);overflow:hidden}
+.l-grp>.sm-card{background:none!important;box-shadow:none!important;border-radius:0;padding:14px 12px 12px 16px;gap:6px;position:relative}
+.l-grp>.sm-card+.sm-card::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:1px solid var(--line)}
+.l-grp>.sm-card .ti{font-family:var(--read);font-size:var(--fs-sermon);line-height:1.28;text-wrap:balance;overflow-wrap:break-word}
+.l-grp>.sm-card .top{gap:2px}
+.l-grp>.sm-card .top .iconbtn{width:44px;height:44px;margin-top:-8px}
+.l-grp>.sm-card .top .iconbtn:last-child{margin-right:-4px}
+.l-grp>.sm-card .pv{-webkit-line-clamp:2;font-size:var(--fs-meta);line-height:1.45;padding-right:8px}
+.l-grp>.sm-card .ft{border-top:0;padding-top:0;padding-right:4px}
+.l-grp>.sm-card.ser-card{padding:14px 16px}
+.l-grp>.sm-card:active{background:var(--chip)!important}
+@media (min-width:760px){.view[data-tab=list] .list{display:flex;flex-direction:column}}
+@media (min-width:1100px){
+  .view[data-tab=list] .l-grp:not(.list){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .view[data-tab=list] .l-grp>.sm-card+.sm-card::before{left:16px}
+  .view[data-tab=list] .l-grp:not(.list)>.sm-card:nth-child(2)::before{display:none}
+  .view[data-tab=list] .l-grp:not(.list)>.sm-card:nth-child(even){border-left:1px solid var(--line)}
+}

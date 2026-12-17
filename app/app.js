@@ -1070,7 +1070,7 @@ function delEvent(id){agenda=agenda.filter(x=>x.id!==id);cacheAll();if(cols)cols
 function putMeta(){meta.updated=Date.now();cacheAll();if(cols)cols.m.set(JSON.parse(JSON.stringify(meta))).catch(cloudFail)}
 
 /* ===== Panel del administrador (solo el dueño) · estadísticas y acceso ===== */
-const ADMIN_EMAIL='tudeliveryd@gmail.com';const APP_VER='v185';
+const ADMIN_EMAIL='tudeliveryd@gmail.com';const APP_VER='v186';
 function isAdmin(){return !!(authU&&(authU.email||'').toLowerCase()===ADMIN_EMAIL)}
 let planState=null,blocked=false;
 function track(k){try{const u=ls.get('mp.uses',{});u[k]=(u[k]||0)+1;ls.set('mp.uses',u)}catch(e){}}
@@ -2289,31 +2289,36 @@ function newSermonInSeries(n){if(!canNewSermon())return;const x=seriesAll().find
   const s={id:uid(),html:'',lang:'',category:'',fav:false,created:Date.now(),log:[],v:2,serie:{n,p}};openEditor(null,s)}
 function seriesHtml(){const S=seriesAll();if(!isPremium()&&!S.length)return`<div class="pk-card" data-act="plans">${ic('lock')}<span><b>${esc(t('ser_t'))} <span class="prem sm">PREMIUM</span></b><span>${esc(t('pk_ser'))}</span></span></div>`;
   if(!S.length)return`<div class="empty"><p style="margin:0;max-width:36ch">${esc(t('ser_empty'))}</p></div>`;
-  return`<div class="list">${S.map(x=>{const pc=Math.round(x.done/x.L.length*100);return`<button class="sm-card ser-card" data-act="serOpen" data-n="${esc(x.n)}" style="text-align:left">
+  return`<div class="list l-grp">${S.map(x=>{const pc=Math.round(x.done/x.L.length*100);return`<button class="sm-card ser-card" data-act="serOpen" data-n="${esc(x.n)}" style="text-align:left">
     <span class="ti">${esc(x.n)}</span><span class="sub">${esc(t(x.L.length===1?'ser_count1':'ser_count',{n:x.L.length,d:x.done}))}</span>
     <span class="ser-bar"><i style="width:${pc}%"></i></span></button>`}).join('')}</div>`}
 function serieDetailHtml(n){const x=seriesAll().find(z=>z.n===n);
   return`<button class="lnk dx-back" data-act="serBack">${ic('back')}${esc(t('ser_all'))}</button>
    <div class="between"><h2 class="dx-h2" style="margin:0">${esc(n)}</h2></div>
    ${x?`<p class="sub" style="margin:0">${esc(t(x.L.length===1?'ser_count1':'ser_count',{n:x.L.length,d:x.done}))}</p><span class="ser-bar"><i style="width:${Math.round(x.done/x.L.length*100)}%"></i></span>
-   <div class="list">${x.L.map(sermonCard).join('')}</div>`:''}
+   <div class="l-grp">${x.L.map(sermonCard).join('')}</div>`:''}
    <button class="btn ghost block" data-act="serNew">${ic('plus')}${esc(t('ser_add'))}</button>`}
 Object.assign(I18N.es,{series:'Series',ser_one:'Serie',ser_pn:'parte {n}',ser_t:'Serie de sermones',ser_d:'Agrupe mensajes de una misma serie, por ejemplo «La vida de José». Elija una serie o escriba una nueva.',ser_name:'Nombre de la serie',ser_ph:'Ej.: La vida de José',ser_part:'Parte',ser_rm:'Quitar de la serie',ser_saved:'Serie guardada',
   ser_empty:'Todavía no hay series. En un sermón, toque «+ Serie» para comenzar una.',ser_count:'{n} mensajes · {d} predicados',ser_count1:'1 mensaje · {d} predicado',ser_all:'Todas las series',ser_add:'Nuevo sermón en esta serie',f_ser:'Series'});
 Object.assign(I18N.pt,{series:'Séries',ser_one:'Série',ser_pn:'parte {n}',ser_t:'Série de sermões',ser_d:'Agrupe mensagens de uma mesma série, por exemplo «A vida de José». Escolha uma série ou escreva uma nova.',ser_name:'Nome da série',ser_ph:'Ex.: A vida de José',ser_part:'Parte',ser_rm:'Tirar da série',ser_saved:'Série salva',
   ser_empty:'Ainda não há séries. Num sermão, toque em «+ Série» para começar uma.',ser_count:'{n} mensagens · {d} pregadas',ser_count1:'1 mensagem · {d} pregada',ser_all:'Todas as séries',ser_add:'Novo sermão nesta série',f_ser:'Séries'});
+/* Sermões v4: lista agrupada por mês (ordem por data, sem busca); por título fica num grupo só */
+function lMonths(arr){const so=listState.sort;if(so==='title'||qTerms(listState.q))return`<div class="l-grp">${arr.map(sermonCard).join('')}</div>`;
+  const key=x=>{const d=new Date((so==='upd'?x.updated:x.created)||0);return[d.getFullYear(),d.getMonth()]};const L=prefs.ui==='pt'?'pt-BR':'es';const G=[];
+  arr.forEach(x=>{const [y,m]=key(x);const g=G[G.length-1];if(g&&g.y===y&&g.m===m)g.L.push(x);else G.push({y,m,L:[x]})});
+  return G.map(g=>{const lb=new Date(g.y,g.m,15).toLocaleDateString(L,{month:'long',year:'numeric'});return`<section class="l-mon"><h2 class="l-mh">${esc(lb.charAt(0).toUpperCase()+lb.slice(1))}</h2><div class="l-grp">${g.L.map(sermonCard).join('')}</div></section>`}).join('')}
 function listHtml(){if(listState.mode==='n')return notesHtml();
   const arr=filtered();const cats=[...new Set([...meta.cats,...liveS().map(catOf).filter(Boolean)])];const tr=sermons.filter(s=>s.deleted).length+notes.filter(n=>n.deleted).length;
   const F=[['all','f_all'],['ser','f_ser'],['recent','f_recent'],['fav','f_fav'],['done','f_done'],['todo','f_todo']];
   return`<div class="between"><h1 class="h">${esc(t('my_sermons'))}</h1><button class="iconbtn gold" data-act="new" aria-label="${esc(t('new_sermon'))}">${ic('plus')}</button></div>
   ${modeSeg()}
-  <label class="search">${ic('search')}<input id="lq" type="search" value="${esc(listState.q)}" placeholder="${esc(t('search_ph'))}" autocomplete="off" data-input="listQ"></label>
+  <div class="l-bar"><label class="search">${ic('search')}<input id="lq" type="search" value="${esc(listState.q)}" placeholder="${esc(t('search_ph'))}" autocomplete="off" data-input="listQ"></label>
+  ${listState.f!=='ser'&&liveS().length>1?`<label class="l-sort${listState.sort!=='upd'?' on':''}" title="${esc(t('so_t'))}: ${esc(t('so_'+listState.sort))}">${ic('sliders')}<span class="vh">${esc(t('so_t'))}</span><select data-input="lSort" aria-label="${esc(t('so_t'))}">${['upd','title','new','old'].map(k=>`<option value="${k}"${listState.sort===k?' selected':''}>${esc(t('so_'+k))}</option>`).join('')}</select></label>`:''}</div>
   <div class="chips">${F.map(([k,l])=>`<button class="chip" data-act="lf" data-f="${k}" aria-pressed="${listState.f===k}">${esc(t(l))}</button>`).join('')}</div>
-  ${listState.f!=='ser'&&liveS().length>1?`<div class="l-tools"><label class="l-sort">${ic('sliders')}<span class="vh">${esc(t('so_t'))}</span><select data-input="lSort" aria-label="${esc(t('so_t'))}">${['upd','title','new','old'].map(k=>`<option value="${k}"${listState.sort===k?' selected':''}>${esc(t('so_'+k))}</option>`).join('')}</select></label>
-    ${listState.q.trim()||listState.f!=='all'||listState.cat?`<button class="lnk" data-act="lClear">${ic('x')}${esc(t('lf_clear'))}</button>`:''}</div>`:''}
+  ${listState.f!=='ser'&&liveS().length>1&&(listState.q.trim()||listState.f!=='all'||listState.cat)?`<div class="l-tools"><button class="lnk" data-act="lClear">${ic('x')}${esc(t('lf_clear'))}</button></div>`:''}
   ${cats.length?`<div class="chips"><span class="lbl" style="align-self:center;flex:none">${esc(t('category'))}</span>${cats.map(c=>`<button class="chip cat" data-act="lc" data-c="${esc(c)}" aria-pressed="${listState.cat===c}">${esc(c)}</button>`).join('')}</div>`:''}
   ${listState.f==='ser'?(listState.ser?serieDetailHtml(listState.ser):seriesHtml()):`<div class="list">${!liveS().length?`<div class="empty"><img class="logo" src="logo.jpg" alt="" style="width:80px;height:80px;border-radius:20px"><h3>${esc(t('empty_t'))}</h3><p style="margin:0;max-width:34ch">${esc(t('empty_d'))}</p><button class="btn gold" data-act="new">${ic('plus')}${esc(t('new_sermon'))}</button></div>`
-    :arr.length?(listState.q.trim()||listState.f!=='all'||listState.cat?`<p class="res-n" role="status">${esc(t(arr.length===1?'res_1':'res_n',{n:arr.length}))}</p>`:'')+arr.map(sermonCard).join(''):`<div class="empty"><p style="margin:0">${esc(t('no_res'))}</p><button class="btn ghost sm" data-act="lClear">${esc(t('lf_clear'))}</button></div>`}</div>`}
+    :arr.length?(listState.q.trim()||listState.f!=='all'||listState.cat?`<p class="res-n" role="status">${esc(t(arr.length===1?'res_1':'res_n',{n:arr.length}))}</p>`:'')+lMonths(arr):`<div class="empty"><p style="margin:0">${esc(t('no_res'))}</p><button class="btn ghost sm" data-act="lClear">${esc(t('lf_clear'))}</button></div>`}</div>`}
   ${tr?`<button class="lnk" data-act="trash" style="align-self:center;padding:10px">${ic('trash')} ${esc(t('trash_n',{n:tr}))}</button>`:''}`}
 const modeSeg=()=>`<div class="seg"><button data-act="lmode" data-m="s" aria-pressed="${listState.mode==='s'}">${esc(t('nav_list'))}</button><button data-act="lmode" data-m="n" aria-pressed="${listState.mode==='n'}">${esc(t('lib'))}</button></div>`;
 /* ---------- Biblioteca personal ---------- */
