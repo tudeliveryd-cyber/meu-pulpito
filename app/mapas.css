@@ -231,3 +231,8 @@ html[data-mode="dark"] .mpl-tipo.loc{color:#A7AFBD}
 .mk.sob{display:none}
 /* números de etapas agrupados quando se sobrepõem (trajetos densos) */
 .mk>i u{white-space:nowrap}.mk>i u.ag{display:none}
+/* nomes de etapas muito próximas juntos num só rótulo */
+.mk.jn>b{display:none}
+/* número juntado: dá para tocar (aproxima o mapa) */
+.mk>i u.grp{cursor:zoom-in;outline:1.5px solid rgba(255,255,255,.85);outline-offset:-1px}
+.mk>i u.grp::after{content:'';position:absolute;inset:-8px}

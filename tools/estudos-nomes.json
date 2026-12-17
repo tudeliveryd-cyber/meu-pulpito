@@ -1,0 +1,2059 @@
+{
+ "_": "Nomes de pessoas e lugares (inglês KJV do Theographic -> [espanhol Reina-Valera, português Almeida]) que faltam em tools/lex-nombres.py. Preparado para Meu Púlpito.",
+ "Jacob": [
+  "Jacob",
+  "Jacó"
+ ],
+ "David": [
+  "David",
+  "Davi"
+ ],
+ "Holy Spirit": [
+  "Espíritu Santo",
+  "Espírito Santo"
+ ],
+ "Jesus": [
+  "Jesús",
+  "Jesus"
+ ],
+ "Jesus Christ": [
+  "Jesucristo",
+  "Jesus Cristo"
+ ],
+ "Moab": [
+  "Moab",
+  "Moabe"
+ ],
+ "Isaac": [
+  "Isaac",
+  "Isaque"
+ ],
+ "Samuel": [
+  "Samuel",
+  "Samuel"
+ ],
+ "Joab": [
+  "Joab",
+  "Joabe"
+ ],
+ "Jeroboam": [
+  "Jeroboam",
+  "Jeroboão"
+ ],
+ "Daniel": [
+  "Daniel",
+  "Daniel"
+ ],
+ "Dan": [
+  "Dan",
+  "Dã"
+ ],
+ "Eleazar": [
+  "Eleazar",
+  "Eleazar"
+ ],
+ "Balaam": [
+  "Balaam",
+  "Balaão"
+ ],
+ "Gad": [
+  "Gad",
+  "Gade"
+ ],
+ "Abner": [
+  "Abner",
+  "Abner"
+ ],
+ "Asa": [
+  "Asa",
+  "Asa"
+ ],
+ "Job": [
+  "Job",
+  "Jó"
+ ],
+ "Baal": [
+  "Baal",
+  "Baal"
+ ],
+ "Rehoboam": [
+  "Roboam",
+  "Roboão"
+ ],
+ "Merari": [
+  "Merari",
+  "Merari"
+ ],
+ "Lot": [
+  "Lot",
+  "Ló"
+ ],
+ "Sihon": [
+  "Sehón",
+  "Seom"
+ ],
+ "Caleb": [
+  "Caleb",
+  "Calebe"
+ ],
+ "Nun": [
+  "Nun",
+  "Num"
+ ],
+ "Kohath": [
+  "Coat",
+  "Coate"
+ ],
+ "Baasha": [
+  "Baasa",
+  "Baasa"
+ ],
+ "Gedaliah": [
+  "Gedalías",
+  "Gedalias"
+ ],
+ "Jehoiada": [
+  "Joiada",
+  "Joiada"
+ ],
+ "Gershon": [
+  "Gersón",
+  "Gérson"
+ ],
+ "Zeruiah": [
+  "Sarvia",
+  "Zeruia"
+ ],
+ "Abishai": [
+  "Abisai",
+  "Abisai"
+ ],
+ "Boaz": [
+  "Booz",
+  "Boaz"
+ ],
+ "Timotheus": [
+  "Timoteo",
+  "Timóteo"
+ ],
+ "Timothy": [
+  "Timoteo",
+  "Timóteo"
+ ],
+ "Benaiah": [
+  "Benaía",
+  "Benaia"
+ ],
+ "Herod Antipas": [
+  "Herodes Antipas",
+  "Herodes Antipas"
+ ],
+ "Hiram": [
+  "Hiram",
+  "Hirão"
+ ],
+ "Judas Iscariot": [
+  "Judas Iscariote",
+  "Judas Iscariotes"
+ ],
+ "Shaphan": [
+  "Safán",
+  "Safã"
+ ],
+ "Og": [
+  "Og",
+  "Ogue"
+ ],
+ "Hazael": [
+  "Hazael",
+  "Hazael"
+ ],
+ "Jehoiachin": [
+  "Joaquín",
+  "Joaquim"
+ ],
+ "Achish": [
+  "Aquis",
+  "Aquis"
+ ],
+ "Ahikam": [
+  "Ahicam",
+  "Aicão"
+ ],
+ "Hilkiah": [
+  "Hilcías",
+  "Hilquias"
+ ],
+ "Ithamar": [
+  "Itamar",
+  "Itamar"
+ ],
+ "Ben-hadad": [
+  "Ben-adad",
+  "Ben-Hadade"
+ ],
+ "Hadarezer": [
+  "Hadad-ezer",
+  "Hadadezer"
+ ],
+ "Micaiah": [
+  "Micaías",
+  "Micaías"
+ ],
+ "Nabal": [
+  "Nabal",
+  "Nabal"
+ ],
+ "Naboth": [
+  "Nabot",
+  "Nabote"
+ ],
+ "Ahithophel": [
+  "Ahitofel",
+  "Aitofel"
+ ],
+ "Machir": [
+  "Maquir",
+  "Maquir"
+ ],
+ "Ornan": [
+  "Ornán",
+  "Ornã"
+ ],
+ "Silas": [
+  "Silas",
+  "Silas"
+ ],
+ "Sisera": [
+  "Sísara",
+  "Sísera"
+ ],
+ "Nethaniah": [
+  "Netanías",
+  "Netanias"
+ ],
+ "Rabshakeh": [
+  "Rabsaces",
+  "Rabsaqué"
+ ],
+ "Amon": [
+  "Amón",
+  "Amom"
+ ],
+ "Athaliah": [
+  "Atalía",
+  "Atalia"
+ ],
+ "Jephunneh": [
+  "Jefone",
+  "Jefoné"
+ ],
+ "Johanan": [
+  "Johanán",
+  "Joanã"
+ ],
+ "Nebuzar-adan": [
+  "Nabuzaradán",
+  "Nebuzaradã"
+ ],
+ "Pharez": [
+  "Fares",
+  "Perez"
+ ],
+ "Shimei": [
+  "Simei",
+  "Simei"
+ ],
+ "Abigail": [
+  "Abigail",
+  "Abigail"
+ ],
+ "Asahel": [
+  "Asael",
+  "Asael"
+ ],
+ "Jehoahaz": [
+  "Joacaz",
+  "Jeoacaz"
+ ],
+ "Kareah": [
+  "Carea",
+  "Careá"
+ ],
+ "Manoah": [
+  "Manoa",
+  "Manoá"
+ ],
+ "Ner": [
+  "Ner",
+  "Ner"
+ ],
+ "Sennacherib": [
+  "Senaquerib",
+  "Senaqueribe"
+ ],
+ "Ahimaaz": [
+  "Ahimaas",
+  "Aimaás"
+ ],
+ "Amoz": [
+  "Amoz",
+  "Amoz"
+ ],
+ "Hamor": [
+  "Hamor",
+  "Hamor"
+ ],
+ "Hushai": [
+  "Husai",
+  "Husai"
+ ],
+ "Jeduthun": [
+  "Jedutún",
+  "Jedutum"
+ ],
+ "Omri": [
+  "Omri",
+  "Onri"
+ ],
+ "Remaliah": [
+  "Remalías",
+  "Remalias"
+ ],
+ "Tamar": [
+  "Tamar",
+  "Tamar"
+ ],
+ "Ziba": [
+  "Siba",
+  "Ziba"
+ ],
+ "Abihu": [
+  "Abiú",
+  "Abiú"
+ ],
+ "Eber": [
+  "Heber",
+  "Éber"
+ ],
+ "Heman": [
+  "Hemán",
+  "Hemã"
+ ],
+ "Heth": [
+  "Het",
+  "Hete"
+ ],
+ "Hur": [
+  "Hur",
+  "Hur"
+ ],
+ "Josedech": [
+  "Josadac",
+  "Jozadaque"
+ ],
+ "Nadab": [
+  "Nadab",
+  "Nadabe"
+ ],
+ "Portius Festus": [
+  "Porcio Festo",
+  "Pórcio Festo"
+ ],
+ "Tobiah": [
+  "Tobías",
+  "Tobias"
+ ],
+ "Ahijah": [
+  "Ahías",
+  "Aías"
+ ],
+ "Ahimelech": [
+  "Ahimelec",
+  "Aimeleque"
+ ],
+ "Amasa": [
+  "Amasa",
+  "Amasa"
+ ],
+ "Amram": [
+  "Amram",
+  "Anrão"
+ ],
+ "Ish-bosheth": [
+  "Is-boset",
+  "Is-Bosete"
+ ],
+ "Melchisedec": [
+  "Melquisedec",
+  "Melquisedeque"
+ ],
+ "Melchizedek": [
+  "Melquisedec",
+  "Melquisedeque"
+ ],
+ "Pekah": [
+  "Peka",
+  "Peca"
+ ],
+ "Uzziel": [
+  "Uziel",
+  "Uziel"
+ ],
+ "Ephron": [
+  "Efrón",
+  "Efrom"
+ ],
+ "Izhar": [
+  "Izhar",
+  "Izar"
+ ],
+ "Kedar": [
+  "Cedar",
+  "Quedar"
+ ],
+ "Neriah": [
+  "Nerías",
+  "Nerias"
+ ],
+ "Sanballat": [
+  "Sanbalat",
+  "Sambalate"
+ ],
+ "Abel": [
+  "Abel",
+  "Abel"
+ ],
+ "Beor": [
+  "Beor",
+  "Beor"
+ ],
+ "Bethuel": [
+  "Betuel",
+  "Betuel"
+ ],
+ "Jonadab": [
+  "Jonadab",
+  "Jonadabe"
+ ],
+ "Rezin": [
+  "Rezín",
+  "Rezim"
+ ],
+ "Zacharias": [
+  "Zacarías",
+  "Zacarias"
+ ],
+ "Zelophehad": [
+  "Zelofehad",
+  "Zelofeade"
+ ],
+ "Abiram": [
+  "Abiram",
+  "Abirão"
+ ],
+ "Anak": [
+  "Anac",
+  "Enaque"
+ ],
+ "Bezaleel": [
+  "Bezaleel",
+  "Bezalel"
+ ],
+ "Dathan": [
+  "Datán",
+  "Datã"
+ ],
+ "Ehud": [
+  "Aod",
+  "Eúde"
+ ],
+ "Eliphaz": [
+  "Elifaz",
+  "Elifaz"
+ ],
+ "Elisabeth": [
+  "Elisabet",
+  "Isabel"
+ ],
+ "Gog": [
+  "Gog",
+  "Gogue"
+ ],
+ "Hananiah": [
+  "Ananías",
+  "Hananias"
+ ],
+ "Hoshea": [
+  "Oseas",
+  "Oseias"
+ ],
+ "Menahem": [
+  "Manahem",
+  "Menaém"
+ ],
+ "Molech": [
+  "Moloc",
+  "Moloque"
+ ],
+ "Peleg": [
+  "Peleg",
+  "Pelegue"
+ ],
+ "Queen of Sheba": [
+  "Reina de Sabá",
+  "Rainha de Sabá"
+ ],
+ "Shebna": [
+  "Sebna",
+  "Sebna"
+ ],
+ "Uzzah": [
+  "Uza",
+  "Uzá"
+ ],
+ "Zimri": [
+  "Zimri",
+  "Zinri"
+ ],
+ "Achan": [
+  "Acán",
+  "Acã"
+ ],
+ "Barzillai": [
+  "Barzilai",
+  "Barzilai"
+ ],
+ "Dagon": [
+  "Dagón",
+  "Dagom"
+ ],
+ "Daughter of Pharaoh": [
+  "Hija de Faraón",
+  "Filha de Faraó"
+ ],
+ "Elihu": [
+  "Eliú",
+  "Eliú"
+ ],
+ "Rahab": [
+  "Rahab",
+  "Raabe"
+ ],
+ "Rechab": [
+  "Recab",
+  "Recabe"
+ ],
+ "Delilah": [
+  "Dalila",
+  "Dalila"
+ ],
+ "Eliab": [
+  "Eliab",
+  "Eliabe"
+ ],
+ "Elimelech": [
+  "Elimelec",
+  "Elimeleque"
+ ],
+ "Herod Agrippa I": [
+  "Herodes Agripa I",
+  "Herodes Agripa I"
+ ],
+ "Jael": [
+  "Jael",
+  "Jael"
+ ],
+ "Obed": [
+  "Obed",
+  "Obede"
+ ],
+ "Onan": [
+  "Onán",
+  "Onã"
+ ],
+ "Othniel": [
+  "Otoniel",
+  "Otniel"
+ ],
+ "Abinadab": [
+  "Abinadab",
+  "Abinadabe"
+ ],
+ "Abishag": [
+  "Abisag",
+  "Abisague"
+ ],
+ "Agag": [
+  "Agag",
+  "Agague"
+ ],
+ "Bildad": [
+  "Bildad",
+  "Bildade"
+ ],
+ "Chedorlaomer": [
+  "Quedorlaomer",
+  "Quedorlaomer"
+ ],
+ "Adam": [
+  "Adán",
+  "Adão"
+ ],
+ "Eve": [
+  "Eva",
+  "Eva"
+ ],
+ "Noah": [
+  "Noé",
+  "Noé"
+ ],
+ "Abraham": [
+  "Abraham",
+  "Abraão"
+ ],
+ "Sarah": [
+  "Sara",
+  "Sara"
+ ],
+ "Moses": [
+  "Moisés",
+  "Moisés"
+ ],
+ "Aaron": [
+  "Aarón",
+  "Arão"
+ ],
+ "Joshua": [
+  "Josué",
+  "Josué"
+ ],
+ "Saul": [
+  "Saúl",
+  "Saul"
+ ],
+ "Solomon": [
+  "Salomón",
+  "Salomão"
+ ],
+ "Elijah": [
+  "Elías",
+  "Elias"
+ ],
+ "Elisha": [
+  "Eliseo",
+  "Eliseu"
+ ],
+ "Peter": [
+  "Pedro",
+  "Pedro"
+ ],
+ "Paul": [
+  "Pablo",
+  "Paulo"
+ ],
+ "John the Baptist": [
+  "Juan el Bautista",
+  "João Batista"
+ ],
+ "Mary": [
+  "María",
+  "Maria"
+ ],
+ "Mary Magdalene": [
+  "María Magdalena",
+  "Maria Madalena"
+ ],
+ "Martha": [
+  "Marta",
+  "Marta"
+ ],
+ "Lazarus": [
+  "Lázaro",
+  "Lázaro"
+ ],
+ "Barnabas": [
+  "Bernabé",
+  "Barnabé"
+ ],
+ "Stephen": [
+  "Esteban",
+  "Estêvão"
+ ],
+ "Philip": [
+  "Felipe",
+  "Filipe"
+ ],
+ "Andrew": [
+  "Andrés",
+  "André"
+ ],
+ "James": [
+  "Jacobo",
+  "Tiago"
+ ],
+ "John": [
+  "Juan",
+  "João"
+ ],
+ "Matthew": [
+  "Mateo",
+  "Mateus"
+ ],
+ "Thomas": [
+  "Tomás",
+  "Tomé"
+ ],
+ "Luke": [
+  "Lucas",
+  "Lucas"
+ ],
+ "Mark": [
+  "Marcos",
+  "Marcos"
+ ],
+ "Pilate": [
+  "Pilato",
+  "Pilatos"
+ ],
+ "Pontius Pilate": [
+  "Poncio Pilato",
+  "Pôncio Pilatos"
+ ],
+ "Caiaphas": [
+  "Caifás",
+  "Caifás"
+ ],
+ "Herod": [
+  "Herodes",
+  "Herodes"
+ ],
+ "Herod the Great": [
+  "Herodes el Grande",
+  "Herodes, o Grande"
+ ],
+ "Nicodemus": [
+  "Nicodemo",
+  "Nicodemos"
+ ],
+ "Zacchaeus": [
+  "Zaqueo",
+  "Zaqueu"
+ ],
+ "Cornelius": [
+  "Cornelio",
+  "Cornélio"
+ ],
+ "Lydia": [
+  "Lidia",
+  "Lídia"
+ ],
+ "Priscilla": [
+  "Priscila",
+  "Priscila"
+ ],
+ "Aquila": [
+  "Aquila",
+  "Áquila"
+ ],
+ "Apollos": [
+  "Apolos",
+  "Apolo"
+ ],
+ "Titus": [
+  "Tito",
+  "Tito"
+ ],
+ "Onesimus": [
+  "Onésimo",
+  "Onésimo"
+ ],
+ "Philemon": [
+  "Filemón",
+  "Filemom"
+ ],
+ "Felix": [
+  "Félix",
+  "Félix"
+ ],
+ "Agrippa": [
+  "Agripa",
+  "Agripa"
+ ],
+ "Nebuchadnezzar": [
+  "Nabucodonosor",
+  "Nabucodonosor"
+ ],
+ "Cyrus": [
+  "Ciro",
+  "Ciro"
+ ],
+ "Darius": [
+  "Darío",
+  "Dario"
+ ],
+ "Artaxerxes": [
+  "Artajerjes",
+  "Artaxerxes"
+ ],
+ "Ezra": [
+  "Esdras",
+  "Esdras"
+ ],
+ "Nehemiah": [
+  "Nehemías",
+  "Neemias"
+ ],
+ "Esther": [
+  "Ester",
+  "Ester"
+ ],
+ "Mordecai": [
+  "Mardoqueo",
+  "Mardoqueu"
+ ],
+ "Isaiah": [
+  "Isaías",
+  "Isaías"
+ ],
+ "Jeremiah": [
+  "Jeremías",
+  "Jeremias"
+ ],
+ "Ezekiel": [
+  "Ezequiel",
+  "Ezequiel"
+ ],
+ "Hosea": [
+  "Oseas",
+  "Oseias"
+ ],
+ "Joel": [
+  "Joel",
+  "Joel"
+ ],
+ "Amos": [
+  "Amós",
+  "Amós"
+ ],
+ "Obadiah": [
+  "Abdías",
+  "Obadias"
+ ],
+ "Jonah": [
+  "Jonás",
+  "Jonas"
+ ],
+ "Micah": [
+  "Miqueas",
+  "Miqueias"
+ ],
+ "Nahum": [
+  "Nahúm",
+  "Naum"
+ ],
+ "Habakkuk": [
+  "Habacuc",
+  "Habacuque"
+ ],
+ "Zephaniah": [
+  "Sofonías",
+  "Sofonias"
+ ],
+ "Haggai": [
+  "Hageo",
+  "Ageu"
+ ],
+ "Zechariah": [
+  "Zacarías",
+  "Zacarias"
+ ],
+ "Malachi": [
+  "Malaquías",
+  "Malaquias"
+ ],
+ "Samson": [
+  "Sansón",
+  "Sansão"
+ ],
+ "Gideon": [
+  "Gedeón",
+  "Gideão"
+ ],
+ "Deborah": [
+  "Débora",
+  "Débora"
+ ],
+ "Ruth": [
+  "Rut",
+  "Rute"
+ ],
+ "Naomi": [
+  "Noemí",
+  "Noemi"
+ ],
+ "Hannah": [
+  "Ana",
+  "Ana"
+ ],
+ "Eli": [
+  "Elí",
+  "Eli"
+ ],
+ "Jonathan": [
+  "Jonatán",
+  "Jônatas"
+ ],
+ "Absalom": [
+  "Absalón",
+  "Absalão"
+ ],
+ "Bathsheba": [
+  "Betsabé",
+  "Bate-Seba"
+ ],
+ "Uriah": [
+  "Urías",
+  "Urias"
+ ],
+ "Nathan": [
+  "Natán",
+  "Natã"
+ ],
+ "Ahab": [
+  "Acab",
+  "Acabe"
+ ],
+ "Jezebel": [
+  "Jezabel",
+  "Jezabel"
+ ],
+ "Hezekiah": [
+  "Ezequías",
+  "Ezequias"
+ ],
+ "Josiah": [
+  "Josías",
+  "Josias"
+ ],
+ "Rebekah": [
+  "Rebeca",
+  "Rebeca"
+ ],
+ "Rachel": [
+  "Raquel",
+  "Raquel"
+ ],
+ "Leah": [
+  "Lea",
+  "Lia"
+ ],
+ "Joseph": [
+  "José",
+  "José"
+ ],
+ "Benjamin": [
+  "Benjamín",
+  "Benjamim"
+ ],
+ "Judah": [
+  "Judá",
+  "Judá"
+ ],
+ "Reuben": [
+  "Rubén",
+  "Rúben"
+ ],
+ "Levi": [
+  "Leví",
+  "Levi"
+ ],
+ "Simeon": [
+  "Simeón",
+  "Simeão"
+ ],
+ "Ishmael": [
+  "Ismael",
+  "Ismael"
+ ],
+ "Esau": [
+  "Esaú",
+  "Esaú"
+ ],
+ "Laban": [
+  "Labán",
+  "Labão"
+ ],
+ "Pharaoh": [
+  "Faraón",
+  "Faraó"
+ ],
+ "Miriam": [
+  "María",
+  "Miriã"
+ ],
+ "Cain": [
+  "Caín",
+  "Caim"
+ ],
+ "Seth": [
+  "Set",
+  "Sete"
+ ],
+ "Enoch": [
+  "Enoc",
+  "Enoque"
+ ],
+ "Methuselah": [
+  "Matusalén",
+  "Matusalém"
+ ],
+ "Shem": [
+  "Sem",
+  "Sem"
+ ],
+ "Ham": [
+  "Cam",
+  "Cam"
+ ],
+ "Japheth": [
+  "Jafet",
+  "Jafé"
+ ],
+ "Terah": [
+  "Taré",
+  "Terá"
+ ],
+ "Nahor": [
+  "Nacor",
+  "Naor"
+ ],
+ "Hagar": [
+  "Agar",
+  "Agar"
+ ],
+ "Goliath": [
+  "Goliat",
+  "Golias"
+ ],
+ "Jesse": [
+  "Isaí",
+  "Jessé"
+ ],
+ "Barak": [
+  "Barac",
+  "Baraque"
+ ],
+ "Jephthah": [
+  "Jefté",
+  "Jefté"
+ ],
+ "Korah": [
+  "Coré",
+  "Corá"
+ ],
+ "Phinehas": [
+  "Finees",
+  "Fineias"
+ ],
+ "Mahalaleel": [
+  "Mahalaleel",
+  "Maalalel"
+ ],
+ "Samaria": [
+  "Samaria",
+  "Samaria"
+ ],
+ "Edom": [
+  "Edom",
+  "Edom"
+ ],
+ "Judea": [
+  "Judea",
+  "Judeia"
+ ],
+ "Gibeah": [
+  "Gabaa",
+  "Gibeá"
+ ],
+ "Heshbon": [
+  "Hesbón",
+  "Hesbom"
+ ],
+ "Gilgal": [
+  "Gilgal",
+  "Gilgal"
+ ],
+ "Persia": [
+  "Persia",
+  "Pérsia"
+ ],
+ "Seir": [
+  "Seir",
+  "Seir"
+ ],
+ "Hamath": [
+  "Hamat",
+  "Hamate"
+ ],
+ "Jezreel": [
+  "Jezreel",
+  "Jezreel"
+ ],
+ "Lachish": [
+  "Laquis",
+  "Laquis"
+ ],
+ "Macedonia": [
+  "Macedonia",
+  "Macedônia"
+ ],
+ "Ramoth-gilead": [
+  "Ramot de Galaad",
+  "Ramote-Gileade"
+ ],
+ "Susa": [
+  "Susa",
+  "Susã"
+ ],
+ "Gaza": [
+  "Gaza",
+  "Gaza"
+ ],
+ "Holy Place": [
+  "Lugar Santo",
+  "Lugar Santo"
+ ],
+ "West Manasseh": [
+  "Manasés occidental",
+  "Manassés ocidental"
+ ],
+ "Asia": [
+  "Asia",
+  "Ásia"
+ ],
+ "Beth-shemesh": [
+  "Bet-semes",
+  "Bete-Semes"
+ ],
+ "Capernaum": [
+  "Capernaúm",
+  "Cafarnaum"
+ ],
+ "Cush": [
+  "Cus",
+  "Cuxe"
+ ],
+ "Horeb": [
+  "Horeb",
+  "Horebe"
+ ],
+ "Anathoth": [
+  "Anatot",
+  "Anatote"
+ ],
+ "Arabah": [
+  "Arabá",
+  "Arabá"
+ ],
+ "Kadesh": [
+  "Cades",
+  "Cades"
+ ],
+ "Keilah": [
+  "Keila",
+  "Queila"
+ ],
+ "Kiriath-jearim": [
+  "Quiriat-jearim",
+  "Quiriate-Jearim"
+ ],
+ "Libnah": [
+  "Libna",
+  "Libna"
+ ],
+ "Elam": [
+  "Elam",
+  "Elão"
+ ],
+ "Geba": [
+  "Geba",
+  "Geba"
+ ],
+ "Gezer": [
+  "Gezer",
+  "Gezer"
+ ],
+ "Rabbah": [
+  "Rabá",
+  "Rabá"
+ ],
+ "Mahanaim": [
+  "Mahanaim",
+  "Maanaim"
+ ],
+ "Tirzah": [
+  "Tirsa",
+  "Tirza"
+ ],
+ "Arnon": [
+  "Arnón",
+  "Arnom"
+ ],
+ "Jabesh-gilead": [
+  "Jabes de Galaad",
+  "Jabes-Gileade"
+ ],
+ "Ziklag": [
+  "Siclag",
+  "Ziclague"
+ ],
+ "Hazor": [
+  "Hazor",
+  "Hazor"
+ ],
+ "Riblah": [
+  "Ribla",
+  "Ribla"
+ ],
+ "Zobah": [
+  "Soba",
+  "Zobá"
+ ],
+ "Kadesh-barnea": [
+  "Cades-barnea",
+  "Cades-Barneia"
+ ],
+ "Ophir": [
+  "Ofir",
+  "Ofir"
+ ],
+ "Paddan-aram": [
+  "Padan-aram",
+  "Padã-Arã"
+ ],
+ "Succoth": [
+  "Sucot",
+  "Sucote"
+ ],
+ "Debir": [
+  "Debir",
+  "Debir"
+ ],
+ "Gerar": [
+  "Gerar",
+  "Gerar"
+ ],
+ "Hormah": [
+  "Horma",
+  "Hormá"
+ ],
+ "Kedesh": [
+  "Cedes",
+  "Quedes"
+ ],
+ "Michmash": [
+  "Micmas",
+  "Micmás"
+ ],
+ "Zoar": [
+  "Zoar",
+  "Zoar"
+ ],
+ "Zorah": [
+  "Zora",
+  "Zorá"
+ ],
+ "Adullam": [
+  "Adulam",
+  "Adulão"
+ ],
+ "Chebar": [
+  "Quebar",
+  "Quebar"
+ ],
+ "Cilicia": [
+  "Cilicia",
+  "Cilícia"
+ ],
+ "Media": [
+  "Media",
+  "Média"
+ ],
+ "Memphis": [
+  "Menfis",
+  "Mênfis"
+ ],
+ "Paran": [
+  "Parán",
+  "Parã"
+ ],
+ "Shinar": [
+  "Sinar",
+  "Sinear"
+ ],
+ "Timnah": [
+  "Timnat",
+  "Timna"
+ ],
+ "Hermon": [
+  "Hermón",
+  "Hermom"
+ ],
+ "Jabbok": [
+  "Jaboc",
+  "Jaboque"
+ ],
+ "Mesopotamia": [
+  "Mesopotamia",
+  "Mesopotâmia"
+ ],
+ "Nebo": [
+  "Nebo",
+  "Nebo"
+ ],
+ "Tekoa": [
+  "Tecoa",
+  "Tecoa"
+ ],
+ "Arabia": [
+  "Arabia",
+  "Arábia"
+ ],
+ "Babylonia": [
+  "Babilonia",
+  "Babilônia"
+ ],
+ "Engedi": [
+  "En-gadi",
+  "En-Gedi"
+ ],
+ "Laodicea": [
+  "Laodicea",
+  "Laodiceia"
+ ],
+ "Mamre": [
+  "Mamre",
+  "Manre"
+ ],
+ "Philistia": [
+  "Filistea",
+  "Filístia"
+ ],
+ "Troas": [
+  "Troas",
+  "Trôade"
+ ],
+ "Rephidim": [
+  "Refidim",
+  "Refidim"
+ ],
+ "Pisgah": [
+  "Pisga",
+  "Pisga"
+ ],
+ "Jerusalem": [
+  "Jerusalén",
+  "Jerusalém"
+ ],
+ "Bethlehem": [
+  "Belén",
+  "Belém"
+ ],
+ "Nazareth": [
+  "Nazaret",
+  "Nazaré"
+ ],
+ "Galilee": [
+  "Galilea",
+  "Galileia"
+ ],
+ "Jordan": [
+  "Jordán",
+  "Jordão"
+ ],
+ "Egypt": [
+  "Egipto",
+  "Egito"
+ ],
+ "Babylon": [
+  "Babilonia",
+  "Babilônia"
+ ],
+ "Rome": [
+  "Roma",
+  "Roma"
+ ],
+ "Corinth": [
+  "Corinto",
+  "Corinto"
+ ],
+ "Ephesus": [
+  "Éfeso",
+  "Éfeso"
+ ],
+ "Philippi": [
+  "Filipos",
+  "Filipos"
+ ],
+ "Thessalonica": [
+  "Tesalónica",
+  "Tessalônica"
+ ],
+ "Athens": [
+  "Atenas",
+  "Atenas"
+ ],
+ "Antioch": [
+  "Antioquía",
+  "Antioquia"
+ ],
+ "Damascus": [
+  "Damasco",
+  "Damasco"
+ ],
+ "Tarsus": [
+  "Tarso",
+  "Tarso"
+ ],
+ "Cyprus": [
+  "Chipre",
+  "Chipre"
+ ],
+ "Crete": [
+  "Creta",
+  "Creta"
+ ],
+ "Malta": [
+  "Malta",
+  "Malta"
+ ],
+ "Melita": [
+  "Malta",
+  "Malta"
+ ],
+ "Thyatira": [
+  "Tiatira",
+  "Tiatira"
+ ],
+ "Sea of Galilee": [
+  "Mar de Galilea",
+  "Mar da Galileia"
+ ],
+ "Dead Sea": [
+  "Mar Muerto",
+  "Mar Morto"
+ ],
+ "Red Sea": [
+  "Mar Rojo",
+  "Mar Vermelho"
+ ],
+ "Mount of Olives": [
+  "Monte de los Olivos",
+  "Monte das Oliveiras"
+ ],
+ "Sinai": [
+  "Sinaí",
+  "Sinai"
+ ],
+ "Canaan": [
+  "Canaán",
+  "Canaã"
+ ],
+ "Israel": [
+  "Israel",
+  "Israel"
+ ],
+ "Assyria": [
+  "Asiria",
+  "Assíria"
+ ],
+ "Nineveh": [
+  "Nínive",
+  "Nínive"
+ ],
+ "Bethany": [
+  "Betania",
+  "Betânia"
+ ],
+ "Jericho": [
+  "Jericó",
+  "Jericó"
+ ],
+ "Bethel": [
+  "Bet-el",
+  "Betel"
+ ],
+ "Shechem": [
+  "Siquem",
+  "Siquém"
+ ],
+ "Hebron": [
+  "Hebrón",
+  "Hebrom"
+ ],
+ "Beersheba": [
+  "Beerseba",
+  "Berseba"
+ ],
+ "Gethsemane": [
+  "Getsemaní",
+  "Getsêmani"
+ ],
+ "Golgotha": [
+  "Gólgota",
+  "Gólgota"
+ ],
+ "Emmaus": [
+  "Emaús",
+  "Emaús"
+ ],
+ "Caesarea": [
+  "Cesarea",
+  "Cesareia"
+ ],
+ "Joppa": [
+  "Jope",
+  "Jope"
+ ],
+ "Lystra": [
+  "Listra",
+  "Listra"
+ ],
+ "Derbe": [
+  "Derbe",
+  "Derbe"
+ ],
+ "Iconium": [
+  "Iconio",
+  "Icônio"
+ ],
+ "Berea": [
+  "Berea",
+  "Bereia"
+ ],
+ "Galatia": [
+  "Galacia",
+  "Galácia"
+ ],
+ "Colossae": [
+  "Colosas",
+  "Colossos"
+ ],
+ "Patmos": [
+  "Patmos",
+  "Patmos"
+ ],
+ "Smyrna": [
+  "Esmirna",
+  "Esmirna"
+ ],
+ "Pergamos": [
+  "Pérgamo",
+  "Pérgamo"
+ ],
+ "Sardis": [
+  "Sardis",
+  "Sardes"
+ ],
+ "Philadelphia": [
+  "Filadelfia",
+  "Filadélfia"
+ ],
+ "Lebanon": [
+  "Líbano",
+  "Líbano"
+ ],
+ "Tyre": [
+  "Tiro",
+  "Tiro"
+ ],
+ "Sidon": [
+  "Sidón",
+  "Sidom"
+ ],
+ "Sodom": [
+  "Sodoma",
+  "Sodoma"
+ ],
+ "Gomorrah": [
+  "Gomorra",
+  "Gomorra"
+ ],
+ "Ur": [
+  "Ur",
+  "Ur"
+ ],
+ "Haran": [
+  "Harán",
+  "Harã"
+ ],
+ "Goshen": [
+  "Gosén",
+  "Gósen"
+ ],
+ "Zion": [
+  "Sion",
+  "Sião"
+ ],
+ "Carmel": [
+  "Carmelo",
+  "Carmelo"
+ ],
+ "Shiloh": [
+  "Silo",
+  "Siló"
+ ],
+ "Simon Peter": [
+  "Simón Pedro",
+  "Simão Pedro"
+ ],
+ "Syria": [
+  "Siria",
+  "Síria"
+ ],
+ "Simon": [
+  "Simón",
+  "Simão"
+ ],
+ "plain of Jordan": [
+  "llanura del Jordán",
+  "planície do Jordão"
+ ],
+ "Achor": [
+  "Acor",
+  "Acor"
+ ],
+ "Aijalon": [
+  "Ajalón",
+  "Aijalom"
+ ],
+ "Elah": [
+  "Ela",
+  "Elá"
+ ],
+ "Rephaim": [
+  "Refaim",
+  "Refaim"
+ ],
+ "Sorek": [
+  "Sorec",
+  "Soreque"
+ ],
+ "Mizpeh": [
+  "Mizpa",
+  "Mispa"
+ ],
+ "Shittim": [
+  "Sitim",
+  "Sitim"
+ ],
+ "Hinnom": [
+  "Hinom",
+  "Hinom"
+ ],
+ "Moriah": [
+  "Moriah",
+  "Moriá"
+ ],
+ "Beracah": [
+  "Beraca",
+  "Beraca"
+ ],
+ "Baalah": [
+  "Baala",
+  "Baalá"
+ ],
+ "Tiberias": [
+  "Tiberias",
+  "Tiberíades"
+ ],
+ "Chinnereth": [
+  "Cineret",
+  "Quinerete"
+ ],
+ "Chinneroth": [
+  "Cinerot",
+  "Quinerote"
+ ],
+ "East": [
+  "Oriente",
+  "Oriente"
+ ],
+ "South": [
+  "Neguev",
+  "Neguebe"
+ ],
+ "Tower": [
+  "Torre",
+  "Torre"
+ ],
+ "Rock": [
+  "Peña",
+  "Rocha"
+ ],
+ "Field": [
+  "Campo",
+  "Campo"
+ ],
+ "Place": [
+  "Lugar",
+  "Lugar"
+ ],
+ "Highway": [
+  "Calzada",
+  "Caminho"
+ ],
+ "Water Gate": [
+  "Puerta de las Aguas",
+  "Porta das Águas"
+ ],
+ "Broad Wall": [
+  "Muro Ancho",
+  "Muro Largo"
+ ],
+ "Second Quarter": [
+  "Segundo barrio",
+  "Segunda parte da cidade"
+ ],
+ "Beautiful Gate": [
+  "Puerta la Hermosa",
+  "Porta Formosa"
+ ],
+ "Solomon's Portico": [
+  "Pórtico de Salomón",
+  "Alpendre de Salomão"
+ ],
+ "Straight": [
+  "Calle Derecha",
+  "Rua Direita"
+ ],
+ "Three Taverns": [
+  "Tres Tabernas",
+  "Três Vendas"
+ ],
+ "Appii Forum": [
+  "Foro de Apio",
+  "Praça de Ápio"
+ ],
+ "Caesarea Philippi": [
+  "Cesarea de Filipo",
+  "Cesareia de Filipe"
+ ],
+ "Ethiopia": [
+  "Etiopía",
+  "Etiópia"
+ ],
+ "Thebes": [
+  "Tebas",
+  "Tebas"
+ ],
+ "Phenicia": [
+  "Fenicia",
+  "Fenícia"
+ ],
+ "Alexandria": [
+  "Alejandría",
+  "Alexandria"
+ ],
+ "Areopagus": [
+  "Areópago",
+  "Areópago"
+ ],
+ "Machpelah": [
+  "Macpela",
+  "Macpela"
+ ],
+ "Italy": [
+  "Italia",
+  "Itália"
+ ],
+ "Kiriath-arba": [
+  "Quiriat-arba",
+  "Quiriate-Arba"
+ ],
+ "Ezion-geber": [
+  "Ezión-geber",
+  "Eziom-Geber"
+ ],
+ "Beth-horon": [
+  "Bet-horón",
+  "Bete-Horom"
+ ],
+ "Beth-shean": [
+  "Bet-seán",
+  "Bete-Seã"
+ ],
+ "Beth-shan": [
+  "Bet-seán",
+  "Bete-Seã"
+ ],
+ "Rameses": [
+  "Ramesés",
+  "Ramessés"
+ ],
+ "Siloam": [
+  "Siloé",
+  "Siloé"
+ ],
+ "Gihon": [
+  "Gihón",
+  "Giom"
+ ],
+ "Kishon": [
+  "Cisón",
+  "Quisom"
+ ],
+ "Topheth": [
+  "Tofet",
+  "Tofete"
+ ],
+ "Shephelah": [
+  "Sefela",
+  "Sefelá"
+ ],
+ "Phenice": [
+  "Fenice",
+  "Fenice"
+ ],
+ "Adramyttium": [
+  "Adramitio",
+  "Adramítio"
+ ],
+ "Trogyllium": [
+  "Trogilio",
+  "Trogílio"
+ ],
+ "Neapolis": [
+  "Neápolis",
+  "Neápolis"
+ ],
+ "Kiriath-sepher": [
+  "Quiriat-sefer",
+  "Quiriate-Sefer"
+ ],
+ "Bozrah": [
+  "Bosra",
+  "Bozra"
+ ],
+ "Pisidia": [
+  "Pisidia",
+  "Pisídia"
+ ],
+ "En-dor": [
+  "Endor",
+  "En-Dor"
+ ],
+ "Dothan": [
+  "Dotán",
+  "Dotã"
+ ],
+ "Shunem": [
+  "Sunem",
+  "Suném"
+ ],
+ "Jabesh": [
+  "Jabes",
+  "Jabes"
+ ],
+ "Meribah": [
+  "Meriba",
+  "Meribá"
+ ],
+ "Massah": [
+  "Masah",
+  "Massá"
+ ],
+ "Marah": [
+  "Mara",
+  "Mara"
+ ],
+ "Etham": [
+  "Etam",
+  "Etã"
+ ],
+ "Pi-hahiroth": [
+  "Pi-hahirot",
+  "Pi-Hairote"
+ ],
+ "Baal-zephon": [
+  "Baal-zefón",
+  "Baal-Zefom"
+ ],
+ "Hazeroth": [
+  "Hazerot",
+  "Hazerote"
+ ],
+ "Kibroth-hattaavah": [
+  "Kibrot-hataava",
+  "Quibrote-Hataavá"
+ ],
+ "Taberah": [
+  "Tabera",
+  "Taberá"
+ ],
+ "Carchemish": [
+  "Carquemis",
+  "Carquemis"
+ ],
+ "Tahpanhes": [
+  "Tafnes",
+  "Tafnes"
+ ],
+ "Ahava": [
+  "Ahava",
+  "Aava"
+ ],
+ "Cherith": [
+  "Querit",
+  "Querite"
+ ],
+ "Lo-debar": [
+  "Lodebar",
+  "Lo-Debar"
+ ],
+ "Ophel": [
+  "Ofel",
+  "Ofel"
+ ],
+ "Ebenezer": [
+  "Eben-ezer",
+  "Ebenézer"
+ ],
+ "Lebo-hamath": [
+  "Lebo-hamat",
+  "Lebo-Hamate"
+ ],
+ "Kiriathaim": [
+  "Quiriataim",
+  "Quiriataim"
+ ],
+ "Makkedah": [
+  "Maceda",
+  "Maquedá"
+ ],
+ "Azekah": [
+  "Azeca",
+  "Azeca"
+ ],
+ "Mareshah": [
+  "Maresa",
+  "Maressa"
+ ],
+ "Beth-aven": [
+  "Bet-avén",
+  "Bete-Áven"
+ ],
+ "Beth-peor": [
+  "Bet-peor",
+  "Bete-Peor"
+ ],
+ "Zarephath": [
+  "Sarepta",
+  "Sarepta"
+ ],
+ "Lasea": [
+  "Lasea",
+  "Laseia"
+ ],
+ "Gilboa": [
+  "Gilboa",
+  "Gilboa"
+ ],
+ "Jebus": [
+  "Jebús",
+  "Jebus"
+ ],
+ "Moreh": [
+  "More",
+  "Moré"
+ ],
+ "Fair Havens": [
+  "Buenos Puertos",
+  "Bons Portos"
+ ],
+ "Ephrath": [
+  "Efrata",
+  "Efrata"
+ ],
+ "Apollonia": [
+  "Apolonia",
+  "Apolônia"
+ ],
+ "Assos": [
+  "Asón",
+  "Assôs"
+ ],
+ "Attalia": [
+  "Atalia",
+  "Atália"
+ ],
+ "Cenchreae": [
+  "Cencrea",
+  "Cencreia"
+ ],
+ "Chios": [
+  "Quío",
+  "Quios"
+ ],
+ "Coos": [
+  "Cos",
+  "Cós"
+ ],
+ "Greece": [
+  "Grecia",
+  "Grécia"
+ ],
+ "Lycaonia": [
+  "Licaonia",
+  "Licaônia"
+ ],
+ "Myra": [
+  "Mira",
+  "Mirra"
+ ],
+ "Mysia": [
+  "Misia",
+  "Mísia"
+ ],
+ "Pamphylia": [
+  "Panfilia",
+  "Panfília"
+ ],
+ "Perga": [
+  "Perge",
+  "Perge"
+ ],
+ "Phrygia": [
+  "Frigia",
+  "Frígia"
+ ],
+ "Ptolemais": [
+  "Tolemaida",
+  "Ptolemaida"
+ ],
+ "Puteoli": [
+  "Puteoli",
+  "Putéoli"
+ ],
+ "Rhegium": [
+  "Regio",
+  "Régio"
+ ],
+ "Rhodes": [
+  "Rodas",
+  "Rodes"
+ ],
+ "Salmone": [
+  "Salmón",
+  "Salmona"
+ ],
+ "Samothrace": [
+  "Samotracia",
+  "Samotrácia"
+ ],
+ "Seleucia": [
+  "Seleucia",
+  "Selêucia"
+ ]
+}

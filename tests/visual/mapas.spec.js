@@ -253,3 +253,32 @@ test.describe('sem internet', () => {
     await context.setOffline(false);
   });
 });
+
+test('etapas muito próximas: os nomes viram um só rótulo, sem esconder nenhum', async ({ page }) => {
+  const erros = await abrir(page);
+  await page.evaluate(() => mpMapas.abrir({ trajeto: ['Ur dos caldeus', 'Harã', 'Siquém', 'Ai', 'Betel', 'Egito'].map((n, i) => ({ lugar: { nome: n }, etapa: i + 1, titulo: 'x' })), tipo: 'trajetoria', titulo: 'Abraão', sub: 'teste' }));
+  await mapaPronto(page);
+  await page.waitForTimeout(600);
+  const nomes = await page.locator('#mpm .mk:not(.jn):not(.nl):not(.sob)>b').allTextContents();
+  const tudo = nomes.join(' | ');
+  for (const n of ['Siquém', 'Ai', 'Betel']) expect(tudo).toContain(n);
+  // no celular os três pontos quase se tocam: viram um só rótulo
+  if ((page.viewportSize() || {}).width < 500) expect(nomes.some((x) => /Siquém · Ai · Betel/.test(x))).toBe(true);
+  expect(erros).toEqual([]);
+});
+
+test('número juntado: tocar nele aproxima o mapa até separar as etapas, sem abrir a ficha', async ({ page }) => {
+  const erros = await abrir(page);
+  await page.evaluate(() => mpMapas.abrir({ trajeto: ['Ur dos caldeus', 'Harã', 'Siquém', 'Ai', 'Betel', 'Egito'].map((n, i) => ({ lugar: { nome: n }, etapa: i + 1, titulo: 'x' })), tipo: 'trajetoria', titulo: 'Abraão', sub: 'teste' }));
+  await mapaPronto(page);
+  await page.waitForTimeout(600);
+  const g = page.locator('#mpm u.grp');
+  test.skip((await g.count()) === 0, 'nesta tela as etapas já aparecem separadas');
+  const dist = () => page.evaluate(() => { const c = (k) => document.querySelector(`#mpm .mk[data-k=${k}]>i`).getBoundingClientRect(); return Math.abs(c('siquem').top - c('betel').top); });
+  const antes = await dist();
+  await g.first().evaluate((e) => e.click());
+  await page.waitForTimeout(1500);
+  expect(await dist()).toBeGreaterThan(antes * 2);
+  await expect(page.locator('#mpmPc')).toContainText('teste');
+  expect(erros).toEqual([]);
+});

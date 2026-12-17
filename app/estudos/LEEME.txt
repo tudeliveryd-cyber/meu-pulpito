@@ -1,0 +1,12 @@
+Central de Estudos Bíblicos · Meu Púlpito
+
+idx.json e b/*.json (pessoas, lugares, acontecimentos e números de Strong por versículo)
+- Theographic Bible Metadata, Robert Rouse (https://github.com/robertrouse/theographic-bible-metadata),
+  licença CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+  Estes arquivos derivados são compartilhados sob a mesma licença CC BY-SA 4.0.
+- STEPBible.org, Tyndale House Cambridge: TAHOT e TAGNT (https://github.com/STEPBible/STEPBible-Data),
+  licença CC BY 4.0.
+- Nomes em espanhol e português e títulos dos acontecimentos: preparados para o Meu Púlpito
+  (tools/lex-nombres.py, tools/estudos-nomes.json, tools/estudos-eventos.json).
+Datas: cronologia tradicional do Theographic, mostradas sempre como aproximadas; antes de Abraão, sem ano.
+Gerado por tools/estudos-build.py.
