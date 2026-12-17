@@ -131,3 +131,81 @@ test('espanhol (usted) e tema escuro', async ({ page }) => {
   await expect(page.locator('#mpmPc')).toContainText('Ninguna ruta del Éxodo está comprobada');
   expect(erros).toEqual([]);
 });
+
+test('painel recolhe por completo e o mapa fica em tela cheia; volta ao tocar de novo', async ({ page }) => {
+  await abrir(page);
+  await page.evaluate(() => mpMapas.abrir({ mapa: 'paulo-2' }));
+  await mapaPronto(page);
+  await page.locator('#mpm [data-m=painel]').click();
+  await expect(page.locator('#mpmPanel')).toHaveAttribute('data-s', 'min');
+  const alt = await page.evaluate(() => document.getElementById('mpmPanel').getBoundingClientRect().height);
+  expect(alt).toBeLessThan(60);
+  await page.locator('#mpm [data-m=painel]').click();
+  await expect(page.locator('#mpmPanel')).not.toHaveAttribute('data-s', 'min');
+});
+
+test('etapas: destaca a etapa atual e a próxima parada', async ({ page }) => {
+  await abrir(page);
+  await page.evaluate(() => mpMapas.abrir({ mapa: 'paulo-2', ref: 'Atos 16:12' }));
+  await mapaPronto(page);
+  await expect(page.locator('#mpm .mk.atual[data-k=filipos]')).toHaveCount(1);
+  await expect(page.locator('#mpm .mk.prox[data-k=anfipolis]')).toHaveCount(1);
+  await expect(page.locator('#mpmPc .mpm-prox')).toContainText('Anfípolis');
+  // o painel recolhido mantém a barra de etapas
+  await page.locator('#mpm [data-m=painel]').click();
+  await expect(page.locator('#mpmPc .mpm-step')).toBeVisible();
+  await page.locator('#mpmPc .mpm-step [data-m=passo]').last().click();
+  await expect(page.locator('#mpm .mk.atual[data-k=anfipolis]')).toHaveCount(1);
+});
+
+test('nomes de lugares não se sobrepõem', async ({ page }) => {
+  await abrir(page);
+  for (const id of ['palestina-jesus', 'paulo-2', 'jesus-ministerio', 'imperio-romano']) {
+    await page.evaluate((id) => mpMapas.abrir({ mapa: id }), id);
+    await mapaPronto(page);
+    await page.waitForTimeout(400);
+    const sob = await page.evaluate(() => {
+      const r = [...document.querySelectorAll('#mpm .mk:not(.nl):not(.esc):not(.sob) b')].map((b) => b.getBoundingClientRect()).filter((x) => x.width);
+      let n = 0; for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) { const a = r[i], b = r[j]; if (a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1) n++; }
+      return n;
+    });
+    expect(sob, id).toBe(0);
+  }
+});
+
+test('trajetória da Central: etapas numeradas, sem caminho inventado e com lugares sem coordenada listados', async ({ page }) => {
+  await abrir(page);
+  await page.evaluate(() => mpMapas.abrir({ titulo: 'Abraão', trajeto: [
+    { lugar: { nome: 'Ur' }, titulo: 'Saída de Ur', ref: 'Gênesis 11:31' },
+    { lugar: { en: 'Haran' }, titulo: 'Harã', ref: 'Gênesis 12:4' },
+    { lugar: { nome: 'Lugar Inventado' }, titulo: 'Sem mapa', ref: 'Gênesis 13:1' },
+    { lugar: { nome: 'Siquém' }, titulo: 'Promessa', ref: 'Gênesis 12:6-7' }] }));
+  await mapaPronto(page);
+  await expect(page.locator('#mpm .mk.num')).toHaveCount(3);
+  await expect(page.locator('#mpmPc')).toContainText('Ordem dos acontecimentos');
+  await expect(page.locator('#mpmPc .mpm-falta')).toContainText('Lugar Inventado');
+  await page.locator('#mpmPc .mpm-go').click();
+  await expect(page.locator('#mpmPc .mpm-evt')).toContainText('Saída de Ur');
+});
+
+test('Modo Pregar: ao fechar o mapa volta exatamente ao mesmo ponto', async ({ page }) => {
+  const txt = '<p>' + 'Texto longo do ponto para rolar a tela. '.repeat(40) + '</p>';
+  await abrir(page, { sermons: [S('p', '<h1>Filipos</h1><h2>Introdução</h2>' + txt + '<h2>Primeiro ponto</h2>' + txt + '<p class="mapa" data-mapa="paulo-2" data-lugar="filipos">Mapa: Filipos</p>' + txt + '<h2>Segundo ponto</h2>' + txt)] });
+  await page.evaluate(() => mpDS.preach('p'));
+  await page.locator('[data-act=pgNext]').click();
+  const chip = page.locator('.mapa-p [data-act=mapaChip]');
+  await chip.scrollIntoViewIfNeeded();
+  const antes = await page.evaluate(() => document.getElementById('pgScroll').scrollTop);
+  expect(antes).toBeGreaterThan(100);
+  await chip.click();
+  await mapaPronto(page);
+  await page.locator('#mpm [data-m=voltar]').click();
+  await expect(page.locator('#mpm')).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() => document.getElementById('pgScroll').scrollTop)).toBe(antes);
+  // também pelo botão voltar do aparelho
+  await chip.click();
+  await mapaPronto(page);
+  await page.goBack();
+  await expect(page.locator('#mpm')).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() => document.getElementById('pgScroll').scrollTop)).toBe(antes);
+});
