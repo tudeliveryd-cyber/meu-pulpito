@@ -19,7 +19,7 @@ OUT = os.path.join(ROOT, 'app', 'mapas')
 CACHE = os.environ.get('MP_MAPAS_CACHE', '/tmp/mp-mapas-cache')
 os.makedirs(CACHE, exist_ok=True)
 
-NE = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/'
+NE = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/'
 # área coberta pelo mapa base: do Atlântico (Hispânia) ao Golfo Pérsico, do Sudão ao Mar Negro
 BBOX = (-20.0, 8.0, 80.0, 56.0)
 NUCLEO = (-6.0, 24.0, 50.0, 47.0)

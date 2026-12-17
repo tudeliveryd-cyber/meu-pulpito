@@ -300,21 +300,19 @@ lugar('hinom', 'Valley of Hinnom', 'Vale de Hinom', 'Valle de Hinom', tipo='vale
       ctx=('Vale ao sul e a oeste da cidade antiga.', 'Valle al sur y al oeste de la ciudad antigua.'),
       imp=('Lugar de sacrifícios idólatras condenados pelos profetas; seu nome deu origem à palavra "Geena".', 'Lugar de sacrificios idólatras condenados por los profetas; su nombre dio origen a la palabra "Gehena".'),
       evs=[ev('Jeremias denuncia Tofete', 'Jeremías denuncia Tofet', 'Jer 7:31-32'), ev('Limite entre Judá e Benjamim', 'Límite entre Judá y Benjamín', 'Josh 15:8')])
-lugar('gabata', 'Gabbatha', 'Gabatá (o Pavimento)', 'Gabata (el Enlosado)', tipo='lugar', hoje=('perto do palácio de Herodes (provável)', 'cerca del palacio de Herodes (probable)'),
-      ctx=('Lugar pavimentado onde Pilatos se sentou no tribunal.', 'Lugar enlosado donde Pilato se sentó en el tribunal.'),
-      imp=('Ali Pilatos apresentou Jesus ao povo e o entregou para ser crucificado.', 'Allí Pilato presentó a Jesús al pueblo y lo entregó para ser crucificado.'),
-      pes=['Pilate', 'Jesus'], evs=[ev('Jesus diante de Pilatos', 'Jesús ante Pilato', 'John 19:13-16')],
-      disc=('Muitos estudiosos situam o pretório no palácio de Herodes, a oeste; a tradição antiga o situava na fortaleza Antônia, junto ao Templo.',
-            'Muchos estudiosos sitúan el pretorio en el palacio de Herodes, al oeste; la tradición antigua lo situaba en la fortaleza Antonia, junto al Templo.'))
 lugar('palacio_herodes', 'Herod’s palace', 'Palácio de Herodes', 'Palacio de Herodes', tipo='lugar', hoje=('Cidadela (Torre de Davi), Jerusalém', 'Ciudadela (Torre de David), Jerusalén'),
       ctx=('Palácio fortificado construído por Herodes, o Grande, no lado oeste da cidade alta; os governadores romanos ficavam ali quando vinham a Jerusalém.',
            'Palacio fortificado construido por Herodes el Grande en el lado oeste de la ciudad alta; los gobernadores romanos se alojaban allí cuando venían a Jerusalén.'),
-      imp=('Provável lugar do pretório onde Jesus foi julgado por Pilatos.', 'Probable lugar del pretorio donde Jesús fue juzgado por Pilato.'),
-      pes=['Herod', 'Pilate', 'Jesus'], evs=[ev('Jesus no pretório', 'Jesús en el pretorio', 'Mark 15:16-20')])
+      imp=('Provável lugar do pretório e do Pavimento (Gabatá), onde Pilatos se sentou no tribunal e entregou Jesus para ser crucificado.', 'Probable lugar del pretorio y del Enlosado (Gabata), donde Pilato se sentó en el tribunal y entregó a Jesús para ser crucificado.'),
+      pes=['Herod', 'Pilate', 'Jesus'], evs=[ev('Jesus no pretório', 'Jesús en el pretorio', 'Mark 15:16-20'), ev('Gabatá: Pilatos no tribunal', 'Gabata: Pilato en el tribunal', 'John 19:13-16')],
+      disc=('Muitos estudiosos situam o pretório e o Pavimento (Gabatá) neste palácio, a oeste; a tradição antiga os situava na fortaleza Antônia, junto ao Templo.',
+            'Muchos estudiosos sitúan el pretorio y el Enlosado (Gabata) en este palacio, al oeste; la tradición antigua los situaba en la fortaleza Antonia, junto al Templo.'))
 lugar('acedama', 'Akeldama', 'Campo de Sangue (Aceldama)', 'Campo de Sangre (Acéldama)', tipo='lugar', hoje=('vale de Hinom (tradicional)', 'valle de Hinom (tradicional)'),
       ctx=('Campo comprado com as trinta moedas de prata, usado para sepultar estrangeiros.', 'Campo comprado con las treinta piezas de plata, usado para sepultar a extranjeros.'),
       imp=('Lembra o fim de Judas e o cumprimento das Escrituras.', 'Recuerda el fin de Judas y el cumplimiento de las Escrituras.'),
-      pes=['Judas'], evs=[ev('O campo do oleiro', 'El campo del alfarero', 'Matt 27:3-10'), ev('Aceldama', 'Acéldama', 'Acts 1:18-19')])
+      pes=['Judas'], evs=[ev('O campo do oleiro', 'El campo del alfarero', 'Matt 27:3-10'), ev('Aceldama', 'Acéldama', 'Acts 1:18-19')],
+      disc=('O lugar mostrado segue a tradição cristã antiga, no encontro dos vales de Hinom e do Cedrom. O texto bíblico não dá a localização exata do campo.',
+            'El lugar mostrado sigue la tradición cristiana antigua, en el encuentro de los valles de Hinom y del Cedrón. El texto bíblico no da la ubicación exacta del campo.'))
 
 # ===== Êxodo =====
 DISC_EXODO = ('A rota do Êxodo e a maior parte dos lugares do deserto não são identificados com segurança. O mapa mostra hipóteses de estudiosos, não um trajeto comprovado.',
@@ -369,7 +367,9 @@ lugar('eziom', 'Ezion-geber', 'Eziom-Geber', 'Ezión-geber', hoje=('golfo de Ác
 lugar('nebo', 'Mount Nebo', 'Monte Nebo', 'Monte Nebo', tipo='monte', hoje=('Monte Nebo, Jordânia', 'Monte Nebo, Jordania'),
       ctx=('Monte das montanhas de Abarim, em Moabe, diante de Jericó.', 'Monte de las montañas de Abarim, en Moab, frente a Jericó.'),
       imp=('Dali Moisés viu a Terra Prometida antes de morrer.', 'Desde allí Moisés vio la Tierra Prometida antes de morir.'),
-      pes=['Moses'], evs=[ev('Moisés vê a terra e morre', 'Moisés ve la tierra y muere', 'Deut 34:1-6')])
+      pes=['Moses'], evs=[ev('Moisés vê a terra e morre', 'Moisés ve la tierra y muere', 'Deut 34:1-6')],
+      disc=('A Bíblia situa o Nebo nos montes de Abarim, diante de Jericó. A identificação com a serra de Siyagha, na Jordânia, é tradicional; as obras de referência indicam pontos um pouco diferentes da mesma serra.',
+            'La Biblia sitúa el Nebo en los montes de Abarim, frente a Jericó. La identificación con la sierra de Siyagha, en Jordania, es tradicional; las obras de referencia indican puntos un poco diferentes de la misma sierra.'))
 lugar('jerico', 'Jericho 1', 'Jericó', 'Jericó', hoje=('Tell es-Sultan, Jericó, Cisjordânia', 'Tell es-Sultán, Jericó, Cisjordania'),
       ctx=('Cidade-oásis no vale do Jordão, uma das cidades mais antigas habitadas do mundo.', 'Ciudad oasis en el valle del Jordán, una de las ciudades habitadas más antiguas del mundo.'),
       imp=('Primeira cidade conquistada por Israel em Canaã; Raabe escondeu os espias.', 'Primera ciudad conquistada por Israel en Canaán; Rahab escondió a los espías.'),
@@ -720,7 +720,7 @@ MAPAS = [
          sub=('Templo, tanques, vales e lugares da Paixão', 'Templo, estanques, valles y lugares de la Pasión'),
          bbox=[35.218, 31.762, 35.262, 31.790], zmin=13, zmax=17,
          lugares=[('monte_templo', 1), ('siloe', 1), ('betesda', 1), ('getsemani', 1), ('oliveiras', 1), ('golgota', 1), ('cedrom', 2), ('hinom', 2),
-                  ('gabata', 2), ('palacio_herodes', 2), ('acedama', 3), ('betfage', 3), ('betania', 3)],
+                  ('palacio_herodes', 2), ('acedama', 3), ('betfage', 3), ('betania', 3)],
          nota=('O relevo é real (dados de satélite), mas as muralhas do século I não foram desenhadas: o traçado do "segundo muro" e de partes do "terceiro muro" é discutido pelos arqueólogos.',
                'El relieve es real (datos satelitales), pero las murallas del siglo I no fueron dibujadas: el trazado del "segundo muro" y de partes del "tercer muro" es discutido por los arqueólogos.'),
          caps=['Matt 21-28', 'Mark 11-16', 'Luke 19-24', 'John 2', 'John 5', 'John 7-12', 'John 18-20', 'Acts 1-7']),

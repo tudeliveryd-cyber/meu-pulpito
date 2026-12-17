@@ -283,7 +283,8 @@ def main():
                 k = f'{rr[0]}.{rr[1]}'
                 if m['id'] not in cap_mapa.setdefault(k, []):
                     cap_mapa[k].append(m['id'])
-        indice['mapas'].append({k: out[k] for k in ('id', 't', 'sub', 'free', 'cats', 'bbox')} | {'n': len(m['lugares']), 'rotas': len(rotas)})
+        indice['mapas'].append({k: out[k] for k in ('id', 't', 'sub', 'free', 'cats', 'bbox')} | {'n': len(m['lugares']), 'rotas': len(rotas),
+                                  'tipo': 'traj' if (any(r['paradas'] for r in rotas) or m.get('paradas')) else 'loc'})
 
     caps = {}
     for k in set(cap_lugar) | set(cap_mapa):
