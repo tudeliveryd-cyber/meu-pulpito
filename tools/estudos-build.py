@@ -71,7 +71,7 @@ for p in people:
     f = p['fields']; en = f.get('displayTitle') or f.get('name')
     en = strip(en); es, pt = tr(en) if en in NAMES else tr(f.get('name') or en)  # "Joseph (son of Jacob)" -> "Joseph" (a ficha mostra família e época)
     fam = lambda key: [PI[x] for x in (f.get(key) or []) if x in PI]
-    P.append([f.get('slug'), en, es, pt, (f.get('gender') or ' ')[0].strip(), yr(f.get('birthYear') or f.get('minYear')), yr(f.get('deathYear') or f.get('maxYear')),
+    P.append([f.get('slug'), en, es, pt, (f.get('gender') or ' ')[0].strip(), yr(f.get('birthYear')), yr(f.get('deathYear')),  # minYear/maxYear contam citações (genealogias, profecias): não servem como época de vida
               f.get('verseCount') or 0, art(f), fam('father'), fam('mother'), fam('partners'), fam('children'), fam('siblings'),
               f.get('alsoCalled') or ''])
 
@@ -117,6 +117,11 @@ for e in events:
 for b in CH:
     for c in CH[b]:
         for n in CH[b][c]: CH[b][c][n]['e'] = [EI[x] for x in CH[b][c][n]['e'] if x in EI]
+# referências corrigidas à mão (tools/estudos-conteudo/eventos.py, campo r) quando a fonte aponta outro trecho
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'estudos-conteudo')); import eventos as EVC
+for row in E:
+    r = EVC.EVENTOS.get(row[0], {}).get('r')
+    if r: row[7] = r
 
 # períodos (ordem do Theographic): cada acontecimento fica no período do último marco anterior
 ANCH = [('Birth of Abraham', 1), ('Joseph sold to Egypt', 2), ('Crossing the Jordan into Canaan', 3), ('United Kingdom', 4),
@@ -137,7 +142,16 @@ def where(C):
     top = [k for k, _ in C.most_common(12)]
     top.sort(key=lambda k: tuple(map(int, k.split('.'))))
     return [top, len(C)]
-for i, row in enumerate(P): row += where(PC[i])
+PL = collections.defaultdict(collections.Counter)
+for b in CH:
+    for c in CH[b]:
+        for n, x in CH[b][c].items():
+            for i in x['p']:
+                for j in x['l']: PL[i][j] += 1
+# [17] lugares citados junto com a pessoa; [18] anos dos acontecimentos de que participa (época de atuação)
+for i, row in enumerate(P):
+    ys = [yr(e[3]) for e in E if i in e[5] and yr(e[3]) is not None]
+    row += where(PC[i]) + [[j for j, _ in PL[i].most_common(12)], [min(ys), max(ys)] if ys else []]
 for i, row in enumerate(L): row += where(LC[i])
 
 # ---------- números de Strong por versículo (STEPBible) ----------
