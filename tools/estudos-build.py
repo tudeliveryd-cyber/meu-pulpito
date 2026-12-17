@@ -1,0 +1,161 @@
+# Central de Estudos Bíblicos (Meu Púlpito): índices por capítulo para o Estudo da Passagem.
+#
+# Fontes:
+# - Theographic Bible Metadata (Robert Rouse, https://github.com/robertrouse/theographic-bible-metadata),
+#   licença CC BY-SA 4.0: pessoas, lugares, acontecimentos e em quais versículos aparecem.
+#   Os arquivos gerados a partir dela (app/estudos/) ficam sob a mesma licença CC BY-SA 4.0.
+# - STEPBible.org, Tyndale House Cambridge (TAHOT / TAGNT), CC BY 4.0: números de Strong de cada versículo.
+# - Nomes em espanhol e português: os mesmos dos dicionários do app (app/biblia/lex/*-idx.json, tools/lex-nombres.py).
+#
+# Uso: python3 tools/estudos-build.py <pasta theographic/json> <pasta STEPBible "Translators Amalgamated OT+NT">
+import json, os, re, sys, glob, collections
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+OUT = os.path.join(ROOT, 'app', 'estudos')
+LEX = os.path.join(ROOT, 'app', 'biblia', 'lex')
+BIB = os.path.join(ROOT, 'app', 'biblia', 'bib')
+THEO, STEP = sys.argv[1], sys.argv[2]
+
+def J(name): return json.load(open(os.path.join(THEO, name + '.json'), encoding='utf-8'))
+def dump(obj, path):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    json.dump(obj, open(path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+
+books = sorted(J('books'), key=lambda b: b['fields']['bookOrder'])
+OSIS = [b['fields']['osisName'] for b in books]
+BI = {o: i for i, o in enumerate(OSIS)}
+
+# ---------- nomes em ES/PT a partir dos dicionários hebraico/grego do app ----------
+NAMES = {}
+for k in ('gr', 'he'):
+    for e in json.load(open(os.path.join(LEX, k + '-idx.json'), encoding='utf-8'))['e']:
+        mo = e[3] or ''
+        if not mo.startswith('N:N'): continue
+        en, es, pt = e[4], e[5], e[6]
+        if not en or not (es or pt): continue
+        for nm in re.split(r'\s*[/,]\s*', en):
+            nm = nm.strip()
+            if nm and nm not in NAMES: NAMES[nm] = (es or pt, pt or es)
+# nomes conhecidos (Reina-Valera / Almeida): tools/lex-nombres.py e tools/estudos-nomes.json têm prioridade
+import ast
+src = open(os.path.join(ROOT, 'tools', 'lex-nombres.py'), encoding='utf-8').read()
+N0 = ast.literal_eval(src[src.index('N={') + 2:src.index('\n}\n') + 2])
+for k, v in N0.items(): NAMES[k.strip()] = v
+for k, v in json.load(open(os.path.join(ROOT, 'tools', 'estudos-nomes.json'), encoding='utf-8')).items():
+    if k != '_': NAMES[k] = tuple(v)
+def strip(x): return re.sub(r'\s*\(.*?\)\s*', ' ', x or '').strip()
+def tr(en):
+    en = re.sub(r'\s*\(.*?\)\s*', ' ', en or '').strip()
+    return NAMES.get(en, (en, en))
+
+# artigos do Dicionário Bíblico do app (Easton/Smith/Hitchcock), por nome
+BIX = {r[0].lower(): r[0] for r in json.load(open(os.path.join(BIB, 'idx.json'), encoding='utf-8'))['e']}
+east = {r['id']: r['fields'].get('termLabel') or r['fields'].get('dictLookup') for r in J('easton')}
+def art(f):
+    for rid in f.get('eastons') or []:
+        n = east.get(rid)
+        if n and n.lower() in BIX: return BIX[n.lower()]
+    n = f.get('name') or f.get('displayTitle') or ''
+    return BIX.get(n.lower(), '')
+
+def yr(x):
+    try: return int(str(x)[:5]) if str(x).startswith('-') else int(str(x)[:4])
+    except Exception: return None
+
+# ---------- pessoas ----------
+SKIP = {'god_1324'}  # Deus aparece em quase todo versículo; não entra na lista de pessoas do trecho
+people = [p for p in J('people') if p['fields'].get('personLookup') not in SKIP]
+PI = {p['id']: i for i, p in enumerate(people)}
+P = []
+for p in people:
+    f = p['fields']; en = f.get('displayTitle') or f.get('name')
+    en = strip(en); es, pt = tr(en) if en in NAMES else tr(f.get('name') or en)  # "Joseph (son of Jacob)" -> "Joseph" (a ficha mostra família e época)
+    fam = lambda key: [PI[x] for x in (f.get(key) or []) if x in PI]
+    P.append([f.get('slug'), en, es, pt, (f.get('gender') or ' ')[0].strip(), yr(f.get('minYear')), yr(f.get('maxYear')),
+              f.get('verseCount') or 0, art(f), fam('father'), fam('mother'), fam('partners'), fam('children'), fam('siblings'),
+              f.get('alsoCalled') or ''])
+
+# ---------- lugares ----------
+places = J('places'); LI = {p['id']: i for i, p in enumerate(places)}
+L = []
+for p in places:
+    f = p['fields']; en = strip(f.get('displayTitle') or f.get('kjvName')); es, pt = tr(en) if en in NAMES else tr(f.get('kjvName') or en)
+    def num(x):
+        try: return round(float(x), 4)
+        except Exception: return None
+    L.append([f.get('slug'), en, es, pt, num(f.get('openBibleLat') or f.get('latitude')), num(f.get('openBibleLong') or f.get('longitude')),
+              f.get('featureType') or '', f.get('verseCount') or 0, art(f)])
+
+# ---------- versículos: pessoas, lugares, acontecimentos, ano ----------
+verses = J('verses'); VREF = {}
+CH = collections.defaultdict(lambda: collections.defaultdict(dict))
+for v in verses:
+    f = v['fields']; b, c, n = f['osisRef'].split('.'); b = BI[b]; c = int(c); n = int(n)
+    VREF[v['id']] = (b, c, n)
+    CH[b][c][n] = {'p': [PI[x] for x in f.get('people') or [] if x in PI], 'l': [LI[x] for x in f.get('places') or [] if x in LI],
+                   'e': f.get('event') or [], 'y': f.get('yearNum')}
+
+# ---------- acontecimentos ----------
+events = sorted(J('events'), key=lambda e: float(e['fields'].get('sortKey') or 0)); EI = {e['id']: i for i, e in enumerate(events)}
+EVT = json.load(open(os.path.join(ROOT, 'tools', 'estudos-eventos.json'), encoding='utf-8'))
+PAT = {'Birth': ('Nacimiento de {}', 'Nascimento de {}'), 'Death': ('Muerte de {}', 'Morte de {}'), 'Reign': ('Reinado de {}', 'Reinado de {}'),
+       'Lifetime': ('Vida de {}', 'Vida de {}'), 'Prophecies': ('Profecías de {}', 'Profecias de {}'), 'Judgeship': ('{} juzga a Israel', '{} julga Israel')}
+def ttl(t):
+    if t in EVT: return EVT[t]
+    m = re.match(r'^(Birth|Death|Reign|Lifetime|Prophecies|Judgeship) of (.+)$', t)
+    if m:
+        a = m.group(2); a = ' y '.join(tr(x)[0] for x in a.split(' and ')), ' e '.join(tr(x)[1] for x in a.split(' and '))
+        return [PAT[m.group(1)][0].format(a[0]), PAT[m.group(1)][1].format(a[1])]
+    print('sem tradução:', t); return [t, t]
+E = []
+for e in events:
+    f = e['fields']; vs = sorted(VREF[x] for x in f.get('verses') or [] if x in VREF)
+    ref = '%d.%d.%d' % vs[0] if vs else ''
+    if vs and len(vs) > 1 and vs[-1][:2] == vs[0][:2]: ref += '-%d' % vs[-1][2]
+    E.append([f.get('title')] + ttl(f.get('title')) + [str(f.get('startDate') or ''), f.get('duration') or '',
+              [PI[x] for x in f.get('participants') or [] if x in PI], [LI[x] for x in f.get('locations') or [] if x in LI], ref])
+for b in CH:
+    for c in CH[b]:
+        for n in CH[b][c]: CH[b][c][n]['e'] = [EI[x] for x in CH[b][c][n]['e'] if x in EI]
+
+# ---------- números de Strong por versículo (STEPBible) ----------
+W = collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(list)))
+SB = {}  # abreviação STEPBible -> índice do livro
+files = sorted(glob.glob(os.path.join(STEP, 'TAHOT *.txt')), key=lambda p: ['Gen', 'Jos', 'Job', 'Isa'].index(os.path.basename(p)[6:9])) + \
+        sorted(glob.glob(os.path.join(STEP, 'TAGNT *.txt')), key=lambda p: ['Mat', 'Act'].index(os.path.basename(p)[6:9]))
+rx = re.compile(r'^([1-3]?[A-Za-z]+)\.(\d+)\.(\d+)(?:\([^)]*\))?#\d+')
+for path in files:
+    heb = 'TAHOT' in path
+    for line in open(path, encoding='utf-8'):
+        m = rx.match(line)
+        if not m: continue
+        ab, c, v = m.group(1), int(m.group(2)), max(1, int(m.group(3)))  # v0 = título do salmo -> versículo 1
+        if ab not in SB: SB[ab] = len(SB)
+        b = SB[ab]; cols = line.rstrip('\n').split('\t')
+        if heb:
+            ids = re.findall(r'\{(H\d{4})', cols[4]) if len(cols) > 4 else []
+        else:
+            ids = re.findall(r'^(G\d{4})', cols[3]) if len(cols) > 3 else []
+        for s in ids:
+            n = int(s[1:])
+            if n >= 9000 or n == 0: continue
+            k = s[0] + str(n); lst = W[b][c][v]
+            if k not in lst: lst.append(k)
+assert len(SB) == 66, len(SB)
+
+# ---------- saída: um arquivo por livro ----------
+for b in range(66):
+    out = {}
+    chs = set(CH[b]) | set(W[b])
+    for c in sorted(chs):
+        rows = []
+        for v in sorted(set(CH[b][c]) | set(W[b][c])):
+            x = CH[b][c].get(v, {})
+            rows.append([v, W[b][c].get(v, []), x.get('p', []), x.get('l', []), x.get('e', [])])
+        ys = [CH[b][c][v]['y'] for v in CH[b][c] if CH[b][c][v].get('y') is not None]
+        out[str(c)] = {'y': min(ys) if ys else None, 'v': rows}
+    dump(out, os.path.join(OUT, 'b', '%d.json' % b))
+
+dump({'src': 'Theographic Bible Metadata (Robert Rouse, CC BY-SA 4.0) · STEPBible.org (Tyndale House, CC BY 4.0)',
+      'P': P, 'L': L, 'E': E}, os.path.join(OUT, 'idx.json'))
+print('pessoas', len(P), 'lugares', len(L), 'acontecimentos', len(E), 'nomes traduzidos', sum(1 for p in P if p[2] != p[1]))
