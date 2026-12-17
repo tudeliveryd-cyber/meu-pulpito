@@ -33,7 +33,7 @@ const TX={
   carregando:'Carregando mapa…',erro:'Não foi possível abrir o mapa. Verifique a internet e tente de novo.',tentar:'Tentar de novo',
   breve:'Em preparação',zoom_in:'Aproximar',zoom_out:'Afastar',centro:'Ver o mapa inteiro',
   ins_lugar:'Mapa: {m} · {l}',ins_mapa:'Mapa: {m}',ver_mapa:'Ver no mapa',abrir_mapa:'Abrir mapa',
-  cat_vazio:'Os mapas desta categoria estão em preparação.',sem_res:'Nenhum mapa ou lugar encontrado.',
+  cat_vazio:'Os mapas desta categoria estão em preparação.',sem_res:'Nenhum mapa ou lugar encontrado.',sem_periodo:'Ainda não há um mapa deste período no atlas.',lista_t:'Lugares no mapa',lista_nota:'Mapa montado com os lugares que o atlas já localiza (OpenBible.info). Cada ficha mostra o grau de certeza da localização.',lista_falta:'Sem localização no atlas: {l}.',
   como:'Como lemos a certeza',fonte_reg:'Registro de procedência',licenca:'Licença',versao:'Versão',obrig:'Obrigações',usado:'Usado para',
   sa:'Compartilhar pela mesma licença: só os arquivos de dados derivados.',comercial:'Uso comercial permitido',
   lugar_mapas:'Aparece nos mapas',nota_lugar:'Toque num lugar do mapa para ver a ficha.',pk:'Biblioteca completa de mapas, favoritos e mapas nos sermões.',
@@ -59,7 +59,7 @@ const TX={
   carregando:'Cargando mapa…',erro:'No fue posible abrir el mapa. Verifique la internet e intente de nuevo.',tentar:'Intentar de nuevo',
   breve:'En preparación',zoom_in:'Acercar',zoom_out:'Alejar',centro:'Ver el mapa entero',
   ins_lugar:'Mapa: {m} · {l}',ins_mapa:'Mapa: {m}',ver_mapa:'Ver en el mapa',abrir_mapa:'Abrir mapa',
-  cat_vazio:'Los mapas de esta categoría están en preparación.',sem_res:'No se encontró ningún mapa o lugar.',
+  cat_vazio:'Los mapas de esta categoría están en preparación.',sem_res:'No se encontró ningún mapa o lugar.',sem_periodo:'Todavía no hay un mapa de este período en el atlas.',lista_t:'Lugares en el mapa',lista_nota:'Mapa armado con los lugares que el atlas ya ubica (OpenBible.info). Cada ficha muestra el grado de certeza de la ubicación.',lista_falta:'Sin ubicación en el atlas: {l}.',
   como:'Cómo leemos la certeza',fonte_reg:'Registro de procedencia',licenca:'Licencia',versao:'Versión',obrig:'Obligaciones',usado:'Usado para',
   sa:'Compartir con la misma licencia: solo los archivos de datos derivados.',comercial:'Uso comercial permitido',
   lugar_mapas:'Aparece en los mapas',nota_lugar:'Toque un lugar del mapa para ver la ficha.',pk:'Biblioteca completa de mapas, favoritos y mapas en los sermones.',
@@ -89,7 +89,7 @@ const jget=p=>fetch(U(p)).then(r=>{if(!r.ok)throw new Error(p+' '+r.status);retu
 let P0=null;
 function carregar(){if(!P0)P0=Promise.all([jget('indice.json'),jget('lugares.json')]).then(([i,l])=>{D.idx=i;D.lug=l.lugares;D.reg=l.regioes}).catch(e=>{P0=null;throw e});return P0}
 function caps(){return D.caps?Promise.resolve(D.caps):jget('capitulos.json').then(c=>D.caps=c)}
-function mapa(id){return D.mapas[id]?Promise.resolve(D.mapas[id]):jget('m/'+id+'.json').then(m=>D.mapas[id]=m)}
+function mapa(id){if(id==='_lista'&&!D.mapas._lista)return Promise.reject(new Error('lista'));return D.mapas[id]?Promise.resolve(D.mapas[id]):jget('m/'+id+'.json').then(m=>D.mapas[id]=m)}
 let PL=null;
 function leaflet(){if(window.L&&L.map)return Promise.resolve();if(!PL){PL=new Promise((ok,no)=>{if(!document.getElementById('mp-leaflet-css')){const c=document.createElement('link');c.id='mp-leaflet-css';c.rel='stylesheet';c.href='vendor/leaflet/leaflet.css';document.head.appendChild(c)}
   const s=document.createElement('script');s.src='vendor/leaflet/leaflet.js';s.onload=()=>ok();s.onerror=()=>{PL=null;no(new Error('leaflet'))};document.head.appendChild(s)})}return PL}
@@ -101,7 +101,7 @@ const prem=()=>isPremium()||(localMode&&location.hostname==='127.0.0.1'&&window.
 const favs=()=>Array.isArray(meta.mapFav)?meta.mapFav:(meta.mapFav=[]);
 const isFav=k=>favs().includes(k);
 function togFav(k){if(!prem()){planGate('mapa');return false}const f=favs();const i=f.indexOf(k);if(i>=0)f.splice(i,1);else f.unshift(k);if(f.length>200)f.length=200;putMeta();return i<0}
-const mInfo=id=>D.idx.mapas.find(m=>m.id===id);
+const mInfo=id=>D.idx.mapas.find(m=>m.id===id)||(D.mapas[id]&&D.mapas[id].tmp?D.mapas[id]:null);
 const podeAbrir=id=>{const m=mInfo(id);return m&&(m.free||prem())};
 
 /* referências: [b,c,v,v2,c2] */
@@ -167,7 +167,7 @@ async function abrirMapa(id,o){o=o||{};await carregar();const info=mInfo(id);if(
   if(!podeAbrir(id)){planGate('mapa');return}
   const modo=o.modo||(H&&H.modo)||'';
   const el=abrirCamada(modo);H.id=id;H.sel=o.lugar||null;
-  el.innerHTML=topo(tt(info.t),tt(info.sub),`<button class="mpm-ib" data-m="fav" aria-label="${esc(tx('fav'))}" aria-pressed="${isFav('m:'+id)}">${IC.star}</button><button class="mpm-ib" data-m="camadas" aria-label="${esc(tx('camadas'))}">${IC.layers}</button>${modo==='editor'?`<button class="btn sm gold mpm-insb" data-m="inserir">${IC.ins}<span>${esc(tx('inserir'))}</span></button>`:''}`)+
+  el.innerHTML=topo(tt(info.t),tt(info.sub),`${info.tmp?'':`<button class="mpm-ib" data-m="fav" aria-label="${esc(tx('fav'))}" aria-pressed="${isFav('m:'+id)}">${IC.star}</button>`}<button class="mpm-ib" data-m="camadas" aria-label="${esc(tx('camadas'))}">${IC.layers}</button>${modo==='editor'?`<button class="btn sm gold mpm-insb" data-m="inserir">${IC.ins}<span>${esc(tx('inserir'))}</span></button>`:''}`)+
     `<div class="mpm-body mpv"><div class="mpm-map" id="mpmMap" aria-label="${esc(tt(info.t))}"></div>
      <div class="mpm-zoom"><button data-m="zin" aria-label="${esc(tx('zoom_in'))}">${IC.plus}</button><button data-m="zout" aria-label="${esc(tx('zoom_out'))}">${IC.minus}</button><button data-m="fit" aria-label="${esc(tx('centro'))}">${IC.fit}</button></div>
      <div class="mpm-cred" id="mpmCred"></div>
@@ -245,7 +245,7 @@ function aplicaCamadas(){const map=H.map;for(const k of ['antigo','rotas','regio
   else if(H.lay.hoje&&map.hasLayer(H.lay.hoje))map.removeLayer(H.lay.hoje);
   rotulos()}
 /* rótulos sem sobreposição: os mais importantes primeiro; os outros ficam só com o ponto */
-function rotulos(){if(!H||!H.map||!H.mk)return;const z=H.map.getZoom(),dz=z-(H.z0||z);const boxes=[];
+function rotulos(){if(!H||!H.map||!H.mk)return;const z=H.map.getZoom(),dz=z-(H.z0||z);const boxes=[],b1=[];
   const dots=[];for(const mk of Object.values(H.mk)){const el=mk.getElement&&mk.getElement();const i=el&&el.querySelector('.mk>i');if(i){const r=i.getBoundingClientRect();if(r.width)dots.push(r)}}
   const bate=(r,L)=>L.some(o=>r.left<o.right+2&&r.right>o.left-2&&r.top<o.bottom+1&&r.bottom>o.top-1);
   const lista=Object.values(H.mk).sort((a,b)=>(a._k===H.sel?-1:b._k===H.sel?1:a._r-b._r));
@@ -254,9 +254,9 @@ function rotulos(){if(!H||!H.map||!H.mk)return;const z=H.map.getZoom(),dz=z-(H.z
     sp.classList.remove('nl');const b=sp.querySelector('b');if(!b)continue;const r=b.getBoundingClientRect();
     // nomes principais só desviam de outros nomes; os demais também desviam dos pontos
     const hit=bate(r,boxes)||(mk._r>1&&bate(r,dots));
-    if(hit&&mk._k!==H.sel)sp.classList.add('nl');else boxes.push(r)}
-  // regiões somem se cobrirem nomes de lugares
-  H.el.querySelectorAll('.mpm-rg span').forEach(s=>{const r=s.getBoundingClientRect();s.classList.toggle('nl',boxes.some(o=>r.left<o.right&&r.right>o.left&&r.top<o.bottom&&r.bottom>o.top))})}
+    if(hit&&mk._k!==H.sel)sp.classList.add('nl');else{boxes.push(r);if(mk._r===1||mk._k===H.sel)b1.push(r)}}
+  // regiões: somem se cobrirem nomes principais ou outra região já mostrada
+  const rg=[];H.el.querySelectorAll('.mpm-rg span').forEach(s=>{s.classList.remove('nl');const r=s.getBoundingClientRect();const x=b1.some(o=>r.left<o.right&&r.right>o.left&&r.top<o.bottom&&r.bottom>o.top)||bate(r,rg);s.classList.toggle('nl',x);if(!x)rg.push(r)})}
 function creditos(){const m=H.m;const f=m.fontes||[];const N={ob:'OpenBible.info',ubs:'UBS',awmc:'AWMC',ne:'Natural Earth',tt:'USGS'};
   return `<button data-m="fontes">© ${esc(f.map(k=>N[k]).filter(Boolean).join(' · '))}</button>`}
 
@@ -264,7 +264,7 @@ function creditos(){const m=H.m;const f=m.fontes||[];const N={ob:'OpenBible.info
 function painel(html){const pc=H&&H.el.querySelector('#mpmPc');if(!pc)return;pc.innerHTML=html;pc.scrollTop=0}
 function legendaHtml(){return `<div class="mpm-leg">${['c','p','d','i'].map(c=>`<span><i class="cert ${c}"></i>${esc(tx('c_'+c))}</span>`).join('')}</div>`}
 function painelMapa(){const m=H.m;H.sel=null;rotulos();const passos=H.passos||[];
-  const rotasHtml=(m.rotas||[]).length?`<div class="mpm-rotas">${m.rotas.map((r,i)=>`<span><i style="border-color:${r.hip?HIP[i%HIP.length]:cor('rota')};border-style:${r.hip?'dashed':'solid'}"></i>${esc(tt(r.t))}</span>`).join('')}</div>`:'';
+  const rotasHtml=(m.rotas||[]).some(r=>tt(r.t))?`<div class="mpm-rotas">${m.rotas.map((r,i)=>!tt(r.t)?'':`<span><i style="border-color:${r.hip?HIP[i%HIP.length]:cor('rota')};border-style:${r.hip?'dashed':'solid'}"></i>${esc(tt(r.t))}</span>`).join('')}</div>`:'';
   const polys=[...(m.poligonos||[]).map((p,i)=>`<span><i class="pl${i?' p2':''}"></i>${esc(tt(p.t))}</span>`),...(m.linhas||[]).map(p=>`<span><i class="pl l"></i>${esc(tt(p.t))}</span>`)].join('');
   const lista=passos.length?passos.map(([k,r],i)=>`<button class="mpm-li" data-m="passo" data-i="${i}"><u>${i+1}</u><span><b>${esc(nm(D.lug[k]))}</b><em>${esc(refTxt(r))}</em></span><i class="cert ${D.lug[k].cert}"></i></button>`).join('')
     :m.lugares.slice().sort((a,b)=>a[1]-b[1]||nm(D.lug[a[0]]).localeCompare(nm(D.lug[b[0]]))).map(([k])=>`<button class="mpm-li" data-m="lugar" data-k="${k}"><span><b>${esc(nm(D.lug[k]))}</b><em>${esc(D.lug[k].hoje?tt(D.lug[k].hoje):'')}</em></span><i class="cert ${D.lug[k].cert}"></i></button>`).join('');
@@ -332,7 +332,8 @@ async function guardarMapa(){if(!window.caches){toast(tx('off_err'));return}cons
 async function limparGuardados(){if(window.caches)await caches.delete(CACHE_M);toast(tx('off_limpo'));usoTxt()}
 
 /* ---------------- inserir no sermão ---------------- */
-function inserir(k){if(!prem()){planGate('mapa');return}const m=H.m||null;if(!m)return;const l=k&&D.lug[k];
+function inserir(k){if(!prem()){planGate('mapa');return}let m=H.m||null;if(!m)return;const l=k&&D.lug[k];
+  if(m.tmp){const r=l&&D.idx.mapas.find(x=>D.mapas[x.id]&&D.mapas[x.id].lugares.some(([s])=>s===k));if(!r){toast(tx('sem_res'));return}m=D.mapas[r.id]}
   const texto=l?tx('ins_lugar',{m:tt(m.t),l:nm(l)}):tx('ins_mapa',{m:tt(m.t)});
   const html=`<p class="mapa" data-mapa="${esc(m.id)}"${l?` data-lugar="${esc(k)}"`:''}>${esc(texto)}</p>`;
   const cb=H.onInsert;fecharCamada();if(cb)cb(html);else if(typeof insertHtmlAfterCaret==='function'){insertHtmlAfterCaret(html);try{edSave()}catch(e){}}toast(tx('inserido'))}
@@ -363,9 +364,23 @@ function acharLugar(q){const n=s=>norm(String(s||'').replace(/\s+\d+$/,'')).trim
   if(q.lat!=null&&q.lon!=null){let best=null,bd=5;for(const [kk,l] of E){const dy=(l.ll[0]-q.lat)*111,dx=(l.ll[1]-q.lon)*111*Math.cos(q.lat*Math.PI/180);const d=Math.hypot(dx,dy);if(d<bd){bd=d;best=kk}}return best}
   return null}
 
+/* períodos da linha do tempo da Central de Estudos -> mapa do atlas (Premium primeiro, senão o grátis mais próximo) */
+const PERIODOS={1:['abraao'],2:['exodo'],6:['imperio-persa'],7:['imperio-persa'],8:['imperio-romano'],9:['jesus-ministerio','palestina-jesus'],10:['paulo-2','paulo-1','paulo-roma']};
+function mapaDoPeriodo(n){const ids=(PERIODOS[n]||[]).filter(mInfo);return ids.find(podeAbrir)||ids[0]||null}
+/* mapa montado na hora com uma lista de lugares (personagem, passagem): só lugares que o atlas já tem; os outros ficam listados, sem inventar posição */
+async function abrirLista(o){const ks=[],falta=[];(o.lugares||[]).forEach(q=>{const k=typeof q==='string'?(D.lug[q]?q:acharLugar({nome:q,en:q})):acharLugar(q||{});if(k){if(!ks.includes(k))ks.push(k)}else falta.push(typeof q==='string'?q:(q&&(q.nome||q.en))||'')});
+  if(!ks.length){toast(tx('sem_res'));return}
+  const ll=ks.map(k=>D.lug[k].ll);const la=ll.map(p=>p[0]),lo=ll.map(p=>p[1]);const pad=ks.length>1?0.25:0.6;
+  const tit=o.titulo||tx('lista_t');const nota=tx('lista_nota')+(falta.filter(Boolean).length?' '+tx('lista_falta',{l:falta.filter(Boolean).join(', ')}):'');
+  D.mapas._lista={id:'_lista',tmp:true,free:true,t:[tit,tit],sub:[o.sub||'',o.sub||''],nota:[nota,nota],bbox:[Math.min(...lo)-pad,Math.min(...la)-pad,Math.max(...lo)+pad,Math.max(...la)+pad],z:[3,13],
+    lugares:ks.map(k=>[k,1]),fontes:['ob','ne','tt'],regioes:[],rotas:[],poligonos:[],linhas:[],estradas:false};
+  await abrirMapa('_lista',{modo:o.modo})}
+
 /* ---------------- abrir ---------------- */
 async function abrir(o){o=o||{};try{await carregar()}catch(e){toast(tx('erro'));return}
   if(o.onInsert){o.modo='editor'}
+  if(o.periodo!=null){const id=mapaDoPeriodo(o.periodo);if(!id){toast(tx('sem_periodo'));await abrirBiblioteca(o);return}o.mapa=id}
+  if(Array.isArray(o.lugares)){await abrirLista(o);if(H)H.onInsert=o.onInsert;return}
   if(o.lugar&&typeof o.lugar==='object'){o.lugar=acharLugar(o.lugar);if(!o.lugar){toast(tx('sem_res'));return}}
   if(o.ref&&o.mapa&&!o.passagem){const p=parseRefAny(o.ref);if(p)o.passagem={b:p.b,c:p.c}}
   if(o.mapa){if(!podeAbrir(o.mapa)){planGate('mapa');return}let passo=null;

@@ -105,7 +105,7 @@ html[data-mode="dark"] .mk.t-agua b{color:#8DB8E2}
 html[data-mode="dark"] .mk b small{color:#A7AFBD}
 html[data-mode="dark"] .mk.sel b,html[data-mode="dark"] .mk.alt b{color:#E9C46A}
 .mpm-rg{background:none;border:0;pointer-events:none}
-.mpm-rg span{position:absolute;white-space:nowrap;font-family:var(--head);font-weight:700;font-size:12.5px;letter-spacing:.32em;text-transform:uppercase;color:rgba(122,90,18,.78);text-shadow:0 0 3px rgba(255,255,255,.85)}
+.mpm-rg span{position:absolute;white-space:nowrap;font-family:var(--head);font-weight:700;font-size:12.5px;letter-spacing:.3em;text-transform:uppercase;color:rgba(122,90,18,.78);text-shadow:0 0 3px rgba(255,255,255,.85)}
 html[data-mode="dark"] .mpm-rg span{color:rgba(214,173,85,.72);text-shadow:0 0 3px rgba(10,17,29,.9)}
 .mpm-rg span.nl{opacity:0}
 .mpm-seta{background:none;border:0;pointer-events:none}
@@ -186,3 +186,4 @@ html[data-mode="dark"] .mpm-seta i{filter:drop-shadow(0 0 1.5px #0A111D)}
 .mpm-fonte dt{color:var(--muted);font-weight:700}.mpm-fonte dd{margin:0;line-height:1.45}
 .mpm-fonte .ok{color:var(--ok);font-weight:700}.mpm-fonte p{font-size:var(--fs-meta);margin:6px 0 0;line-height:1.5;word-break:break-word}
 .mpm .ov,.mpm .sheet{z-index:900}
+@media (max-width:600px){.mpm-rg span{font-size:10.5px;letter-spacing:.2em}}
