@@ -183,6 +183,11 @@ test('Personagem: biografia, família, contexto, lições e a trajetória num ma
   await expect(st.last()).toContainText('Destino');
   await expect(st.first().locator('.es-rl')).toHaveText(/Gênesis 11/);
   await expect(sh.locator('[data-es="mapr2"][data-m="abraao"]')).toBeVisible();
+  // primeiro acontecimento com descrição cuidadosa; Sodoma (destino de Ló) não é etapa de Abraão
+  await expect(sh.locator('.es-stg').first()).toContainText('Origem de Abraão em Ur dos Caldeus');
+  await expect(sh.locator('.es-stg').first()).toContainText('Gênesis 11:26-31');
+  await expect(sh.locator('.es-stop', { hasText: 'Sodoma' })).toHaveCount(0);
+  await expect(sh.locator('.es-stop', { hasText: 'Hebrom' })).toContainText('Gênesis 13:18');
   // referências com versículos exatos
   await expect(sh.locator('.eref[data-v1]').first()).toBeVisible();
   await sh.locator('[data-es="mapp"]').click();
@@ -290,6 +295,13 @@ test('Auditoria: Isaías abre com texto, nomes traduzidos, Jó sem data inventad
   const j = await page.evaluate(() => mpEst._idx().then((d) => d.E.findIndex((e) => e[0] === 'Birth of Job')));
   await page.evaluate((j) => mpEst.openEvent(j), j);
   await expect(page.locator('.sheet .es-sheet').last()).toContainText('Data desconhecida');
+  // Criação: Jesus entre os participantes, com a base bíblica e a distinção entre o Filho eterno e a encarnação
+  const cr = await page.evaluate(() => mpEst._idx().then((d) => d.E.findIndex((e) => e[0] === 'Creation of all things')));
+  await page.evaluate(() => document.querySelectorAll('.ov').forEach((o) => o.remove()));
+  await page.evaluate((j) => mpEst.openEvent(j), cr);
+  const cs = page.locator('.sheet .es-sheet').last();
+  await expect(cs).toContainText('Hb 1:2');
+  await expect(cs).toContainText('Filho eterno');
   await page.evaluate(() => document.querySelectorAll('.ov').forEach((o) => o.remove()));
   // Paulo: etapas pela ordem do texto, as duas Antioquias, regiões fora da numeração
   const tr = await page.evaluate(() => mpEst._idx().then((d) => mpEst._traj(d.P.findIndex((x) => x[0] === 'paul_2479'))));

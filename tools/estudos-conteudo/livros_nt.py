@@ -22,7 +22,7 @@ M(39,"Mateus (Levi), cobrador de impostos e apóstolo, segundo a tradição da i
   (26,28,"Paixão e ressurreição","Pasión y resurrección","Ceia, cruz, ressurreição e a Grande Comissão.","Cena, cruz, resurrección y la Gran Comisión.")],
  "Muitos estudiosos pensam que Marcos foi escrito antes e serviu de fonte para Mateus; a igreja antiga colocava Mateus primeiro.",
  "Muchos estudiosos piensan que Marcos se escribió antes y sirvió de fuente para Mateo; la iglesia antigua ponía a Mateo primero.")
-M(40,"João Marcos, companheiro de Pedro e de Paulo (At 12:12; 1Pe 5:13).","Juan Marcos, compañero de Pedro y de Pablo (Hch 12:12; 1 P 5:13).",
+M(40,"O livro não traz o nome do autor; desde Papias (séc. II) é atribuído a João Marcos, companheiro de Pedro e de Paulo (At 12:12; 1Pe 5:13).","El libro no trae el nombre del autor; desde Papías (siglo II) se atribuye a Juan Marcos, compañero de Pedro y de Pablo (Hch 12:12; 1 P 5:13).",
  "Cristãos gentios, provavelmente em Roma (explica costumes judaicos e usa termos latinos).","Cristianos gentiles, probablemente en Roma (explica costumbres judías y usa términos latinos).",
  "c. 55 a 70 d.C.","c. 55 a 70 d. C.",
  "Segundo Papias, Marcos registrou a pregação de Pedro. É o evangelho mais curto e rápido («logo»). A igreja de Roma enfrentava a perseguição de Nero (64 d.C.).",
@@ -34,7 +34,7 @@ M(40,"João Marcos, companheiro de Pedro e de Paulo (At 12:12; 1Pe 5:13).","Juan
   (8,10,"O caminho","El camino","Três anúncios da paixão e o ensino sobre servir.","Tres anuncios de la pasión y la enseñanza sobre servir."),
   (11,16,"Jerusalém, cruz e túmulo vazio","Jerusalén, cruz y tumba vacía","A última semana, a crucificação e a ressurreição.","La última semana, la crucifixión y la resurrección.")],
  "Mc 16:9-20 não aparece nos manuscritos mais antigos; muitas Bíblias o marcam entre colchetes.","Mr 16:9-20 no aparece en los manuscritos más antiguos; muchas Biblias lo marcan entre corchetes.")
-M(41,"Lucas, médico e companheiro de Paulo (Cl 4:14), autor também de Atos.","Lucas, médico y compañero de Pablo (Col 4:14), autor también de Hechos.",
+M(41,"O livro não traz o nome do autor; a tradição da igreja antiga o atribui a Lucas, médico e companheiro de Paulo (Cl 4:14), o mesmo autor de Atos (Lc 1:1-4; At 1:1).","El libro no trae el nombre del autor; la tradición de la iglesia antigua lo atribuye a Lucas, médico y compañero de Pablo (Col 4:14), el mismo autor de Hechos (Lc 1:1-4; Hch 1:1).",
  "Teófilo, provavelmente um cristão de posição, e os gentios em geral (Lc 1:3).","Teófilo, probablemente un cristiano de posición, y los gentiles en general (Lc 1:3).",
  "c. 60 a 62 d.C. (antes de Atos), ou um pouco depois.","c. 60 a 62 d. C. (antes de Hechos), o un poco después.",
  "Lucas pesquisou testemunhas oculares (Lc 1:1-4) e situa os fatos na história romana (Augusto, Tibério, Quirino). Destaca mulheres, pobres, samaritanos e pecadores.",
@@ -62,7 +62,7 @@ M(42,"João, filho de Zebedeu, «o discípulo amado» (Jo 21:20-24), segundo a t
   (18,21,"Glorificação","Glorificación","Paixão, ressurreição e restauração de Pedro.","Pasión, resurrección y restauración de Pedro.")],
  "Alguns estudiosos atribuem o evangelho a uma comunidade ligada ao discípulo amado; Jo 7:53 a 8:11 falta nos manuscritos mais antigos.",
  "Algunos estudiosos atribuyen el evangelio a una comunidad ligada al discípulo amado; Jn 7:53 a 8:11 falta en los manuscritos más antiguos.")
-M(43,"Lucas, autor do terceiro evangelho; as passagens «nós» indicam que acompanhou Paulo (At 16:10).","Lucas, autor del tercer evangelio; los pasajes «nosotros» indican que acompañó a Pablo (Hch 16:10).",
+M(43,"O mesmo autor do terceiro evangelho (At 1:1), tradicionalmente Lucas; as passagens «nós» indicam que acompanhou Paulo (At 16:10).","El mismo autor del tercer evangelio (Hch 1:1), tradicionalmente Lucas; los pasajes «nosotros» indican que acompañó a Pablo (Hch 16:10).",
  "Teófilo (At 1:1) e a igreja.","Teófilo (Hch 1:1) y la iglesia.","c. 62 d.C. (termina com Paulo preso em Roma).","c. 62 d. C. (termina con Pablo preso en Roma).",
  "Cobre cerca de 30 anos, de Jerusalém a Roma. As estradas romanas, a língua grega e as sinagogas espalhadas facilitaram a expansão do evangelho.",
  "Abarca unos 30 años, de Jerusalén a Roma. Las calzadas romanas, la lengua griega y las sinagogas dispersas facilitaron la expansión del evangelio.",
@@ -80,7 +80,7 @@ def C(b, a_pt, a_es, d_pt, d_es, dt_pt, dt_es, ctx_pt, ctx_es, msg_pt, msg_es, a
 P_PT, P_ES = "O apóstolo Paulo", "El apóstol Pablo"
 C(44,P_PT+" (Rm 1:1), escrevendo por Tércio (Rm 16:22).",P_ES+" (Ro 1:1), escribiendo por medio de Tercio (Ro 16:22).",
  "A igreja de Roma, de judeus e gentios, que Paulo ainda não conhecia.","La iglesia de Roma, de judíos y gentiles, que Pablo aún no conocía.",
- "c. 57 d.C., em Corinto.","c. 57 d. C., en Corinto.",
+ "c. 57 d.C., provavelmente em Corinto (cf. Rm 16:1, 23).","c. 57 d. C., probablemente en Corinto (cf. Ro 16:1, 23).",
  "Os judeus tinham sido expulsos de Roma por Cláudio (49 d.C.) e voltado depois; as igrejas tinham tensões entre judeus e gentios. Paulo planejava ir à Espanha passando por Roma.",
  "Los judíos habían sido expulsados de Roma por Claudio (49 d. C.) y luego volvieron; las iglesias tenían tensiones entre judíos y gentiles. Pablo planeaba ir a España pasando por Roma.",
  "O evangelho é poder de Deus para salvação de todo o que crê (Rm 1:16). Todos pecaram; somos justificados pela graça mediante a fé; o Espírito nos dá vida; Deus é fiel a Israel; a fé se vive em amor.",
@@ -127,7 +127,7 @@ C(47,P_PT+" (Gl 1:1).",P_ES+" (Gá 1:1).","As igrejas da Galácia, na Ásia Meno
   (5,6,"Liberdade no Espírito","Libertad en el Espíritu","Andar no Espírito e levar as cargas uns dos outros.","Andar en el Espíritu y sobrellevar las cargas los unos de los otros.")],
  "A data depende de onde estavam os gálatas: Galácia do sul (antes do concílio, c. 48 d.C.) ou do norte (c. 55 d.C.).","La fecha depende de dónde estaban los gálatas: Galacia del sur (antes del concilio, c. 48 d. C.) o del norte (c. 55 d. C.).")
 C(48,P_PT+", preso (Ef 3:1).",P_ES+", preso (Ef 3:1).","A igreja de Éfeso e talvez outras da Ásia (carta circular).","La iglesia de Éfeso y quizá otras de Asia (carta circular).",
- "c. 60 a 62 d.C., na prisão em Roma.","c. 60 a 62 d. C., en la prisión en Roma.",
+ "c. 60 a 62 d.C., na prisão; tradicionalmente em Roma (outros propõem Éfeso ou Cesareia).","c. 60 a 62 d. C., en la prisión; tradicionalmente en Roma (otros proponen Éfeso o Cesarea).",
  "Éfeso era centro do culto a Ártemis e da magia (At 19). Os crentes eram judeus e gentios unidos numa só igreja.","Éfeso era centro del culto a Artemisa y de la magia (Hch 19). Los creyentes eran judíos y gentiles unidos en una sola iglesia.",
  "Em Cristo temos toda bênção espiritual; salvos pela graça mediante a fé (Ef 2:8-10); um só corpo; vida nova na família e a armadura de Deus.",
  "En Cristo tenemos toda bendición espiritual; salvos por gracia mediante la fe (Ef 2:8-10); un solo cuerpo; vida nueva en la familia y la armadura de Dios.",
@@ -154,7 +154,7 @@ C(50,P_PT+" e Timóteo (Cl 1:1).",P_ES+" y Timoteo (Col 1:1).","A igreja de Colo
  [(1,2,"Cristo acima de tudo","Cristo sobre todo","O hino a Cristo e a advertência contra filosofias vãs.","El himno a Cristo y la advertencia contra filosofías vanas."),
   (3,4,"Vida nova","Vida nueva","Revestir-se do novo homem; família, trabalho e oração.","Vestirse del nuevo hombre; familia, trabajo y oración.")])
 C(51,"Paulo, Silvano (Silas) e Timóteo (1Ts 1:1).","Pablo, Silvano (Silas) y Timoteo (1 Ts 1:1).","A igreja de Tessalônica.","La iglesia de Tesalónica.",
- "c. 50 a 51 d.C., em Corinto; uma das primeiras cartas de Paulo.","c. 50 a 51 d. C., en Corinto; una de las primeras cartas de Pablo.",
+ "c. 50 a 51 d.C., provavelmente em Corinto; uma das primeiras cartas de Paulo.","c. 50 a 51 d. C., probablemente en Corinto; una de las primeras cartas de Pablo.",
  "Paulo teve de sair da cidade depois de poucas semanas por causa da perseguição (At 17). A igreja jovem sofria e tinha dúvidas sobre os crentes que morreram.",
  "Pablo tuvo que salir de la ciudad después de pocas semanas por la persecución (Hch 17). La iglesia joven sufría y tenía dudas sobre los creyentes que murieron.",
  "Fé, amor e esperança. Os mortos em Cristo ressuscitarão na vinda do Senhor (1Ts 4:13-18); viver em santidade e vigilância.",
@@ -163,7 +163,7 @@ C(51,"Paulo, Silvano (Silas) e Timóteo (1Ts 1:1).","Pablo, Silvano (Silas) y Ti
  [(1,3,"Memórias e gratidão","Recuerdos y gratitud","A conversão dos tessalonicenses e o ministério de Paulo.","La conversión de los tesalonicenses y el ministerio de Pablo."),
   (4,5,"Santidade e esperança","Santidad y esperanza","Pureza, trabalho, a vinda do Senhor e exortações finais.","Pureza, trabajo, la venida del Señor y exhortaciones finales.")])
 C(52,"Paulo, Silvano e Timóteo (2Ts 1:1).","Pablo, Silvano y Timoteo (2 Ts 1:1).","A igreja de Tessalônica.","La iglesia de Tesalónica.",
- "c. 51 d.C., em Corinto.","c. 51 d. C., en Corinto.",
+ "c. 51 d.C., provavelmente em Corinto.","c. 51 d. C., probablemente en Corinto.",
  "Alguns diziam que o dia do Senhor já tinha chegado, e outros deixaram de trabalhar.","Algunos decían que el día del Señor ya había llegado, y otros dejaron de trabajar.",
  "Antes do dia do Senhor virá a apostasia e o homem da iniquidade; até lá, perseverar e trabalhar com dignidade (2Ts 3:10).",
  "Antes del día del Señor vendrá la apostasía y el hombre de pecado; hasta entonces, perseverar y trabajar con dignidad (2 Ts 3:10).",
@@ -211,7 +211,7 @@ C(57,"Anônimo. Já se sugeriram Paulo, Barnabé, Apolo e outros; Orígenes diss
  [(1,4,"Superior aos anjos e a Moisés","Superior a los ángeles y a Moisés","O Filho, a salvação tão grande e o descanso de Deus.","El Hijo, la salvación tan grande y el reposo de Dios."),
   (5,10,"O sacerdócio de Cristo","El sacerdocio de Cristo","Segundo Melquisedeque; nova aliança e sacrifício perfeito.","Según Melquisedec; nuevo pacto y sacrificio perfecto."),
   (11,13,"Perseverar na fé","Perseverar en la fe","Os heróis da fé, a disciplina do Pai e exortações.","Los héroes de la fe, la disciplina del Padre y exhortaciones.")])
-C(58,"Tiago, irmão do Senhor e líder da igreja de Jerusalém (Tg 1:1; At 15; Gl 1:19).","Santiago, hermano del Señor y líder de la iglesia de Jerusalén (Stg 1:1; Hch 15; Gá 1:19).",
+C(58,"Tiago (Tg 1:1), tradicionalmente identificado com o irmão do Senhor e líder da igreja de Jerusalém (At 15; Gl 1:19).","Santiago (Stg 1:1), tradicionalmente identificado con el hermano del Señor y líder de la iglesia de Jerusalén (Hch 15; Gá 1:19).",
  "«As doze tribos da dispersão»: cristãos judeus fora da Palestina.","«Las doce tribus de la dispersión»: cristianos judíos fuera de Palestina.",
  "c. 45 a 50 d.C., talvez o primeiro escrito do NT.","c. 45 a 50 d. C., quizá el primer escrito del NT.",
  "Crentes pobres sofriam injustiças de ricos; havia favoritismo, conflitos e fé só de palavras.","Creyentes pobres sufrían injusticias de los ricos; había favoritismo, conflictos y fe solo de palabras.",
@@ -223,7 +223,7 @@ C(58,"Tiago, irmão do Senhor e líder da igreja de Jerusalém (Tg 1:1; At 15; G
  "Alguns datam a carta mais tarde e questionam a autoria de Tiago.","Algunos fechan la carta más tarde y cuestionan la autoría de Santiago.")
 C(59,"O apóstolo Pedro, com a ajuda de Silvano (1Pe 1:1; 5:12).","El apóstol Pedro, con la ayuda de Silvano (1 P 1:1; 5:12).",
  "Cristãos «forasteiros» espalhados pela Ásia Menor (Ponto, Galácia, Capadócia, Ásia, Bitínia).","Cristianos «expatriados» dispersos por Asia Menor (Ponto, Galacia, Capadocia, Asia, Bitinia).",
- "c. 62 a 64 d.C., em Roma («Babilônia», 1Pe 5:13).","c. 62 a 64 d. C., en Roma («Babilonia», 1 P 5:13).",
+ "c. 62 a 64 d.C., provavelmente em Roma, se «Babilônia» (1Pe 5:13) for um nome simbólico da cidade, como entende a maioria.","c. 62 a 64 d. C., probablemente en Roma, si «Babilonia» (1 P 5:13) es un nombre simbólico de la ciudad, como entiende la mayoría.",
  "Os cristãos eram caluniados e marginalizados pela sociedade; a perseguição de Nero estava próxima.","Los cristianos eran calumniados y marginados por la sociedad; la persecución de Nerón estaba cerca.",
  "Esperança viva pela ressurreição de Cristo (1Pe 1:3). Sofrer por fazer o bem segue o exemplo de Cristo; a igreja é povo santo, sacerdócio real (1Pe 2:9).",
  "Esperanza viva por la resurrección de Cristo (1 P 1:3). Sufrir por hacer el bien sigue el ejemplo de Cristo; la iglesia es pueblo santo, real sacerdocio (1 P 2:9).",

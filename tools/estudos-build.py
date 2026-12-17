@@ -150,6 +150,8 @@ sys.path.insert(0, os.path.join(ROOT, 'tools', 'estudos-conteudo')); import even
 for row in E:
     r = EVC.EVENTOS.get(row[0], {}).get('r')
     if r: row[7] = r
+    tt = EVC.EVENTOS.get(row[0], {}).get('t')  # título revisado (ex.: «Origem de Abraão em Ur dos Caldeus»)
+    if tt: row[1], row[2] = tt['es'], tt['pt']
 
 # lugares de cada acontecimento na ordem em que aparecem no texto (primeira menção dentro da referência);
 # os que não aparecem no trecho ficam depois, na ordem do Theographic. Sem isso a trajetória mostraria uma ordem inventada.
@@ -164,15 +166,25 @@ def _ordena(row):
         x = CH[b][c][v]
         for j in x['l']: first.setdefault(j, (0 if v1 <= v <= v2 else 1 if v > v2 else 2, v))
     row[6] = sorted(row[6], key=lambda j: (first.get(j, (9, 0)), row[6].index(j)))
+    VV.append([first[j][1] if j in first else 0 for j in row[6]])
     return sum(1 for j in row[6] if j in first)
-NIN = [_ordena(row) for row in E]  # [9] quantos lugares do acontecimento aparecem no próprio trecho (os primeiros da lista)
+VV = []
+NIN = []
+for row in E:
+    n0 = len(VV); NIN.append(_ordena(row))
+    if len(VV) == n0: VV.append([0] * len(row[6]))  # [9] quantos lugares do acontecimento aparecem no próprio trecho (os primeiros da lista)
 # períodos (ordem do Theographic): cada acontecimento fica no período do último marco anterior
 ANCH = [('Birth of Abraham', 1), ('Joseph sold to Egypt', 2), ('Crossing the Jordan into Canaan', 3), ('United Kingdom', 4),
         ('Southern Kingdom (Judah)', 5), ('Babylonian Captivity', 6), ('Return from Exile', 7), ('Espousal of Mary', 9), ('The Holy Spirit comes', 10)]
 per = 0; AN = dict(ANCH)
 for i, e in enumerate(events):
     per = AN.get(e['fields'].get('title'), per); E[i].append(per)
-for i, row in enumerate(E): row.append(NIN[i])
+PSLUG = {p[0]: k for k, p in enumerate(P)}; LSLUG = {l[0]: k for k, l in enumerate(L)}
+for i, row in enumerate(E):
+    # [9] lugares no trecho; [10] lugares que não são etapa da trajetória de certa pessoa (ex.: Sodoma é destino de Ló, não de Abraão);
+    # [11] versículo em que cada lugar aparece (0 = fora do capítulo)
+    xl = EVC.EVENTOS.get(row[0], {}).get('xl') or {}
+    row += [NIN[i], {str(PSLUG[k]): [LSLUG[x] for x in v] for k, v in xl.items()} or 0, VV[i]]
 assert sorted(set(x[8] for x in E)) == [0, 1, 2, 3, 4, 5, 6, 7, 9, 10], sorted(set(x[-1] for x in E))
 
 # onde cada pessoa e cada lugar aparecem: os capítulos com mais menções (até 12) e o total de capítulos

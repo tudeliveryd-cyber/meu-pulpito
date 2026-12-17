@@ -1392,3 +1392,8 @@ a.banner,a.banner:visited{text-decoration:none;color:var(--fg)}
 .es-ste{padding:0;min-height:0;text-align:left;color:var(--ink);font-weight:600}
 .es-tdv{display:inline-block;margin-left:6px;font-size:var(--fs-caption);font-weight:800;color:var(--gold-ink);background:var(--gold-soft);border-radius:var(--rd-pill);padding:1px 7px;vertical-align:middle}
 .es-tlnote{margin:0 0 8px;font-size:var(--fs-meta);line-height:1.5;color:var(--muted)}
+.es-stg{display:flex;flex-direction:column;gap:2px;padding:12px 0 2px}
+.es-stg:first-child{padding-top:0}
+.es-stg .es-ste{font-weight:800;color:var(--gold-ink)}
+.es-stg{position:relative;padding-left:38px}
+.es-stg:not(:first-child)::before{content:'';position:absolute;left:13px;top:0;bottom:0;border-left:2px dashed var(--gold-icon);opacity:.7}

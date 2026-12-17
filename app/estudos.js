@@ -87,7 +87,7 @@ Object.assign(I18N.pt,{es_bio:'Biografia',es_bio_auto:'Resumo preparado a partir
 
 /* ---------- dados ---------- */
 let IX=null,IXP=null;const BK={},BKP={};
-function idx(){if(IX)return Promise.resolve(IX);if(!IXP)IXP=fetch('estudos/idx.json?v=4').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+function idx(){if(IX)return Promise.resolve(IX);if(!IXP)IXP=fetch('estudos/idx.json?v=5').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
     d.pn=d.P.map(p=>' '+norm([p[1],p[2],p[3],p[14]].join(' ')).replace(/[^a-z0-9]+/g,' ')+' ');d.ln=d.L.map(p=>' '+norm([p[1],p[2],p[3]].join(' ')).replace(/[^a-z0-9]+/g,' ')+' ');
     d.en=d.E.map(e=>' '+norm([e[0],e[1],e[2]].join(' ')).replace(/[^a-z0-9]+/g,' ')+' ');return IX=d}).catch(e=>{IXP=null;throw e});return IXP}
 function book(b){if(BK[b])return Promise.resolve(BK[b]);if(!BKP[b])BKP[b]=fetch('estudos/b/'+b+'.json?v=1').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>BK[b]=d).catch(e=>{BKP[b]=null;throw e});return BKP[b]}
@@ -319,24 +319,30 @@ function autoBio(d,i){const p=d.P[i],nm=pn(p);const out=[];
 function kmL(a,b){if(a[4]==null||b[4]==null)return 1e9;const r=Math.PI/180,dl=(b[4]-a[4])*r,dn=(b[5]-a[5])*r;const h=Math.sin(dl/2)**2+Math.cos(a[4]*r)*Math.cos(b[4]*r)*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(h))}
 /* trajetória: lugares dos acontecimentos em ordem cronológica e, depois, os lugares citados com a pessoa.
    Sem repetição: o mesmo nome ou o mesmo ponto (menos de 2 km) entra uma vez só. Cada etapa guarda o primeiro acontecimento no lugar. */
-function trajetoria(d,i){const out=[],ev={};
-  const add=(j,e)=>{const A0=d.L[j];if(!A0||A0[4]==null)return;const nm=norm(pn(A0));
-    const k=out.find(k=>{const km=kmL(A0,d.L[k]);return k===j||km<2||(norm(pn(d.L[k]))===nm&&km<50)});if(k!=null){if(e!=null&&ev[k]==null)ev[k]=e;return}out.push(j);if(e!=null)ev[j]=e};
+function trajetoria(d,i){const out=[],ev={},vv={};
+  const add=(j,e,v)=>{const A0=d.L[j];if(!A0||A0[4]==null)return;const nm=norm(pn(A0));
+    const k=out.find(k=>{const km=kmL(A0,d.L[k]);return k===j||km<2||(norm(pn(d.L[k]))===nm&&km<50)});if(k!=null){if(e!=null&&ev[k]==null){ev[k]=e;vv[k]=v}return}out.push(j);if(e!=null){ev[j]=e;vv[j]=v}};
   // etapas numeradas só com pontos concretos (cidades, montes, marcos); regiões, mares e ilhas vão para «outros lugares»
   const ponto=j=>!/^(Region|Water|Island)$/.test(d.L[j][6]||'');const reg=[];
-  d.E.forEach((e,ei)=>{if(!e[5].includes(i))return;const inT=e[6].filter((j,n)=>e[9]==null||n<e[9]);const pts=inT.filter(ponto);
+  d.E.forEach((e,ei)=>{if(!e[5].includes(i))return;const xl=(e[10]&&e[10][i])||[];const vs=e[11]||[];
+    const inT=e[6].map((j,n)=>[j,vs[n]||0,n]).filter(([j,,n])=>(e[9]==null||n<e[9])&&!xl.includes(j));const pts=inT.filter(([j])=>ponto(j));
     // se o acontecimento só cita uma região (ex.: «Abraão vai ao Egito»), a região vira a etapa
-    (pts.length?pts:inT.filter(j=>d.L[j][6]==='Region').slice(0,1)).forEach(j=>add(j,ei));e[6].forEach(j=>reg.push(j))});
+    (pts.length?pts:inT.filter(([j])=>d.L[j][6]==='Region').slice(0,1)).forEach(([j,v])=>add(j,ei,v));e[6].forEach(j=>{if(!xl.includes(j))reg.push(j)})});
   const nEv=out.length;reg.forEach(j=>add(j,null));(d.P[i][17]||[]).forEach(j=>{if(out.length<nEv+12)add(j,null)});
-  out.ev=ev;out.nEv=nEv;return out}
+  out.ev=ev;out.vv=vv;out.nEv=nEv;return out}
 const ROTAS={abraham_58:['abraao'],moses_2108:['exodo'],jesus_904:['jesus-ministerio'],paul_2479:['paulo-1','paulo-2','paulo-roma']};
-function stopsHtml(d,tr){const st=tr.slice(0,tr.nEv),ot=tr.slice(tr.nEv,12);
+/* referência de uma etapa: o versículo em que o lugar aparece; sem ele, o trecho do acontecimento */
+function stRef(d,tr,j){const e=d.E[tr.ev[j]],R=evRef(e),v=tr.vv[j];return R&&v?{b:R.b,c:R.c,v1:v,v2:v}:R}
+/* etapas agrupadas por acontecimento: o acontecimento aparece uma vez, e cada lugar traz o próprio versículo */
+function stopsHtml(d,tr){const st=tr.slice(0,tr.nEv),ot=tr.slice(tr.nEv,tr.nEv+12);let last=null;
+  const rl=R=>R?`<button class="es-rl" data-es="psg" data-b="${R.b}" data-c="${R.c}" data-v1="${R.v1}" data-v2="${R.v2}">${esc(refOf(R.b,R.c,R.v1,R.v2))}</button>`:'';
   const li=(j,n)=>{const ei=tr.ev[j],e=d.E[ei],R=evRef(e);const tag=st.length>1&&n===0?t('es_start'):st.length>1&&n===st.length-1?t('es_end'):'';
-    return`<li class="es-stop"><span class="es-stn" aria-hidden="true">${n+1}</span><div class="es-stb"><div class="es-sth"><button class="lnk" data-es="l" data-i="${j}">${esc(pn(d.L[j]))}</button>${tag?`<span class="es-stt">${esc(tag)}</span>`:''}</div>
-      <button class="lnk es-ste" data-es="e" data-i="${ei}">${esc(en(e))}</button><span class="dx-sm">${esc(yrC(e[3]))}${R?` · <button class="es-rl" data-es="psg" data-b="${R.b}" data-c="${R.c}" data-v1="${R.v1}" data-v2="${R.v2}">${esc(refOf(R.b,R.c,R.v1,R.v2))}</button>`:''}</span></div></li>`};
+    const hd=ei!==last?`<li class="es-stg"><button class="lnk es-ste" data-es="e" data-i="${ei}">${esc(en(e))}</button><span class="dx-sm">${esc(yrC(e[3])||t('es_per')[e[8]])}${R?` · ${rl(R)}`:''}</span></li>`:'';last=ei;
+    const S=stRef(d,tr,j),own=S&&R&&(S.v1!==R.v1||S.v2!==R.v2);
+    return hd+`<li class="es-stop"><span class="es-stn" aria-hidden="true">${n+1}</span><div class="es-stb"><div class="es-sth"><button class="lnk" data-es="l" data-i="${j}">${esc(pn(d.L[j]))}</button>${tag?`<span class="es-stt">${esc(tag)}</span>`:''}</div>${own?`<span class="dx-sm">${rl(S)}</span>`:''}</div></li>`};
   return(st.length?`<h3 class="es-h3">${esc(t('es_stops'))}</h3><ol class="es-stops">${st.map(li).join('')}</ol><p class="dx-sm">${esc(t('es_stops_n'))}</p>`:'')
    +(ot.length?`${st.length?`<h3 class="es-h3">${esc(t('es_others'))}</h3>`:''}<div class="es-chips">${ot.map(j=>chip('l',j,pn(d.L[j]),t('es_ft')[d.L[j][6]]||'')).join('')}</div>`:'')}
-function trajPayload(d,f){const tr=f.traj;return tr.slice(0,tr.nEv).map((j,n)=>{const ei=tr.ev[j],e=ei!=null?d.E[ei]:null,R=e?evRef(e):null;
+function trajPayload(d,f){const tr=f.traj;return tr.slice(0,tr.nEv).map((j,n)=>{const ei=tr.ev[j],e=ei!=null?d.E[ei]:null,R=e?stRef(d,tr,j):null;
   return{lugar:lugarObj(d.L[j]),etapa:n<tr.nEv?n+1:null,titulo:e?en(e):'',ref:R?refOf(R.b,R.c,R.v1,R.v2):'',ano:e?yrC(e[3]):''}})}
 async function openPerson(i){const d=await idx();const p=d.P[i];if(!p)return;i=+i;histAdd({k:'p',i});
   const [PS2,EV]=await Promise.all([contOk('pessoas'),contOk('eventos')]);const c=PS2&&lg(PS2[p[0]]);
