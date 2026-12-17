@@ -15,7 +15,7 @@ const TX={
  pt:{
   titulo:'Mapas Bíblicos',sub:'Atlas navegável com fontes acadêmicas',buscar:'Buscar mapa ou lugar',todos:'Todos',gratis:'Grátis',premium:'Premium',
   lugares:'{n} lugares',t_traj:'Trajetória',t_loc:'Localização',seq_leg:'Ordem dos acontecimentos (não é o caminho percorrido)',traj_nota:'Os lugares estão na ordem dos acontecimentos. As linhas retas tracejadas só ligam uma etapa à seguinte: o texto bíblico não descreve o caminho. Datas são aproximadas e seguem a cronologia tradicional.',sem_coord:'Sem localização no atlas',voltar:'Voltar',fechar:'Fechar',camadas:'Camadas',legenda:'Legenda',
-  fav:'Favoritar',desfav:'Tirar dos favoritos',favs:'Favoritos',semfav:'Toque na estrela de um mapa ou lugar para guardá-lo aqui.',
+  aprox:'Tocar para aproximar e ver cada etapa',fav:'Favoritar',desfav:'Tirar dos favoritos',favs:'Favoritos',semfav:'Toque na estrela de um mapa ou lugar para guardá-lo aqui.',
   inserir:'Inserir no sermão',inserido:'Mapa inserido no sermão',escolha:'Escolha o mapa para inserir no sermão',
   precisao:'Sobre a precisão',fontes:'Fontes e licenças',fontes_d:'Origem de cada dado, versão, licença e obrigações',
   c_c:'Identificação segura',c_p:'Provável',c_d:'Discutida',c_i:'Incerta',
@@ -41,7 +41,7 @@ const TX={
  es:{
   titulo:'Mapas Bíblicos',sub:'Atlas navegable con fuentes académicas',buscar:'Buscar mapa o lugar',todos:'Todos',gratis:'Gratis',premium:'Premium',
   lugares:'{n} lugares',t_traj:'Trayectoria',t_loc:'Ubicación',seq_leg:'Orden de los acontecimientos (no es el camino recorrido)',traj_nota:'Los lugares están en el orden de los acontecimientos. Las líneas rectas discontinuas solo unen una etapa con la siguiente: el texto bíblico no describe el camino. Las fechas son aproximadas y siguen la cronología tradicional.',sem_coord:'Sin ubicación en el atlas',voltar:'Volver',fechar:'Cerrar',camadas:'Capas',legenda:'Leyenda',
-  fav:'Marcar como favorito',desfav:'Quitar de favoritos',favs:'Favoritos',semfav:'Toque la estrella de un mapa o lugar para guardarlo aquí.',
+  aprox:'Toque para acercar y ver cada etapa',fav:'Marcar como favorito',desfav:'Quitar de favoritos',favs:'Favoritos',semfav:'Toque la estrella de un mapa o lugar para guardarlo aquí.',
   inserir:'Insertar en el sermón',inserido:'Mapa insertado en el sermón',escolha:'Elija el mapa para insertar en el sermón',
   precisao:'Sobre la precisión',fontes:'Fuentes y licencias',fontes_d:'Origen de cada dato, versión, licencia y obligaciones',
   c_c:'Identificación segura',c_p:'Probable',c_d:'Discutida',c_i:'Incierta',
@@ -234,7 +234,7 @@ function montaMapa(){const m=H.m;const el=H.el.querySelector('#mpmMap');el.style
   m.lugares.forEach(([k,r])=>{const l=D.lug[k];if(!l)return;const n=numerar&&ordem[k]?ordem[k].slice(0,3).join('·'):'';
     const tipo=l.tipo==='agua'||l.tipo==='ilha'||l.tipo==='regiao'?' t-'+l.tipo:'';
     const mk=L.marker(l.ll,{pane:'lug',keyboard:true,title:nm(l),riseOnHover:true,icon:L.divIcon({className:'mpm-mk',iconSize:null,html:`<span class="mk r${r} ${l.cert}${tipo}${n?' num':''}" data-k="${k}"><i>${n?`<u>${n}</u>`:''}</i><b>${esc(nm(l))}<small>${esc((l.hoje?tt(l.hoje):'').split(/[,(]/)[0])}</small></b></span>`})});
-    mk.on('click',()=>mostraLugar(k));mk._k=k;mk._r=r;H.mk[k]=mk;mk.addTo(lug)});
+    mk.on('click',e=>{const t=e.originalEvent&&e.originalEvent.target;const u=t&&t.closest&&t.closest('u.grp');if(u&&u.dataset.g){abreGrupo(u.dataset.g);return}mostraLugar(k)});mk._k=k;mk._r=r;H.mk[k]=mk;mk.addTo(lug)});
   H.lay.lugares=lug;
   aplicaCamadas();
   map.fitBounds(bounds,encaixe());H.z0=map.getZoom();
@@ -243,6 +243,15 @@ function montaMapa(){const m=H.m;const el=H.el.querySelector('#mpmMap');el.style
   H.el.querySelector('#mpmCred').innerHTML=creditos();
 }
 /* espaço livre do mapa: o painel cobre a parte de baixo (celular) ou a direita (computador) */
+// aproxima o mapa sobre as etapas de um número juntado («4 +4»), até onde cada uma aparece com o seu número
+function abreGrupo(g){if(!H||!H.map)return;if(innerWidth<900&&(H.panelState||'open')==='open'){estado('peek');setTimeout(()=>abreGrupo(g),60);return}const lls=g.split(',').map(k=>H.mk[k]&&H.mk[k].getLatLng()).filter(Boolean);if(!lls.length)return;
+  // o mapa vai até o zoom em que todas cabem na área livre (sem o painel), no máximo 4 níveis acima
+  const m=H.map,z=m.getZoom(),o=encaixe(),tl=L.point(o.paddingTopLeft),br=L.point(o.paddingBottomRight),b=L.latLngBounds(lls).pad(0.15);
+  const cabe=Math.min(m.getMaxZoom(),z+4,m.getBoundsZoom(b,false,tl.add(br)));
+  // se todas não cabem mais perto, aproxima 2 níveis sobre a primeira etapa do grupo
+  const zz=cabe>z?cabe:Math.min(m.getMaxZoom(),z+2),alvo=cabe>z?b:L.latLngBounds([lls[0],lls[0]]);
+  const a=m.project(alvo.getNorthWest(),zz),c=m.project(alvo.getSouthEast(),zz),meio=m.unproject(a.add(c).divideBy(2).add(br.subtract(tl).divideBy(2)),zz);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)m.setView(meio,zz,{animate:false});else m.flyTo(meio,zz,{duration:0.8})}
 function encaixe(){const w=innerWidth>=900,min=H&&H.panelState==='min';return w?{paddingTopLeft:[24,24],paddingBottomRight:[min?24:424,24],animate:false}:{paddingTopLeft:[18,64],paddingBottomRight:[62,min?48:Math.round(innerHeight*0.34)+12],animate:false}}
 /* painel: open (aberto), peek (parcial, celular), min (recolhido: o mapa ocupa a tela inteira) */
 function estado(s){if(!H)return;H.panelState=s;const p=H.el.querySelector('#mpmPanel');if(p)p.dataset.s=s;H.el.classList.toggle('pmin',s==='min');
@@ -284,15 +293,17 @@ function rotulos(){if(!H||!H.map||!H.mk)return;const z=H.map.getZoom(),dz=z-(H.z
   // números de etapas que caem um sobre o outro neste zoom (trajetos densos): ficam juntos no de menor número,
   // como «15·16» ou, com mais de três, «15 +3». A etapa atual e a próxima parada ficam sempre com o próprio número.
   {const us=[];Object.values(H.mk).forEach(mk=>{const el=mk.getElement&&mk.getElement();const u=el&&el.querySelector('.mk>i>u');if(!u)return;
-      if(!u.dataset.n)u.dataset.n=u.textContent;u.textContent=u.dataset.n;u.classList.remove('ag');const sp=u.closest('.mk');
-      us.push({u,n:parseInt(u.dataset.n,10)||0,p:[u.dataset.n],fixo:sp.classList.contains('atual')||sp.classList.contains('prox')})});
+      if(!u.dataset.n)u.dataset.n=u.textContent;u.textContent=u.dataset.n;u.classList.remove('ag','grp');delete u.dataset.g;u.removeAttribute('title');const sp=u.closest('.mk');
+      us.push({u,ks:[mk._k],n:parseInt(u.dataset.n,10)||0,p:[u.dataset.n],fixo:sp.classList.contains('atual')||sp.classList.contains('prox')})});
     us.sort((a,b)=>a.n-b.n);let fica=us;const txt=f=>{const ns=f.p.join('·').split('·');f.u.textContent=ns.length<=2?ns.join('·'):ns[0]+' +'+(ns.length-1)};
     // junta, mede de novo (o número juntado fica mais largo) e repete até nada mais se sobrepor
-    for(let volta=0;volta<5;volta++){const rs=fica.map(f=>f.u.getBoundingClientRect());const novo=[];let mudou=false;
+    for(let volta=0;volta<10;volta++){const rs=fica.map(f=>f.u.getBoundingClientRect());const novo=[];let mudou=false;
       fica.forEach((f,i)=>{const r=rs[i];if(!r.width){novo.push(f);return}
         const alvo=!f.fixo&&novo.find(g=>{const q=g.r;return !g.fixo&&q&&r.left<q.right+2&&r.right>q.left-2&&r.top<q.bottom+2&&r.bottom>q.top-2});
-        if(alvo){f.u.classList.add('ag');alvo.p.push(...f.p);mudou=true}else{f.r=r;novo.push(f)}});
-      fica=novo;fica.forEach(txt);if(!mudou)break}}
+        if(alvo){f.u.classList.add('ag');alvo.p.push(...f.p);alvo.ks.push(...f.ks);mudou=true}else{f.r=r;novo.push(f)}});
+      fica=novo;fica.forEach(txt);if(!mudou)break}
+    // número juntado: tocar nele aproxima o mapa até as etapas se separarem
+    fica.forEach(f=>{if(f.ks.length<2)return;f.u.classList.add('grp');f.u.dataset.g=f.ks.join(',');f.u.title=tx('aprox')})}
   // obstáculos: os pontos e os números das etapas de todos os marcadores
   const obst=[];for(const mk of Object.values(H.mk)){const el=mk.getElement&&mk.getElement();if(!el)continue;el.querySelectorAll('.mk>i,.mk>i>u').forEach(n=>{const r=n.getBoundingClientRect();if(r.width)obst.push({k:mk._k,r,u:n.tagName==='U'})})}
   const bate=(r,L)=>L.some(o=>r.left<o.right+2&&r.right>o.left-2&&r.top<o.bottom+1&&r.bottom>o.top-1);
