@@ -150,7 +150,7 @@ function loginView(err){$('#root').innerHTML=`<form class="login" id="lg"><img s
   ${err?`<p class="err">${esc(err)}</p>`:''}<button class="btn dark" style="height:46px">${ic('lock')}Entrar</button></form>`;
   $('#lg').onsubmit=e=>{e.preventDefault();auth.signInWithEmailAndPassword($('#lgE').value.trim(),$('#lgP').value).catch(()=>loginView('E-mail ou senha incorretos.'))}}
 auth.onAuthStateChanged(u=>{if(!u){loginView();return}if((u.email||'').toLowerCase()!==ADMIN){$('#root').innerHTML=`<div class="login"><h2 style="margin:0">Acesso restrito</h2><p style="margin:0;color:var(--muted)">Esta área é só para o administrador do Meu Púlpito.</p><button class="btn ghost" id="lo">Sair</button></div>`;$('#lo').onclick=()=>auth.signOut();return}
-  try{localStorage.setItem('mp.adm','1')}catch(e){}shell();load()});
+  try{localStorage.setItem('mp.adm','1');localStorage.removeItem('mp.admp')}catch(e){}shell();load()}); // mp.admp: o app reconfere as liberações na próxima abertura
 
 function shell(){$('#root').innerHTML=`<header class="top"><img src="../app/mark.png" alt=""><div><b>MEU <span>PÚLPITO</span></b><small>ESCRITÓRIO</small></div><span class="sp"></span>
   <a id="toapp" href="../app/" title="Voltar ao app">${ic('back')}<span>App</span></a><button id="idc" title="Copiar identificador da conta (suporte técnico)">${ic('lock')}</button><button id="rf" title="Atualizar">${ic('undo')}</button><button id="lo" title="Sair">${ic('out')}</button></header>
@@ -169,9 +169,14 @@ async function load(){const [st,pl,ro,de,su,co,cf]=await Promise.all(['stats','p
   D.planos={};(pl||[]).forEach(p=>D.planos[p.id]=p);D.stats=st.filter(r=>!(D.planos[r.id]||{}).deleted);D.roleta={};(ro||[]).forEach(r=>D.roleta[r.id]=r);D.depo=(de||[]).sort((a,b)=>(b.at||0)-(a.at||0));
   D.suporte=(su||[]).sort((a,b)=>(b.at||0)-(a.at||0));D.contato=(co||[]).sort((a,b)=>(b.at||0)-(a.at||0));D.rules=!!su;
   D.cfg={};D.site={};(cf||[]).forEach(c=>{if(c.id==='app')D.cfg=c;if(c.id==='site')D.site=c;if(c.id==='payqr')D.payqr=c});
-  live();try{const v=await db.collection('siteStats').doc(today()).get();D.visits=v.exists?v.data():{}}catch(e){D.visits=null}
+  live();msgLive();try{const v=await db.collection('siteStats').doc(today()).get();D.visits=v.exists?v.data():{}}catch(e){D.visits=null}
   draw()}
-setInterval(()=>{if(document.visibilityState==='visible'&&auth.currentUser&&TAB!=='pastores')refreshMsgs()},30000);
+/* Atendimento e contato em tempo real: depois da primeira leitura, o Firestore só cobra o que mudou
+   (antes eram as duas coleções inteiras a cada 30 s). Ao voltar ao app depois de 5 min, relê uma vez por segurança (iPhone). */
+let MSGL=null,MSGat=0;function msgLive(){if(MSGL)return;const paint=()=>{MSGat=Date.now();drawTabs();if(TAB==='resumo')draw();if(TAB==='atend'&&!CONV)draw()};
+  try{MSGL=[db.collection('suporte').onSnapshot(q=>{D.suporte=q.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(b.at||0)-(a.at||0));paint()},()=>{}),
+    db.collection('contato').onSnapshot(q=>{D.contato=q.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(b.at||0)-(a.at||0));paint()},()=>{})]}catch(x){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&auth.currentUser&&MSGL&&Date.now()-MSGat>300e3){MSGat=Date.now();refreshMsgs()}});
 async function refreshMsgs(){const [su,co]=await Promise.all([get('suporte'),get('contato')]);if(su)D.suporte=su.sort((a,b)=>(b.at||0)-(a.at||0));if(co)D.contato=co.sort((a,b)=>(b.at||0)-(a.at||0));drawTabs();if(TAB==='resumo')draw();if(TAB==='atend'&&!CONV)draw()}
 
 /* ---------- dados derivados ---------- */
@@ -199,10 +204,13 @@ function draw(){drawTabs();const m=$('#main');clearInterval(poll);try{pollUn&&po
 
 /* ---------- Resumo ---------- */
 const SECN={home:'Início',list:'Sermões',bible:'Bíblia',dic:'Dicionários',agenda:'Agenda',devo:'Devocional',sug:'Sugestões',man:'Manual',lic:'Lições',il:'Ilustrações',igr:'Minha Igreja',cur:'Curiosidades',profile:'Configurações',editor:'Escrevendo sermão',pregar:'Pregando'};
-const isOn=r=>(r.email||'')!==ADMIN&&Date.now()-(+r.on||0)<9*6e4;
+const ONW=20*6e4; // "online agora" = presença nos últimos 20 min (o app grava presença no máximo a cada 15 min)
+const isOn=r=>(r.email||'')!==ADMIN&&Date.now()-(+r.on||0)<ONW;
 const agoMin=ts=>{const m=Math.floor((Date.now()-(+ts||0))/6e4);return m<1?'agora mesmo':'há '+m+' min'};
 const dayStart=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
-let LIVE=null,LIVEt=0;function live(){if(LIVE)return;try{LIVE=db.collection('stats').onSnapshot(q=>{D.stats=q.docs.map(d=>Object.assign({id:d.id},d.data())).filter(r=>!(D.planos[r.id]||{}).deleted);clearTimeout(LIVEt);LIVEt=setTimeout(()=>{if(TAB==='resumo'||TAB==='pastores')draw()},800)},()=>{})}catch(x){}}
+/* Tempo real só de quem está online (campo "on" recente). A lista completa vem do load() ao abrir e do botão atualizar.
+   Antes a escuta era da coleção stats inteira: cada abertura relia todas as contas. */
+let LIVE=null,LIVEt=0;function live(){if(LIVE)return;try{LIVE=db.collection('stats').where('on','>=',Date.now()-ONW).onSnapshot(q=>{q.docChanges().forEach(c=>{if(c.type==='removed')return;const r=Object.assign({id:c.doc.id},c.doc.data());if((D.planos[r.id]||{}).deleted)return;const i=D.stats.findIndex(x=>x.id===r.id);if(i<0)D.stats.push(r);else D.stats[i]=r});clearTimeout(LIVEt);LIVEt=setTimeout(()=>{if(TAB==='resumo'||TAB==='pastores')draw()},800)},()=>{})}catch(x){}}
 setInterval(()=>{if(TAB==='resumo')draw()},60e3);
 function vResumo(){const n=Date.now(),S=D.stats,cnt={pago:0,carencia:0,teste:0,vencido:0,gratis:0};S.forEach(r=>cnt[state(r)]++);
   const pays=allPays(),mk=monthKey(n),pm=new Date(n);pm.setMonth(pm.getMonth()-1);const pk=monthKey(pm.getTime());

@@ -1060,7 +1060,7 @@ function delEvent(id){agenda=agenda.filter(x=>x.id!==id);cacheAll();if(cols)cols
 function putMeta(){meta.updated=Date.now();cacheAll();if(cols)cols.m.set(JSON.parse(JSON.stringify(meta))).catch(cloudFail)}
 
 /* ===== Panel del administrador (solo el dueño) · estadísticas y acceso ===== */
-const ADMIN_EMAIL='tudeliveryd@gmail.com';const APP_VER='v175';
+const ADMIN_EMAIL='tudeliveryd@gmail.com';const APP_VER='v176';
 function isAdmin(){return !!(authU&&(authU.email||'').toLowerCase()===ADMIN_EMAIL)}
 let planState=null,blocked=false;
 function track(k){try{const u=ls.get('mp.uses',{});u[k]=(u[k]||0)+1;ls.set('mp.uses',u)}catch(e){}}
@@ -1074,10 +1074,17 @@ function pushStats(force){if(!cols||!authU||localMode||!window.firebase)return;c
     uses:ls.get('mp.uses',{}),seen:now,created,ver:APP_VER,wa:meta.wa||''};
   if(freshAccount(authU)){const r=refIn();if(r){d.ref=r;if(!meta.refBy){meta.refBy=r;putMeta()}}}
   try{firebase.firestore().collection('stats').doc(authU.uid).set(d,{merge:true}).catch(()=>{})}catch(e){}}
-/* presença: avisa a cada 4 min, só com o app aberto na tela, que o pastor está usando (para o Escritório ver quem está online) */
-function beat(force){if(!authU||localMode||!window.firebase||document.hidden)return;const now=Date.now();if(!force&&now-(beat._at||0)<200e3)return;beat._at=now;
-  const sec=E?'editor':PG?'pregar':view.tab||'home';try{firebase.firestore().collection('stats').doc(authU.uid).set({on:now,seen:now,sec,ver:APP_VER},{merge:true}).catch(()=>{})}catch(e){}}
-setInterval(()=>beat(),240e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)beat(true)});
+/* presença (para o Escritório ver quem está online): grava ao abrir o app, ao entrar no Editor ou no Pregar,
+   e no máximo a cada 15 min com o app na tela. Voltar ao app em menos de 2 min não grava de novo. */
+const BEAT_MAX=870e3,BEAT_MIN=120e3;
+function beatSec(){return E?'editor':PG?'pregar':view.tab||'home'}
+function beatDue(now,last,force,sec,lastSec){if(!last)return true;const dt=now-last;if(dt>=BEAT_MAX)return true;
+  if(force||((sec==='editor'||sec==='pregar')&&sec!==lastSec))return dt>=(force?BEAT_MIN:30e3);return false}
+function beat(force){if(!authU||localMode||!window.firebase||document.hidden)return;const now=Date.now();const sec=beatSec();
+  if(!beatDue(now,beat._at||0,!!force,sec,beat._sec))return;beat._at=now;beat._sec=sec;
+  try{firebase.firestore().collection('stats').doc(authU.uid).set({on:now,seen:now,sec,ver:APP_VER},{merge:true}).catch(()=>{})}catch(e){}}
+window.mpC3={beatDue,BEAT_MAX,BEAT_MIN,ADMP_EVERY:()=>ADMP_EVERY}; // usado pelos testes automáticos (tests/c3)
+setInterval(()=>beat(),60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)beat(true)});
 let planLoaded=false;
 const waitingOk=()=>!!(PCFG.gate&&planLoaded&&!isAdmin()&&!(planState&&(planState.ok||PMON[planState.plan])));
 function applyPlan(){const b=!!(planState&&planState.blocked)||waitingOk();if(b===blocked)return;blocked=b;if(b)showBlocked();else if(ready)go(view.tab||'home')}
@@ -1692,12 +1699,15 @@ const RES='mp.resume',RES_MS=6*3600e3,BAK='pulpito.bak',WEEK=7*864e5;
 function getResume(){const r=ls.get(RES,null);return r&&r.id&&Date.now()-(r.at||0)<RES_MS?r:null}
 
 /* ---------- aviso al administrador: cuentas esperando liberación ---------- */
-let ADMP={n:0,at:0,busy:false};
-function admPendCheck(force){if(!isAdmin()||localMode||ADMP.busy)return;if(!force&&Date.now()-ADMP.at<540e3)return;ADMP.busy=true;
+/* Lê stats e planos inteiros (é o único jeito exato de saber quem não tem plano), então só a cada 30 min,
+   e o resultado fica guardado no aparelho: abrir e fechar o app não relê tudo de novo. */
+const ADMP_EVERY=1800e3;
+let ADMP=Object.assign({n:0,at:0},ls.get('mp.admp',{}),{busy:false});
+function admPendCheck(force){if(!isAdmin()||localMode||ADMP.busy)return;if(!force&&Date.now()-ADMP.at<ADMP_EVERY)return;ADMP.busy=true;
   const db=firebase.firestore();Promise.all([db.collection('stats').get(),db.collection('planos').get()]).then(([q,pq])=>{const pm={};pq.docs.forEach(d=>pm[d.id]=d.data());
     const n=q.docs.filter(d=>{const r=d.data(),p=pm[d.id];return r.email!==ADMIN_EMAIL&&!(p&&(p.ok||p.blocked||PMON[p.plan]))}).length;
-    const ch=n!==ADMP.n;ADMP.n=n;ADMP.at=Date.now();if(ch&&view.tab==='home'&&!view.overlay)refreshBg()}).catch(()=>{}).finally(()=>{ADMP.busy=false})}
-setInterval(()=>{if(document.visibilityState==='visible')admPendCheck()},600e3);
+    const ch=n!==ADMP.n;ADMP.n=n;ADMP.at=Date.now();ls.set('mp.admp',{n,at:ADMP.at});if(ch&&view.tab==='home'&&!view.overlay)refreshBg()}).catch(()=>{}).finally(()=>{ADMP.busy=false})}
+setInterval(()=>{if(document.visibilityState==='visible')admPendCheck()},300e3);
 /* ---------- relatar un problema (WhatsApp o correo del administrador) ---------- */
 /* ---------- Novedades de la versión y Ayuda ---------- */
 Object.assign(I18N.es,{wa_rem:'Enviar recordatorio',wa_rem_ok:'Recordatorio enviado',wam_rem:'¡Hola{n}! Paso a recordarle que su {p} de Meu Púlpito vence el {d}. Para seguir con todas las herramientas, solo tiene que renovar: en el app, toque Configuración → Mi suscripción → Cambiar de plan, o responda este mensaje. ¡Dios le bendiga!\n\nPr. Jean Carlos · Meu Púlpito',wam_exp:'¡Hola{n}! Su {p} de Meu Púlpito venció el {d}. Sus sermones siguen guardados. Para volver a tener todas las herramientas, solo tiene que renovar: en el app, toque Configuración → Mi suscripción → Cambiar de plan, o responda este mensaje. ¡Dios le bendiga!\n\nPr. Jean Carlos · Meu Púlpito',wa_t:'Su WhatsApp',wa_d:'Para darle la bienvenida, avisarle sobre su plan y ayudarle cuando lo necesite. No enviamos publicidad.',wa_cc:'País',wa_ph:'Número con código de área',wa_save:'Guardar',wa_later:'Ahora no',wa_priv:'Solo el equipo de Meu Púlpito ve este número.',wa_bad:'Revise el número: escriba el código de área y el número, sin el código del país.',wa_ok:'WhatsApp guardado',wa_add:'Agregar',wa_wel:'Enviar bienvenida',wa_wel_ok:'Bienvenida enviada',wa_cong:'Enviar felicitación',wa_cong_ok:'Felicitación enviada',wa_none:'Sin WhatsApp registrado',
