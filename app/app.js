@@ -3401,7 +3401,7 @@ const ACT={
   impOpen:()=>importSheet(),bakFile:()=>backupFileSheet(),igRetry:()=>{IGE=false;render()},autoBak:()=>autoBakSheet(),
   lockT:b=>{if((b.dataset.v==='on')!==!!lockCfg())lockSetup()},
   bioT:b=>{const c=lockCfg();if(c&&(b.dataset.v==='on')!==!!c.bio)bioAvailable().then(ok=>ok?bioToggle():toast(t('bio_fail')))},
-  logout:async()=>{unsubs.forEach(f=>{try{f()}catch(e){}});unsubs=[];cols=null;try{await firebase.auth().signOut()}catch(e){}authU=null;sermons=[];agenda=[];planState=null;planLoaded=false;cfgLoaded=false;lastPrem=null;blocked=false;waCheck._t=0;depoCheck._t=0;rolCheck._t=0;ROL=null;SUP={uu:0,open:false,seen:0};welcomeCheck._on=0;thxCheck._on=null;notes=[];view.tab='home';view.prev=null;showLogin()},
+  logout:async()=>{try{window.mpLicStop&&mpLicStop()}catch(e){}unsubs.forEach(f=>{try{f()}catch(e){}});unsubs=[];cols=null;try{await firebase.auth().signOut()}catch(e){}authU=null;sermons=[];agenda=[];planState=null;planLoaded=false;cfgLoaded=false;lastPrem=null;blocked=false;waCheck._t=0;depoCheck._t=0;rolCheck._t=0;ROL=null;SUP={uu:0,open:false,seen:0};welcomeCheck._on=0;thxCheck._on=null;notes=[];view.tab='home';view.prev=null;showLogin()},
   toLogin:()=>toLogin()
 };
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-keep]');if(b&&E)e.preventDefault()});
