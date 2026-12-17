@@ -23,9 +23,9 @@ Atualizado em 2026-12-17. Gerado por tools/mapas/gerar.py a partir de tools/mapa
 - Uso comercial: permitido
 - Atribuição exibida no app: Rotas: © United Bible Societies 2023, Leen Ritmeyer (CC BY-SA 4.0)
 - Compartilhar pela mesma licença: sim, só os arquivos de dados derivados
-- Obrigações: Citar UBS e a licença; Indicar que os dados foram adaptados (simplificados); Os arquivos de rotas derivados (dentro de app/mapas/m/) ficam sob CC BY-SA 4.0
-- Usado para: Traçado das viagens de Paulo; Hipóteses de rota do Êxodo
-- Arquivos: app/mapas/m/paulo-1.json, app/mapas/m/paulo-2.json, app/mapas/m/paulo-roma.json, app/mapas/m/exodo.json
+- Obrigações: Citar UBS e a licença; Indicar que os dados foram adaptados (simplificados e postos no sentido da viagem); Os arquivos de rotas derivados (dentro de app/mapas/m/) ficam sob CC BY-SA 4.0
+- Usado para: Traçado das viagens de Paulo (1ª, 2ª e viagem a Roma); Reconstrução da rota do Êxodo; Viagens de Abraão (Gênesis 11 a 22); Viagens de Jesus nos Evangelhos; Caminho do exílio para a Babilônia
+- Arquivos: app/mapas/m/paulo-1.json, app/mapas/m/paulo-2.json, app/mapas/m/paulo-roma.json, app/mapas/m/exodo.json, app/mapas/m/abraao.json, app/mapas/m/jesus-ministerio.json, app/mapas/m/imperio-persa.json
 
 ## Ancient World Mapping Center (UNC) — geodata
 
@@ -36,13 +36,13 @@ Atualizado em 2026-12-17. Gerado por tools/mapas/gerar.py a partir de tools/mapa
 - Atribuição exibida no app: Contornos, províncias, estradas e nomes de regiões: Ancient World Mapping Center (ODbL)
 - Compartilhar pela mesma licença: sim, só os arquivos de dados derivados
 - Obrigações: Citar a fonte e a licença; Os dados derivados (contornos e estradas simplificados) ficam sob ODbL 1.0; Mapas exibidos ("produced works") só precisam do aviso de fonte
-- Usado para: Reino de Herodes, o Grande; Extensão do Império Romano (60 a.C. e 117 d.C.); Limites de províncias (c. 200 d.C.); Estradas romanas; Posição e inclinação dos nomes de regiões
-- Arquivos: app/mapas/estradas.json, app/mapas/m/imperio-romano.json, app/mapas/m/palestina-jesus.json, app/mapas/lugares.json
+- Usado para: Reino de Herodes, o Grande; Extensão do Império Romano (60 a.C. e 117 d.C.); Limites de províncias (c. 200 d.C.); Estradas romanas; Posição e inclinação dos nomes de regiões; Extensão máxima do Império Persa
+- Arquivos: app/mapas/estradas.json, app/mapas/m/imperio-romano.json, app/mapas/m/palestina-jesus.json, app/mapas/lugares.json, app/mapas/m/imperio-persa.json
 
 ## Natural Earth (escala 1:10m)
 
 - Endereço: https://www.naturalearthdata.com/
-- Versão: repositório nvkelso/natural-earth-vector (branch master, baixado em 17/12/2026)
+- Versão: commit ca96624 (02/06/2022) do repositório nvkelso/natural-earth-vector
 - Licença: Domínio público https://www.naturalearthdata.com/about/terms-of-use/
 - Uso comercial: permitido
 - Atribuição exibida no app: Litoral, lagos, rios e fronteiras de hoje: Natural Earth

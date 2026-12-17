@@ -14,7 +14,7 @@ const LI=()=>LANG()==='pt'?0:1;
 const TX={
  pt:{
   titulo:'Mapas Bíblicos',sub:'Atlas navegável com fontes acadêmicas',buscar:'Buscar mapa ou lugar',todos:'Todos',gratis:'Grátis',premium:'Premium',
-  lugares:'{n} lugares',rotas:'{n} rotas',rota1:'1 rota',voltar:'Voltar',fechar:'Fechar',camadas:'Camadas',legenda:'Legenda',
+  lugares:'{n} lugares',t_traj:'Trajetória',t_loc:'Localização',seq_leg:'Ordem dos acontecimentos (não é o caminho percorrido)',traj_nota:'Os lugares estão na ordem dos acontecimentos. As linhas retas tracejadas só ligam uma etapa à seguinte: o texto bíblico não descreve o caminho. Datas são aproximadas e seguem a cronologia tradicional.',sem_coord:'Sem localização no atlas',voltar:'Voltar',fechar:'Fechar',camadas:'Camadas',legenda:'Legenda',
   fav:'Favoritar',desfav:'Tirar dos favoritos',favs:'Favoritos',semfav:'Toque na estrela de um mapa ou lugar para guardá-lo aqui.',
   inserir:'Inserir no sermão',inserido:'Mapa inserido no sermão',escolha:'Escolha o mapa para inserir no sermão',
   precisao:'Sobre a precisão',fontes:'Fontes e licenças',fontes_d:'Origem de cada dado, versão, licença e obrigações',
@@ -22,7 +22,7 @@ const TX={
   c_c_d:'Os estudiosos concordam com esta localização.',c_p_d:'Localização provável, com pouca discordância.',c_d_d:'Há propostas diferentes entre os estudiosos.',c_i_d:'A localização é só uma proposta.',
   hoje:'Hoje',coord:'Coordenadas',alt:'Outras localizações propostas',ctx:'Contexto histórico',imp:'Importância bíblica',pes:'Personagens',ev:'Acontecimentos',
   vers:'Versículos ({n})',ver_todos:'Ver todos os {n}',abrir_biblia:'Abrir na Bíblia',ler:'Ler',
-  etapas:'Etapas da viagem',etapa:'Etapa {i} de {n}',ant:'Anterior',prox:'Próxima',comecar:'Percorrer passo a passo',ordem:'Ordem das cartas',
+  etapas:'Etapas da viagem',etapa:'Etapa {i} de {n}',proxima:'Próxima parada: {l}',fim_rota:'Destino final',ant:'Anterior',prox:'Próxima',comecar:'Percorrer passo a passo',ordem:'Ordem das cartas',
   passagem:'Mapas desta passagem',lug_pass:'Lugares citados neste capítulo',nada_pass:'Ainda não há mapa para esta passagem.',
   l_lugares:'Lugares',l_rotas:'Rotas',l_regioes:'Nomes de regiões',l_antigo:'Territórios e fronteiras antigas',l_estradas:'Estradas romanas',l_hoje:'Fronteiras de hoje',l_mod:'Nomes de hoje',
   hip:'hipótese',reconstr:'Trajeto reconstruído',src:'Fontes',src_l:'Localizações: OpenBible.info (CC BY 4.0)',
@@ -33,14 +33,14 @@ const TX={
   carregando:'Carregando mapa…',erro:'Não foi possível abrir o mapa. Verifique a internet e tente de novo.',tentar:'Tentar de novo',
   breve:'Em preparação',zoom_in:'Aproximar',zoom_out:'Afastar',centro:'Ver o mapa inteiro',
   ins_lugar:'Mapa: {m} · {l}',ins_mapa:'Mapa: {m}',ver_mapa:'Ver no mapa',abrir_mapa:'Abrir mapa',
-  cat_vazio:'Os mapas desta categoria estão em preparação.',sem_res:'Nenhum mapa ou lugar encontrado.',sem_periodo:'Ainda não há um mapa deste período no atlas.',lista_t:'Lugares no mapa',lista_nota:'Mapa montado com os lugares que o atlas já localiza (OpenBible.info). Cada ficha mostra o grau de certeza da localização.',lista_falta:'Sem localização no atlas: {l}.',
+  cat_vazio:'Os mapas desta categoria estão em preparação.',sem_res:'Nenhum mapa ou lugar encontrado.',p_esconder:'Recolher o painel e ver o mapa em tela cheia',p_mostrar:'Mostrar o painel',sem_periodo:'Ainda não há um mapa deste período no atlas.',lista_t:'Lugares no mapa',lista_nota:'Mapa montado com os lugares que o atlas já localiza (OpenBible.info). Cada ficha mostra o grau de certeza da localização.',lista_falta:'Sem localização no atlas: {l}.',
   como:'Como lemos a certeza',fonte_reg:'Registro de procedência',licenca:'Licença',versao:'Versão',obrig:'Obrigações',usado:'Usado para',
   sa:'Compartilhar pela mesma licença: só os arquivos de dados derivados.',comercial:'Uso comercial permitido',
   lugar_mapas:'Aparece nos mapas',nota_lugar:'Toque num lugar do mapa para ver a ficha.',pk:'Biblioteca completa de mapas, favoritos e mapas nos sermões.',
  },
  es:{
   titulo:'Mapas Bíblicos',sub:'Atlas navegable con fuentes académicas',buscar:'Buscar mapa o lugar',todos:'Todos',gratis:'Gratis',premium:'Premium',
-  lugares:'{n} lugares',rotas:'{n} rutas',rota1:'1 ruta',voltar:'Volver',fechar:'Cerrar',camadas:'Capas',legenda:'Leyenda',
+  lugares:'{n} lugares',t_traj:'Trayectoria',t_loc:'Ubicación',seq_leg:'Orden de los acontecimientos (no es el camino recorrido)',traj_nota:'Los lugares están en el orden de los acontecimientos. Las líneas rectas discontinuas solo unen una etapa con la siguiente: el texto bíblico no describe el camino. Las fechas son aproximadas y siguen la cronología tradicional.',sem_coord:'Sin ubicación en el atlas',voltar:'Volver',fechar:'Cerrar',camadas:'Capas',legenda:'Leyenda',
   fav:'Marcar como favorito',desfav:'Quitar de favoritos',favs:'Favoritos',semfav:'Toque la estrella de un mapa o lugar para guardarlo aquí.',
   inserir:'Insertar en el sermón',inserido:'Mapa insertado en el sermón',escolha:'Elija el mapa para insertar en el sermón',
   precisao:'Sobre la precisión',fontes:'Fuentes y licencias',fontes_d:'Origen de cada dato, versión, licencia y obligaciones',
@@ -48,7 +48,7 @@ const TX={
   c_c_d:'Los estudiosos concuerdan con esta ubicación.',c_p_d:'Ubicación probable, con poco desacuerdo.',c_d_d:'Hay propuestas diferentes entre los estudiosos.',c_i_d:'La ubicación es solo una propuesta.',
   hoje:'Hoy',coord:'Coordenadas',alt:'Otras ubicaciones propuestas',ctx:'Contexto histórico',imp:'Importancia bíblica',pes:'Personajes',ev:'Acontecimientos',
   vers:'Versículos ({n})',ver_todos:'Ver los {n}',abrir_biblia:'Abrir en la Biblia',ler:'Leer',
-  etapas:'Etapas del viaje',etapa:'Etapa {i} de {n}',ant:'Anterior',prox:'Siguiente',comecar:'Recorrer paso a paso',ordem:'Orden de las cartas',
+  etapas:'Etapas del viaje',etapa:'Etapa {i} de {n}',proxima:'Próxima parada: {l}',fim_rota:'Destino final',ant:'Anterior',prox:'Siguiente',comecar:'Recorrer paso a paso',ordem:'Orden de las cartas',
   passagem:'Mapas de este pasaje',lug_pass:'Lugares citados en este capítulo',nada_pass:'Todavía no hay mapa para este pasaje.',
   l_lugares:'Lugares',l_rotas:'Rutas',l_regioes:'Nombres de regiones',l_antigo:'Territorios y fronteras antiguas',l_estradas:'Caminos romanos',l_hoje:'Fronteras de hoy',l_mod:'Nombres de hoy',
   hip:'hipótesis',reconstr:'Trayecto reconstruido',src:'Fuentes',src_l:'Ubicaciones: OpenBible.info (CC BY 4.0)',
@@ -59,7 +59,7 @@ const TX={
   carregando:'Cargando mapa…',erro:'No fue posible abrir el mapa. Verifique la internet e intente de nuevo.',tentar:'Intentar de nuevo',
   breve:'En preparación',zoom_in:'Acercar',zoom_out:'Alejar',centro:'Ver el mapa entero',
   ins_lugar:'Mapa: {m} · {l}',ins_mapa:'Mapa: {m}',ver_mapa:'Ver en el mapa',abrir_mapa:'Abrir mapa',
-  cat_vazio:'Los mapas de esta categoría están en preparación.',sem_res:'No se encontró ningún mapa o lugar.',sem_periodo:'Todavía no hay un mapa de este período en el atlas.',lista_t:'Lugares en el mapa',lista_nota:'Mapa armado con los lugares que el atlas ya ubica (OpenBible.info). Cada ficha muestra el grado de certeza de la ubicación.',lista_falta:'Sin ubicación en el atlas: {l}.',
+  cat_vazio:'Los mapas de esta categoría están en preparación.',sem_res:'No se encontró ningún mapa o lugar.',p_esconder:'Ocultar el panel y ver el mapa en pantalla completa',p_mostrar:'Mostrar el panel',sem_periodo:'Todavía no hay un mapa de este período en el atlas.',lista_t:'Lugares en el mapa',lista_nota:'Mapa armado con los lugares que el atlas ya ubica (OpenBible.info). Cada ficha muestra el grado de certeza de la ubicación.',lista_falta:'Sin ubicación en el atlas: {l}.',
   como:'Cómo leemos la certeza',fonte_reg:'Registro de procedencia',licenca:'Licencia',versao:'Versión',obrig:'Obligaciones',usado:'Usado para',
   sa:'Compartir con la misma licencia: solo los archivos de datos derivados.',comercial:'Uso comercial permitido',
   lugar_mapas:'Aparece en los mapas',nota_lugar:'Toque un lugar del mapa para ver la ficha.',pk:'Biblioteca completa de mapas, favoritos y mapas en los sermones.',
@@ -71,7 +71,7 @@ Object.assign(I18N.pt,{pk_mapa:TX.pt.pk});Object.assign(I18N.es,{pk_mapa:TX.es.p
 /* ícones próprios (traço), para não depender do conjunto do app */
 const SV=(d,extra='')=>`<svg class="mi" viewBox="0 0 24 24" aria-hidden="true" ${extra}>${d}</svg>`;
 const IC={
- back:SV('<path d="M15 5l-7 7 7 7"/>'),close:SV('<path d="M6 6l12 12M18 6L6 18"/>'),
+ back:SV('<path d="M15 5l-7 7 7 7"/>'),pfull:SV('<rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M9 10l3 3 3-3"/>'),pshow:SV('<rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M3.5 14h17M9 11l3-3 3 3"/>'),close:SV('<path d="M6 6l12 12M18 6L6 18"/>'),
  star:SV('<path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>'),
  layers:SV('<path d="M12 4l9 5-9 5-9-5z"/><path d="M3 14l9 5 9-5"/>'),info:SV('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'),
  plus:SV('<path d="M12 5v14M5 12h14"/>'),minus:SV('<path d="M5 12h14"/>'),fit:SV('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),
@@ -105,7 +105,7 @@ const mInfo=id=>D.idx.mapas.find(m=>m.id===id)||(D.mapas[id]&&D.mapas[id].tmp?D.
 const podeAbrir=id=>{const m=mInfo(id);return m&&(m.free||prem())};
 
 /* referências: [b,c,v,v2,c2] */
-function refTxt(r,l){l=l||LANG();const bk=t('books',null,l)[r[0]];if(!r[2])return r[4]&&r[4]!==r[1]?`${bk} ${r[1]}–${r[4]}`:`${bk} ${r[1]}`;
+function refTxt(r,l){if(!r||r[0]==null)return '';l=l||LANG();const bk=t('books',null,l)[r[0]];if(!r[2])return r[4]&&r[4]!==r[1]?`${bk} ${r[1]}–${r[4]}`:`${bk} ${r[1]}`;
   if(r[4])return `${bk} ${r[1]}:${r[2]}–${r[4]}:${r[3]}`;return `${bk} ${r[1]}:${r[2]}${r[3]?'-'+r[3]:''}`}
 function refCode(r){const vs=[];if(r[2]){const end=r[4]?r[2]:(r[3]||r[2]);for(let v=r[2];v<=end&&vs.length<60;v++)vs.push(v)}return `${r[0]}.${r[1]}.${vs.length?vs.join(','):1}`}
 function vCode(s){const [b,c,v]=s.split('.').map(Number);return [b,c,v,0,0]}
@@ -119,13 +119,19 @@ function coordTx(ll){const f=(v,p,n)=>Math.abs(v).toFixed(3).replace('.',LANG()=
 /* ---------------- camada de tela cheia ---------------- */
 let H=null; // {el, modo, map, m, ...}
 function host(){return H&&H.el}
-function abrirCamada(modo){cssMapas();fecharCamada(true);const el=document.createElement('div');el.id='mpm';el.className='mpm';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
-  document.body.appendChild(el);document.documentElement.classList.add('mpm-on');H={el,modo:modo||'',hist:[]};
+/* ponto de retorno: posição de rolagem do Modo Pregar, do editor e da página, e o botão que abriu o mapa.
+   Ao fechar o mapa, tudo volta exatamente ao mesmo lugar (também no iPhone, onde a camada fixa pode mexer na rolagem). */
+function marcaRetorno(){const els=[document.scrollingElement,document.getElementById('pgScroll'),document.getElementById('app'),document.querySelector('.ed-view')].filter(Boolean);
+  return {pos:els.map(e=>[e,e.scrollTop,e.scrollLeft]),foco:document.activeElement}}
+function volta(r){if(!r)return;const f=()=>r.pos.forEach(([e,t,l])=>{if(e.isConnected&&(e.scrollTop!==t||e.scrollLeft!==l)){e.scrollTop=t;e.scrollLeft=l}});
+  f();requestAnimationFrame(f);setTimeout(f,120);try{r.foco&&r.foco.isConnected&&r.foco.focus({preventScroll:true})}catch(e){}}
+function abrirCamada(modo){cssMapas();const ret=H?H.ret:marcaRetorno();fecharCamada(true,true);const el=document.createElement('div');el.id='mpm';el.className='mpm';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
+  document.body.appendChild(el);document.documentElement.classList.add('mpm-on');H={el,modo:modo||'',hist:[],ret};
   el.addEventListener('click',clique);el.addEventListener('input',e=>{if(e.target.id==='mpmQ'){H.q=e.target.value;desenhaLista()}});
   history.pushState({mpm:1},'');addEventListener('popstate',onPop);return el}
 function onPop(){if(H){fecharCamada(true)}}
-function fecharCamada(silencioso){if(!H)return;removeEventListener('popstate',onPop);try{H.map&&H.map.remove()}catch(e){}H.el.remove();document.documentElement.classList.remove('mpm-on');const was=H;H=null;
-  if(!silencioso&&history.state&&history.state.mpm)history.back();if(was.onClose)was.onClose()}
+function fecharCamada(silencioso,trocando){if(!H)return;removeEventListener('popstate',onPop);try{H.map&&H.map.remove()}catch(e){}H.el.remove();document.documentElement.classList.remove('mpm-on');const was=H;H=null;
+  if(!silencioso&&history.state&&history.state.mpm)history.back();if(!trocando){volta(was.ret);if(was.onClose)was.onClose()}}
 
 function topo(titulo,sub,acoes){return `<header class="mpm-top"><button class="mpm-ib" data-m="voltar" aria-label="${esc(tx('voltar'))}">${IC.back}</button><div class="mpm-tt"><b>${esc(titulo)}</b>${sub?`<span>${esc(sub)}</span>`:''}</div>${acoes||''}</header>`}
 
@@ -135,8 +141,8 @@ function bibliotecaHtml(dentro){const cats=D.idx.cats;const c=H&&H.cat||'';
   <div class="mpl-chips" role="tablist"><button class="chip${!c?' on':''}" data-m="cat" data-k="">${esc(tx('todos'))}</button><button class="chip${c==='fav'?' on':''}" data-m="cat" data-k="fav">${IC.star} ${esc(tx('favs'))}</button>${cats.map(([k,pt,es])=>`<button class="chip${c===k?' on':''}" data-m="cat" data-k="${k}">${esc(LANG()==='pt'?pt:es)}</button>`).join('')}</div></div>
   <div class="mpl-list" id="mpmList"></div>
   <section class="mpl-off"><h3>${esc(tx('off_t'))}</h3><p>${esc(tx('off_d'))}</p><p class="mpl-uso" id="mpmUso"></p><div class="mpl-offb"><button class="btn sm ghost" data-m="limpar">${IC.trash} ${esc(tx('off_limpar'))}</button><button class="btn sm ghost" data-m="fontes">${IC.info} ${esc(tx('fontes'))}</button></div></section>`}
-function cardMapa(m){const lock=!m.free&&!prem();const n=m.rotas?(m.rotas===1?tx('rota1'):tx('rotas',{n:m.rotas})):'';
-  return `<button class="mpl-card${lock?' lk':''}" data-m="mapa" data-id="${m.id}"><span class="mpl-th" style="background-image:url('mapas/capas/${m.id}.webp?v=${VER}')"></span><span class="mpl-tx"><b>${esc(tt(m.t))}</b><span>${esc(tt(m.sub))}</span><em>${esc(tx('lugares',{n:m.n}))}${n?' · '+esc(n):''}</em></span><span class="mpl-badge ${m.free?'free':'prem'}">${lock?IC.lock:''}${esc(m.free?tx('gratis'):tx('premium'))}</span>${isFav('m:'+m.id)?`<span class="mpl-fav" aria-label="${esc(tx('favs'))}">${IC.star}</span>`:''}</button>`}
+function cardMapa(m){const lock=!m.free&&!prem();const n=tx(m.tipo==='traj'?'t_traj':'t_loc');
+  return `<button class="mpl-card${lock?' lk':''}" data-m="mapa" data-id="${m.id}"><span class="mpl-th" style="background-image:url('mapas/capas/${m.id}.webp?v=${VER}')"></span><span class="mpl-tx"><b>${esc(tt(m.t))}</b><span>${esc(tt(m.sub))}</span><em><i class="mpl-tipo ${m.tipo==='traj'?'traj':'loc'}">${m.tipo==='traj'?IC.route:IC.pin}${esc(n)}</i>${esc(tx('lugares',{n:m.n}))}</em></span><span class="mpl-badge ${m.free?'free':'prem'}">${lock?IC.lock:''}${esc(m.free?tx('gratis'):tx('premium'))}</span>${isFav('m:'+m.id)?`<span class="mpl-fav" aria-label="${esc(tx('favs'))}">${IC.star}</span>`:''}</button>`}
 function desenhaLista(){const el=H&&H.el.querySelector('#mpmList');if(!el)return;const q=norm(H.q||'').trim();const c=H.cat||'';let ms=D.idx.mapas;
   let html='';
   if(c==='fav'){const f=favs();const fm=f.filter(k=>k.startsWith('m:')).map(k=>mInfo(k.slice(2))).filter(Boolean);const fl=f.filter(k=>k.startsWith('l:')).map(k=>k.slice(2)).filter(k=>D.lug[k]);
@@ -169,12 +175,12 @@ async function abrirMapa(id,o){o=o||{};await carregar();const info=mInfo(id);if(
   const el=abrirCamada(modo);H.id=id;H.sel=o.lugar||null;
   el.innerHTML=topo(tt(info.t),tt(info.sub),`${info.tmp?'':`<button class="mpm-ib" data-m="fav" aria-label="${esc(tx('fav'))}" aria-pressed="${isFav('m:'+id)}">${IC.star}</button>`}<button class="mpm-ib" data-m="camadas" aria-label="${esc(tx('camadas'))}">${IC.layers}</button>${modo==='editor'?`<button class="btn sm gold mpm-insb" data-m="inserir">${IC.ins}<span>${esc(tx('inserir'))}</span></button>`:''}`)+
     `<div class="mpm-body mpv"><div class="mpm-map" id="mpmMap" aria-label="${esc(tt(info.t))}"></div>
-     <div class="mpm-zoom"><button data-m="zin" aria-label="${esc(tx('zoom_in'))}">${IC.plus}</button><button data-m="zout" aria-label="${esc(tx('zoom_out'))}">${IC.minus}</button><button data-m="fit" aria-label="${esc(tx('centro'))}">${IC.fit}</button></div>
+     <div class="mpm-zoom"><button data-m="zin" aria-label="${esc(tx('zoom_in'))}">${IC.plus}</button><button data-m="zout" aria-label="${esc(tx('zoom_out'))}">${IC.minus}</button><button data-m="fit" aria-label="${esc(tx('centro'))}">${IC.fit}</button><button data-m="painel" id="mpmPb" aria-label="${esc(tx('p_esconder'))}" aria-pressed="false">${IC.pfull}</button></div>
      <div class="mpm-cred" id="mpmCred"></div>
      <section class="mpm-panel" id="mpmPanel"><button class="mpm-grip" data-m="grip" aria-label="${esc(tx('legenda'))}"><i></i></button><div class="mpm-pc" id="mpmPc"><p class="mpm-load">${esc(tx('carregando'))}</p></div></section></div>`;
   let m;try{[m]=await Promise.all([mapa(id),leaflet(),D.base?0:jget('base.json').then(b=>D.base=b)])}catch(e){return erroCamada()}
   if(!H||H.el!==el)return;H.m=m;H.cam=Object.assign({lugares:1,rotas:1,regioes:1,antigo:1,estradas:m.estradas?1:0,hoje:0,mod:0},o.cam||{});
-  montaMapa();H.panelState=innerWidth>=900?'open':'peek';el.querySelector('#mpmPanel').dataset.s=H.panelState;
+  montaMapa();estado(innerWidth>=900?'open':'peek');gripArrastar(el.querySelector('#mpmPanel'));
   if(o.lugar&&D.lug[o.lugar]){mostraLugar(o.lugar,true)}else painelMapa();
   if(o.passo!=null)irPasso(o.passo)}
 
@@ -184,7 +190,9 @@ function cor(nome){const dark=document.documentElement.dataset.mode==='dark';con
 const HIP=['#B5852A','#2E7D7A','#8A4F7D','#4F6496'];
 
 function montaMapa(){const m=H.m;const el=H.el.querySelector('#mpmMap');el.style.background=cor('mar');
-  const b=m.bbox;const bounds=L.latLngBounds([b[1],b[0]],[b[3],b[2]]);const pad=bounds.pad(innerWidth<700?0.6:0.35);
+  const b=m.bbox;const bounds=L.latLngBounds([b[1],b[0]],[b[3],b[2]]);
+  // o enquadramento sempre inclui os lugares principais e as etapas (nenhum fica cortado na borda)
+  m.lugares.forEach(([k,r])=>{const l=D.lug[k];if(l&&r<=2)bounds.extend(l.ll)});(m.paradas||[]).concat(...(m.rotas||[]).map(r=>r.paradas)).forEach(([k])=>{const l=D.lug[k];if(l)bounds.extend(l.ll)});const pad=bounds.pad(innerWidth<700?0.6:0.35);
   const map=L.map(el,{zoomControl:false,attributionControl:false,zoomSnap:0.25,zoomDelta:0.5,wheelPxPerZoomLevel:90,minZoom:Math.max(2,m.z[0]-1),maxZoom:m.z[1],maxBounds:pad,maxBoundsViscosity:0.8,preferCanvas:true,tap:false,bounceAtZoomLimits:false});
   H.map=map;H.bounds=bounds;
   const pane=(n,z,cls)=>{const p=map.createPane(n);p.style.zIndex=z;if(cls)p.classList.add(cls);return p};
@@ -208,6 +216,12 @@ function montaMapa(){const m=H.m;const el=H.el.querySelector('#mpmMap');el.style
     L.geoJSON(r.g,{pane:'rotas',interactive:false,style:{color:cor('casco'),weight:r.hip?5:6.5,opacity:0.75,lineCap:'round',lineJoin:'round'}}).addTo(rot);
     L.geoJSON(r.g,{pane:'rotas',interactive:false,style:{color:c,weight:r.hip?2.6:3.6,opacity:1,dashArray:r.hip?'8 6':null,lineCap:'round',lineJoin:'round'}}).addTo(rot);
     setas(r.g,c).forEach(s=>s.addTo(rot))});
+  // trajetória por ordem dos acontecimentos (sem rota histórica): retas tracejadas de uma etapa à seguinte, com setas
+  if(m.seq&&m.paradas){const ps=m.paradas.map(([k])=>D.lug[k]).filter(Boolean);for(let i=1;i<ps.length;i++){const a=ps[i-1].ll,b=ps[i].ll;if(a[0]===b[0]&&a[1]===b[1])continue;
+    const g={type:'LineString',coordinates:[[a[1],a[0]],[b[1],b[0]]]};
+    L.polyline([a,b],{pane:'rotas',interactive:false,color:cor('casco'),weight:5,opacity:0.7,lineCap:'round'}).addTo(rot);
+    L.polyline([a,b],{pane:'rotas',interactive:false,color:cor('rota'),weight:2.6,opacity:1,dashArray:'7 6',lineCap:'round'}).addTo(rot);
+    setas(g,cor('rota')).forEach(x=>x.addTo(rot))}}
   H.lay.rotas=rot;
   // regiões
   const reg=L.layerGroup();(m.regioes||[]).forEach(k=>{const r=D.reg[k];if(!r)return;L.marker(r.ll,{pane:'reg',interactive:false,keyboard:false,icon:L.divIcon({className:'mpm-rg',html:`<span style="transform:translate(-50%,-50%) rotate(${-(r.ang||0)}deg)">${esc(nm(r))}</span>`,iconSize:null})}).addTo(reg)});
@@ -224,12 +238,23 @@ function montaMapa(){const m=H.m;const el=H.el.querySelector('#mpmMap');el.style
   H.lay.lugares=lug;
   aplicaCamadas();
   map.fitBounds(bounds,encaixe());H.z0=map.getZoom();
-  map.on('zoomend moveend',()=>{requestAnimationFrame(rotulos)});map.on('click',()=>{if(innerWidth<900&&H.panelState==='open'){H.panelState='peek';H.el.querySelector('#mpmPanel').dataset.s='peek'}});
-  setTimeout(()=>{map.invalidateSize();rotulos()},60);
+  map.on('zoomend moveend',()=>{requestAnimationFrame(rotulos)});map.on('click',()=>{if(innerWidth<900&&H.panelState==='open')estado('peek')});
+  setTimeout(()=>{if(!H||H.map!==map)return;map.invalidateSize();if(!H.sel&&H.passo==null)map.fitBounds(bounds,encaixe());rotulos()},80);
   H.el.querySelector('#mpmCred').innerHTML=creditos();
 }
 /* espaço livre do mapa: o painel cobre a parte de baixo (celular) ou a direita (computador) */
-function encaixe(){const w=innerWidth>=900;return w?{paddingTopLeft:[24,24],paddingBottomRight:[424,24],animate:false}:{paddingTopLeft:[10,50],paddingBottomRight:[10,Math.round(innerHeight*0.30)],animate:false}}
+function encaixe(){const w=innerWidth>=900,min=H&&H.panelState==='min';return w?{paddingTopLeft:[24,24],paddingBottomRight:[min?24:424,24],animate:false}:{paddingTopLeft:[18,64],paddingBottomRight:[62,min?48:Math.round(innerHeight*0.34)+12],animate:false}}
+/* painel: open (aberto), peek (parcial, celular), min (recolhido: o mapa ocupa a tela inteira) */
+function estado(s){if(!H)return;H.panelState=s;const p=H.el.querySelector('#mpmPanel');if(p)p.dataset.s=s;H.el.classList.toggle('pmin',s==='min');
+  const b=H.el.querySelector('#mpmPb');if(b){b.setAttribute('aria-pressed',s==='min');b.setAttribute('aria-label',tx(s==='min'?'p_mostrar':'p_esconder'));b.innerHTML=s==='min'?IC.pshow:IC.pfull}
+  const g=H.el.querySelector('.mpm-grip');if(g)g.setAttribute('aria-label',tx(s==='min'?'p_mostrar':'legenda'));
+  if(H.map)setTimeout(()=>{if(H&&H.map){H.map.invalidateSize({pan:false});rotulos()}},300)}
+/* arrastar a alça do painel para cima ou para baixo (celular e tablet) */
+function gripArrastar(p){if(!p)return;let y0=null;const g=p.querySelector('.mpm-grip');
+  g.addEventListener('pointerdown',e=>{y0=e.clientY});
+  g.addEventListener('pointerup',e=>{if(y0==null)return;const dy=e.clientY-y0;y0=null;if(Math.abs(dy)<30)return;g._arrastou=true;setTimeout(()=>g._arrastou=false,50);
+    const ord=['min','peek','open'];let i=ord.indexOf(H.panelState);i=Math.max(0,Math.min(2,i+(dy>0?-1:1)));estado(ord[i])});
+  g.addEventListener('pointercancel',()=>{y0=null})}
 /* pontas de seta ao longo de cada trecho da rota */
 function setas(g,c){const out=[];const lines=g.type==='LineString'?[g.coordinates]:g.type==='MultiLineString'?g.coordinates:[];
   lines.forEach(cs=>{if(cs.length<2)return;let tot=0;const seg=[];for(let i=1;i<cs.length;i++){const d=Math.hypot(cs[i][0]-cs[i-1][0],cs[i][1]-cs[i-1][1]);seg.push(d);tot+=d}
@@ -246,45 +271,75 @@ function aplicaCamadas(){const map=H.map;for(const k of ['antigo','rotas','regio
   rotulos()}
 /* rótulos sem sobreposição: os mais importantes primeiro; os outros ficam só com o ponto */
 function rotulos(){if(!H||!H.map||!H.mk)return;const z=H.map.getZoom(),dz=z-(H.z0||z);const boxes=[],b1=[];
-  const dots=[];for(const mk of Object.values(H.mk)){const el=mk.getElement&&mk.getElement();const i=el&&el.querySelector('.mk>i');if(i){const r=i.getBoundingClientRect();if(r.width)dots.push(r)}}
+  const c0=H.el.querySelector('#mpmMap').getBoundingClientRect();const caixa={left:c0.left,top:c0.top,right:c0.right,bottom:c0.bottom};
+  // a área coberta pelo painel (à direita no computador, embaixo no celular) não serve para nomes
+  {const pn=H.el.querySelector('#mpmPanel');const pr=pn&&pn.getBoundingClientRect();if(pr&&pr.width&&getComputedStyle(pn).display!=='none'){if(innerWidth>=900)caixa.right=Math.min(caixa.right,pr.left);else caixa.bottom=Math.min(caixa.bottom,pr.top)}}
+  // pontos que caem um sobre o outro neste zoom (ex.: Betânia ao lado de Jerusalém no mapa inteiro): fica o mais importante.
+  // Lugar escolhido, etapa atual, próxima parada e pontos numerados nunca somem.
+  {const vistos=[];Object.values(H.mk).sort((a,b)=>a._r-b._r).forEach(mk=>{const el=mk.getElement&&mk.getElement();const sp=el&&el.firstElementChild;if(!sp)return;sp.classList.remove('sob');
+    const i=sp.querySelector(':scope>i');const r=i&&i.getBoundingClientRect();if(!r||!r.width)return;
+    const fixo=mk._k===H.sel||sp.classList.contains('num')||sp.classList.contains('atual')||sp.classList.contains('prox');
+    const cobre=vistos.some(o=>r.left<o.right-3&&r.right>o.left+3&&r.top<o.bottom-3&&r.bottom>o.top+3);
+    if(cobre&&!fixo)sp.classList.add('sob');else vistos.push(r)})}
+  // obstáculos: os pontos e os números das etapas de todos os marcadores
+  const obst=[];for(const mk of Object.values(H.mk)){const el=mk.getElement&&mk.getElement();if(!el)continue;el.querySelectorAll('.mk>i,.mk>i>u').forEach(n=>{const r=n.getBoundingClientRect();if(r.width)obst.push({k:mk._k,r})})}
   const bate=(r,L)=>L.some(o=>r.left<o.right+2&&r.right>o.left-2&&r.top<o.bottom+1&&r.bottom>o.top-1);
+  const fora=r=>r.left<caixa.left+4||r.right>caixa.right-4||r.top<caixa.top+4||r.bottom>caixa.bottom-4;
+  const POS=['','pl-l','pl-b','pl-t'];
   const lista=Object.values(H.mk).sort((a,b)=>(a._k===H.sel?-1:b._k===H.sel?1:a._r-b._r));
   for(const mk of lista){const el=mk.getElement&&mk.getElement();if(!el)continue;const sp=el.firstElementChild;if(!sp)continue;
-    const vis=mk._r===1||mk._k===H.sel||(mk._r===2&&dz>=-0.3)||(mk._r===3&&dz>=0.7);sp.classList.toggle('esc',!vis);if(!vis)continue;
-    sp.classList.remove('nl');const b=sp.querySelector('b');if(!b)continue;const r=b.getBoundingClientRect();
-    // nomes principais só desviam de outros nomes; os demais também desviam dos pontos
-    const hit=bate(r,boxes)||(mk._r>1&&bate(r,dots));
-    if(hit&&mk._k!==H.sel)sp.classList.add('nl');else{boxes.push(r);if(mk._r===1||mk._k===H.sel)b1.push(r)}}
+    if(sp.classList.contains('sob'))continue;const vis=mk._r===1||mk._k===H.sel||(mk._r===2&&dz>=-0.3)||(mk._r===3&&dz>=0.7);sp.classList.toggle('esc',!vis);if(!vis)continue;
+    sp.classList.remove('nl');const b=sp.querySelector('b');if(!b)continue;
+    const outros=obst.filter(o=>o.k!==mk._k).map(o=>o.r);
+    // tenta à direita, à esquerda, embaixo e em cima; fica na primeira posição livre
+    let ok=null,soNomes=null;
+    for(const pz of POS){POS.forEach(c=>c&&sp.classList.remove(c));if(pz)sp.classList.add(pz);const r=b.getBoundingClientRect();
+      const livreNomes=!bate(r,boxes);if(livreNomes&&!bate(r,outros)&&!fora(r)){ok={pz,r};break}if(livreNomes&&!soNomes&&!fora(r))soNomes={pz,r}}
+    // nomes principais e o lugar escolhido aparecem mesmo sobre algum ponto, desde que não cubram outro nome
+    if(!ok&&(mk._r===1||mk._k===H.sel))ok=soNomes;
+    if(!ok&&mk._k===H.sel){POS.forEach(c=>c&&sp.classList.remove(c));ok={pz:'',r:b.getBoundingClientRect()}}
+    POS.forEach(c=>c&&sp.classList.remove(c));
+    if(!ok){sp.classList.add('nl');continue}
+    if(ok.pz)sp.classList.add(ok.pz);boxes.push(ok.r);if(mk._r===1||mk._k===H.sel)b1.push(ok.r)}
   // regiões: somem se cobrirem nomes principais ou outra região já mostrada
   const rg=[];H.el.querySelectorAll('.mpm-rg span').forEach(s=>{s.classList.remove('nl');const r=s.getBoundingClientRect();const x=b1.some(o=>r.left<o.right&&r.right>o.left&&r.top<o.bottom&&r.bottom>o.top)||bate(r,rg);s.classList.toggle('nl',x);if(!x)rg.push(r)})}
-function creditos(){const m=H.m;const f=m.fontes||[];const N={ob:'OpenBible.info',ubs:'UBS',awmc:'AWMC',ne:'Natural Earth',tt:'USGS'};
-  return `<button data-m="fontes">© ${esc(f.map(k=>N[k]).filter(Boolean).join(' · '))}</button>`}
+function creditos(){const m=H.m;const f=m.fontes||[];const N={ob:'OpenBible.info',ubs:'UBS/Ritmeyer',awmc:'AWMC',ne:'Natural Earth',tt:'USGS · NOAA'};
+  return `<button data-m="fontes">© ${esc(f.map(k=>N[k]).filter(Boolean).concat('Leaflet').join(' · '))}</button>`}
 
 /* ---------------- painel ---------------- */
-function painel(html){const pc=H&&H.el.querySelector('#mpmPc');if(!pc)return;pc.innerHTML=html;pc.scrollTop=0}
+function painel(html){const pc=H&&H.el.querySelector('#mpmPc');if(!pc)return;pc.innerHTML=html;pc.scrollTop=0;pc.classList.remove('troca');void pc.offsetWidth;pc.classList.add('troca')}
 function legendaHtml(){return `<div class="mpm-leg">${['c','p','d','i'].map(c=>`<span><i class="cert ${c}"></i>${esc(tx('c_'+c))}</span>`).join('')}</div>`}
 function painelMapa(){const m=H.m;H.sel=null;rotulos();const passos=H.passos||[];
+  const seqHtml=m.seq?`<div class="mpm-rotas"><span><i style="border-color:${cor('rota')};border-style:dashed"></i>${esc(tx('seq_leg'))}</span></div>`:'';
   const rotasHtml=(m.rotas||[]).some(r=>tt(r.t))?`<div class="mpm-rotas">${m.rotas.map((r,i)=>!tt(r.t)?'':`<span><i style="border-color:${r.hip?HIP[i%HIP.length]:cor('rota')};border-style:${r.hip?'dashed':'solid'}"></i>${esc(tt(r.t))}</span>`).join('')}</div>`:'';
   const polys=[...(m.poligonos||[]).map((p,i)=>`<span><i class="pl${i?' p2':''}"></i>${esc(tt(p.t))}</span>`),...(m.linhas||[]).map(p=>`<span><i class="pl l"></i>${esc(tt(p.t))}</span>`)].join('');
-  const lista=passos.length?passos.map(([k,r],i)=>`<button class="mpm-li" data-m="passo" data-i="${i}"><u>${i+1}</u><span><b>${esc(nm(D.lug[k]))}</b><em>${esc(refTxt(r))}</em></span><i class="cert ${D.lug[k].cert}"></i></button>`).join('')
+  const pi=m.pinfo||[];const lista=passos.length?passos.map(([k,r],i)=>`<button class="mpm-li" data-m="passo" data-i="${i}"><u>${i+1}</u><span><b>${esc(nm(D.lug[k]))}</b><em>${esc([pi[i]&&pi[i].t,pi[i]&&pi[i].a,refTxt(r)].filter(Boolean).join(' · '))}</em></span><i class="cert ${D.lug[k].cert}"></i></button>`).join('')
     :m.lugares.slice().sort((a,b)=>a[1]-b[1]||nm(D.lug[a[0]]).localeCompare(nm(D.lug[b[0]]))).map(([k])=>`<button class="mpm-li" data-m="lugar" data-k="${k}"><span><b>${esc(nm(D.lug[k]))}</b><em>${esc(D.lug[k].hoje?tt(D.lug[k].hoje):'')}</em></span><i class="cert ${D.lug[k].cert}"></i></button>`).join('');
-  painel(`<div class="mpm-h"><h2>${esc(tt(m.t))}</h2><p>${esc(tt(m.sub))}</p></div>
+  const traj=!!(passos.length&&!m.ordem);
+  painel(`<div class="mpm-h"><span class="mpl-tipo ${traj?'traj':'loc'}">${traj?IC.route:IC.pin}${esc(tx(traj?'t_traj':'t_loc'))}</span><h2>${esc(tt(m.t))}</h2><p>${esc(tt(m.sub))}</p></div>
     <div class="mpm-aviso"><b>${IC.info}${esc(tx('precisao'))}</b><p>${esc(tt(m.nota))}</p></div>
-    ${legendaHtml()}${rotasHtml}${polys?`<div class="mpm-rotas">${polys}</div>`:''}
+    ${legendaHtml()}${seqHtml}${rotasHtml}${polys?`<div class="mpm-rotas">${polys}</div>`:''}
     ${passos.length?`<button class="btn gold mpm-go" data-m="passo" data-i="0">${IC.route}${esc(tx('comecar'))}</button><h3>${esc(m.ordem?tx('ordem'):tx('etapas'))}</h3>`:`<h3>${esc(tx('l_lugares'))}</h3>`}
     <div class="mpm-lis">${lista}</div>
+    ${m.faltaT&&m.faltaT.length?`<h3>${esc(tx('sem_coord'))}</h3><ul class="mpm-falta">${m.faltaT.map(([n,t,r])=>`<li><b>${esc(n)}</b>${t?' · '+esc(t):''}${r.length?` · <button data-m="ler" data-r="${esc(JSON.stringify(r))}">${esc(refTxt(r))}</button>`:''}</li>`).join('')}</ul>`:''}
     <div class="mpm-acts"><button class="btn sm ghost" data-m="guardar">${IC.down}${esc(tx('off_guardar'))}</button><button class="btn sm ghost" data-m="fontes">${IC.info}${esc(tx('fontes'))}</button></div>`)}
 function irPasso(i){const ps=H.passos||[];if(!ps.length)return;i=Math.max(0,Math.min(ps.length-1,i));H.passo=i;const [k,r]=ps[i];
-  if(innerWidth<900){H.panelState='peek';H.el.querySelector('#mpmPanel').dataset.s='peek'}
+  if(innerWidth<900&&H.panelState==='open')estado('peek')
   mostraLugar(k,false,{i,n:ps.length,r})}
 function mostraLugar(k,inicial,passo){const l=D.lug[k];if(!l)return;H.sel=k;const map=H.map;
-  Object.values(H.mk||{}).forEach(mk=>{const e=mk.getElement&&mk.getElement();e&&e.firstElementChild&&e.firstElementChild.classList.toggle('sel',mk._k===k)});
-  if(map){const z=Math.max(map.getZoom(),Math.min((H.z0||6)+(passo?1:1.5),H.m.z[1]-1));const off=innerWidth<900?[0,-Math.min(innerHeight*0.18,150)]:[-190,0];
+  const ps=H.passos||[],nk=passo&&passo.i<passo.n-1?ps[passo.i+1][0]:null,lento=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // etapa atual (destaque dourado) e próxima parada (anel tracejado)
+  Object.values(H.mk||{}).forEach(mk=>{const e=mk.getElement&&mk.getElement();const sp=e&&e.firstElementChild;if(!sp)return;sp.classList.toggle('sel',mk._k===k);sp.classList.toggle('atual',!!passo&&mk._k===k);sp.classList.toggle('prox',!!nk&&mk._k===nk&&nk!==k)});
+  if(map&&passo&&!inicial){// transição: mostra a etapa e a próxima parada juntas
+    const pts=[l.ll];if(nk&&D.lug[nk])pts.push(D.lug[nk].ll);const zmax=Math.min(H.m.z[1]-1,(H.z0||6)+2);
+    if(pts.length>1)map.flyToBounds(L.latLngBounds(pts),Object.assign(encaixe(),{maxZoom:zmax,animate:!lento,duration:lento?0:1.1,easeLinearity:0.2}));
+    else map.flyTo(l.ll,Math.max(map.getZoom(),Math.min((H.z0||6)+1.5,zmax)),{animate:!lento,duration:lento?0:1.1,easeLinearity:0.2})}
+  else if(map){const z=Math.max(map.getZoom(),Math.min((H.z0||6)+(passo?1:1.5),H.m.z[1]-1));const off=innerWidth<900?[0,-Math.min(innerHeight*0.18,150)]:[-190,0];
     const p=map.project(l.ll,z).subtract(L.point(off[0],off[1]));const ll=map.unproject(p,z);
     if(inicial)map.setView(ll,z,{animate:false});else map.flyTo(ll,z,{duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:0.7})}
   mostraAlternativas(l);
   const vs=l.v||[];const NV=12;
-  const nav=passo?`<div class="mpm-step"><button class="mpm-ib" data-m="passo" data-i="${passo.i-1}" ${passo.i?'':'disabled'} aria-label="${esc(tx('ant'))}">${IC.prev}</button><div><b>${esc(tx('etapa',{i:passo.i+1,n:passo.n}))}</b><button class="mpm-ref" data-m="ler" data-r="${esc(JSON.stringify(passo.r))}">${IC.book}${esc(refTxt(passo.r))}</button></div><button class="mpm-ib" data-m="passo" data-i="${passo.i+1}" ${passo.i<passo.n-1?'':'disabled'} aria-label="${esc(tx('prox'))}">${IC.next}</button></div>`:'';
+  const nav=passo?`<div class="mpm-step"><button class="mpm-ib" data-m="passo" data-i="${passo.i-1}" ${passo.i?'':'disabled'} aria-label="${esc(tx('ant'))}">${IC.prev}</button><div><b>${esc(tx('etapa',{i:passo.i+1,n:passo.n}))}</b>${H.m.pinfo&&H.m.pinfo[passo.i]&&(H.m.pinfo[passo.i].t||H.m.pinfo[passo.i].a)?`<span class="mpm-evt">${esc([H.m.pinfo[passo.i].t,H.m.pinfo[passo.i].a].filter(Boolean).join(' · '))}</span>`:''}${passo.r&&passo.r.length?`<button class="mpm-ref" data-m="ler" data-r="${esc(JSON.stringify(passo.r))}">${IC.book}${esc(refTxt(passo.r))}</button>`:''}${nk&&D.lug[nk]?`<span class="mpm-prox">${esc(tx('proxima',{l:nm(D.lug[nk])}))}</span>`:`<span class="mpm-prox">${esc(tx('fim_rota'))}</span>`}</div><button class="mpm-ib" data-m="passo" data-i="${passo.i+1}" ${passo.i<passo.n-1?'':'disabled'} aria-label="${esc(tx('prox'))}">${IC.next}</button></div>`:'';
   const nomes=`${esc(nm(l))}${l.o?` <span class="mpm-orig" lang="${/[\u0590-\u05FF]/.test(l.o)?'he':'el'}">${esc(l.o)}</span>`:''}`;
   const emMapas=D.idx.mapas.filter(m=>m.id!==H.id&&D.mapas[m.id]&&D.mapas[m.id].lugares.some(([s])=>s===k));
   painel(`${nav}<div class="mpm-h fic"><button class="mpm-x" data-m="geral" aria-label="${esc(tx('fechar'))}">${IC.close}</button><h2>${nomes}</h2>
@@ -361,6 +416,8 @@ async function passagemSheet(b,c,hostEl,v){await carregar();if(v==null){try{v=BV
 function acharLugar(q){const n=s=>norm(String(s||'').replace(/\s+\d+$/,'')).trim();const E=Object.entries(D.lug);
   const en=n(q.en);let k=en&&(E.find(([,l])=>n(l.en)===en)||[])[0];if(k)return k;
   const nn=n(q.nome);k=nn&&(E.find(([,l])=>l.n.some(x=>n(x)===nn))||[])[0];if(k)return k;
+  // nome curto: "Ur" = "Ur dos caldeus", "Sinai" = "Monte Sinai (Horebe)" (só se houver um único candidato)
+  if(nn){const base=x=>n(x).split(/\s+\(|\s+(?:dos|das|do|da|de|del|los|las)\s+/)[0].replace(/^(monte|mar|rio|tanque|vale) /,'');const c=E.filter(([,l])=>l.n.some(x=>base(x)===nn));if(c.length===1)return c[0][0]}
   if(q.lat!=null&&q.lon!=null){let best=null,bd=5;for(const [kk,l] of E){const dy=(l.ll[0]-q.lat)*111,dx=(l.ll[1]-q.lon)*111*Math.cos(q.lat*Math.PI/180);const d=Math.hypot(dx,dy);if(d<bd){bd=d;best=kk}}return best}
   return null}
 
@@ -368,19 +425,27 @@ function acharLugar(q){const n=s=>norm(String(s||'').replace(/\s+\d+$/,'')).trim
 const PERIODOS={1:['abraao'],2:['exodo'],6:['imperio-persa'],7:['imperio-persa'],8:['imperio-romano'],9:['jesus-ministerio','palestina-jesus'],10:['paulo-2','paulo-1','paulo-roma']};
 function mapaDoPeriodo(n){const ids=(PERIODOS[n]||[]).filter(mInfo);return ids.find(podeAbrir)||ids[0]||null}
 /* mapa montado na hora com uma lista de lugares (personagem, passagem): só lugares que o atlas já tem; os outros ficam listados, sem inventar posição */
-async function abrirLista(o){const ks=[],falta=[];(o.lugares||[]).forEach(q=>{const k=typeof q==='string'?(D.lug[q]?q:acharLugar({nome:q,en:q})):acharLugar(q||{});if(k){if(!ks.includes(k))ks.push(k)}else falta.push(typeof q==='string'?q:(q&&(q.nome||q.en))||'')});
+async function abrirLista(o){const ks=[],falta=[],traj=Array.isArray(o.trajeto);const passos=[],info=[],faltaT=[];
+  const acha=q=>typeof q==='string'?(D.lug[q]?q:acharLugar({nome:q,en:q})):acharLugar(q||{});
+  if(traj){o.trajeto.forEach(e=>{const k=e&&acha(e.lugar);const r=e&&e.ref?parseRefArr(e.ref):[];
+      if(k){if(!ks.includes(k))ks.push(k);passos.push([k,r]);info.push({t:e.titulo||'',a:e.ano||''})}
+      else faltaT.push([(e&&e.lugar&&(e.lugar.nome||e.lugar.en||e.lugar))||'',e&&e.titulo||'',r])})}
+  else (o.lugares||[]).forEach(q=>{const k=acha(q);if(k){if(!ks.includes(k))ks.push(k)}else falta.push(typeof q==='string'?q:(q&&(q.nome||q.en))||'')});
   if(!ks.length){toast(tx('sem_res'));return}
   const ll=ks.map(k=>D.lug[k].ll);const la=ll.map(p=>p[0]),lo=ll.map(p=>p[1]);const pad=ks.length>1?0.25:0.6;
-  const tit=o.titulo||tx('lista_t');const nota=tx('lista_nota')+(falta.filter(Boolean).length?' '+tx('lista_falta',{l:falta.filter(Boolean).join(', ')}):'');
+  const tit=o.titulo||tx('lista_t');const fl=falta.filter(Boolean);
+  const nota=traj?tx('traj_nota'):tx('lista_nota')+(fl.length?' '+tx('lista_falta',{l:fl.join(', ')}):'');
   D.mapas._lista={id:'_lista',tmp:true,free:true,t:[tit,tit],sub:[o.sub||'',o.sub||''],nota:[nota,nota],bbox:[Math.min(...lo)-pad,Math.min(...la)-pad,Math.max(...lo)+pad,Math.max(...la)+pad],z:[3,13],
-    lugares:ks.map(k=>[k,1]),fontes:['ob','ne','tt'],regioes:[],rotas:[],poligonos:[],linhas:[],estradas:false};
+    lugares:ks.map(k=>[k,1]),fontes:['ob','ne','tt'],regioes:[],rotas:[],poligonos:[],linhas:[],estradas:false,
+    paradas:traj&&passos.length>1?passos:undefined,pinfo:traj?info:undefined,seq:traj&&passos.length>1,faltaT:traj?faltaT:undefined};
   await abrirMapa('_lista',{modo:o.modo})}
+function parseRefArr(x){const p=parseRefAny(x);return p?[p.b,p.c,p.v1||0,p.v2&&p.v2!==p.v1?p.v2:0]:[]}
 
 /* ---------------- abrir ---------------- */
 async function abrir(o){o=o||{};try{await carregar()}catch(e){toast(tx('erro'));return}
   if(o.onInsert){o.modo='editor'}
   if(o.periodo!=null){const id=mapaDoPeriodo(o.periodo);if(!id){toast(tx('sem_periodo'));await abrirBiblioteca(o);return}o.mapa=id}
-  if(Array.isArray(o.lugares)){await abrirLista(o);if(H)H.onInsert=o.onInsert;return}
+  if(Array.isArray(o.lugares)||Array.isArray(o.trajeto)){await abrirLista(o);if(H)H.onInsert=o.onInsert;return}
   if(o.lugar&&typeof o.lugar==='object'){o.lugar=acharLugar(o.lugar);if(!o.lugar){toast(tx('sem_res'));return}}
   if(o.ref&&o.mapa&&!o.passagem){const p=parseRefAny(o.ref);if(p)o.passagem={b:p.b,c:p.c,v:p.v1}}
   if(o.mapa){if(!podeAbrir(o.mapa)){planGate('mapa');return}let passo=null;
@@ -403,7 +468,7 @@ function clique(e){const b=e.target.closest('[data-m]');if(!b||!H)return;const a
   if(a==='cat'){H.cat=b.dataset.k;H.el.querySelectorAll('.mpl-chips .chip').forEach(c=>c.classList.toggle('on',c===b));desenhaLista();return}
   if(a==='mapa'){const id=b.dataset.id;if(!podeAbrir(id)){planGate('mapa');return}const modo=H.modo,cb=H.onInsert,daBib=!H.id;abrirMapa(id,{modo,lugar:b.dataset.l}).then(()=>{if(H){H.onInsert=cb;H.voltarBib=daBib}});return}
   if(a==='lugar'){const k=b.dataset.k;if(H.map&&H.mk&&H.mk[k]){mostraLugar(k);return}const modo=H.modo,cb=H.onInsert;abrir({lugar:k,modo}).then(()=>{if(H){H.onInsert=cb;H.voltarBib=true}});return}
-  if(a==='geral'){mostraAlternativas(null);Object.values(H.mk||{}).forEach(mk=>{const el=mk.getElement&&mk.getElement();el&&el.firstElementChild&&el.firstElementChild.classList.remove('sel')});painelMapa();return}
+  if(a==='geral'){mostraAlternativas(null);Object.values(H.mk||{}).forEach(mk=>{const el=mk.getElement&&mk.getElement();el&&el.firstElementChild&&el.firstElementChild.classList.remove('sel','atual','prox')});painelMapa();return}
   if(a==='passo'){irPasso(+b.dataset.i);return}
   if(a==='ler'){const r=JSON.parse(b.dataset.r);lerRef(r);return}
   if(a==='todos'){const l=D.lug[b.dataset.k];const el=H.el.querySelector('#mpmVs');el.innerHTML=l.v.map(v=>`<button data-m="ler" data-r="${esc(JSON.stringify(vCode(v)))}">${esc(refTxt(vCode(v)))}</button>`).join('');return}
@@ -413,7 +478,8 @@ function clique(e){const b=e.target.closest('[data-m]');if(!b||!H)return;const a
   if(a==='camadas'){camadasSheet();return}
   if(a==='fontes'){fontesSheet();return}
   if(a==='zin'){H.map.zoomIn(0.75);return}if(a==='zout'){H.map.zoomOut(0.75);return}if(a==='fit'){H.map.flyToBounds(H.bounds,Object.assign(encaixe(),{animate:true,duration:0.6}));return}
-  if(a==='grip'){const p=H.el.querySelector('#mpmPanel');H.panelState=p.dataset.s==='open'?'peek':'open';p.dataset.s=H.panelState;return}
+  if(a==='grip'){if(b._arrastou)return;estado(H.panelState==='open'?'peek':H.panelState==='min'?'peek':'open');return}
+  if(a==='painel'){estado(H.panelState==='min'?(innerWidth>=900?'open':'peek'):'min');return}
   if(a==='inserir'){inserir(b.dataset.k||H.sel);return}
   if(a==='guardar'){guardarMapa();return}
   if(a==='limpar'){limparGuardados();return}

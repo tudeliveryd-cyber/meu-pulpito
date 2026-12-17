@@ -8,6 +8,7 @@ const all = [
   { name: 'desktop-chromium', use: { viewport: { width: 1440, height: 900 }, launchOptions: process.env.MP_CHROME ? { executablePath: process.env.MP_CHROME } : {} }, engine: 'chromium' },
   { name: 'iphone-webkit', use: { ...devices['iPhone 15'] }, engine: 'webkit' },
   // sem WebKit instalado: tela e toque do iPhone 15 no Chromium (MP_BROWSERS=iphone-chromium). Não substitui o teste no Safari.
+  { name: 'tablet-chromium', use: { ...devices['iPad (gen 7)'], browserName: 'chromium', defaultBrowserType: 'chromium', launchOptions: process.env.MP_CHROME ? { executablePath: process.env.MP_CHROME } : {} }, engine: 'tablet' },
   { name: 'iphone-chromium', use: { ...devices['iPhone 15'], browserName: 'chromium', defaultBrowserType: 'chromium', launchOptions: process.env.MP_CHROME ? { executablePath: process.env.MP_CHROME } : {} }, engine: 'iphone-chromium' }
 ];
 module.exports = {

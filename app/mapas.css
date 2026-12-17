@@ -78,7 +78,7 @@ html[data-mode="dark"] .mpm-cred button{background:rgba(8,13,22,.78);color:#C4C9
 
 /* marcadores e rótulos */
 .mpm-mk{background:none;border:0}
-.mk{position:absolute;transform:translate(-7px,-7px);display:flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer;pointer-events:auto}
+.mk{position:absolute;transform:translate(-7px,-7px);display:flex;align-items:center;white-space:nowrap;cursor:pointer;pointer-events:auto}
 .mk>i{position:relative;width:14px;height:14px;border-radius:50%;flex:none;box-sizing:border-box;background:#101827;border:2.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 .mk.r1>i{width:16px;height:16px;transform:translate(-1px,-1px)}
 .mk.p>i{background:#5B6B8C}
@@ -87,6 +87,12 @@ html[data-mode="dark"] .mpm-cred button{background:rgba(8,13,22,.78);color:#C4C9
 .mk.t-agua>i{opacity:0;width:6px;height:6px}.mk.t-agua{transform:translate(-3px,-8px)}.mk.t-ilha>i,.mk.t-regiao>i{background:#7B6A4A}
 .mk>i u{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-3px);text-decoration:none;font-size:10px;font-weight:800;line-height:1;background:#A8771E;color:#fff;border-radius:9px;padding:3px 5px;box-shadow:0 1px 2px rgba(0,0,0,.3);font-family:var(--ui)}
 .mk b{font-family:var(--head);font-weight:800;font-size:13px;color:#101827;letter-spacing:.01em;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 4px #fff,0 0 6px rgba(255,255,255,.9);display:flex;flex-direction:column;line-height:1.1}
+/* posição do nome em volta do ponto (o app escolhe a primeira livre): direita, esquerda, embaixo, em cima */
+.mk b{position:absolute;top:50%;left:calc(100% + 6px);transform:translateY(-50%)}
+.mk.pl-l b{left:auto;right:calc(100% + 6px);align-items:flex-end;text-align:right}
+.mk.pl-b b{left:50%;top:calc(100% + 3px);transform:translateX(-50%);align-items:center;text-align:center}
+.mk.pl-t b{left:50%;top:auto;bottom:calc(100% + 3px);transform:translateX(-50%);align-items:center;text-align:center}
+.mk.num.pl-t b{bottom:calc(100% + 19px)}
 .mk.r1 b{font-size:14.5px}.mk.r3 b{font-size:12px;font-weight:700}
 .mk.t-agua b{color:#1F5A8C;font-style:italic;font-weight:700}
 .mk b small{display:none;font-family:var(--ui);font-size:10.5px;font-weight:600;color:#4B5565}
@@ -115,12 +121,22 @@ html[data-mode="dark"] .mpm-seta i{filter:drop-shadow(0 0 1.5px #0A111D)}
 /* painel: folha de baixo no celular, lateral no computador */
 .mpm-panel{position:absolute;left:0;right:0;bottom:0;z-index:600;background:var(--surface);border-radius:var(--rd-xl) var(--rd-xl) 0 0;box-shadow:0 -10px 34px rgba(8,13,22,.2);display:flex;flex-direction:column;max-height:72%;transition:max-height .28s var(--ease)}
 .mpm-panel[data-s=peek]{max-height:34%}
+/* recolhido: só a alça (e a barra de etapas, se houver); o mapa ocupa a tela */
+.mpm-panel[data-s=min]{max-height:none}
+.mpm-panel[data-s=min] .mpm-pc{overflow:hidden;padding-top:0;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.mpm-panel[data-s=min] .mpm-pc>:not(.mpm-step){display:none}
+.mpm-panel[data-s=min] .mpm-step{margin:0}
+.mpm-panel[data-s=min]:not(:has(.mpm-step)) .mpm-pc{padding:0 0 env(safe-area-inset-bottom)}
+.mpm-zoom [aria-pressed=true]{color:var(--gold-icon,#A67F22)}
 .mpm-grip{height:26px;display:flex;align-items:center;justify-content:center;flex:none;width:100%}
 .mpm-grip i{width:44px;height:5px;border-radius:3px;background:var(--line)}
 .mpm-pc{overflow-y:auto;padding:0 max(18px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 18px) max(18px,env(safe-area-inset-left,0px));-webkit-overflow-scrolling:touch}
 @media (min-width:900px){
  .mpm-panel,.mpm-panel[data-s=peek]{left:auto;top:12px;right:12px;bottom:12px;width:390px;max-height:none;border-radius:var(--rd-lg);box-shadow:var(--shadow)}
  .mpm-grip{display:none}.mpm-pc{padding:18px 20px 20px}
+ .mpm-panel[data-s=min]{top:auto;bottom:12px;max-height:none}
+ .mpm-panel[data-s=min]:not(:has(.mpm-step)){display:none}
+ .mpm-panel[data-s=min] .mpm-pc{padding:12px}
  .mpm-zoom{right:414px}
 }
 @media (prefers-reduced-motion:reduce){.mpm-panel{transition:none}.mpl-card{transition:none}}
@@ -187,3 +203,29 @@ html[data-mode="dark"] .mpm-seta i{filter:drop-shadow(0 0 1.5px #0A111D)}
 .mpm-fonte .ok{color:var(--ok);font-weight:700}.mpm-fonte p{font-size:var(--fs-meta);margin:6px 0 0;line-height:1.5;word-break:break-word}
 .mpm .ov,.mpm .sheet{z-index:900}
 @media (max-width:600px){.mpm-rg span{font-size:10.5px;letter-spacing:.2em}}
+
+/* etapa atual e próxima parada */
+.mk.atual>i{background:#A8771E;border-color:#fff;box-shadow:0 0 0 5px rgba(214,173,85,.45),0 1px 4px rgba(0,0,0,.4)}
+.mk.atual>i::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid rgba(168,119,30,.7);animation:mpmPulso 1.8s ease-out infinite}
+.mk.atual b{color:#7A5A12}
+.mk.prox>i{box-shadow:0 0 0 3px #fff,0 0 0 5.5px #A8771E}
+.mk.prox>i::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px dashed rgba(168,119,30,.85)}
+html[data-mode="dark"] .mk.atual>i{background:#E2B85C;border-color:#0A111D}
+html[data-mode="dark"] .mk.prox>i{box-shadow:0 0 0 3px #0A111D,0 0 0 5.5px #E2B85C}
+html[data-mode="dark"] .mk.atual b{color:#E9C46A}
+@keyframes mpmPulso{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.mpm-prox{display:block;font-size:12px;font-weight:600;color:var(--faint,#5F6774);margin-top:2px}
+.mpm-pc.troca>*{animation:mpmEntra .32s var(--ease,ease) both}
+@keyframes mpmEntra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.mk.atual>i::after{animation:none;display:none}.mpm-pc.troca>*{animation:none}}
+
+.mpl-tipo{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:2px 8px 2px 6px;margin-right:6px;vertical-align:middle}
+.mpl-tipo svg{width:13px;height:13px}
+.mpl-tipo.traj{background:rgba(214,173,85,.2);color:#7A5A12}
+.mpl-tipo.loc{background:rgba(95,103,116,.13);color:var(--faint,#5F6774)}
+html[data-mode="dark"] .mpl-tipo.traj{color:#E9C46A}
+html[data-mode="dark"] .mpl-tipo.loc{color:#A7AFBD}
+.mpm-h .mpl-tipo{margin-bottom:6px}
+.mpm-evt{display:block;font-size:13px;font-weight:600;margin:2px 0}
+.mpm-falta{margin:0;padding-left:18px;font-size:14px}.mpm-falta li{margin:4px 0}.mpm-falta button{color:var(--gold-icon,#A67F22);font-weight:600}
+.mk.sob{display:none}
