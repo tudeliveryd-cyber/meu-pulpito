@@ -209,3 +209,47 @@ test('Modo Pregar: ao fechar o mapa volta exatamente ao mesmo ponto', async ({ p
   await expect(page.locator('#mpm')).toHaveCount(0);
   await expect.poll(() => page.evaluate(() => document.getElementById('pgScroll').scrollTop)).toBe(antes);
 });
+
+test('favoritos: a estrela guarda o mapa, ele aparece em Favoritos e continua depois de recarregar', async ({ page }) => {
+  const erros = await abrir(page);
+  await page.evaluate(() => mpMapas.abrir({ mapa: 'paulo-2' }));
+  await mapaPronto(page);
+  const est = page.locator('#mpm [data-m=fav]').first();
+  await est.click();
+  await expect(est).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => page.evaluate(() => (JSON.parse(localStorage.getItem('pulpito.meta') || '{}').mapFav || []))).toContain('m:paulo-2');
+  await page.reload();
+  await page.waitForFunction(() => !!window.mpDS);
+  await page.evaluate(() => mpDS.local());
+  await page.locator('[data-act=mapaLib]').first().click();
+  await page.locator('#mpm [data-m=cat][data-k=fav]').click();
+  await expect(page.locator('#mpm .mpl-card')).toHaveCount(1);
+  await expect(page.locator('#mpm .mpl-card').first()).toContainText('Segunda viagem');
+  expect(erros).toEqual([]);
+});
+
+test.describe('sem internet', () => {
+  test.use({ serviceWorkers: 'allow' });
+  test('mapa guardado abre sem internet, com relevo', async ({ page, context, browserName }) => {
+    test.setTimeout(150000);
+    test.skip(browserName === 'webkit', 'o WebKit do Playwright não roda service worker em modo de teste');
+    await abrir(page);
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await page.evaluate(() => mpMapas.abrir({ mapa: 'paulo-1' }));
+    await mapaPronto(page);
+    await page.evaluate(() => document.querySelector('#mpm [data-m=guardar]').click());
+    await expect(page.locator('body')).toContainText('Mapa guardado para usar sem internet', { timeout: 60000 });
+    const n = await page.evaluate(async () => (await (await caches.open('pulpito-mapas')).keys()).length);
+    expect(n).toBeGreaterThan(20);
+    await context.setOffline(true);
+    await page.reload();
+    await page.waitForFunction(() => !!window.mpDS);
+    await page.evaluate(() => mpDS.local());
+    await page.locator('[data-act=mapaLib]').first().click();
+    await page.locator('#mpm .mpl-card[data-id="paulo-1"]').click();
+    await mapaPronto(page);
+    await expect.poll(() => page.locator('#mpm .mk').count()).toBeGreaterThan(5);
+    await expect(page.locator('#mpm')).toContainText('Primeira viagem');
+    await context.setOffline(false);
+  });
+});

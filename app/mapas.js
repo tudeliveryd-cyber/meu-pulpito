@@ -5,7 +5,7 @@
 // Dados em mapas/ (gerados por tools/mapas/gerar.py a partir de fontes abertas; ver mapas/fontes.json).
 (function(){
 'use strict';
-const VER='1';
+const VER='2'; // mude sempre que os dados dos mapas mudarem: o cache dos mapas no aparelho guarda pelo nome do arquivo
 const U=p=>'mapas/'+p+(p.endsWith('/')?'':'?v='+VER);
 const LANG=()=>prefs.ui==='pt'?'pt':'es';
 const LI=()=>LANG()==='pt'?0:1;
@@ -281,8 +281,20 @@ function rotulos(){if(!H||!H.map||!H.mk)return;const z=H.map.getZoom(),dz=z-(H.z
     const fixo=mk._k===H.sel||sp.classList.contains('num')||sp.classList.contains('atual')||sp.classList.contains('prox');
     const cobre=vistos.some(o=>r.left<o.right-3&&r.right>o.left+3&&r.top<o.bottom-3&&r.bottom>o.top+3);
     if(cobre&&!fixo)sp.classList.add('sob');else vistos.push(r)})}
+  // números de etapas que caem um sobre o outro neste zoom (trajetos densos): ficam juntos no de menor número,
+  // como «15·16» ou, com mais de três, «15 +3». A etapa atual e a próxima parada ficam sempre com o próprio número.
+  {const us=[];Object.values(H.mk).forEach(mk=>{const el=mk.getElement&&mk.getElement();const u=el&&el.querySelector('.mk>i>u');if(!u)return;
+      if(!u.dataset.n)u.dataset.n=u.textContent;u.textContent=u.dataset.n;u.classList.remove('ag');const sp=u.closest('.mk');
+      us.push({u,n:parseInt(u.dataset.n,10)||0,p:[u.dataset.n],fixo:sp.classList.contains('atual')||sp.classList.contains('prox')})});
+    us.sort((a,b)=>a.n-b.n);let fica=us;const txt=f=>{const ns=f.p.join('·').split('·');f.u.textContent=ns.length<=2?ns.join('·'):ns[0]+' +'+(ns.length-1)};
+    // junta, mede de novo (o número juntado fica mais largo) e repete até nada mais se sobrepor
+    for(let volta=0;volta<5;volta++){const rs=fica.map(f=>f.u.getBoundingClientRect());const novo=[];let mudou=false;
+      fica.forEach((f,i)=>{const r=rs[i];if(!r.width){novo.push(f);return}
+        const alvo=!f.fixo&&novo.find(g=>{const q=g.r;return !g.fixo&&q&&r.left<q.right+2&&r.right>q.left-2&&r.top<q.bottom+2&&r.bottom>q.top-2});
+        if(alvo){f.u.classList.add('ag');alvo.p.push(...f.p);mudou=true}else{f.r=r;novo.push(f)}});
+      fica=novo;fica.forEach(txt);if(!mudou)break}}
   // obstáculos: os pontos e os números das etapas de todos os marcadores
-  const obst=[];for(const mk of Object.values(H.mk)){const el=mk.getElement&&mk.getElement();if(!el)continue;el.querySelectorAll('.mk>i,.mk>i>u').forEach(n=>{const r=n.getBoundingClientRect();if(r.width)obst.push({k:mk._k,r})})}
+  const obst=[];for(const mk of Object.values(H.mk)){const el=mk.getElement&&mk.getElement();if(!el)continue;el.querySelectorAll('.mk>i,.mk>i>u').forEach(n=>{const r=n.getBoundingClientRect();if(r.width)obst.push({k:mk._k,r,u:n.tagName==='U'})})}
   const bate=(r,L)=>L.some(o=>r.left<o.right+2&&r.right>o.left-2&&r.top<o.bottom+1&&r.bottom>o.top-1);
   const fora=r=>r.left<caixa.left+4||r.right>caixa.right-4||r.top<caixa.top+4||r.bottom>caixa.bottom-4;
   const POS=['','pl-l','pl-b','pl-t'];
@@ -290,12 +302,12 @@ function rotulos(){if(!H||!H.map||!H.mk)return;const z=H.map.getZoom(),dz=z-(H.z
   for(const mk of lista){const el=mk.getElement&&mk.getElement();if(!el)continue;const sp=el.firstElementChild;if(!sp)continue;
     if(sp.classList.contains('sob'))continue;const vis=mk._r===1||mk._k===H.sel||(mk._r===2&&dz>=-0.3)||(mk._r===3&&dz>=0.7);sp.classList.toggle('esc',!vis);if(!vis)continue;
     sp.classList.remove('nl');const b=sp.querySelector('b');if(!b)continue;
-    const outros=obst.filter(o=>o.k!==mk._k).map(o=>o.r);
+    const outros=obst.filter(o=>o.k!==mk._k).map(o=>o.r),selos=obst.filter(o=>o.u&&o.k!==mk._k).map(o=>o.r);
     // tenta à direita, à esquerda, embaixo e em cima; fica na primeira posição livre
     let ok=null,soNomes=null;
     for(const pz of POS){POS.forEach(c=>c&&sp.classList.remove(c));if(pz)sp.classList.add(pz);const r=b.getBoundingClientRect();
-      const livreNomes=!bate(r,boxes);if(livreNomes&&!bate(r,outros)&&!fora(r)){ok={pz,r};break}if(livreNomes&&!soNomes&&!fora(r))soNomes={pz,r}}
-    // nomes principais e o lugar escolhido aparecem mesmo sobre algum ponto, desde que não cubram outro nome
+      const livreNomes=!bate(r,boxes);if(livreNomes&&!bate(r,outros)&&!fora(r)){ok={pz,r};break}if(livreNomes&&!soNomes&&!fora(r)&&!bate(r,selos))soNomes={pz,r}}
+    // nomes principais e o lugar escolhido aparecem mesmo sobre algum ponto, desde que não cubram outro nome nem o número de uma etapa
     if(!ok&&(mk._r===1||mk._k===H.sel))ok=soNomes;
     if(!ok&&mk._k===H.sel){POS.forEach(c=>c&&sp.classList.remove(c));ok={pz:'',r:b.getBoundingClientRect()}}
     POS.forEach(c=>c&&sp.classList.remove(c));
@@ -379,9 +391,10 @@ function lat2y(lat,z){const r=lat*Math.PI/180;return Math.floor((1-Math.log(Math
 async function guardarMapa(){if(!window.caches){toast(tx('off_err'));return}const m=H.m;const b=m.bbox;const urls=new Set([U('indice.json'),U('lugares.json'),U('base.json'),U('m/'+m.id+'.json'),U('fontes.json'),'vendor/leaflet/leaflet.js','vendor/leaflet/leaflet.css','mapas.js','mapas.css?v='+VER]);
   if(m.estradas)urls.add(U('estradas.json'));
   for(let z=Math.max(3,m.z[0]-1);z<=Math.min(15,m.z[1]);z++){const x0=lon2x(b[0],z),x1=lon2x(b[2],z),y0=lat2y(b[3],z),y1=lat2y(b[1],z);if((x1-x0+1)*(y1-y0+1)>400)continue;for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++)urls.add(`mapas/relevo/${z}/${x}/${y}.webp`)}
+  // um bloco de relevo que responde 404 é mar ou fica fora da área com relevo: não existe, então não há o que guardar
   const L_=[...urls];const c=await caches.open(CACHE_M);let ok=0,feito=0;const bt=H.el.querySelectorAll('[data-m=guardar]');
   const prog=()=>bt.forEach(x=>x.textContent=tx('off_prog',{p:Math.round(feito/L_.length*100)}));
-  const fila=L_.slice();const worker=async()=>{while(fila.length){const u=fila.shift();try{if(!(await c.match(u))){const r=await fetch(u);if(r.ok){await c.put(u,r);ok++}}else ok++}catch(e){}feito++;if(feito%10===0)prog()}};
+  const fila=L_.slice();const worker=async()=>{while(fila.length){const u=fila.shift();try{if(!(await c.match(u))){const r=await fetch(u);if(r.ok){await c.put(u,r);ok++}else if(r.status===404&&u.includes('/relevo/'))ok++}else ok++}catch(e){}feito++;if(feito%10===0)prog()}};
   prog();await Promise.all([worker(),worker(),worker(),worker()]);
   bt.forEach(x=>x.innerHTML=IC.down+esc(tx('off_guardar')));toast(ok>=L_.length*0.6?tx('off_ok'):tx('off_err'))}
 async function limparGuardados(){if(window.caches)await caches.delete(CACHE_M);toast(tx('off_limpo'));usoTxt()}
