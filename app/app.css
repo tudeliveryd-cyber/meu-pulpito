@@ -1346,3 +1346,4 @@ a.banner,a.banner:visited{text-decoration:none;color:var(--fg)}
 }
 .es-home{display:flex;flex-direction:column;gap:18px}.es-home[hidden]{display:none}
 .es-reading .sn-tx{display:flex;flex-direction:column;gap:3px}.es-reading .serif{font-family:var(--read);font-size:var(--fs-sermon);font-weight:700;color:var(--fg)}
+.nextp.es-reading .sn-tx span.serif{font-family:var(--read);font-size:var(--fs-sermon);font-weight:700;color:var(--fg);line-height:1.3}
