@@ -1026,7 +1026,7 @@ function loadLocal(){sermons=ls.get(keyOf('s'),[])||[];notes=ls.get(keyOf('n'),[
 function fixMeta(){if(meta.read&&typeof meta.read==='object')prefs.p=Object.assign({},prefs.p,meta.read);if(!Array.isArray(meta.cats))meta.cats=t('cats').slice();if(!Array.isArray(meta.favVerses))meta.favVerses=[];if(!Array.isArray(meta.dicFav))meta.dicFav=[];if(!Array.isArray(meta.dicHist))meta.dicHist=[];if(!Array.isArray(meta.curFav))meta.curFav=[];if(typeof meta.name!=='string')meta.name=''}
 function cacheAll(){ls.set(keyOf('n'),notes);ls.set(keyOf('s'),sermons);ls.set(keyOf('a'),agenda);ls.set(keyOf('m'),meta);try{pubTouch()}catch(e){}}
 const strip=x=>{const c=JSON.parse(JSON.stringify(x));delete c.id;return c};
-function setSync(ok,msg){if(ok&&sync.msg==='sync_fail'&&Date.now()-(cloudFail.at||0)<20000)return;sync={ok,msg};$$('[data-sync]').forEach(el=>{el.innerHTML=syncHtml()})}
+function setSync(ok,msg){if(ok&&sync.msg==='sync_fail'&&Date.now()-(cloudFail.at||0)<20000)return;sync={ok,msg};$$('[data-sync]').forEach(el=>{el.innerHTML=syncHtml()});const sv=$('#edSaved');if(sv&&E&&!E.dirty)sv.innerHTML=savedHtml()}
 /* Gravação recusada pela nuvem (permissão, documento grande demais, cota): avisa no indicador.
    Falta de sinal não chega aqui (o Firestore guarda e envia depois), então não gera aviso falso. */
 function cloudFail(e){const c=e&&e.code;if(c==='unavailable'||c==='cancelled'){setSync(false,'sync_pend');return}
@@ -1036,6 +1036,12 @@ function lsFull(){if(lsFull._on||!document.body)return;lsFull._on=1;const d=docu
   d.innerHTML=`<span>${esc(t('ls_full'))}</span><button type="button" aria-label="OK">✕</button>`;d.querySelector('button').onclick=()=>d.remove();document.body.appendChild(d)}
 window.mpC6={lsSet:(k,v)=>ls.set(k,v),cloudFail,setSync,syncMsg:()=>sync.msg,failAgo:ms=>{cloudFail.at=Date.now()-ms}}; // usado pelos testes automáticos (tests/c6)
 const syncHtml=()=>`<span class="dot ${sync.ok?'ok':''}"></span>${esc(t(sync.msg))}`;
+/* indicador do editor: salvo na conta, ou salvo no aparelho esperando sinal */
+const svPend=()=>!localMode&&['sync_pend','sync_off','sync_fail','sync_err'].includes(sync.msg);
+const savedHtml=()=>svPend()?`<span class="dot warn"></span><span class="st">${esc(t('sv_dev'))}</span>`:ic('check')+`<span class="st">${esc(t('saved'))}</span>`;
+function netBar(){let b=$('#netBar');const off=navigator.onLine===false;if(!b){if(!off)return;b=document.createElement('div');b.id='netBar';b.setAttribute('role','status');document.body.appendChild(b)}
+  b.className=off?'off':'back';b.innerHTML=`<span class="dot ${off?'warn':'ok'}"></span>${esc(t(off?'net_off':'net_back'))}`;clearTimeout(netBar._t);if(!off)netBar._t=setTimeout(()=>b.remove(),3500)}
+window.addEventListener('offline',netBar);window.addEventListener('online',netBar);setTimeout(netBar,1200);
 
 /* Gravação na nuvem agrupada: o aparelho guarda na hora (localStorage); o Firestore recebe só depois de uma pausa
    (lazy), ou na hora para ações pontuais. Evita uma gravação a cada pausa curta na digitação. */
@@ -1713,6 +1719,8 @@ function upHtml(up,skip){const L=up.filter(e=>e!==skip).slice(0,3);if(!L.length&
    :`<div class="up-empty"><span class="sub">${esc(t('up_none'))}</span><button class="btn sm ghost" data-act="tab" data-k="agenda">${ic('plus')}${esc(t('up_add'))}</button></div>`}</div>`}
 Object.assign(I18N.pt,{so_t:'Ordenar',so_upd:'Editados por último',so_title:'Título (A–Z)',so_new:'Criados recentemente',so_old:'Mais antigos',lf_clear:'Limpar filtros'});
 Object.assign(I18N.es,{so_t:'Ordenar',so_upd:'Editados por último',so_title:'Título (A–Z)',so_new:'Creados recientemente',so_old:'Más antiguos',lf_clear:'Quitar filtros'});
+Object.assign(I18N.pt,{sv_dev:'Salvo no aparelho',net_off:'Sem internet. Tudo o que você escrever fica salvo neste aparelho.',net_back:'Conexão de volta. Enviando suas alterações.'});
+Object.assign(I18N.es,{sv_dev:'Guardado en el equipo',net_off:'Sin internet. Todo lo que escriba queda guardado en este equipo.',net_back:'Conexión restablecida. Enviando sus cambios.'});
 Object.assign(I18N.pt,{p_now:'Agora'});
 Object.assign(I18N.es,{p_now:'Ahora'});
 Object.assign(I18N.pt,{org_go:'Ir para',org_dupd:'Duplicado logo abaixo. Toque em Desfazer se não quiser.'});
@@ -2335,7 +2343,7 @@ function openEditor(id,fresh){
   $('#app').innerHTML=`<div class="ed-view">
    <div class="ed-top"><div class="in">
      <button class="iconbtn" data-act="edBack" aria-label="${esc(t('close'))}">${ic('back')}</button>
-     <span class="saved" id="edSaved" role="status">${ic('check')}<span class="st">${esc(t('saved'))}</span></span>
+     <span class="saved" id="edSaved" role="status" data-act="syncInfo">${savedHtml()}</span>
      <button class="iconbtn" data-act="undo" data-keep aria-label="${esc(t('undo'))}">${ic('undo')}</button>
      <button class="iconbtn" data-act="redo" data-keep aria-label="${esc(t('redo'))}">${ic('redo')}</button>
      <button class="iconbtn" data-act="edMenu" aria-label="${esc(t('more'))}">${ic('more')}</button>
@@ -2399,10 +2407,10 @@ function edRedo(){if(!E||!E.R.length)return;const h=E.R.pop();E.U.push(h);setEd(
 function commitHist(){if(!E||!E.base||!E.s.html||E.base===E.s.html)return;const s=sermons.find(x=>x.id===E.s.id);if(!s)return;
   s.hist=[{at:E.baseAt||Date.now(),html:E.base}].concat(s.hist||[]).slice(0,12);E.s.hist=s.hist;E.base=s.html;E.baseAt=Date.now();putSermon(s,{silent:true})}
 function edSave(force){if(!E)return;clearTimeout(E.saveT);if(!E.dirty&&!force&&!E.isNew)return;const ed=$('#ed');if(!ed)return;
-  const html=cleanHtml(ed.innerHTML);if(!force&&!E.isNew&&html===E.s.html){E.dirty=false;const sv0=$('#edSaved');if(sv0)sv0.innerHTML=ic('check')+`<span class="st">${esc(t('saved'))}</span>`;return}E.s.html=html;E.s.v=2;const d=derive(E.s);E.s.title=d.title;E.s.passage=d.passage;
+  const html=cleanHtml(ed.innerHTML);if(!force&&!E.isNew&&html===E.s.html){E.dirty=false;const sv0=$('#edSaved');if(sv0)sv0.innerHTML=savedHtml();return}E.s.html=html;E.s.v=2;const d=derive(E.s);E.s.title=d.title;E.s.passage=d.passage;
   if(E.isNew&&!d.text.trim()){return}
   if(!E.s.langSet){const dl=detectSure(d.title+' '+d.text);if(dl)E.s.lang=dl;else if(!E.s.lang)E.s.lang=detectLang(d.text)}
-  E.isNew=false;E.dirty=false;const cur=sermons.find(x=>x.id===E.s.id);if(cur&&cur.hist)E.s.hist=cur.hist;putSermon(E.s,{silent:true,lazy:!force});updWc();if(E.wasEmpty!==!d.text.trim()){E.wasEmpty=!d.text.trim();drawEdMeta()}const sv=$('#edSaved');if(sv)sv.innerHTML=ic('check')+`<span class="st">${esc(t('saved'))}</span>`}
+  E.isNew=false;E.dirty=false;const cur=sermons.find(x=>x.id===E.s.id);if(cur&&cur.hist)E.s.hist=cur.hist;putSermon(E.s,{silent:true,lazy:!force});updWc();if(E.wasEmpty!==!d.text.trim()){E.wasEmpty=!d.text.trim();drawEdMeta()}const sv=$('#edSaved');if(sv)sv.innerHTML=savedHtml()}
 function closeEditor(then){if(!E)return;bpClose();edSave();commitHist();cloudFlush();document.removeEventListener('selectionchange',tbState);document.removeEventListener('selectionchange',trackRange);E=null;view.overlay=null;then?then():render(true)}
 function curBlock(){const ed=$('#ed');const sel=getSelection();if(!ed||!sel.rangeCount)return null;let n=sel.anchorNode;if(!ed.contains(n))return null;
   while(n&&n.parentNode!==ed)n=n.parentNode;return n&&n.nodeType===1?n:null}
@@ -3396,6 +3404,7 @@ const ACT={
   tab:b=>{if(b.dataset.k==='list'){listState.f='all';listState.cat=''}go(b.dataset.k)},
   list:b=>{listState.f=b.dataset.f||'all';listState.cat='';listState.q='';go('list')},
   new:()=>newSermon(),
+  syncInfo:()=>toast(t(localMode?'sync_local':sync.msg)),
   lClear:()=>{listState.q='';listState.f='all';listState.cat='';listState.ser='';render()},
   lib:()=>{listState.mode='n';listState.q='';listState.nt='';go('list')},ser:()=>{listState.mode='s';listState.f='ser';listState.ser='';listState.cat='';listState.q='';go('list')},
   open:b=>openEditor(b.dataset.id),
