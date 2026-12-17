@@ -20,7 +20,7 @@ service cloud.firestore {
         && (!request.resource.data.keys().hasAny(['email']) || (request.resource.data.email is string && request.resource.data.email.size() <= 200))
         && (!request.resource.data.keys().hasAny(['wa']) || (request.resource.data.wa is string && request.resource.data.wa.size() <= 40))
         && (!request.resource.data.keys().hasAny(['uses']) || (request.resource.data.uses is map && request.resource.data.uses.size() <= 200))
-        && (!request.resource.data.keys().hasAny(['payReq']) || request.resource.data.payReq is map);
+        && (!request.resource.data.keys().hasAny(['payReq']) || (request.resource.data.payReq is map && request.resource.data.payReq.size() <= 10));
     }
     match /stats/{uid} {
       allow read, delete: if isAdmin();
@@ -75,7 +75,9 @@ service cloud.firestore {
     }
     // Página pública do pastor (meupulpito.com/p/#uid): qualquer um lê; só o próprio pastor escreve, com campos limitados.
     match /pub/{uid} {
-      allow read: if true;
+      // Regras v2: cada página abre pelo endereço (get); a lista de todos os pastores só o administrador vê.
+      allow get: if true;
+      allow list: if isAdmin();
       allow create, update: if request.auth != null && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['on','n','ch','city','msg','wa','ig','ev','lang','photo','rp','upd'])
         && request.resource.data.on is bool
