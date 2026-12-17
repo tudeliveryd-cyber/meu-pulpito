@@ -307,9 +307,33 @@ test('Auditoria: Isaías abre com texto, nomes traduzidos, Jó sem data inventad
   const tr = await page.evaluate(() => mpEst._idx().then((d) => mpEst._traj(d.P.findIndex((x) => x[0] === 'paul_2479'))));
   const nomesTr = tr.payload.map((x) => x.lugar.nome);
   expect(nomesTr.filter((n) => /^Antioquia/.test(n)).length).toBe(2);
-  expect(nomesTr.indexOf('Salamina')).toBeLessThan(nomesTr.indexOf('Perga'));
+  expect(nomesTr.indexOf('Salamina')).toBeLessThan(nomesTr.indexOf('Perge'));
   expect(nomesTr).not.toContain('Galácia');
   expect(tr.payload.every((x) => x.ref && x.etapa)).toBe(true);
+  // Paulo: roteiro conferido versículo a versículo, em fases; só lugares aonde ele foi
+  const cur = await page.evaluate(() => mpEst._idx().then((d) => mpEst._cur(d.P.findIndex((x) => x[0] === 'paul_2479'))).then((c) => ({ n: c.n, ph: c.ph, p: c.payload, f2: c.fase(3) })));
+  expect(cur.ph).toBe(7);
+  const nm = cur.p.map((x) => x.lugar.nome);
+  for (const nao of ['Alexandria', 'Adramítio', 'Fenice', 'Itália', 'Síria']) expect(nm).not.toContain(nao);
+  for (const sim of ['Malta', 'Anfípolis', 'Apolônia', 'Quios', 'Cós']) expect(nm).toContain(sim);
+  expect(nm[nm.length - 1]).toBe('Roma');
+  expect(cur.p[cur.p.length - 1].ref).toBe('Atos 28:16');
+  expect(cur.p.find((x) => x.lugar.nome === 'Cnido').titulo).toContain('ao largo');
+  expect(cur.f2[0].etapa).toBe(1);
+  expect(cur.f2[0].lugar.nome).toBe('Derbe');
+  expect(cur.f2.map((x) => x.lugar.nome)).toContain('Tessalônica');
+  // a ficha mostra as fases, cada uma com o próprio mapa, e as etapas recomeçam em 1
+  await page.evaluate((i) => mpEst.openPerson(i), await page.evaluate(() => mpEst._idx().then((d) => d.P.findIndex((x) => x[0] === 'paul_2479'))));
+  const ps = page.locator('.sheet .es-sheet').last();
+  await expect(ps.locator('.es-stg')).toHaveCount(7);
+  await expect(ps.locator('[data-es="mapf"]')).toHaveCount(7);
+  await expect(ps.locator('.es-stg').nth(3)).toContainText('Segunda viagem missionária');
+  await expect(ps.locator('.es-stg').nth(6)).toContainText('Fenice');
+  await ps.locator('[data-es="mapf"][data-g="3"]').click();
+  await expect(page.locator('#mpm .leaflet-container')).toBeVisible();
+  await expect(page.locator('#mpm')).toContainText('Segunda viagem missionária');
+  await page.evaluate(() => document.querySelectorAll('.ov').forEach((o) => o.remove()));
+  await page.evaluate(() => { const m = document.getElementById('mpm'); if (m) m.remove(); });
   // linha do tempo: todas as datas aproximadas e as discutidas marcadas
   await irEstudos(page);
   await page.locator('.es-card[data-es="area"]').nth(3).click();

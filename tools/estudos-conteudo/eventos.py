@@ -223,6 +223,10 @@ EVENTOS = {
 # Ajustes técnicos da trajetória e da cronologia (sem texto próprio), conferidos com o texto bíblico na auditoria.
 # xl: lugares citados no trecho que não são etapa daquela pessoa; y: ano na mesma cronologia da fonte, quando a fonte põe o acontecimento fora da sequência.
 AJUSTES = {
+ "Saul proclaims Jesus": dict(vv={'jerusalem_636': 26}, xl={'barnabas_1722': ['damascus_322', 'caesarea_266', 'tarsus_1140']}),  # At 9:21 é a fala dos de Damasco; a chegada a Jerusalém é 9:26
+ "Disciples first called Christians": dict(vv={'antioch_68': 26}),  # At 11:19 fala dos dispersos; Barnabé leva Saulo a Antioquia em 11:26
+ "Crucifixion and Burial": dict(xl={'pilate_2365': ['golgotha_487']}, rv={'jesus_905': ['golgotha_487']}),  # Pilatos julga no pretório; o texto não o põe no Gólgota. Para Jesus, o Gólgota é a última etapa (Mt 27:33), mesmo a menos de 2 km de Jerusalém
+ "An angel rescues Peter from prison": dict(xl={'peter_2745': ['judea_657'], 'james_719': ['judea_657']}),  # At 12:19: é Herodes quem desce da Judeia
  "Ezra reads the Law": dict(y="-453", xl={'nehemiah_2172': ['water_gate_1230']}),  # Ne 8 vem depois da conclusão do muro (Ne 6:15; 7:73); a fonte datava em -535
  "Sermon on the Mount": dict(xl={'jesus_905': ['jerusalem_636']}),  # Jerusalém só é citada no ensino (Mt 5:35)
  "Joseph and Mary return from Egypt": dict(xl={'jesus_905': ['jerusalem_636'], 'mary_1938': ['jerusalem_636']}),
@@ -230,5 +234,4 @@ AJUSTES = {
  "Chaldeans withdraw from Jerusalem": dict(xl={'jeremiah_853': ['egypt_362']}),  # o Egito aparece na lembrança da aliança (Jr 34:13)
  "Voyage from Miletus to Jerusalem": dict(xl={'philip_2347': ['coos_308', 'rhodes_1000', 'patara_924', 'phenicia_944', 'cyprus_316', 'syria_1122', 'tyre_1184', 'jerusalem_636', 'ptolemais_959', 'judea_657']}),  # Filipe só recebe Paulo em Cesareia (At 21:8)
  "Return from Second Missionary Journey": dict(xl={'priscilla_2370': ['caesarea_266', 'antioch_68', 'galatia_431', 'phrygia_946', 'syria_1122']}),  # Priscila fica em Éfeso (At 18:19)
- "Saul proclaims Jesus": dict(xl={'barnabas_1722': ['damascus_322', 'caesarea_266', 'tarsus_1140']}),  # Barnabé aparece só em Jerusalém (At 9:27)
 }

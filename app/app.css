@@ -1397,3 +1397,7 @@ a.banner,a.banner:visited{text-decoration:none;color:var(--fg)}
 .es-stg .es-ste{font-weight:800;color:var(--gold-ink)}
 .es-stg{position:relative;padding-left:38px}
 .es-stg:not(:first-child)::before{content:'';position:absolute;left:13px;top:0;bottom:0;border-left:2px dashed var(--gold-icon);opacity:.7}
+/* roteiro em fases (Central): nota da fase, botão do mapa da fase e marca «ao largo» */
+.es-stgn{display:block;margin-top:2px;line-height:1.45}
+.es-stg .es-stgm{align-self:flex-start;margin-top:6px;min-height:40px}
+.es-stl{background:transparent;border:1px dashed var(--gold-icon);color:var(--muted)}

@@ -10,7 +10,7 @@ eventos.json {per:[11 × {pt:{t,ctx,dv}, es}], ev:{título inglês: {pt:{ctx}, e
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 OUT = os.path.join(HERE, '..', '..', 'app', 'estudos', 'conteudo'); os.makedirs(OUT, exist_ok=True)
-import livros_at1, livros_at2, livros_nt, pessoas_at, pessoas_nt, eventos
+import livros_at1, livros_at2, livros_nt, pessoas_at, pessoas_nt, eventos, roteiros
 
 L = {**livros_at1.LIVROS, **livros_at2.LIVROS, **livros_nt.LIVROS}
 assert sorted(L) == list(range(66)), sorted(set(range(66)) - set(L))
@@ -29,6 +29,17 @@ idx = json.load(open(os.path.join(HERE, '..', '..', 'app', 'estudos', 'idx.json'
 ids = {p[0] for p in idx['P']}
 falta = [k for k in pes if k not in ids]
 assert not falta, falta
+
+# roteiros conferidos versículo a versículo: [[títuloPT, títuloES, trecho, anoPT, anoES, notaPT, notaES, [[lugar, ref, marca]]]]
+lids = {l[0] for l in idx['L']}
+for k, fs in roteiros.ROTEIROS.items():
+    assert k in pes, k
+    it = []
+    for f in fs:
+        for st in f['s']: assert st[0] in lids, st
+        n = f['n'] or ('', '')
+        it.append([f['pt'], f['es'], f['r'], f['a'][0], f['a'][1], n[0], n[1], [list(st) for st in f['s']]])
+    pes[k] = {**pes[k], 'it': it}
 
 ev = {}
 titles = {e[0] for e in idx['E']}

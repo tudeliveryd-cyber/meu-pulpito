@@ -193,6 +193,11 @@ for i, row in enumerate(E):
     # [11] versículo em que cada lugar aparece (0 = fora do capítulo)
     xl = EVX.get(row[0], {}).get('xl') or {}
     row += [NIN[i], {str(PSLUG[k]): [LSLUG[x] for x in v] for k, v in xl.items()} or 0, VV[i]]
+    # versículo corrigido de um lugar quando a primeira menção não é a chegada (ex.: Antioquia em At 11:19 é dos dispersos; Paulo e Barnabé chegam em 11:26)
+    for x, v in (EVX.get(row[0], {}).get('vv') or {}).items(): row[11][row[6].index(LSLUG[x])] = v
+    # [12] lugares que voltam a ser etapa mesmo já visitados (ex.: Jesus volta a Jerusalém na entrada triunfal)
+    rv = EVX.get(row[0], {}).get('rv') or {}
+    row.append({str(PSLUG[k]): [LSLUG[x] for x in v] for k, v in rv.items()} or 0)
 assert sorted(set(x[8] for x in E)) == [0, 1, 2, 3, 4, 5, 6, 7, 9, 10], sorted(set(x[-1] for x in E))
 
 # onde cada pessoa e cada lugar aparecem: os capítulos com mais menções (até 12) e o total de capítulos

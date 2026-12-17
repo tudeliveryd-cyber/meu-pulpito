@@ -63,7 +63,7 @@ Object.assign(I18N.pt,{es_t:'Central de Estudos Bíblicos',es_d:'Tudo para estud
   es_ft:{City:'Cidade',Region:'Região',Landmark:'Local',Mountain:'Monte',Water:'Rio, mar ou fonte',Valley:'Vale',Island:'Ilha',Path:'Caminho'}});
 /* textos do conteúdo de estudo (fichas detalhadas, introdução dos livros, contexto da passagem) */
 Object.assign(I18N.es,{es_bio:'Biografía',es_bio_auto:'Resumen preparado a partir de los datos bíblicos de este personaje.',es_ctxh:'Contexto histórico',es_lic:'Lecciones y aplicaciones ministeriales',
-  es_books:'Libros',es_start:'Inicio',es_end:'Destino',es_stops:'Etapas en orden',es_stops_n:'Lugares en el orden en que aparecen en los acontecimientos de la Biblia. Las líneas del mapa unen las etapas; no muestran el camino recorrido.',es_rotas_n:'Rutas trazadas por fuentes académicas, en el Atlas:',es_rota_abraao:'El viaje de Abraham',es_rota_exodo:'El Éxodo: de Egipto a Canaán',es_rota_jesus_ministerio:'Los viajes de Jesús',es_rota_paulo_1:'Primer viaje misionero',es_rota_paulo_2:'Segundo viaje misionero',es_rota_paulo_roma:'El viaje de Pablo a Roma',es_others:'Otros lugares citados con esta persona',es_main_ev:'Principales acontecimientos',es_places_life:'Lugares relacionados',es_traj:'Trayectoria de {n}',es_traj_b:'Ver la trayectoria en el mapa',es_traj_sub:'Lugares de su vida, en orden de los acontecimientos.',
+  es_books:'Libros',es_fase_b:'Ver esta fase en el mapa ({n} etapas)',es_largo:'navegó frente a ella',es_stops_f:'Itinerario revisado versículo por versículo, en fases. En cada fase los números empiezan de nuevo y coinciden con el mapa de la fase. El mapa completo numera todas las etapas en secuencia. Las líneas unen las etapas; no muestran el camino recorrido.',es_start:'Inicio',es_end:'Destino',es_stops:'Etapas en orden',es_stops_n:'Lugares en el orden en que aparecen en los acontecimientos de la Biblia. Las líneas del mapa unen las etapas; no muestran el camino recorrido.',es_rotas_n:'Rutas trazadas por fuentes académicas, en el Atlas:',es_rota_abraao:'El viaje de Abraham',es_rota_exodo:'El Éxodo: de Egipto a Canaán',es_rota_jesus_ministerio:'Los viajes de Jesús',es_rota_paulo_1:'Primer viaje misionero',es_rota_paulo_2:'Segundo viaje misionero',es_rota_paulo_roma:'El viaje de Pablo a Roma',es_others:'Otros lugares citados con esta persona',es_main_ev:'Principales acontecimientos',es_places_life:'Lugares relacionados',es_traj:'Trayectoria de {n}',es_traj_b:'Ver la trayectoria en el mapa',es_traj_sub:'Lugares de su vida, en orden de los acontecimientos.',
   es_refs:'Referencias bíblicas',es_active:'Época de actuación',es_life:'Época de vida',es_dv:'Fecha discutida',es_ctx_b:'Contexto histórico y bíblico',es_per_ctx:'El periodo',es_per_map:'Ver el mapa del periodo',
   es_ev_map:'Ver en el mapa',es_ev_text:'Lo que dice el texto',es_ev_prev:'Acontecimiento anterior',es_ev_next:'Acontecimiento siguiente',es_rel_ev:'Acontecimientos relacionados',
   es_auto1:'{n} aparece en {v} versículos, en {c} capítulos de la Biblia, sobre todo en {l}.',es_auto2:'Participa de {k} acontecimientos registrados, entre ellos: {e}.',es_auto3:'Lugares ligados a su historia: {l}.',
@@ -74,7 +74,7 @@ Object.assign(I18N.es,{es_bio:'Biografía',es_bio_auto:'Resumen preparado a part
   es_serm_p:'Llevar al sermón',es_serm_pt:'Personaje: {n}',es_serm_et:'Acontecimiento: {n}',es_period:'Periodo',es_src2:'Textos de estudio del Meu Púlpito. Datos: Theographic Bible Metadata (CC BY-SA 4.0) y STEPBible.org (CC BY 4.0).',
   es_sem_dv:'Sobre las fechas'});
 Object.assign(I18N.pt,{es_bio:'Biografia',es_bio_auto:'Resumo preparado a partir dos dados bíblicos deste personagem.',es_ctxh:'Contexto histórico',es_lic:'Lições e aplicações ministeriais',
-  es_books:'Livros',es_start:'Início',es_end:'Destino',es_stops:'Etapas em ordem',es_stops_n:'Lugares na ordem em que aparecem nos acontecimentos da Bíblia. As linhas do mapa ligam as etapas; não mostram o caminho percorrido.',es_rotas_n:'Rotas traçadas por fontes acadêmicas, no Atlas:',es_rota_abraao:'A jornada de Abraão',es_rota_exodo:'O Êxodo: do Egito a Canaã',es_rota_jesus_ministerio:'As viagens de Jesus',es_rota_paulo_1:'Primeira viagem missionária',es_rota_paulo_2:'Segunda viagem missionária',es_rota_paulo_roma:'A viagem de Paulo a Roma',es_others:'Outros lugares citados com esta pessoa',es_main_ev:'Principais acontecimentos',es_places_life:'Lugares relacionados',es_traj:'Trajetória de {n}',es_traj_b:'Ver a trajetória no mapa',es_traj_sub:'Lugares da sua vida, na ordem dos acontecimentos.',
+  es_books:'Livros',es_fase_b:'Ver esta fase no mapa ({n} etapas)',es_largo:'navegou ao largo',es_stops_f:'Roteiro conferido versículo a versículo, em fases. Em cada fase os números recomeçam e correspondem ao mapa da fase. O mapa completo numera todas as etapas em sequência. As linhas ligam as etapas; não mostram o caminho percorrido.',es_start:'Início',es_end:'Destino',es_stops:'Etapas em ordem',es_stops_n:'Lugares na ordem em que aparecem nos acontecimentos da Bíblia. As linhas do mapa ligam as etapas; não mostram o caminho percorrido.',es_rotas_n:'Rotas traçadas por fontes acadêmicas, no Atlas:',es_rota_abraao:'A jornada de Abraão',es_rota_exodo:'O Êxodo: do Egito a Canaã',es_rota_jesus_ministerio:'As viagens de Jesus',es_rota_paulo_1:'Primeira viagem missionária',es_rota_paulo_2:'Segunda viagem missionária',es_rota_paulo_roma:'A viagem de Paulo a Roma',es_others:'Outros lugares citados com esta pessoa',es_main_ev:'Principais acontecimentos',es_places_life:'Lugares relacionados',es_traj:'Trajetória de {n}',es_traj_b:'Ver a trajetória no mapa',es_traj_sub:'Lugares da sua vida, na ordem dos acontecimentos.',
   es_refs:'Referências bíblicas',es_active:'Época de atuação',es_life:'Época de vida',es_dv:'Data discutida',es_ctx_b:'Contexto histórico e bíblico',es_per_ctx:'O período',es_per_map:'Ver o mapa do período',
   es_ev_map:'Ver no mapa',es_ev_text:'O que diz o texto',es_ev_prev:'Acontecimento anterior',es_ev_next:'Próximo acontecimento',es_rel_ev:'Acontecimentos relacionados',
   es_auto1:'{n} aparece em {v} versículos, em {c} capítulos da Bíblia, sobretudo em {l}.',es_auto2:'Participa de {k} acontecimentos registrados, entre eles: {e}.',es_auto3:'Lugares ligados à sua história: {l}.',
@@ -87,13 +87,13 @@ Object.assign(I18N.pt,{es_bio:'Biografia',es_bio_auto:'Resumo preparado a partir
 
 /* ---------- dados ---------- */
 let IX=null,IXP=null;const BK={},BKP={};
-function idx(){if(IX)return Promise.resolve(IX);if(!IXP)IXP=fetch('estudos/idx.json?v=6').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+function idx(){if(IX)return Promise.resolve(IX);if(!IXP)IXP=fetch('estudos/idx.json?v=7').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
     d.pn=d.P.map(p=>' '+norm([p[1],p[2],p[3],p[14]].join(' ')).replace(/[^a-z0-9]+/g,' ')+' ');d.ln=d.L.map(p=>' '+norm([p[1],p[2],p[3]].join(' ')).replace(/[^a-z0-9]+/g,' ')+' ');
     d.en=d.E.map(e=>' '+norm([e[0],e[1],e[2]].join(' ')).replace(/[^a-z0-9]+/g,' ')+' ');return IX=d}).catch(e=>{IXP=null;throw e});return IXP}
 function book(b){if(BK[b])return Promise.resolve(BK[b]);if(!BKP[b])BKP[b]=fetch('estudos/b/'+b+'.json?v=1').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>BK[b]=d).catch(e=>{BKP[b]=null;throw e});return BKP[b]}
 /* conteúdo de estudo escrito para o Meu Púlpito (livros, personagens, períodos e acontecimentos): carregado só quando abre uma ficha */
 const CT={},CTP={};
-function cont(n){if(CT[n])return Promise.resolve(CT[n]);if(!CTP[n])CTP[n]=fetch('estudos/conteudo/'+n+'.json?v=1').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>CT[n]=d).catch(e=>{CTP[n]=null;throw e});return CTP[n]}
+function cont(n){if(CT[n])return Promise.resolve(CT[n]);if(!CTP[n])CTP[n]=fetch('estudos/conteudo/'+n+'.json?v=2').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>CT[n]=d).catch(e=>{CTP[n]=null;throw e});return CTP[n]}
 const contOk=n=>cont(n).catch(()=>null);
 const lg=o=>o?(PT()?o.pt:o.es)||o.pt:null;
 /* Mapas: tudo passa pelo Atlas (window.mpMapas); se não abrir, avisa */
@@ -321,6 +321,8 @@ function kmL(a,b){if(a[4]==null||b[4]==null)return 1e9;const r=Math.PI/180,dl=(b
    Sem repetição: o mesmo nome ou o mesmo ponto (menos de 2 km) entra uma vez só. Cada etapa guarda o primeiro acontecimento no lugar. */
 function trajetoria(d,i){const out=[],ev={},vv={};
   const add=(j,e,v)=>{const A0=d.L[j];if(!A0||A0[4]==null)return;const nm=norm(pn(A0));
+    // volta registrada no texto (ex.: Jesus em Jerusalém na última semana): nova etapa, se não for a anterior
+    const rv=e!=null&&d.E[e][12]&&d.E[e][12][i];if(rv&&rv.includes(j)&&out[out.length-1]!==j){const k=out.length;out.push(j);out.rv=out.rv||{};out.rv[k]={e,v};return}
     // uma região usada como etapa (ex.: Itália) não absorve a cidade que fica no mesmo ponto (Roma)
     const k=out.find(k=>{if(k===j)return true;if((d.L[k][6]==='Region')!==(A0[6]==='Region'))return false;const km=kmL(A0,d.L[k]);return km<2||(norm(pn(d.L[k]))===nm&&km<50)});if(k!=null){
       // mesmo ponto: fica a cidade (Siquém), não o marco ao lado (carvalho de Moré)
@@ -338,24 +340,40 @@ function trajetoria(d,i){const out=[],ev={},vv={};
 const ROTAS={abraham_58:['abraao'],moses_2108:['exodo'],jesus_905:['jesus-ministerio'],paul_2479:['paulo-1','paulo-2','paulo-roma']};
 /* referência de uma etapa: o versículo em que o lugar aparece; sem ele, o trecho do acontecimento */
 function stRef(d,tr,j){const e=d.E[tr.ev[j]],R=evRef(e),v=tr.vv[j];return R&&v?{b:R.b,c:R.c,v1:v,v2:v}:R}
-/* etapas agrupadas por acontecimento: o acontecimento aparece uma vez, e cada lugar traz o próprio versículo */
-function stopsHtml(d,tr){const st=tr.slice(0,tr.nEv),ot=tr.slice(tr.nEv,tr.nEv+12);let last=null;
-  const rl=R=>R?`<button class="es-rl" data-es="psg" data-b="${R.b}" data-c="${R.c}" data-v1="${R.v1}" data-v2="${R.v2}">${esc(refOf(R.b,R.c,R.v1,R.v2))}</button>`:'';
-  const li=(j,n)=>{const ei=tr.ev[j],e=d.E[ei],R=evRef(e);const tag=st.length>1&&n===0?t('es_start'):st.length>1&&n===st.length-1?t('es_end'):'';
-    const hd=ei!==last?`<li class="es-stg"><button class="lnk es-ste" data-es="e" data-i="${ei}">${esc(en(e))}</button><span class="dx-sm">${esc(yrC(e[3])||t('es_per')[e[8]])}${R?` · ${rl(R)}`:''}</span></li>`:'';last=ei;
-    const S=stRef(d,tr,j),own=S&&R&&(S.v1!==R.v1||S.v2!==R.v2);
-    return hd+`<li class="es-stop"><span class="es-stn" aria-hidden="true">${n+1}</span><div class="es-stb"><div class="es-sth"><button class="lnk" data-es="l" data-i="${j}">${esc(pn(d.L[j]))}</button>${tag?`<span class="es-stt">${esc(tag)}</span>`:''}</div>${own?`<span class="dx-sm">${rl(S)}</span>`:''}</div></li>`};
-  return(st.length?`<h3 class="es-h3">${esc(t('es_stops'))}</h3><ol class="es-stops">${st.map(li).join('')}</ol><p class="dx-sm">${esc(t('es_stops_n'))}</p>`:'')
+/* roteiro conferido versículo a versículo (pessoas.json «it»), em fases; os demais lugares citados vêm da lista automática */
+const rgRef=s=>{const m=String(s).match(/^(\d+)\.(\d+)\.(\d+)(?:-(?:(\d+)\.)?(\d+))?$/);if(!m)return null;const c2=m[4]?+m[4]:+m[2];
+  return c2!==+m[2]?{b:+m[1],c:+m[2],v1:+m[3],v2:0,c2,v3:+m[5]}:{b:+m[1],c:+m[2],v1:+m[3],v2:+(m[5]||m[3])}};
+function curTraj(d,it,tr0){const L={};d.L.forEach((l,j)=>L[l[0]]=j);const PT_=PT();const cur=[],ph=[];
+  it.forEach((f,k)=>{const R=rgRef(f[2]);ph.push({k,t:PT_?f[0]:f[1],a:PT_?f[3]:f[4],n:PT_?f[5]:f[6],R});
+    f[7].forEach(([id,r,m])=>{const j=L[id];if(j==null)return;cur.push({j,R:rgRef(r),g:k,lg:m==='l'})})});
+  const used=new Set(cur.map(x=>x.j));const ot=[];tr0.slice(tr0.nEv).forEach(j=>{if(!used.has(j)&&ot.length<12)ot.push(j)});
+  return{cur,ph,ot}}
+/* etapas normalizadas: [{j, R, g (grupo), lg (passou ao largo)}] + cabeçalhos de grupo */
+function stopsOf(d,tr){if(tr.cur)return tr.cur;return tr.slice(0,tr.nEv).map((j,n)=>{const r=tr.rv&&tr.rv[n];
+  if(r){const R=evRef(d.E[r.e]);return{j,R:R&&r.v?{b:R.b,c:R.c,v1:r.v,v2:r.v}:R,g:r.e}}return{j,R:stRef(d,tr,j),g:tr.ev[j]}})}
+function grpOf(d,tr,g){if(tr.ph){const f=tr.ph[g];return{t:f.t,a:f.a,R:f.R,n:f.n}}const e=d.E[g];return{t:en(e),a:yrC(e[3])||t('es_per')[e[8]],R:evRef(e),ei:g}}
+const rlR=R=>!R?'':R.c2?refOf(R.b,R.c,R.v1,0)+'–'+R.c2+':'+R.v3:refOf(R.b,R.c,R.v1,R.v2);
+/* etapas agrupadas por acontecimento (ou fase): o grupo aparece uma vez, e cada lugar traz o próprio versículo */
+function stopsHtml(d,tr){const st=stopsOf(d,tr),ot=tr.cur?tr.ot:tr.slice(tr.nEv,tr.nEv+12),fases=!!tr.ph;let last=null,k=0;
+  const rl=R=>R?`<button class="es-rl" data-es="psg" data-b="${R.b}" data-c="${R.c}" data-v1="${R.v1}" data-v2="${R.c2?0:R.v2}">${esc(rlR(R))}</button>`:'';
+  const li=(x,n)=>{const G=grpOf(d,tr,x.g);const tag=st.length>1&&n===0?t('es_start'):st.length>1&&n===st.length-1?t('es_end'):'';
+    let hd='';if(x.g!==last){k=0;const nm=fases?st.filter(y=>y.g===x.g).length:0;
+      hd=`<li class="es-stg">${G.ei!=null?`<button class="lnk es-ste" data-es="e" data-i="${G.ei}">${esc(G.t)}</button>`:`<b class="es-ste">${esc(G.t)}</b>`}<span class="dx-sm">${esc(G.a||'')}${G.R?` · ${rl(G.R)}`:''}</span>`
+        +(G.n?`<span class="dx-sm es-stgn">${linkRefs(G.n)}</span>`:'')+(fases&&nm>1?`<button class="btn sm ghost es-stgm" data-es="mapf" data-g="${x.g}">${ic('map')}${esc(t('es_fase_b',{n:nm}))}</button>`:'')+`</li>`}
+    last=x.g;k++;const S=x.R,R=G.R,own=S&&(!R||S.v1!==R.v1||S.v2!==R.v2||S.c!==R.c);
+    return hd+`<li class="es-stop"><span class="es-stn" aria-hidden="true">${fases?k:n+1}</span><div class="es-stb"><div class="es-sth"><button class="lnk" data-es="l" data-i="${x.j}">${esc(pn(d.L[x.j]))}</button>${tag?`<span class="es-stt">${esc(tag)}</span>`:''}${x.lg?`<span class="es-stt es-stl">${esc(t('es_largo'))}</span>`:''}</div>${own?`<span class="dx-sm">${rl(S)}</span>`:''}</div></li>`};
+  return(st.length?`<h3 class="es-h3">${esc(t('es_stops'))}</h3><ol class="es-stops">${st.map(li).join('')}</ol><p class="dx-sm">${esc(t(fases?'es_stops_f':'es_stops_n'))}</p>`:'')
    +(ot.length?`${st.length?`<h3 class="es-h3">${esc(t('es_others'))}</h3>`:''}<div class="es-chips">${ot.map(j=>chip('l',j,pn(d.L[j]),t('es_ft')[d.L[j][6]]||'')).join('')}</div>`:'')}
-function trajPayload(d,f){const tr=f.traj;return tr.slice(0,tr.nEv).map((j,n)=>{const ei=tr.ev[j],e=ei!=null?d.E[ei]:null,R=e?stRef(d,tr,j):null;
-  return{lugar:lugarObj(d.L[j]),etapa:n<tr.nEv?n+1:null,titulo:e?en(e):'',ref:R?refOf(R.b,R.c,R.v1,R.v2):'',ano:e?yrC(e[3]):''}})}
+function trajPayload(d,f,g){const tr=f.traj;const st=stopsOf(d,tr).filter(x=>g==null||x.g===g);
+  return st.map((x,n)=>{const G=grpOf(d,tr,x.g),R=x.R;
+  return{lugar:lugarObj(d.L[x.j]),etapa:n+1,titulo:(G.t||'')+(x.lg?' ('+t('es_largo')+')':''),ref:R?rlR(R):'',ano:G.a||''}})}
 async function openPerson(i){const d=await idx();const p=d.P[i];if(!p)return;i=+i;histAdd({k:'p',i});
   const [PS2,EV]=await Promise.all([contOk('pessoas'),contOk('eventos')]);const c=PS2&&lg(PS2[p[0]]);
   const fam=[[t('es_father'),p[9]],[t('es_mother'),p[10]],[t('es_spouse'),p[11]],[t('es_children'),p[12]],[t('es_sib'),p[13]]].filter(x=>x[1]&&x[1].length);
   const evs=d.E.map((e,j)=>[e,j]).filter(([e])=>e[5].includes(i)).map(x=>x[1]);const nm=pn(p);
   const life=era(p[5],p[6]),act=p[18]&&p[18].length?era(p[18][0],p[18][1]):'';
   const per=evs.length?d.E[evs[0]][8]:null;const pc=per!=null&&EV?lg(EV.per[per]):null;
-  const traj=trajetoria(d,i);FX.p={i,nm,c,traj};
+  const tr0=trajetoria(d,i),it=PS2&&PS2[p[0]]&&PS2[p[0]].it;const traj=it?curTraj(d,it,tr0):tr0;FX.p={i,nm,c,traj};
   sheet(t('et_people'),nm,
     (p[14]?`<p class="sub" style="margin:0">${esc(t('es_also'))}: ${esc(p[14].split(',').join(', '))}</p>`:'')
    +dsec(t('es_bio'),c?paras(c.bio):`<p class="sd-p">${esc(autoBio(d,i))}</p><p class="dx-sm">${esc(t('es_bio_auto'))}</p>`)
@@ -363,7 +381,7 @@ async function openPerson(i){const d=await idx();const p=d.P[i];if(!p)return;i=+
    +(c&&c.ctx||pc?dsec(t('es_ctxh'),(c&&c.ctx?paras(c.ctx):'')+(pc&&!c?`<p class="sd-p">${linkRefs(pc.ctx)}</p>`:'')):'')
    +(fam.length?dsec(t('es_fam'),fam.map(([l,ids])=>`<div class="es-fam"><span class="lbl">${esc(l)}</span><div class="es-chips">${ids.slice(0,14).map(j=>chip('p',j,pn(d.P[j]),'')).join('')}</div></div>`).join('')):'')
    +(evs.length?dsec(t('es_main_ev'),`<div class="es-list">${evs.slice(0,12).map(j=>row(`data-es="e" data-i="${j}"`,en(d.E[j]),evLbl(d,j))).join('')}</div>`):'')
-   +(traj.length?dsec(t('es_places_life'),stopsHtml(d,traj)+`<button class="btn gold block" data-es="mapp">${ic('map')}${esc(t('es_traj_b'))}</button>`+(ROTAS[p[0]]?`<p class="dx-sm" style="margin:4px 0 0">${esc(t('es_rotas_n'))}</p><div class="es-sheet-acts">${ROTAS[p[0]].map(m=>`<button class="btn sm ghost" data-es="mapr2" data-m="${m}">${ic('map')}${esc(t('es_rota_'+m.replace(/-/g,'_')))}</button>`).join('')}</div>`:'')):'')
+   +((traj.cur?traj.cur.length:traj.length)?dsec(t('es_places_life'),stopsHtml(d,traj)+`<button class="btn gold block" data-es="mapp">${ic('map')}${esc(t('es_traj_b'))}</button>`+(ROTAS[p[0]]?`<p class="dx-sm" style="margin:4px 0 0">${esc(t('es_rotas_n'))}</p><div class="es-sheet-acts">${ROTAS[p[0]].map(m=>`<button class="btn sm ghost" data-es="mapr2" data-m="${m}">${ic('map')}${esc(t('es_rota_'+m.replace(/-/g,'_')))}</button>`).join('')}</div>`:'')):'')
    +(p[15]&&p[15].length?dsec(t('es_refs'),`<p class="sd-p" style="margin:0"><b>${esc(t('es_books'))}:</b> ${esc(bkSum(p[15]))}</p><p class="dx-sm" style="margin-top:0">${esc(t('es_where_n',{n:p[16]}))}</p>${chRefs(p[15])}`):'')
    +(c&&c.lic?dsec(t('es_lic'),lics(c.lic)):'')
    +`<div class="es-sheet-acts"><button class="btn ghost block" data-es="sermp">${ic('plus')}${esc(t('es_serm_p'))}</button>${p[8]?`<button class="btn ghost block" data-es="art" data-id="${esc(p[8])}">${ic('dict')}${esc(t('es_art'))}</button>`:''}</div>`
@@ -490,7 +508,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-es]');if(!
   if(a==='map'){atlasReady().then(M=>M&&Promise.resolve(M.abrir({mapa:D.id,ref:ES.ref?{b:ES.ref.b,c:ES.ref.c,v1:ES.ref.v1,v2:ES.ref.v2}:null})).catch(()=>toast(t('es_err'))));return}
   if(a==='mapl'){idx().then(d=>{const p=d.L[+D.i];if(p)mapa({lugar:lugarObj(p)})});return}
   if(a==='mapr2'){mapa({mapa:b.dataset.m});return}
-  if(a==='mapp'){const f=FX.p;if(f&&IX)mapa({lugares:f.traj.map(j=>lugarObj(IX.L[j])),trajeto:trajPayload(IX,f),tipo:'trajetoria',titulo:t('es_traj',{n:f.nm}),sub:t('es_traj_sub')});return}
+  if(a==='mapp'||a==='mapf'){const f=FX.p;if(!f||!IX)return;const g=a==='mapf'?+D.g:null;const st=stopsOf(IX,f.traj).filter(x=>g==null||x.g===g);
+    const ls=[...new Set(st.map(x=>x.j))].map(j=>lugarObj(IX.L[j]));
+    mapa({lugares:ls,trajeto:trajPayload(IX,f,g),tipo:'trajetoria',titulo:t('es_traj',{n:f.nm})+(g!=null?' · '+grpOf(IX,f.traj,g).t:''),sub:g!=null?(grpOf(IX,f.traj,g).a||''):t('es_traj_sub')});return}
   if(a==='mape'){const f=FX.e;if(f&&IX)mapa({lugares:f.pl.map(j=>lugarObj(IX.L[j])),titulo:en(IX.E[f.i]),sub:yrC(IX.E[f.i][3])||t('es_per')[IX.E[f.i][8]]});return}
   if(a==='mapper'){mapa({periodo:+D.p});return}
   if(a==='mapr'){const R=ES.ref,c=PS.cur;if(!R)return;const r=refOf(R.b,R.c,R.v1,R.v2);
@@ -507,6 +527,6 @@ window.mpEst={
   addArea:a=>{AREAS.push(a);if(A.view().tab==='est')A.render()},
   addTool:a=>{TOOLS.push(a);if(A.view().tab==='est')A.render()},
   // para os testes: carregar os índices sem a tela
-  _idx:idx,_book:book,_parse:esParse,_traj:(i)=>idx().then(d=>{const tr=trajetoria(d,+i);return{ids:tr.map(j=>d.L[j][0]),nEv:tr.nEv,payload:trajPayload(d,{traj:tr})}}),_vText:vText,_vNeed:vNeed};
+  _idx:idx,_cur:i=>Promise.all([idx(),contOk('pessoas')]).then(([d,P])=>{const p=d.P[+i],it=P&&P[p[0]]&&P[p[0]].it;if(!it)return null;const tr={...curTraj(d,it,trajetoria(d,+i))};return{n:tr.cur.length,ph:tr.ph.length,payload:trajPayload(d,{traj:tr}),fase:g=>trajPayload(d,{traj:tr},g)}}),_book:book,_parse:esParse,_traj:(i)=>idx().then(d=>{const tr=trajetoria(d,+i);return{ids:tr.map(j=>d.L[j][0]),nEv:tr.nEv,payload:trajPayload(d,{traj:tr})}}),_vText:vText,_vNeed:vNeed};
 if(['est','psg','bibl','atlas'].includes(A.view().tab))A.render();
 })();
