@@ -102,9 +102,9 @@ P("james_719",
  "Era conocido como «Santiago el Justo» por su piedad; servía de puente entre la iglesia y los judíos de Jerusalén.",
  ["Dios alcanza a la propia familia.","Liderazgo que busca la unidad.","Fe que se prueba con obras."])
 P("pilate_2365",
- "Pôncio Pilatos, governador romano da Judeia (26-36 d.C.). Interroga Jesus, declara não achar culpa nele, tenta soltá-lo e manda açoitá-lo, mas cede à pressão da multidão e o entrega para ser crucificado, lavando as mãos. Manda escrever na cruz: «Jesus Nazareno, Rei dos Judeus».",
+ "Pôncio Pilatos, governador romano da Judeia (c. 26-36 d.C., segundo Flávio Josefo). Interroga Jesus, declara não achar culpa nele, tenta soltá-lo e manda açoitá-lo, mas cede à pressão da multidão e o entrega para ser crucificado, lavando as mãos. Manda escrever na cruz: «Jesus Nazareno, Rei dos Judeus».",
  "Uma inscrição encontrada em Cesareia em 1961 confirma seu nome e cargo. Fontes antigas o descrevem como duro com os judeus.",
  ["Neutralidade diante de Jesus é impossível.","O medo dos homens leva à injustiça.","Até a decisão injusta serviu ao plano de Deus (At 4:27-28)."],
- "Poncio Pilato, gobernador romano de Judea (26-36 d. C.). Interroga a Jesús, declara no hallar culpa en él, intenta soltarlo y manda azotarlo, pero cede ante la presión de la multitud y lo entrega para ser crucificado, lavándose las manos. Manda escribir en la cruz: «Jesús Nazareno, Rey de los Judíos».",
+ "Poncio Pilato, gobernador romano de Judea (c. 26-36 d. C., según Flavio Josefo). Interroga a Jesús, declara no hallar culpa en él, intenta soltarlo y manda azotarlo, pero cede ante la presión de la multitud y lo entrega para ser crucificado, lavándose las manos. Manda escribir en la cruz: «Jesús Nazareno, Rey de los Judíos».",
  "Una inscripción hallada en Cesarea en 1961 confirma su nombre y cargo. Fuentes antiguas lo describen como duro con los judíos.",
  ["La neutralidad ante Jesús es imposible.","El temor a los hombres lleva a la injusticia.","Aun la decisión injusta sirvió al plan de Dios (Hch 4:27-28)."])
