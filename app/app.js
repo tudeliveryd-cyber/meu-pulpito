@@ -64,7 +64,7 @@ login_t:'Entre para guardar sus sermones',login_d:'Sus sermones quedan en su cue
 e_email:'Correo inválido. Revise si lo escribió bien.',e_pass:'Escriba la contraseña.',e_weak:'La contraseña necesita al menos 6 caracteres.',e_used:'Este correo ya tiene cuenta. Toque Entrar.',e_cred:'Correo o contraseña no coinciden. Intente de nuevo o toque «¿Olvidó su contraseña?».',e_many:'Muchos intentos. Espera unos minutos.',e_net:'Sin internet. Conéctate para entrar la primera vez.',e_gen:'No pude entrar ahora. Intente de nuevo.',e_reset:'Escriba su correo arriba y toque otra vez «¿Olvidó su contraseña?».',
 entering:'Entrando…',creating:'Creando…',
 share:'Compartir',full:'Completo',only_points:'Solo puntos',wa:'WhatsApp',copy_txt:'Copiar texto',pdf:'PDF o imprimir',other_apps:'Otras apps',txt_copied:'Texto copiado',pdf_tip:'En la pantalla de impresión, toque Compartir para guardar como PDF.',
-wc:'{w} palabras · ~{m} min',models:'Modelos',model_t:'Empezar con un modelo',model_d:'Reemplaza el contenido de la hoja (el título se mantiene). Puede deshacer.',details:'Detalles',details_t:'Detalles del sermón',organize:'Organizar',org_t:'Organizar el sermón',org_pts:'Puntos',org_par:'Párrafos',org_hint:'Use las flechas para mover. Puede deshacer.',org_start:'Inicio del sermón',up:'Subir',down:'Bajar',
+wc:'{w} palabras · ~{m} min',models:'Modelos',model_t:'Empezar con un modelo',model_d:'Reemplaza el contenido de la hoja (el título se mantiene). Puede deshacer.',details:'Detalles',details_t:'Detalles del sermón',organize:'Organizar',org_t:'Organizar el sermón',org_pts:'Puntos',org_par:'Párrafos',org_hint:'Toque un punto para ir a él. Use las flechas para mover y el ícono de copia para duplicar. Puede deshacer.',org_start:'Inicio del sermón',up:'Subir',down:'Bajar',
 versions:'Versiones anteriores',ver_none:'Todavía no hay versiones guardadas. Se guarda una cada vez que edita y sale del sermón.',ver_restore:'Restaurar esta versión',ver_restored:'Versión restaurada',words:'palabras',
 trash:'Papelera',trash_n:'Papelera ({n})',trash_empty:'La papelera está vacía.',trash_d:'Lo que eliminas queda aquí 30 días antes de borrarse.',restore_it:'Restaurar',del_forever:'Eliminar para siempre',moved_trash:'Movido a la papelera',restored:'Restaurado',to_trash:'Mover a la papelera',
 i_goal:'Objetivo de la predicación',i_aud:'Público',i_dur:'Duración estimada (min)',i_text:'Texto bíblico principal',i_keys:'Palabras clave',i_prep:'Fecha de preparación',i_pred:'Fecha de predicación',i_place:'Iglesia o lugar',optional:'Todos los campos son opcionales.',
@@ -122,7 +122,7 @@ login_t:'Entre para guardar seus sermões',login_d:'Seus sermões ficam na sua c
 e_email:'E-mail inválido. Confira se digitou certo.',e_pass:'Digite a senha.',e_weak:'A senha precisa ter pelo menos 6 caracteres.',e_used:'Este e-mail já tem conta. Toque em Entrar.',e_cred:'E-mail ou senha não conferem. Tente de novo ou toque em «Esqueceu a senha?».',e_many:'Muitas tentativas. Espere alguns minutos.',e_net:'Sem internet. Conecte-se para entrar pela primeira vez.',e_gen:'Não consegui entrar agora. Tente de novo.',e_reset:'Digite seu e-mail acima e toque de novo em Esqueci a senha.',
 entering:'Entrando…',creating:'Criando…',
 share:'Compartilhar',full:'Completo',only_points:'Só os pontos',wa:'WhatsApp',copy_txt:'Copiar texto',pdf:'PDF ou imprimir',other_apps:'Outros apps',txt_copied:'Texto copiado',pdf_tip:'Na tela de impressão, toque em Compartilhar para salvar como PDF.',
-wc:'{w} palavras · ~{m} min',models:'Modelos',model_t:'Começar com um modelo',model_d:'Substitui o conteúdo da folha (o título fica). Dá para desfazer.',details:'Detalhes',details_t:'Detalhes do sermão',organize:'Organizar',org_t:'Organizar o sermão',org_pts:'Pontos',org_par:'Parágrafos',org_hint:'Use as setas para mover. Dá para desfazer.',org_start:'Início do sermão',up:'Subir',down:'Descer',
+wc:'{w} palavras · ~{m} min',models:'Modelos',model_t:'Começar com um modelo',model_d:'Substitui o conteúdo da folha (o título fica). Dá para desfazer.',details:'Detalhes',details_t:'Detalhes do sermão',organize:'Organizar',org_t:'Organizar o sermão',org_pts:'Pontos',org_par:'Parágrafos',org_hint:'Toque num ponto para ir até ele. Use as setas para mover e o ícone de cópia para duplicar. Dá para desfazer.',org_start:'Início do sermão',up:'Subir',down:'Descer',
 versions:'Versões anteriores',ver_none:'Ainda não há versões guardadas. Uma é guardada cada vez que você edita e sai do sermão.',ver_restore:'Restaurar esta versão',ver_restored:'Versão restaurada',words:'palavras',
 trash:'Lixeira',trash_n:'Lixeira ({n})',trash_empty:'A lixeira está vazia.',trash_d:'O que você exclui fica aqui 30 dias antes de ser apagado.',restore_it:'Restaurar',del_forever:'Excluir para sempre',moved_trash:'Movido para a lixeira',restored:'Restaurado',to_trash:'Mover para a lixeira',
 i_goal:'Objetivo da pregação',i_aud:'Público',i_dur:'Duração estimada (min)',i_text:'Texto bíblico principal',i_keys:'Palavras-chave',i_prep:'Data de preparo',i_pred:'Data da pregação',i_place:'Igreja ou lugar',optional:'Todos os campos são opcionais.',
@@ -1026,7 +1026,7 @@ function loadLocal(){sermons=ls.get(keyOf('s'),[])||[];notes=ls.get(keyOf('n'),[
 function fixMeta(){if(meta.read&&typeof meta.read==='object')prefs.p=Object.assign({},prefs.p,meta.read);if(!Array.isArray(meta.cats))meta.cats=t('cats').slice();if(!Array.isArray(meta.favVerses))meta.favVerses=[];if(!Array.isArray(meta.dicFav))meta.dicFav=[];if(!Array.isArray(meta.dicHist))meta.dicHist=[];if(!Array.isArray(meta.curFav))meta.curFav=[];if(typeof meta.name!=='string')meta.name=''}
 function cacheAll(){ls.set(keyOf('n'),notes);ls.set(keyOf('s'),sermons);ls.set(keyOf('a'),agenda);ls.set(keyOf('m'),meta);try{pubTouch()}catch(e){}}
 const strip=x=>{const c=JSON.parse(JSON.stringify(x));delete c.id;return c};
-function setSync(ok,msg){if(ok&&sync.msg==='sync_fail'&&Date.now()-(cloudFail.at||0)<20000)return;sync={ok,msg};$$('[data-sync]').forEach(el=>{el.innerHTML=syncHtml()})}
+function setSync(ok,msg){if(ok&&sync.msg==='sync_fail'&&Date.now()-(cloudFail.at||0)<20000)return;sync={ok,msg};$$('[data-sync]').forEach(el=>{el.innerHTML=syncHtml()});const sv=$('#edSaved');if(sv&&E&&!E.dirty)sv.innerHTML=savedHtml()}
 /* Gravação recusada pela nuvem (permissão, documento grande demais, cota): avisa no indicador.
    Falta de sinal não chega aqui (o Firestore guarda e envia depois), então não gera aviso falso. */
 function cloudFail(e){const c=e&&e.code;if(c==='unavailable'||c==='cancelled'){setSync(false,'sync_pend');return}
@@ -1036,6 +1036,12 @@ function lsFull(){if(lsFull._on||!document.body)return;lsFull._on=1;const d=docu
   d.innerHTML=`<span>${esc(t('ls_full'))}</span><button type="button" aria-label="OK">✕</button>`;d.querySelector('button').onclick=()=>d.remove();document.body.appendChild(d)}
 window.mpC6={lsSet:(k,v)=>ls.set(k,v),cloudFail,setSync,syncMsg:()=>sync.msg,failAgo:ms=>{cloudFail.at=Date.now()-ms}}; // usado pelos testes automáticos (tests/c6)
 const syncHtml=()=>`<span class="dot ${sync.ok?'ok':''}"></span>${esc(t(sync.msg))}`;
+/* indicador do editor: salvo na conta, ou salvo no aparelho esperando sinal */
+const svPend=()=>!localMode&&['sync_pend','sync_off','sync_fail','sync_err'].includes(sync.msg);
+const savedHtml=()=>svPend()?`<span class="dot warn"></span><span class="st">${esc(t('sv_dev'))}</span>`:ic('check')+`<span class="st">${esc(t('saved'))}</span>`;
+function netBar(){let b=$('#netBar');const off=navigator.onLine===false;if(!b){if(!off)return;b=document.createElement('div');b.id='netBar';b.setAttribute('role','status');document.body.appendChild(b)}
+  b.className=off?'off':'back';b.innerHTML=`<span class="dot ${off?'warn':'ok'}"></span>${esc(t(off?'net_off':'net_back'))}`;clearTimeout(netBar._t);netBar._t=setTimeout(()=>b.remove(),off?6000:3500)}
+window.addEventListener('offline',netBar);window.addEventListener('online',netBar);setTimeout(netBar,1200);
 
 /* Gravação na nuvem agrupada: o aparelho guarda na hora (localStorage); o Firestore recebe só depois de uma pausa
    (lazy), ou na hora para ações pontuais. Evita uma gravação a cada pausa curta na digitação. */
@@ -1060,7 +1066,7 @@ function delEvent(id){agenda=agenda.filter(x=>x.id!==id);cacheAll();if(cols)cols
 function putMeta(){meta.updated=Date.now();cacheAll();if(cols)cols.m.set(JSON.parse(JSON.stringify(meta))).catch(cloudFail)}
 
 /* ===== Panel del administrador (solo el dueño) · estadísticas y acceso ===== */
-const ADMIN_EMAIL='tudeliveryd@gmail.com';const APP_VER='v177';
+const ADMIN_EMAIL='tudeliveryd@gmail.com';const APP_VER='v178';
 function isAdmin(){return !!(authU&&(authU.email||'').toLowerCase()===ADMIN_EMAIL)}
 let planState=null,blocked=false;
 function track(k){try{const u=ls.get('mp.uses',{});u[k]=(u[k]||0)+1;ls.set('mp.uses',u)}catch(e){}}
@@ -1526,7 +1532,7 @@ document.addEventListener('keydown',e=>{const o=[...$$('.ov')].pop();if(e.key===
    Navegación
    ========================================================= */
 const view={tab:'home',overlay:null};
-let listState={q:'',f:'all',cat:'',mode:'s',nt:'',ser:''};
+let listState={q:'',f:'all',cat:'',mode:'s',nt:'',ser:'',sort:ls.get('mp.sort','upd')};
 const TABS=[['home','home','nav_home'],['list','doc','nav_list'],['bible','bible','nav_bible'],['dic','dict','nav_dic'],['agenda','cal','nav_agenda']];
 const WIDE=matchMedia('(min-width:768px) and (min-height:560px)');
 function drawNav(){$('#navIn').innerHTML=`<div class="nav-brand" aria-hidden="true"><span class="mark"><img class="b-d" src="mark.png" alt=""><img class="b-l" src="mark-light.png" alt=""></span><span class="wordmark"><b><span class="w1">MEU</span> <span class="w2">PÚLPITO</span></b><small class="nb-tag">${esc(t('tagline'))}</small></span></div><button class="nav-new" data-act="new">${ic('plus')}<span>${esc(t('new_sermon'))}</span></button>`
@@ -1641,6 +1647,7 @@ Object.assign(I18N.pt,{rp_share:'Enviar a leitura de hoje para a igreja',rp_shar
 function homeHtml(){if(!CUR&&!homeHtml._cl){homeHtml._cl=1;loadCur().then(()=>{if(view.tab==='home'&&!view.overlay)refreshBg()}).catch(()=>{})}
   const S=sortedByUpd();const favs=S.filter(s=>s.fav);const NS=S.length;const up=upcoming();const wk=up.filter(e=>e.date<=addDays(todayISO(),6)).length;
   const ev=up[0];const evS=ev&&sermons.find(s=>s.id===ev.sermonId);
+  const r0=getResume();const cid=(r0&&sermons.some(s=>s.id===r0.id&&!s.deleted))?r0.id:S[0]&&S[0].id;const RS=S.filter(s=>s.id!==cid);
   return`
   <div class="row topbrand">
     <span class="mark"><img class="b-d" src="mark.png" alt=""><img class="b-l" src="mark-light.png" alt=""></span>
@@ -1651,15 +1658,25 @@ function homeHtml(){if(!CUR&&!homeHtml._cl){homeHtml._cl=1;loadCur().then(()=>{i
   <form class="search" data-form="homeSearch" role="search">${ic('search')}<input id="hq" name="q" type="search" placeholder="${esc(t('search_ph'))}" autocomplete="off" enterkeyhint="search"></form>
   ${bannersHtml()}
   <div class="h-col">${soonHtml(ev,evS)}
-  ${devoCardHtml()}
+  ${contHtml(S)}
   <button class="hero" data-act="new"><span><span class="k">${esc(t('prepare'))}</span><span class="t" style="display:block">${esc(t('new_sermon'))}</span><span class="d">${esc(t('new_desc'))}</span></span><span class="plus">${ic('plus')}</span></button>
-  <div class="rec2"><button data-act="recG"><span class="rc-ic">${ic('mic')}</span><span class="rc-tx"><b>${esc(t('rc2_a'))}${isPremium()?'':audLeft()?` <span class="cu-lock">${esc(t('aud_tag',{n:audLeft()}))}</span>`:` <span class="cu-lock" aria-label="Premium">Premium</span>`}</b><span>${esc(t('rc2_ad'))}</span></span></button>
-    <button data-act="video"><span class="rc-ic">${ic('video')}</span><span class="rc-tx"><b>${esc(t('rc2_v'))}${isPremium()?'':` <span class="cu-lock" aria-label="Premium">Premium</span>`}</b><span>${esc(t('rc2_vd'))}</span></span></button></div>
+  ${scutHtml()}
+  ${upHtml(up,soonDays(ev)?ev:null)}
+  ${RS.length?`<div style="display:flex;flex-direction:column;gap:10px">
+    <div class="between"><span class="sect">${esc(t('recent'))}</span><button class="lnk" data-act="tab" data-k="list">${esc(t('my_sermons'))}</button></div>
+    ${RS.slice(0,3).map(s=>miniCard(s,`<span class="chev">${ic('next')}</span>`)).join('')}</div>`:''}
+  ${favs.length?`<div style="display:flex;flex-direction:column;gap:10px">
+    <div class="between"><span class="sect">${esc(t('favorites'))}</span><button class="lnk" data-act="list" data-f="fav">${esc(t('see_all'))}</button></div>
+    <div class="favrow">${favs.slice(0,8).map(favCard).join('')}</div></div>`:''}
   <div class="stats">
     <button class="stat" data-act="list" data-f="all"><b>${NS}</b><span>${esc(t('st_total'))}</span></button>
     <button class="stat" data-act="list" data-f="done"><b>${S.filter(isPreached).length}</b><span>${esc(t('st_done'))}</span></button>
     <button class="stat" data-act="list" data-f="fav"><b>${favs.length}</b><span>${esc(t('st_fav'))}</span></button>
   </div>
+  </div><div class="h-col">
+  ${devoCardHtml()}
+  <div class="rec2"><button data-act="recG"><span class="rc-ic">${ic('mic')}</span><span class="rc-tx"><b>${esc(t('rc2_a'))}${isPremium()?'':audLeft()?` <span class="cu-lock">${esc(t('aud_tag',{n:audLeft()}))}</span>`:` <span class="cu-lock" aria-label="Premium">Premium</span>`}</b><span>${esc(t('rc2_ad'))}</span></span></button>
+    <button data-act="video"><span class="rc-ic">${ic('video')}</span><span class="rc-tx"><b>${esc(t('rc2_v'))}${isPremium()?'':` <span class="cu-lock" aria-label="Premium">Premium</span>`}</b><span>${esc(t('rc2_vd'))}</span></span></button></div>
   ${rpCardHtml()}
   ${!localMode&&authU&&!ls.get('mp.rfx',0)&&liveS().length>=1?`<div class="rp-card rf-home"><div class="between"><span class="sn-hd">${ic('star')}<span>${esc(t('rf_h_eye'))}</span></span><button class="iconbtn sm" data-act="rfHide" aria-label="${esc(t('close'))}">${ic('x')}</button></div><b class="rp-ref" style="font-family:var(--head);font-size:var(--fs-section,17px)">${esc(t('rf_h_t'))}</b><span class="sub" style="font-size:var(--fs-meta,13px);line-height:1.45">${esc(t('rf_h_d'))}</span><div class="row" style="justify-content:flex-end"><button class="btn sm gold" data-act="refer">${ic('share')}${esc(t('rf_h_go'))}</button></div></div>`:''}
   ${igHomeHtml()}
@@ -1668,21 +1685,12 @@ function homeHtml(){if(!CUR&&!homeHtml._cl){homeHtml._cl=1;loadCur().then(()=>{i
   <button class="cu-card" data-act="video"><span class="dx-gl sm">${ic('video')}</span><span style="flex:1;min-width:0;text-align:left"><b>${esc(t('vd_t'))}${isPremium()?'':` <span class="cu-lock" aria-label="Premium">Premium</span>`}</b><span>${esc(t('vd_home'))}</span></span><span class="dx-go2">${ic('next')}</span></button>
   <button class="cu-card" data-act="tab" data-k="sug"><span class="dx-gl sm">${ic('lectern')}</span><span style="flex:1;min-width:0;text-align:left"><b>${esc(t('sg_t'))}</b><span>${esc(t('sg_home'))}</span></span><span class="dx-go2">${ic('next')}</span></button>
   <button class="cu-card" data-act="tab" data-k="il"><span class="dx-gl sm">${ic('bulb')}</span><span style="flex:1;min-width:0;text-align:left"><b>${esc(t('il_t'))}</b><span>${esc(t('il_home'))}</span></span><span class="dx-go2">${ic('next')}</span></button>
-  <button class="cu-card" data-act="tab" data-k="cur"><span class="dx-gl sm">${ic('chat')}</span><span style="flex:1;min-width:0;text-align:left"><b>${esc(t('cu_t'))}</b><span>${CUR&&CUR.by[curDayId()]?esc(t('cu_home_day',{q:CUR.by[curDayId()].q[cuL()]})):esc(t('cu_d'))}</span></span><span class="dx-go2">${ic('next')}</span></button></div><div class="h-col">
+  <button class="cu-card" data-act="tab" data-k="cur"><span class="dx-gl sm">${ic('chat')}</span><span style="flex:1;min-width:0;text-align:left"><b>${esc(t('cu_t'))}</b><span>${CUR&&CUR.by[curDayId()]?esc(t('cu_home_day',{q:CUR.by[curDayId()].q[cuL()]})):esc(t('cu_d'))}</span></span><span class="dx-go2">${ic('next')}</span></button>
   <span class="sect sect-sm">${esc(t('min_e'))}</span>
   <button class="cu-card" data-act="tab" data-k="lic"><span class="dx-gl sm">${ic('bible')}</span><span style="flex:1;min-width:0;text-align:left"><b>${esc(t('lc_t'))}</b><span>${esc(t('lc_home'))}</span></span><span class="dx-go2">${ic('next')}</span></button>
   <span class="sect sect-sm">${esc(t('min_g'))}</span>
   <button class="cu-card" data-act="tab" data-k="man"><span class="dx-gl sm">${ic('doc')}</span><span style="flex:1;min-width:0;text-align:left"><b>${esc(t('mn_t'))}</b><span>${esc(t('mn_home'))}</span></span><span class="dx-go2">${ic('next')}</span></button>
   <button class="cu-card" data-act="tab" data-k="igr"><span class="dx-gl sm">${ic('group')}</span><span style="flex:1;min-width:0;text-align:left"><b>${esc(t('ig_t'))}${planNow().igreja?'':` <span class="cu-lock">${esc(t('ig_pl'))}</span>`}</b><span>${esc(t('ig_home'))}</span></span><span class="dx-go2">${ic('next')}</span></button>
-  ${S.length?`<div style="display:flex;flex-direction:column;gap:10px">
-    <div class="between"><span class="sect">${esc(t('recent'))}</span><button class="lnk" data-act="tab" data-k="list">${esc(t('my_sermons'))}</button></div>
-    ${S.slice(0,3).map(s=>miniCard(s,`<span class="chev">${ic('next')}</span>`)).join('')}</div>`:''}
-  ${favs.length?`<div style="display:flex;flex-direction:column;gap:10px">
-    <div class="between"><span class="sect">${esc(t('favorites'))}</span><button class="lnk" data-act="list" data-f="fav">${esc(t('see_all'))}</button></div>
-    <div class="favrow">${favs.slice(0,8).map(favCard).join('')}</div></div>`:''}
-  ${ev&&!soonDays(ev)?`<div style="display:flex;flex-direction:column;gap:10px"><span class="sect">${esc(t('next_preach'))}</span>
-    <button class="mini" data-act="tab" data-k="agenda">${dateBox(ev.date,true)}<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
-    <b style="font-size:var(--fs-button,15px)">${esc(evPlace(ev))}${ev.type?' · '+esc(ev.type):''}</b><span class="sub">${esc([ev.time,evS?derive(evS).title:(ev.theme||t('tbd'))].filter(Boolean).join(' · '))}</span></div></button></div>`:''}
   </div><div class="sync" data-sync style="justify-content:center">${syncHtml()}</div>`;
 }
 /* ---------- recordatorio: la próxima predicación (próximos 7 días) arriba en el Inicio ---------- */
@@ -1694,7 +1702,32 @@ function soonHtml(ev,s){const k=soonDays(ev);if(!k)return'';const n=k-1;
    <div class="sn-tx"><b>${esc(evPlace(ev))}${ev.type?' · '+esc(ev.type):''}</b>${s?`<span class="serif">${esc(ti)}</span>`:`<span>${esc(t('sn_none'))}</span>`}</div>
    <div class="row">${s?`<button class="btn sm ghost" data-act="open" data-id="${esc(s.id)}">${ic('doc')}${esc(t('sn_rev'))}</button><button class="btn sm gold" data-act="preach" data-id="${esc(s.id)}">${ic('lectern')}${esc(t('sn_go'))}</button>`
      :`<button class="btn sm ghost" data-act="tab" data-k="agenda">${esc(t('sn_ag'))}</button><button class="btn sm gold" data-act="evPick" data-id="${esc(ev.id)}">${esc(t('pick_s'))}</button>`}</div></div>`}
-Object.assign(I18N.es,{dx_hctx:'Contexto histórico',dx_bctx:'Contexto bíblico',dx_spir:'Importancia espiritual',cu_hist:'Historial',cu_nohist:'Aquí aparecen las curiosidades que abra.',cu_day:'Curiosidad del día',cu_day_tap:'Toque para ver la respuesta',cu_home_day:'Hoy: {q}',dx_free:'Plan gratis: {n} artículos completos por día. Con Premium, sin límite.',pk_t:'Función exclusiva del plan PREMIUM',pk_d:'Esta función está disponible exclusivamente en el plan PREMIUM. Actualice su plan para desbloquear todas las herramientas de estudio bíblico de Meu Púlpito.',pk_go:'Actualizar a Premium',pk_no:'Ahora no',pk_rec:'Grabe notas de voz y sus predicaciones en audio sin límite, y dicte por voz, para escuchar y compartir.',pk_aud:'Ya usó las 2 grabaciones de audio del plan gratis. Con Premium graba sin límite y usa el dictado por voz.',pk_ser:'Organice sus mensajes en series y vea el avance de cada una.',pk_pdf:'Exporte el sermón en modelos de estudio, para predicar y solo los puntos.',pk_xr:'Vea todos los versículos relacionados con cada texto.',pk_bq:'Vea la lista completa de versículos donde aparece la palabra.',pk_more:'{n} versículos relacionados más',pk_bqv:'Ver los {n} versículos',wl_t:'¡Bienvenido a Meu Púlpito!',wl_s:'Nos alegra tenerle con nosotros.',wl_gift:'¡Tiene 3 días de acceso PREMIUM completamente gratis!',wl_d:'Durante este período podrá disfrutar de todas las herramientas disponibles para preparar, organizar y predicar sus mensajes.',wl_go:'COMENZAR MI EXPERIENCIA',wl_note:'No necesita tarjeta. No se realizarán cobros automáticos. Al finalizar la prueba podrá elegir si desea contratar Premium o continuar con el plan gratis.',tl_t:'Premium gratis',tl_left:'Le quedan {x} de prueba. Todas las funciones están liberadas.',tl_24:'Su prueba termina en {x}. Elija un plan para no perder las funciones Premium.',tl_3:'¡Faltan solo {x}! Elija un plan para seguir con Premium. Sus sermones quedan guardados.',tl_dh:'{d} d {h} h',tl_h:'{h} h',tw_24:'Quedan 24 horas de su prueba Premium',tw_3:'Quedan 3 horas de su prueba Premium',ad_sell:'Para empezar a vender: en «Precios y pruebas» apague «Todo liberado para todos». Así cada cuenta usa su plan (gratis, prueba o Premium).',tr_name:'Prueba gratis',tr_auto:'automática',tr_short:'Prueba',tr_until:'hasta el {d}',atr_d:'La persona tiene todo liberado durante estos días. Al terminar vuelve sola al plan gratis, sin perder nada.',tr_24h:'24 h',tr_days:'días',atr_go:'Liberar prueba',tr_stop:'Terminar la prueba ahora',atr_done:'Prueba liberada hasta el {d}',tr_soon:'Su prueba gratis termina en {n} días',tr_today:'Su prueba gratis termina hoy',tr_soon_d:'Elija un plan para seguir con todas las funciones. Sus sermones quedan guardados.',tr_end:'Su prueba gratis terminó',tr_end_d:'Ahora está en el plan gratis y sus sermones siguen guardados. Elija un plan para liberar todo de nuevo.',tr_on:'Prueba gratis: todo liberado hasta el {d}.',tr_ask:'Pedir una prueba gratis',tr_ask_msg:'Hola, quiero probar Meu Púlpito Premium antes de contratar. Mi cuenta: {e}',dx_ar:'Diccionario Arameo',dx_ard:'Las palabras en arameo del Antiguo Testamento: partes de Daniel y Esdras, y algunos versículos más.',dx_ph_a:'Palabra en español, portugués, arameo o H2',lib_ph:'Buscar en su biblioteca',dx_all_ph:'Buscar en todos los diccionarios',sn_today:'Hoy predicas',sn_tom:'Mañana predicas',sn_in:'Predicas en {n} días',sn_none:'Todavía no elegiste el sermón para este culto.',sn_rev:'Revisar',sn_go:'Predicar',sn_ag:'Ver agenda'});
+/* ---------- Início: continuar de onde parou, atalhos e próximas pregações ---------- */
+function contHtml(S){const r=getResume();const rs=r&&sermons.find(s=>s.id===r.id&&!s.deleted);const s=rs||S[0];if(!s)return'';const d=derive(s);const id=esc(s.id);
+  const sub=[d.passage,rs?'':t('edited_c')+' '+relDate(s.updated)].filter(Boolean).join(' · ');
+  return`<div class="nextp cont" data-cont="${rs?'preach':'edit'}"><div class="sn-hd">${ic(rs?'lectern':'pen')}<span>${esc(t(rs?'ct_preach':'ct_edit'))}</span></div>
+   <button class="sn-tx" data-act="${rs?'preach':'open'}" data-id="${id}" style="text-align:left"><span class="serif">${esc(d.title||t('untitled'))}</span>${sub?`<span>${esc(sub)}</span>`:''}</button>
+   <div class="row">${rs?`<button class="btn sm ghost" data-act="open" data-id="${id}">${ic('doc')}${esc(t('act_edit'))}</button><button class="btn sm gold" data-act="preach" data-id="${id}">${ic('lectern')}${esc(t('ct_go_on'))}</button>`
+     :`<button class="btn sm ghost" data-act="preach" data-id="${id}">${ic('lectern')}${esc(t('act_preach'))}</button><button class="btn sm gold" data-act="open" data-id="${id}">${ic('pen')}${esc(t('ct_cont'))}</button>`}</div></div>`}
+function scutHtml(){const X=[['tab','agenda','cal','nav_agenda'],['tab','bible','bible','nav_bible'],['lib','','text','lib'],['ser','','list','series']];
+  return`<nav class="scut" aria-label="${esc(t('sc_t'))}">${X.map(([a,k,i,l])=>`<button data-act="${a}"${k?` data-k="${k}"`:''}><span class="sc-ic">${ic(i)}</span><span class="sc-l">${esc(t(l))}</span></button>`).join('')}</nav>`}
+function upHtml(up,skip){const L=up.filter(e=>e!==skip).slice(0,3);if(!L.length&&skip)return'';
+  return`<div class="h-sec"><div class="between"><span class="sect">${esc(t('up_t'))}</span><button class="lnk" data-act="tab" data-k="agenda">${esc(t('up_all'))}</button></div>
+   ${L.length?L.map(ev=>{const s=ev.sermonId&&sermons.find(x=>x.id===ev.sermonId&&!x.deleted);
+     return`<button class="mini up-it" ${s?`data-act="open" data-id="${esc(s.id)}"`:`data-act="evPick" data-id="${esc(ev.id)}"`}>${dateBox(ev.date,true)}<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+       <b style="font-size:var(--fs-button,15px)">${esc(evPlace(ev))}${ev.type?' · '+esc(ev.type):''}</b><span class="sub up-s">${esc([ev.time,s?derive(s).title||t('untitled'):(ev.theme||'')].filter(Boolean).join(' · '))}</span></div>${s?`<span class="chev">${ic('next')}</span>`:`<span class="tag warn">${esc(t('up_nos'))}</span>`}</button>`}).join('')
+   :`<div class="up-empty"><span class="sub">${esc(t('up_none'))}</span><button class="btn sm ghost" data-act="tab" data-k="agenda">${ic('plus')}${esc(t('up_add'))}</button></div>`}</div>`}
+Object.assign(I18N.pt,{so_t:'Ordenar',so_upd:'Editados por último',so_title:'Título (A–Z)',so_new:'Criados recentemente',so_old:'Mais antigos',lf_clear:'Limpar filtros'});
+Object.assign(I18N.es,{so_t:'Ordenar',so_upd:'Editados por último',so_title:'Título (A–Z)',so_new:'Creados recientemente',so_old:'Más antiguos',lf_clear:'Quitar filtros'});
+Object.assign(I18N.pt,{sv_dev:'Salvo no aparelho',net_off:'Sem internet. Tudo o que você escrever fica salvo neste aparelho.',net_back:'Conexão de volta. Enviando suas alterações.'});
+Object.assign(I18N.es,{sv_dev:'Guardado en el equipo',net_off:'Sin internet. Todo lo que escriba queda guardado en este equipo.',net_back:'Conexión restablecida. Enviando sus cambios.'});
+Object.assign(I18N.pt,{p_now:'Agora'});
+Object.assign(I18N.es,{p_now:'Ahora'});
+Object.assign(I18N.pt,{org_go:'Ir para',org_dupd:'Duplicado logo abaixo. Toque em Desfazer se não quiser.'});
+Object.assign(I18N.es,{org_go:'Ir a',org_dupd:'Duplicado justo debajo. Toque Deshacer si no lo quiere.'});
+Object.assign(I18N.pt,{ct_edit:'Continuar de onde parou',ct_preach:'Pregação em andamento',ct_cont:'Continuar',ct_go_on:'Retomar',sc_t:'Atalhos',up_t:'Próximas pregações',up_all:'Ver agenda',up_nos:'Sem sermão',up_none:'Nenhuma pregação marcada na agenda.',up_add:'Marcar pregação'});
+Object.assign(I18N.es,{ct_edit:'Continuar donde lo dejó',ct_preach:'Predicación en curso',ct_cont:'Continuar',ct_go_on:'Retomar',sc_t:'Accesos rápidos',up_t:'Próximas predicaciones',up_all:'Ver agenda',up_nos:'Sin sermón',up_none:'No hay predicaciones marcadas en la agenda.',up_add:'Marcar predicación'});
+Object.assign(I18N.es,{dx_hctx:'Contexto histórico',dx_bctx:'Contexto bíblico',dx_spir:'Importancia espiritual',cu_hist:'Historial',cu_nohist:'Aquí aparecen las curiosidades que abra.',cu_day:'Curiosidad del día',cu_day_tap:'Toque para ver la respuesta',cu_home_day:'Hoy: {q}',dx_free:'Plan gratis: {n} artículos completos por día. Con Premium, sin límite.',pk_t:'Función exclusiva del plan PREMIUM',pk_d:'Esta función está disponible exclusivamente en el plan PREMIUM. Actualice su plan para desbloquear todas las herramientas de estudio bíblico de Meu Púlpito.',pk_go:'Actualizar a Premium',pk_no:'Ahora no',pk_rec:'Grabe notas de voz y sus predicaciones en audio sin límite, y dicte por voz, para escuchar y compartir.',pk_aud:'Ya usó las 2 grabaciones de audio del plan gratis. Con Premium graba sin límite y usa el dictado por voz.',pk_ser:'Organice sus mensajes en series y vea el avance de cada una.',pk_pdf:'Exporte el sermón en modelos de estudio, para predicar y solo los puntos.',pk_xr:'Vea todos los versículos relacionados con cada texto.',pk_bq:'Vea la lista completa de versículos donde aparece la palabra.',pk_more:'{n} versículos relacionados más',pk_bqv:'Ver los {n} versículos',wl_t:'¡Bienvenido a Meu Púlpito!',wl_s:'Nos alegra tenerle con nosotros.',wl_gift:'¡Tiene 3 días de acceso PREMIUM completamente gratis!',wl_d:'Durante este período podrá disfrutar de todas las herramientas disponibles para preparar, organizar y predicar sus mensajes.',wl_go:'COMENZAR MI EXPERIENCIA',wl_note:'No necesita tarjeta. No se realizarán cobros automáticos. Al finalizar la prueba podrá elegir si desea contratar Premium o continuar con el plan gratis.',tl_t:'Premium gratis',tl_left:'Le quedan {x} de prueba. Todas las funciones están liberadas.',tl_24:'Su prueba termina en {x}. Elija un plan para no perder las funciones Premium.',tl_3:'¡Faltan solo {x}! Elija un plan para seguir con Premium. Sus sermones quedan guardados.',tl_dh:'{d} d {h} h',tl_h:'{h} h',tw_24:'Quedan 24 horas de su prueba Premium',tw_3:'Quedan 3 horas de su prueba Premium',ad_sell:'Para empezar a vender: en «Precios y pruebas» apague «Todo liberado para todos». Así cada cuenta usa su plan (gratis, prueba o Premium).',tr_name:'Prueba gratis',tr_auto:'automática',tr_short:'Prueba',tr_until:'hasta el {d}',atr_d:'La persona tiene todo liberado durante estos días. Al terminar vuelve sola al plan gratis, sin perder nada.',tr_24h:'24 h',tr_days:'días',atr_go:'Liberar prueba',tr_stop:'Terminar la prueba ahora',atr_done:'Prueba liberada hasta el {d}',tr_soon:'Su prueba gratis termina en {n} días',tr_today:'Su prueba gratis termina hoy',tr_soon_d:'Elija un plan para seguir con todas las funciones. Sus sermones quedan guardados.',tr_end:'Su prueba gratis terminó',tr_end_d:'Ahora está en el plan gratis y sus sermones siguen guardados. Elija un plan para liberar todo de nuevo.',tr_on:'Prueba gratis: todo liberado hasta el {d}.',tr_ask:'Pedir una prueba gratis',tr_ask_msg:'Hola, quiero probar Meu Púlpito Premium antes de contratar. Mi cuenta: {e}',dx_ar:'Diccionario Arameo',dx_ard:'Las palabras en arameo del Antiguo Testamento: partes de Daniel y Esdras, y algunos versículos más.',dx_ph_a:'Palabra en español, portugués, arameo o H2',lib_ph:'Buscar en su biblioteca',dx_all_ph:'Buscar en todos los diccionarios',sn_today:'Hoy predica',sn_tom:'Mañana predica',sn_in:'Predica en {n} días',sn_none:'Todavía no eligió el sermón para este culto.',sn_rev:'Revisar',sn_go:'Predicar',sn_ag:'Ver agenda'});
 Object.assign(I18N.pt,{dx_hctx:'Contexto histórico',dx_bctx:'Contexto bíblico',dx_spir:'Importância espiritual',cu_hist:'Histórico',cu_nohist:'Aqui aparecem as curiosidades que você abrir.',cu_day:'Curiosidade do dia',cu_day_tap:'Toque para ver a resposta',cu_home_day:'Hoje: {q}',dx_free:'Plano grátis: {n} artigos completos por dia. Com o Premium, sem limite.',pk_t:'Função exclusiva do plano PREMIUM',pk_d:'Esta função está disponível exclusivamente no plano PREMIUM. Atualize seu plano para desbloquear todas as ferramentas de estudo bíblico do Meu Púlpito.',pk_go:'Atualizar para o Premium',pk_no:'Agora não',pk_rec:'Grave notas de voz e suas pregações em áudio sem limite, e dite por voz, para ouvir e compartilhar.',pk_aud:'Você já usou as 2 gravações de áudio do plano grátis. Com o Premium, grave sem limite e use o ditado por voz.',pk_ser:'Organize suas mensagens em séries e veja o andamento de cada uma.',pk_pdf:'Exporte o sermão em modelos de estudo, para pregar e só os pontos.',pk_xr:'Veja todos os versículos relacionados a cada texto.',pk_bq:'Veja a lista completa de versículos onde a palavra aparece.',pk_more:'Mais {n} versículos relacionados',pk_bqv:'Ver os {n} versículos',wl_t:'Bem-vindo ao Meu Púlpito!',wl_s:'Que alegria ter você conosco.',wl_gift:'Você tem 3 dias de acesso PREMIUM totalmente grátis!',wl_d:'Durante este período você poderá aproveitar todas as ferramentas disponíveis para preparar, organizar e pregar suas mensagens.',wl_go:'COMEÇAR MINHA EXPERIÊNCIA',wl_note:'Você não precisa de cartão. Não haverá cobranças automáticas. Ao terminar o teste, você poderá escolher se quer assinar o Premium ou continuar no plano grátis.',tl_t:'Premium grátis',tl_left:'Restam {x} de teste. Todas as funções estão liberadas.',tl_24:'Seu teste termina em {x}. Escolha um plano para não perder as funções Premium.',tl_3:'Faltam só {x}! Escolha um plano para continuar com o Premium. Seus sermões ficam guardados.',tl_dh:'{d} d {h} h',tl_h:'{h} h',tw_24:'Faltam 24 horas do seu teste Premium',tw_3:'Faltam 3 horas do seu teste Premium',ad_sell:'Para começar a vender: em «Preços e testes» desligue «Tudo liberado para todos». Assim cada conta usa o seu plano (grátis, teste ou Premium).',tr_name:'Teste grátis',tr_auto:'automático',tr_short:'Teste',tr_until:'até {d}',atr_d:'A pessoa tem tudo liberado durante estes dias. Ao terminar, volta sozinha ao plano grátis, sem perder nada.',tr_24h:'24 h',tr_days:'dias',atr_go:'Liberar teste',tr_stop:'Encerrar o teste agora',atr_done:'Teste liberado até {d}',tr_soon:'Seu teste grátis termina em {n} dias',tr_today:'Seu teste grátis termina hoje',tr_soon_d:'Escolha um plano para continuar com todas as funções. Seus sermões ficam guardados.',tr_end:'Seu teste grátis terminou',tr_end_d:'Agora você está no plano grátis e seus sermões continuam guardados. Escolha um plano para liberar tudo de novo.',tr_on:'Teste grátis: tudo liberado até {d}.',tr_ask:'Pedir um teste grátis',tr_ask_msg:'Olá, quero testar o Meu Púlpito Premium antes de assinar. Minha conta: {e}',dx_ar:'Dicionário Aramaico',dx_ard:'As palavras em aramaico do Antigo Testamento: partes de Daniel e Esdras, e alguns versículos a mais.',dx_ph_a:'Palavra em português, espanhol, aramaico ou H2',lib_ph:'Buscar na sua biblioteca',dx_all_ph:'Buscar em todos os dicionários',sn_today:'Hoje você prega',sn_tom:'Amanhã você prega',sn_in:'Você prega em {n} dias',sn_none:'Você ainda não escolheu o sermão para este culto.',sn_rev:'Revisar',sn_go:'Pregar',sn_ag:'Ver agenda'});
 const RES='mp.resume',RES_MS=6*3600e3,BAK='pulpito.bak',WEEK=7*864e5;
 function getResume(){const r=ls.get(RES,null);return r&&r.id&&Date.now()-(r.at||0)<RES_MS?r:null}
@@ -2181,6 +2214,8 @@ function filtered(){const Q=qTerms(listState.q);const mon=Date.now()-30*864e5;
     const hay=nk([d.title,d.passage,catOf(s),inf.keys,inf.goal,inf.aud,inf.text,d.text,(s.html||'').match(/data-ref="[^"]*"/g)?.join(' ')].join(' '));
     if(!Q.ws.every(w=>hay.includes(w)))return false;
     rank.set(s,(tt.includes(Q.ph)?0:Q.ws.every(w=>tt.includes(w))?1:hay.includes(Q.ph)?2:3));return true});
+  const so=listState.sort;if(so==='title'){const L=prefs.ui==='pt'?'pt-BR':'es';arr.sort((a,b)=>(derive(a).title||'').localeCompare(derive(b).title||'',L,{sensitivity:'base'}))}
+  else if(so==='new')arr.sort((a,b)=>(b.created||0)-(a.created||0));else if(so==='old')arr.sort((a,b)=>(a.created||0)-(b.created||0));
   if(Q)arr=arr.map((s,i)=>[s,i]).sort((a,b)=>rank.get(a[0])-rank.get(b[0])||a[1]-b[1]).map(x=>x[0]);
   return arr}
 function sermonCard(s){const d=derive(s);const c=catOf(s);const Q=qTerms(listState.q);const hit=Q&&!nk(d.title).includes(Q.ph)?hitLine(s,Q):'';const pv=hit?'':previewOf(s,150);
@@ -2229,9 +2264,11 @@ function listHtml(){if(listState.mode==='n')return notesHtml();
   ${modeSeg()}
   <label class="search">${ic('search')}<input id="lq" type="search" value="${esc(listState.q)}" placeholder="${esc(t('search_ph'))}" autocomplete="off" data-input="listQ"></label>
   <div class="chips">${F.map(([k,l])=>`<button class="chip" data-act="lf" data-f="${k}" aria-pressed="${listState.f===k}">${esc(t(l))}</button>`).join('')}</div>
+  ${listState.f!=='ser'&&liveS().length>1?`<div class="l-tools"><label class="l-sort">${ic('sliders')}<span class="vh">${esc(t('so_t'))}</span><select data-input="lSort" aria-label="${esc(t('so_t'))}">${['upd','title','new','old'].map(k=>`<option value="${k}"${listState.sort===k?' selected':''}>${esc(t('so_'+k))}</option>`).join('')}</select></label>
+    ${listState.q.trim()||listState.f!=='all'||listState.cat?`<button class="lnk" data-act="lClear">${ic('x')}${esc(t('lf_clear'))}</button>`:''}</div>`:''}
   ${cats.length?`<div class="chips"><span class="lbl" style="align-self:center;flex:none">${esc(t('category'))}</span>${cats.map(c=>`<button class="chip cat" data-act="lc" data-c="${esc(c)}" aria-pressed="${listState.cat===c}">${esc(c)}</button>`).join('')}</div>`:''}
   ${listState.f==='ser'?(listState.ser?serieDetailHtml(listState.ser):seriesHtml()):`<div class="list">${!liveS().length?`<div class="empty"><img class="logo" src="logo.jpg" alt="" style="width:80px;height:80px;border-radius:20px"><h3>${esc(t('empty_t'))}</h3><p style="margin:0;max-width:34ch">${esc(t('empty_d'))}</p><button class="btn gold" data-act="new">${ic('plus')}${esc(t('new_sermon'))}</button></div>`
-    :arr.length?(listState.q.trim()?`<p class="res-n">${esc(t(arr.length===1?'res_1':'res_n',{n:arr.length}))}</p>`:'')+arr.map(sermonCard).join(''):`<div class="empty"><p style="margin:0">${esc(t('no_res'))}</p></div>`}</div>`}
+    :arr.length?(listState.q.trim()||listState.f!=='all'||listState.cat?`<p class="res-n" role="status">${esc(t(arr.length===1?'res_1':'res_n',{n:arr.length}))}</p>`:'')+arr.map(sermonCard).join(''):`<div class="empty"><p style="margin:0">${esc(t('no_res'))}</p><button class="btn ghost sm" data-act="lClear">${esc(t('lf_clear'))}</button></div>`}</div>`}
   ${tr?`<button class="lnk" data-act="trash" style="align-self:center;padding:10px">${ic('trash')} ${esc(t('trash_n',{n:tr}))}</button>`:''}`}
 const modeSeg=()=>`<div class="seg"><button data-act="lmode" data-m="s" aria-pressed="${listState.mode==='s'}">${esc(t('nav_list'))}</button><button data-act="lmode" data-m="n" aria-pressed="${listState.mode==='n'}">${esc(t('lib'))}</button></div>`;
 /* ---------- Biblioteca personal ---------- */
@@ -2306,7 +2343,7 @@ function openEditor(id,fresh){
   $('#app').innerHTML=`<div class="ed-view">
    <div class="ed-top"><div class="in">
      <button class="iconbtn" data-act="edBack" aria-label="${esc(t('close'))}">${ic('back')}</button>
-     <span class="saved" id="edSaved" role="status">${ic('check')}<span class="st">${esc(t('saved'))}</span></span>
+     <span class="saved" id="edSaved" role="status" data-act="syncInfo">${savedHtml()}</span>
      <button class="iconbtn" data-act="undo" data-keep aria-label="${esc(t('undo'))}">${ic('undo')}</button>
      <button class="iconbtn" data-act="redo" data-keep aria-label="${esc(t('redo'))}">${ic('redo')}</button>
      <button class="iconbtn" data-act="edMenu" aria-label="${esc(t('more'))}">${ic('more')}</button>
@@ -2370,10 +2407,10 @@ function edRedo(){if(!E||!E.R.length)return;const h=E.R.pop();E.U.push(h);setEd(
 function commitHist(){if(!E||!E.base||!E.s.html||E.base===E.s.html)return;const s=sermons.find(x=>x.id===E.s.id);if(!s)return;
   s.hist=[{at:E.baseAt||Date.now(),html:E.base}].concat(s.hist||[]).slice(0,12);E.s.hist=s.hist;E.base=s.html;E.baseAt=Date.now();putSermon(s,{silent:true})}
 function edSave(force){if(!E)return;clearTimeout(E.saveT);if(!E.dirty&&!force&&!E.isNew)return;const ed=$('#ed');if(!ed)return;
-  const html=cleanHtml(ed.innerHTML);if(!force&&!E.isNew&&html===E.s.html){E.dirty=false;const sv0=$('#edSaved');if(sv0)sv0.innerHTML=ic('check')+`<span class="st">${esc(t('saved'))}</span>`;return}E.s.html=html;E.s.v=2;const d=derive(E.s);E.s.title=d.title;E.s.passage=d.passage;
+  const html=cleanHtml(ed.innerHTML);if(!force&&!E.isNew&&html===E.s.html){E.dirty=false;const sv0=$('#edSaved');if(sv0)sv0.innerHTML=savedHtml();return}E.s.html=html;E.s.v=2;const d=derive(E.s);E.s.title=d.title;E.s.passage=d.passage;
   if(E.isNew&&!d.text.trim()){return}
   if(!E.s.langSet){const dl=detectSure(d.title+' '+d.text);if(dl)E.s.lang=dl;else if(!E.s.lang)E.s.lang=detectLang(d.text)}
-  E.isNew=false;E.dirty=false;const cur=sermons.find(x=>x.id===E.s.id);if(cur&&cur.hist)E.s.hist=cur.hist;putSermon(E.s,{silent:true,lazy:!force});updWc();if(E.wasEmpty!==!d.text.trim()){E.wasEmpty=!d.text.trim();drawEdMeta()}const sv=$('#edSaved');if(sv)sv.innerHTML=ic('check')+`<span class="st">${esc(t('saved'))}</span>`}
+  E.isNew=false;E.dirty=false;const cur=sermons.find(x=>x.id===E.s.id);if(cur&&cur.hist)E.s.hist=cur.hist;putSermon(E.s,{silent:true,lazy:!force});updWc();if(E.wasEmpty!==!d.text.trim()){E.wasEmpty=!d.text.trim();drawEdMeta()}const sv=$('#edSaved');if(sv)sv.innerHTML=savedHtml()}
 function closeEditor(then){if(!E)return;bpClose();edSave();commitHist();cloudFlush();document.removeEventListener('selectionchange',tbState);document.removeEventListener('selectionchange',trackRange);E=null;view.overlay=null;then?then():render(true)}
 function curBlock(){const ed=$('#ed');const sel=getSelection();if(!ed||!sel.rangeCount)return null;let n=sel.anchorNode;if(!ed.contains(n))return null;
   while(n&&n.parentNode!==ed)n=n.parentNode;return n&&n.nodeType===1?n:null}
@@ -2477,11 +2514,15 @@ function orgSheet(){if(!E)return;closeSheet();let mode='p';
   function groups(){const kids=[...ed.children].filter(x=>x.tagName!=='H1');if(mode==='b')return kids.filter(x=>x.textContent.trim()).map(x=>[x]);
     const g=[];let cur=null;kids.forEach(x=>{if(x.tagName==='H2'){cur=[x];g.push(cur)}else if(cur)cur.push(x)});return g}
   function draw(){const G=groups();$('#orgList',sh).innerHTML=G.length?G.map((g,i)=>{const h=g[0];const tx=h.textContent.trim().slice(0,70)||'—';const isH=h.tagName==='H2';
-      return`<div class="row" style="background:var(--bg);border-radius:12px;padding:6px 6px 6px 12px"><span style="flex:1;min-width:0;font-size:var(--fs-small,14.5px);${isH?'font-weight:800':''};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(tx)}${mode==='p'&&g.length>1?` <span class="sub">· ${g.length-1}</span>`:''}</span>
+      return`<div class="row org-row" style="background:var(--bg);border-radius:12px;padding:6px 6px 6px 12px"><button class="org-go" data-o="go" data-i="${i}" aria-label="${esc(t('org_go'))}: ${esc(tx)}" style="flex:1;min-width:0;text-align:left;background:none;padding:6px 0;color:inherit;font-size:var(--fs-small,14.5px);${isH?'font-weight:800':''};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(tx)}${mode==='p'&&g.length>1?` <span class="sub">· ${g.length-1}</span>`:''}</button>
+      <button class="iconbtn" data-o="dup" data-i="${i}" aria-label="${esc(t('act_dup'))}">${ic('copy')}</button>
       <button class="iconbtn" data-o="up" data-i="${i}" aria-label="${esc(t('up'))}" ${i===0?'disabled style="opacity:.3"':''}><svg class="i" aria-hidden="true" style="transform:rotate(180deg)"><use href="#i-down"/></svg></button>
       <button class="iconbtn" data-o="dn" data-i="${i}" aria-label="${esc(t('down'))}" ${i===G.length-1?'disabled style="opacity:.3"':''}>${ic('down')}</button></div>`}).join(''):`<p class="sub">—</p>`}
   sh.addEventListener('click',e=>{const sg=e.target.closest('#orgSeg button');if(sg){mode=sg.dataset.m;$$('#orgSeg button',sh).forEach(x=>x.setAttribute('aria-pressed',x===sg));draw();return}
-    const b=e.target.closest('[data-o]');if(!b||b.disabled)return;const G=groups();const i=+b.dataset.i;const j=b.dataset.o==='up'?i-1:i+1;if(j<0||j>=G.length)return;
+    const b=e.target.closest('[data-o]');if(!b||b.disabled)return;const G=groups();const i=+b.dataset.i;
+    if(b.dataset.o==='go'){const h=G[i]&&G[i][0];closeSheet();if(h){h.scrollIntoView({block:'center'});placeCaret(h,(h.textContent||'').length);ed.focus();h.classList.add('org-flash');setTimeout(()=>h.classList.remove('org-flash'),1200)}return}
+    if(b.dataset.o==='dup'){const g=G[i];if(!g)return;snap();const frag=document.createDocumentFragment();g.forEach(x=>frag.appendChild(x.cloneNode(true)));g[g.length-1].after(frag);onEdInput();snap();draw();toast(t('org_dupd'));return}
+    const j=b.dataset.o==='up'?i-1:i+1;if(j<0||j>=G.length)return;
     const a=G[Math.min(i,j)],c=G[Math.max(i,j)];const frag=document.createDocumentFragment();c.forEach(x=>frag.appendChild(x));a[0].before(frag);
     snap();onEdInput();snap();draw()});
   draw()}
@@ -2639,6 +2680,8 @@ async function openPreach(id,{resume,want}={}){track('pregar');
   pgRender();pgApply();if(CAST.on&&!CAST.view)setTimeout(()=>castPush(true),300);
   const sc=$('#pgScroll');sc.addEventListener('scroll',pgScroll,{passive:true});
   sc.addEventListener('click',pgTap);
+  $('.pg-prog',el).addEventListener('click',e=>{if(!PG)return;const r=e.currentTarget.getBoundingClientRect();const f=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));const max=Math.max(1,sc.scrollHeight-sc.clientHeight-window.innerHeight*.4);
+    const els=(PG.secs||[]).map(x=>document.getElementById(x.id)).filter(Boolean);let tg=f*max;const near=els.map(h=>h.offsetTop-16).reduce((a,y)=>Math.abs(y-tg)<Math.abs(a-tg)?y:a,Infinity);if(Math.abs(near-tg)<max*.06)tg=near;sc.scrollTo({top:Math.max(0,tg),behavior:'smooth'})});
   let pz=null;const dist=ts=>Math.hypot(ts[0].clientX-ts[1].clientX,ts[0].clientY-ts[1].clientY);
   sc.addEventListener('touchstart',e=>{if(e.touches.length===2){pz={d:dist(e.touches),fs:prefs.p.fs};if(PG&&PG.asc)ascStop()}},{passive:true});
   sc.addEventListener('touchmove',e=>{if(pz&&e.touches.length===2){e.preventDefault();const f=Math.round(Math.min(60,Math.max(20,pz.fs*dist(e.touches)/pz.d)));if(f!==prefs.p.fs){const ratio=sc.scrollTop/Math.max(1,sc.scrollHeight);prefs.p.fs=f;pgApply();sc.scrollTop=ratio*sc.scrollHeight}}},{passive:false});
@@ -2693,10 +2736,11 @@ function pgCur(){const sc=$('#pgScroll');let cur=-1;(PG.secs||[]).forEach((x,i)=
 function pgWhere(){if(!PG)return;const i=pgCur();const sc=PG.secs||[];const x=sc[i];
   if(PG.curI!==i){PG.curI=i;sc.forEach((s,j)=>{const h=document.getElementById(s.id);if(h){h.classList.toggle('cur',j===i);h.classList.toggle('past',j<i)}});$$('.pg-prog b').forEach((b,j)=>b.classList.toggle('on',j<=i))}
   $('#pgWhere').textContent=x?(x.pt?t('p_point',{i:x.pt,n:PG.npts},PG.lang):x.label):'';
-  const nx=sc[i+1];$('#pgNextL').textContent=nx&&nx.pt?t('p_next',null,PG.lang):t('p_next2',null,PG.lang);
-  $('.pg-bot .next').style.opacity=nx?'1':'.45'}
+  const nx=sc[i+1];const nl=nx?(nx.pt?nx.pt+'. ':'')+nx.label:'';const nb=$('.pg-bot .next');
+  $('#pgNextL').textContent=nl||t('p_next2',null,PG.lang);nb.setAttribute('aria-label',nl?t(nx.pt?'p_next':'p_next2',null,PG.lang)+': '+nl:t('p_last',null,PG.lang));
+  nb.style.opacity=nx?'1':'.45'}
 function pgGo(dir){if(!PG)return;const sc=$('#pgScroll');const els=(PG.secs||[]).map(x=>document.getElementById(x.id)).filter(Boolean);const y=sc.scrollTop;let tg;
-  if(dir>0){const nx=els.find(h=>h.offsetTop-16>y+8);if(!nx){toast(t('p_last',null,PG.lang));return}tg=nx.offsetTop-16}
+  if(dir>0){const ci=pgCur();const nx=els[ci+1]&&els[ci+1].offsetTop-16>y+8?els[ci+1]:els.find(h=>h.offsetTop-16>y+8);if(!nx){toast(t('p_last',null,PG.lang));return}tg=nx.offsetTop-16}
   else{const pv=els.filter(h=>h.offsetTop-16<y-8);tg=pv.length?pv[pv.length-1].offsetTop-16:0}
   sc.scrollTo({top:Math.max(0,tg),behavior:'smooth'})}
 function pgTap(e){if(!PG||PG.cast||e.target.closest('button,a,input'))return;if(String(getSelection()||'').length)return;
@@ -2704,7 +2748,8 @@ function pgTap(e){if(!PG||PG.cast||e.target.closest('button,a,input'))return;if(
 function pgShowCtl(){const el=$('#pg');if(!el||!prefs.p.clean)return;el.classList.add('show');clearTimeout(pgShowCtl._t);pgShowCtl._t=setTimeout(()=>{const e=$('#pg');if(e&&!e.querySelector('.ov'))e.classList.remove('show')},5000)}
 function pgIndex(){if(!PG)return;const cur=pgCur();const l=PG.lang;
   const sh=openSheet(`<h3>${esc(t('index',null,l))}</h3><div class="acts"><button class="act" data-ix="top">${ic('home')}${esc(t('from_start',null,l))}</button>
-    ${(PG.secs||[]).map((x,i)=>`<button class="act" data-ix="${x.id}" ${i===cur?'style="color:var(--gold)"':''}>${x.pt?`<b style="color:var(--gold);min-width:26px">${x.pt}.</b>`:`<span style="min-width:26px"></span>`}<span style="flex:1;${x.pt?'':'font-size:var(--fs-meta,13px);letter-spacing:.08em;text-transform:uppercase;font-weight:800'}">${esc(x.label)}</span>${x.imp?`<svg class="i" style="fill:var(--gold);stroke:var(--gold)" aria-label="${esc(t('imp',null,l))}" role="img"><use href="#i-star"/></svg>`:''}</button>`).join('')}</div>`,{host:$('#pg')});
+    ${(PG.secs||[]).map((x,i)=>`<button class="act pg-ix${i===cur?' cur':i<cur?' past':''}" data-ix="${x.id}"${i===cur?' aria-current="step"':''}>${x.pt?`<b style="color:var(--gold);min-width:26px">${x.pt}.</b>`:`<span style="min-width:26px"></span>`}<span style="flex:1;${x.pt?'':'font-size:var(--fs-meta,13px);letter-spacing:.08em;text-transform:uppercase;font-weight:800'}">${esc(x.label)}</span>${x.imp?`<svg class="i" style="fill:var(--gold);stroke:var(--gold)" aria-label="${esc(t('imp',null,l))}" role="img"><use href="#i-star"/></svg>`:''}${i===cur?`<span class="tag ix-now">${esc(t('p_now',null,l))}</span>`:''}</button>`).join('')}</div>`,{host:$('#pg')});
+  setTimeout(()=>{const c=$('.pg-ix.cur',sh);c&&c.scrollIntoView({block:'center'})},60);
   sh.addEventListener('click',e=>{const b=e.target.closest('[data-ix]');if(!b)return;closeSheet();const sc=$('#pgScroll');if(b.dataset.ix==='top'){sc.scrollTo({top:0,behavior:'smooth'});return}const h=document.getElementById(b.dataset.ix);if(h)sc.scrollTo({top:Math.max(0,h.offsetTop-16),behavior:'smooth'})})}
 document.addEventListener('keydown',e=>{if(!PG||$('.ov')||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||''))return;
   if(['ArrowRight','PageDown',' ','ArrowDown'].includes(e.key)){e.preventDefault();pgGo(1)}else if(['ArrowLeft','PageUp','ArrowUp'].includes(e.key)){e.preventDefault();pgGo(-1)}});
@@ -3359,6 +3404,9 @@ const ACT={
   tab:b=>{if(b.dataset.k==='list'){listState.f='all';listState.cat=''}go(b.dataset.k)},
   list:b=>{listState.f=b.dataset.f||'all';listState.cat='';listState.q='';go('list')},
   new:()=>newSermon(),
+  syncInfo:()=>toast(t(localMode?'sync_local':sync.msg)),
+  lClear:()=>{listState.q='';listState.f='all';listState.cat='';listState.ser='';render()},
+  lib:()=>{listState.mode='n';listState.q='';listState.nt='';go('list')},ser:()=>{listState.mode='s';listState.f='ser';listState.ser='';listState.cat='';listState.q='';go('list')},
   open:b=>openEditor(b.dataset.id),
   preach:b=>{closeSheet();openPreach(b.dataset.id)},
   fav:b=>{const s=sermons.find(x=>x.id===b.dataset.id);if(!s)return;s.fav=!s.fav;putSermon(s);closeSheet();toast(t(s.fav?'fav_add':'fav_rm'))},
@@ -3437,6 +3485,7 @@ const ACT={
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-keep]');if(b&&E)e.preventDefault()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const f=ACT[b.dataset.act];if(f){e.preventDefault();f(b,e)}});
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.input;if(!k)return;
+  if(k==='lSort'){listState.sort=e.target.value;ls.set('mp.sort',listState.sort);render();return}
   if(k==='listQ'){listState.q=e.target.value;clearTimeout(e.target._t);e.target._t=setTimeout(render,180)}
   if(k==='bQ'){BV.q=e.target.value;const p=parseRef(BV.q);clearTimeout(e.target._t);e.target._t=setTimeout(()=>{if(p){BV.b=p.b;BV.c=Math.max(1,p.ch);BV.sel=new Set(p.vs||[]);}render()},300)}
   if(k==='pMail'){prefs.mmEmail=e.target.value.trim();savePrefs()}

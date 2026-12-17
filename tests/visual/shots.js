@@ -41,7 +41,8 @@ function seed(lang) {
     S('s3', 'El hijo pródigo', 'Lucas 15:11-32', ['El pedido', 'La caída', 'El abrazo del padre'])
   ];
   const d = new Date(now + 864e5 * 3).toISOString().slice(0, 10);
-  const agenda = [{ id: 'e1', date: d, time: '19:00', place: 'sede', placeName: '', type: pt ? 'Culto de domingo' : 'Culto dominical', theme: '', sermonId: 's1', desc: '', rem: 60 }];
+  const agenda = [{ id: 'e1', date: d, time: '19:00', place: 'sede', placeName: '', type: pt ? 'Culto de domingo' : 'Culto dominical', theme: '', sermonId: 's1', desc: '', rem: 60 },
+    { id: 'e2', date: new Date(now + 864e5 * 12).toISOString().slice(0, 10), time: '10:00', place: 'sede', placeName: '', type: pt ? 'Escola bíblica' : 'Escuela bíblica', theme: '', sermonId: '', desc: '', rem: 0 }];
   return { sermons, agenda };
 }
 const ALL = ['login', 'home', 'list', 'editor', 'preach', 'bible', 'dic', 'agenda', 'profile', 'cur', 'devo', 'sug', 'man', 'lic', 'il', 'igr', 'new'];
@@ -87,7 +88,7 @@ const ALL = ['login', 'home', 'list', 'editor', 'preach', 'bible', 'dic', 'agend
           else if (sc === 'new') await page.evaluate(() => mpDS.newSermon());
           else await page.evaluate(t => mpDS.go(t), sc);
           await page.waitForTimeout(700);
-          await page.screenshot({ path: path.join(OUT, `${dv}-${lang}-${theme}-${sc}.png`) });
+          await page.screenshot({ path: path.join(OUT, `${dv}-${lang}-${theme}-${sc}.png`), fullPage: !!process.env.MP_FULL && !['editor', 'preach', 'new'].includes(sc) });
           if (['editor', 'preach', 'new'].includes(sc)) { await page.reload(); await page.waitForFunction(() => !!window.mpDS); await page.waitForTimeout(600); await page.evaluate(() => mpDS.local()); await page.waitForTimeout(400); }
         } catch (e) { errs.push(`${dv}/${lang}/${theme}/${sc}: ${e.message.split('\n')[0]}`); }
       }

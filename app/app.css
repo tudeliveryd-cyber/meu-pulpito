@@ -1234,3 +1234,46 @@ html[data-mode="dark"] .pk-ic,html[data-mode="dark"] .prem{background:var(--gold
 /* aviso do administrador: cartão inteiro clicável, sem sublinhado de link */
 a.banner,a.banner:visited{text-decoration:none;color:var(--fg)}
 /* Pregar: marcas sempre dentro da barra, mesmo no começo e no fim */
+
+/* ===== Fase 2 · Início: continuar, atalhos, próximas pregações ===== */
+.nextp.cont{box-shadow:var(--card-edge)}
+.nextp .sn-tx{background:none;padding:0;color:inherit;font:inherit;width:100%}
+.nextp.cont .sn-tx span.serif{font-size:var(--fs-sermon);font-weight:700;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.scut{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.scut button{background:var(--surface);box-shadow:var(--card-edge);border-radius:var(--rd-md);padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--fg);min-height:72px}
+.scut .sc-ic{width:36px;height:36px;border-radius:var(--rd-pill);background:var(--gold-soft);color:var(--gold-icon);display:flex;align-items:center;justify-content:center}
+.scut .sc-ic svg{width:19px;height:19px}
+.scut .sc-l{font-family:var(--head);font-size:var(--fs-caption);font-weight:700;line-height:1.2;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.h-sec{display:flex;flex-direction:column;gap:10px}
+.up-it .up-s{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.up-it .tag{flex:none}
+.up-empty{background:var(--surface);box-shadow:var(--card-edge);border-radius:var(--r);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.up-empty .sub{font-size:var(--fs-small)}
+/* Editor · organizar pontos */
+.org-row .iconbtn{width:40px;height:40px;flex:none}
+.org-go:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:var(--rd-xs)}
+#ed .org-flash{background:var(--gold-soft);border-radius:var(--rd-xs);transition:background .6s var(--ease)}
+@media (prefers-reduced-motion:reduce){#ed .org-flash{transition:none}}
+/* Pregar · navegação entre pontos */
+.pg-prog{cursor:pointer}
+.pg-prog::before{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}
+.pg-bot .next{min-width:0}
+.pg-bot .next #pgNextL{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pg-ix.cur{color:var(--gold-ink)}
+.pg-ix.past{color:var(--muted)}
+.pg-ix .ix-now{margin-left:auto;flex:none;background:var(--gold-soft);color:var(--gold-ink)}
+@media (max-width:360px){.pg-bot .prev{width:58px;flex:none;font-size:0;gap:0}.pg-bot .prev svg{width:22px;height:22px}}
+/* Sermões · ordenar e limpar filtros */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.l-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.l-sort{position:relative;display:inline-flex;align-items:center;gap:6px;background:var(--surface);box-shadow:var(--card-edge);border-radius:var(--rd-pill);padding:0 12px;height:38px;color:var(--muted)}
+.l-sort svg{width:16px;height:16px;flex:none}
+.l-sort select{appearance:none;-webkit-appearance:none;background:none;border:0;font:inherit;font-family:var(--head);font-size:var(--fs-meta);font-weight:700;color:var(--fg);padding:0 2px;max-width:200px}
+.l-sort:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+.l-tools .lnk{display:inline-flex;align-items:center;gap:4px}.l-tools .lnk svg{width:14px;height:14px}
+/* Salvamento e conexão */
+.dot.warn{background:var(--warn)}
+.saved{cursor:pointer}
+@media (max-width:420px){.saved .dot.warn+.st{display:inline;color:var(--warn);overflow:hidden;text-overflow:ellipsis}}
+#netBar{pointer-events:none;position:fixed;left:16px;right:16px;margin:0 auto;width:fit-content;border:1px solid var(--line);top:calc(env(safe-area-inset-top,0px) + 8px);z-index:90;display:flex;align-items:center;gap:8px;max-width:560px;padding:8px 14px;border-radius:var(--rd-pill);background:var(--navy);color:var(--on-navy);font-size:var(--fs-meta);font-weight:600;box-shadow:var(--shadow-sm);line-height:1.3}
+#netBar .dot{flex:none}

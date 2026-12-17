@@ -1,10 +1,11 @@
-// Testes das funções principais depois do novo visual (modo local, sem Firebase): iPhone (WebKit) e Android (Chromium).
+// Testes das funções principais depois do novo visual (modo local, sem Firebase): iPhone (WebKit) e Android (Chromium) e computador (Chromium 1440 px).
 const { devices } = require('@playwright/test');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '../..');
 const only = (process.env.MP_BROWSERS || 'chromium,webkit').split(',');
 const all = [
   { name: 'android-chromium', use: { ...devices['Pixel 7'], launchOptions: process.env.MP_CHROME ? { executablePath: process.env.MP_CHROME } : {} }, engine: 'chromium' },
+  { name: 'desktop-chromium', use: { viewport: { width: 1440, height: 900 }, launchOptions: process.env.MP_CHROME ? { executablePath: process.env.MP_CHROME } : {} }, engine: 'chromium' },
   { name: 'iphone-webkit', use: { ...devices['iPhone 15'] }, engine: 'webkit' }
 ];
 module.exports = {
