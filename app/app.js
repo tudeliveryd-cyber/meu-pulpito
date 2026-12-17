@@ -500,7 +500,7 @@ function dxMount(host){host.innerHTML=dxHtml();
     else if(a==='hdel'){dxHists().splice(+b.dataset.i,1);putMeta();dxMount(host)}
     else if(a==='hclr'){meta.dicHist=[];putMeta();dxMount(host)}
     else if(a==='fdel'){dxFavs().splice(+b.dataset.i,1);putMeta();dxMount(host)}})}
-function dxTabHtml(){return`<div id="dxHost" class="dx-host"></div>`}
+function dxTabHtml(){return`<button class="lnk es-crumb" data-act="tab" data-k="est">${ic('back')}${esc(t('est_back'))}</button><div id="dxHost" class="dx-host"></div>`}
 function dxAfter(){const h=$('#dxHost');if(h){DX.ctx=null;dxMount(h)}}
 /* desde el editor: el sermón queda abierto debajo */
 function dxEditor(){if(!E)return;edSave();trackRange();DX.ctx='ed';
@@ -1066,7 +1066,7 @@ function delEvent(id){agenda=agenda.filter(x=>x.id!==id);cacheAll();if(cols)cols
 function putMeta(){meta.updated=Date.now();cacheAll();if(cols)cols.m.set(JSON.parse(JSON.stringify(meta))).catch(cloudFail)}
 
 /* ===== Panel del administrador (solo el dueño) · estadísticas y acceso ===== */
-const ADMIN_EMAIL='tudeliveryd@gmail.com';const APP_VER='v178';
+const ADMIN_EMAIL='tudeliveryd@gmail.com';const APP_VER='v179';
 function isAdmin(){return !!(authU&&(authU.email||'').toLowerCase()===ADMIN_EMAIL)}
 let planState=null,blocked=false;
 function track(k){try{const u=ls.get('mp.uses',{});u[k]=(u[k]||0)+1;ls.set('mp.uses',u)}catch(e){}}
@@ -1533,28 +1533,47 @@ document.addEventListener('keydown',e=>{const o=[...$$('.ov')].pop();if(e.key===
    ========================================================= */
 const view={tab:'home',overlay:null};
 let listState={q:'',f:'all',cat:'',mode:'s',nt:'',ser:'',sort:ls.get('mp.sort','upd')};
-const TABS=[['home','home','nav_home'],['list','doc','nav_list'],['bible','bible','nav_bible'],['dic','dict','nav_dic'],['agenda','cal','nav_agenda']];
+// Central de Estudos: «Estudos» ocupa o lugar de «Dicionários» na barra; os Dicionários e as outras áreas ficam dentro dela (app/estudos.js)
+const TABS=[['home','home','nav_home'],['list','doc','nav_list'],['bible','bible','nav_bible'],['est','study','nav_est'],['agenda','cal','nav_agenda']];
+const EST_TABS=['est','dic','atlas','bibl','psg'];
+const navOn=k=>view.tab===k||(k==='est'&&(EST_TABS.includes(view.tab)||(view.tab==='cur'&&view.prev==='est')))||(k==='home'&&view.tab==='cur'&&view.prev!=='est');
+Object.assign(I18N.es,{nav_est:'Estudios',est_back:'Estudios'});Object.assign(I18N.pt,{nav_est:'Estudos',est_back:'Estudos'});
 const WIDE=matchMedia('(min-width:768px) and (min-height:560px)');
 function drawNav(){$('#navIn').innerHTML=`<div class="nav-brand" aria-hidden="true"><span class="mark"><img class="b-d" src="mark.png" alt=""><img class="b-l" src="mark-light.png" alt=""></span><span class="wordmark"><b><span class="w1">MEU</span> <span class="w2">PÚLPITO</span></b><small class="nb-tag">${esc(t('tagline'))}</small></span></div><button class="nav-new" data-act="new">${ic('plus')}<span>${esc(t('new_sermon'))}</span></button>`
-  +TABS.map(([k,i,l])=>`<button data-act="tab" data-k="${k}" ${view.tab===k||(k==='home'&&view.tab==='cur')?'aria-current="page"':''}>${ic(i)}<span>${esc(t(l))}</span></button>`).join('')
+  +TABS.map(([k,i,l])=>`<button data-act="tab" data-k="${k}" ${navOn(k)?'aria-current="page"':''}>${ic(i)}<span>${esc(t(l))}</span></button>`).join('')
   +`<button class="nav-set" data-act="tab" data-k="profile" ${view.tab==='profile'?'aria-current="page"':''}>${ic('gear')}<span>${esc(t('nav_profile'))}</span></button>`}
 try{WIDE.addEventListener('change',()=>{if(ready&&!blocked&&!E&&!PG&&!view.overlay)render()})}catch(e){}
 const SUBP=['profile','cur','devo','sug','man','lic','il','igr'];
 // Accesos directos del ícono instalado (mantener presionado en Android): ./#new, ./#bible, ./#agenda, ./#dic
 function pwaShortcut(){const h=(location.hash||'').slice(1);if(!h)return;try{history.replaceState(null,'',location.pathname)}catch(e){}
-  if(blocked)return;if(h==='new')newSermon();else if(['bible','agenda','dic','list','devo','sug','man','lic','il','igr','cur'].includes(h))go(h)}
+  if(blocked)return;if(h==='new')newSermon();else if(['bible','agenda','dic','list','devo','sug','man','lic','il','igr','cur','est','atlas','bibl'].includes(h))go(h)}
 function go(tab){if(SUBP.includes(tab)&&!SUBP.includes(view.tab))view.prev=view.tab;view.tab=tab;view.overlay=null;render(true);window.scrollTo(0,0);$('#app').scrollTop=0}
 function render(anim){
   if(!ready)return;if(blocked){showBlocked();return}const sub=SUBP.includes(view.tab);$('#nav').hidden=sub&&!WIDE.matches;document.documentElement.classList.toggle('tabs',!sub);document.documentElement.classList.toggle('subp',sub);drawNav();
   const app=$('#app');const keep=app.querySelector('input:focus');const sel=keep?[keep.id,keep.selectionStart]:null;
-  const html={home:homeHtml,list:listHtml,bible:bibleHtml,dic:dxTabHtml,cur:curHtml,agenda:agendaHtml,profile:profileHtml,devo:devoHtml,sug:sugHtml,man:manHtml,lic:licHtml,il:ilHtml,igr:igrHtml}[view.tab]();
+  const ES=window.mpEst,esH=()=>ES?ES.html(view.tab):`<div class="empty"><p style="margin:0">${esc(t('dx_load'))}</p></div>`;
+  const html={home:homeHtml,list:listHtml,bible:bibleHtml,dic:dxTabHtml,cur:curHtml,agenda:agendaHtml,profile:profileHtml,devo:devoHtml,sug:sugHtml,man:manHtml,lic:licHtml,il:ilHtml,igr:igrHtml,est:esH,atlas:esH,bibl:esH,psg:esH}[view.tab]();
   app.innerHTML=`<section class="view ${anim?'enter':''}" data-tab="${view.tab}"><div class="wrap">${html}</div></section>`;
   if(sel&&sel[0]){const el=document.getElementById(sel[0]);if(el){el.focus();try{el.setSelectionRange(sel[1],sel[1])}catch(e){}}}
   if(view.tab==='bible')bibleAfter();
   if(view.tab==='dic')dxAfter();
   if(view.tab==='cur')curAfter();
   if(MINT.includes(view.tab))minAfter();
+  if(ES&&EST_TABS.includes(view.tab))ES.after(view.tab);
 }
+/* Ponte para os módulos em arquivos separados (app/estudos.js, app/mapas.js): só o que eles precisam, sem expor dados da conta */
+window.mpApp={$,$$,esc,ic,norm,t,I18N,toast,copyText,openSheet,closeSheet,go,render:()=>render(),track:(...a)=>track(...a),
+  view:()=>view,lang:()=>lxLang(),isPremium:()=>isPremium(),planGate:k=>planGate(k),dicQuota:()=>dicQuota(),
+  parseRef,refName,refStr:(r,L)=>refStr(r,L),loadBible,bibleText,bver:()=>bver(),vl:k=>vl(k),compareRef:(r,h,l)=>compareRef(r,h,l),
+  openBible:(b,c,vs)=>{BV.fav=false;BV.q='';BV.b=b;BV.c=c;BV.sel=new Set(vs||[]);go('bible');if(vs&&vs.length)setTimeout(()=>{const el=$(`.vs[data-v="${vs[0]}"]`);el&&el.scrollIntoView({block:'center',behavior:'smooth'})},250)},
+  bibleSel:()=>({b:BV.b,c:BV.c,vs:[...BV.sel].sort((a,b)=>a-b)}),
+  dxOpen:(k,id)=>dxOpen(k,id),lxIdx:k=>lxIdx(k),lxSearch:(k,q)=>lxSearch(k,q),lx:k=>LXI[k],lxLoad:k=>dxLoad(k),lxCat:(mo,L)=>lxCat(mo,L),
+  bibIdx:()=>bibIdx(),bibSearch:q=>bibSearch(q),bix:()=>BIX,loadPreg:()=>loadPreg(),preg:()=>PREG,pregSearch:q=>pregSearch(q),lemLoad:()=>lemLoad(),
+  dxSearchAll:q=>{DX.qa=q;DX.view='hub';DX.k=null;['b','h','a','g'].forEach(k=>DX.q[k]=q);go('dic');const h=$('#dxHost');if(h)dxAll(h,q)},
+  loadCur:()=>loadCur(),cur:()=>CUR,curSearch:q=>curSearch(q),curOpen:id=>curOpen(id),curFree:id=>curFree(id),curDay:()=>CUR&&CUR.by[curDayId()],cuL:()=>cuL(),
+  curGo:q=>{CV.q=q||'';CV.cat='';go('cur')},
+  xrLoad:b=>xrLoad(b),xrList:(b,c,v)=>xrList(b,c,v),xrItemsHtml:(l,lang,m)=>xrItemsHtml(l,lang,m),xrGo:c=>xrGo(c),xrSheet:(b,c,v,l)=>xrSheet(b,c,v,l),
+  chooseSermon:cb=>chooseSermon(cb),insertHtmlInto:(id,html)=>insertHtmlInto(id,html),inEditor:()=>view.overlay==='editor'&&!!E,insertHere:html=>insertHtmlAfterCaret(html)};
 
 /* =========================================================
    INICIO
@@ -2878,7 +2897,7 @@ function bibleHtml(){const l=bver();const B=BIB[l];const names=t('books',null,vl
   else{const ch=(B[BV.b]||[])[BV.c-1]||[];
     body=`<div class="verses">${ch.map((v,i)=>v?`<button class="vs" data-act="bSel" data-v="${i+1}" aria-pressed="${BV.sel.has(i+1)}"><sup>${i+1}</sup>${esc(v)}</button>`:'').join('')}</div>`}
   const sel=[...BV.sel];const head=`<div class="between"><h1 class="h">${esc(t('nav_bible'))}</h1><button class="btn sm ghost" data-act="bVer">${esc(verLabel(l))}${ic('down')}</button></div>`;
-  const chips=`<div class="chips"><button class="chip" data-act="bMode" data-f="0" aria-pressed="${!BV.fav}">${esc(t('b_read'))}</button><button class="chip" data-act="bMode" data-f="1" aria-pressed="${BV.fav}">${ic('star')}${esc(t('b_favs_s'))}</button></div>`;
+  const chips=`<div class="chips"><button class="chip" data-act="bMode" data-f="0" aria-pressed="${!BV.fav}">${esc(t('b_read'))}</button><button class="chip" data-act="bMode" data-f="1" aria-pressed="${BV.fav}">${ic('star')}${esc(t('b_favs_s'))}</button>${!BV.fav&&B?`<button class="chip es-chip" data-es="studyCh">${ic('study')}${esc(t('es_study_ch'))}</button>`:''}</div>`;
   return`${head}
    <form class="search" data-form="bSearch" role="search">${ic('search')}<input id="bq" type="search" value="${esc(BV.q)}" placeholder="${esc(t('b_search'))}" autocomplete="off" enterkeyhint="search" data-input="bQ"></form>
    ${chips}
@@ -2891,6 +2910,7 @@ function bibleHtml(){const l=bver();const B=BIB[l];const names=t('books',null,vl
      <button class="iconbtn" data-act="bFav" aria-label="${esc(t('act_fav'))}">${ic('star')}</button>
      <button class="iconbtn" data-act="bCmp" aria-label="${esc(t('cmp'))}">${ic('lang')}</button>
      <button class="iconbtn" data-act="bXr" aria-label="${esc(t('xr_t'))}">${ic('link')}</button>
+     <button class="iconbtn" data-es="studySel" aria-label="${esc(t('es_study'))}">${ic('study')}</button>
      <button class="btn sm gold" data-act="bIns">${esc(t('ins_s'))}</button></div>`:''}`}
 function bibleAfter(){const l=bver();if(!BIB[l]&&!BV.err)loadBible(l).then(()=>{if(view.tab==='bible'&&!view.overlay)render()}).catch(()=>{BV.err=true;if(view.tab==='bible')render()});
   const bb=$('#bBook'),bc=$('#bChap');if(bb)bb.onchange=()=>{BV.b=+bb.value;BV.c=1;BV.sel.clear();render()};if(bc)bc.onchange=()=>{BV.c=+bc.value;BV.sel.clear();render()};const bv=$('#bVers');if(bv)bv.onchange=()=>{const v=+bv.value;if(!v)return;BV.sel=new Set([v]);render();setTimeout(()=>{const el=$(`.vs[data-v="${v}"]`);el&&el.scrollIntoView({block:'center',behavior:'smooth'})},60)}}
@@ -2903,6 +2923,10 @@ function chooseSermon(cb){const S=sortedByUpd();const sh=openSheet(`<h3>${esc(t(
    <button class="act" data-cs="__new">${ic('plus')}${esc(t('new_sermon'))}</button>
    ${S.slice(0,40).map(s=>`<button class="act" data-cs="${esc(s.id)}"><span class="serif" style="font-weight:700">${esc(derive(s).title||t('untitled'))}</span></button>`).join('')}</div>`);
   sh.addEventListener('click',e=>{const b=e.target.closest('[data-cs]');if(b){closeSheet();cb(b.dataset.cs)}})}
+// Central de Estudos: leva um resumo de estudo (HTML simples) para um sermão novo ou existente
+function insertHtmlInto(id,html){let s;html=cleanHtml(html);
+  if(id==='__new'){s={id:uid(),html:`<h1></h1>${html}<p><br></p>`,lang:prefs.ui,fav:false,created:Date.now(),log:[],v:2};putSermon(s,{silent:true});openEditor(s.id);toast(t('inserted'));return}
+  s=sermons.find(x=>x.id===id);if(!s)return;s.html=cleanHtml(getHtml(s)+html);s.v=2;putSermon(s,{silent:true});openEditor(id);toast(t('inserted'))}
 function insertVerseInto(id,ref,text){let s;
   if(id==='__new'){s={id:uid(),html:`<h1></h1><blockquote data-ref="${esc(ref)}">${esc(text)}</blockquote><p><br></p>`,lang:vl(bver()),fav:false,created:Date.now(),log:[],v:2};putSermon(s,{silent:true});openEditor(s.id);toast(t('inserted'));return}
   s=sermons.find(x=>x.id===id);if(!s)return;s.html=cleanHtml(getHtml(s)+`<blockquote data-ref="${esc(ref)}">${esc(text)}</blockquote>`);s.v=2;putSermon(s,{silent:true});openEditor(id);toast(t('inserted'))}
