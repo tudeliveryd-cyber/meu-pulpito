@@ -229,3 +229,5 @@ html[data-mode="dark"] .mpl-tipo.loc{color:#A7AFBD}
 .mpm-evt{display:block;font-size:13px;font-weight:600;margin:2px 0}
 .mpm-falta{margin:0;padding-left:18px;font-size:14px}.mpm-falta li{margin:4px 0}.mpm-falta button{color:var(--gold-icon,#A67F22);font-weight:600}
 .mk.sob{display:none}
+/* números de etapas agrupados quando se sobrepõem (trajetos densos) */
+.mk>i u{white-space:nowrap}.mk>i u.ag{display:none}
