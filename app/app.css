@@ -1733,3 +1733,5 @@ html[data-mode="dark"] .view[data-tab=bible] .bsel .book{background-color:var(--
 .hj-tx b{font-size:var(--fs-button);font-weight:700;line-height:1.3}
 .hj-tx span{font-size:var(--fs-caption);color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
 .hj-empty{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:var(--surface);border-radius:var(--rd-lg);box-shadow:var(--card-edge);padding:14px 16px;color:var(--muted);font-size:var(--fs-meta,14px);line-height:1.5}
+.wk-tx{min-height:46vh;font-family:var(--read);font-size:var(--fs-body);line-height:1.55;resize:vertical}
+.wk-bt{gap:8px;flex-wrap:wrap}.wk-bt .btn{flex:1 1 auto}
