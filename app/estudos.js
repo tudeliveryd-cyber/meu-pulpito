@@ -16,7 +16,7 @@ async function vNeed(b,c,l){l=l||L();if(A.bibleText(A.refName(b,c,[1],l),l))retu
 Object.assign(I18N.es,{es_t:'Central de Estudios Bíblicos',es_d:'Todo para estudiar la Palabra y preparar la predicación, en un solo lugar.',es_ph:'Pasaje, persona, lugar',
   es_areas:'Áreas de estudio',es_more:'Más herramientas',es_cont:'Siga estudiando',es_reading:'Estudie lo que está leyendo',es_reading_d:'Personas, lugares, mapas y palabras originales de {r}.',
   ea_atlas:'Mapas Bíblicos',ea_atlas_d:'Atlas interactivo: ciudades, regiones, imperios y viajes bíblicos.',ea_dic:'Diccionarios Bíblicos',ea_dic_d:'Hebreo, arameo y griego, con el Diccionario Bíblico y el del Predicador.',
-  ea_cur:'Curiosidades Bíblicas',ea_cur_d:'Preguntas y respuestas históricas, culturales y geográficas, con referencias.',ea_bibl:'Biblioteca de Estudios',ea_bibl_d:'Personajes, libros de la Biblia, temas, lugares y línea de tiempo.',
+  ea_cur:'Curiosidades Bíblicas',ea_cur_d:'Preguntas y respuestas históricas, culturales y geográficas, con referencias.',ea_bibl:'Temas y lugares',ea_bibl_d:'Palabras clave de la predicación, con el original, y los lugares de la Biblia.',
   et_psg:'Estudio del pasaje',et_psg_d:'Escriba una cita y vea personas, lugares, palabras originales y contexto.',et_time:'Línea de tiempo',et_time_d:'Los acontecimientos de la Biblia en orden, con fechas aproximadas.',
   et_people:'Personajes',et_people_d:'Más de 3.000 personas de la Biblia, con familia, época y pasajes.',et_books:'Libros de la Biblia',et_books_d:'Elija un libro y un capítulo para estudiar.',
   et_themes:'Temas y asuntos',et_themes_d:'Palabras clave de la predicación, con el original hebreo y griego.',et_places:'Lugares',et_places_d:'Ciudades, regiones, montes y ríos, con los pasajes donde aparecen.',
@@ -40,7 +40,7 @@ Object.assign(I18N.es,{es_t:'Central de Estudios Bíblicos',es_d:'Todo para estu
 Object.assign(I18N.pt,{es_t:'Central de Estudos Bíblicos',es_d:'Tudo para estudar a Palavra e preparar a pregação, num só lugar.',es_ph:'Passagem, pessoa, lugar',
   es_areas:'Áreas de estudo',es_more:'Mais ferramentas',es_cont:'Continuar estudando',es_reading:'Estude o que está lendo',es_reading_d:'Pessoas, lugares, mapas e palavras originais de {r}.',
   ea_atlas:'Mapas Bíblicos',ea_atlas_d:'Atlas interativo: cidades, regiões, impérios e viagens bíblicas.',ea_dic:'Dicionários Bíblicos',ea_dic_d:'Hebraico, aramaico e grego, com o Dicionário Bíblico e o do Pregador.',
-  ea_cur:'Curiosidades Bíblicas',ea_cur_d:'Perguntas e respostas históricas, culturais e geográficas, com referências.',ea_bibl:'Biblioteca de Estudos',ea_bibl_d:'Personagens, livros da Bíblia, temas, lugares e linha do tempo.',
+  ea_cur:'Curiosidades Bíblicas',ea_cur_d:'Perguntas e respostas históricas, culturais e geográficas, com referências.',ea_bibl:'Temas e lugares',ea_bibl_d:'Palavras-chave da pregação, com o original, e os lugares da Bíblia.',
   et_psg:'Estudo da passagem',et_psg_d:'Digite uma referência e veja pessoas, lugares, palavras originais e contexto.',et_time:'Linha do tempo',et_time_d:'Os acontecimentos da Bíblia em ordem, com datas aproximadas.',
   et_people:'Personagens',et_people_d:'Mais de 3.000 pessoas da Bíblia, com família, época e passagens.',et_books:'Livros da Bíblia',et_books_d:'Escolha um livro e um capítulo para estudar.',
   et_themes:'Temas e assuntos',et_themes_d:'Palavras-chave da pregação, com o original hebraico e grego.',et_places:'Lugares',et_places_d:'Cidades, regiões, montes e rios, com as passagens onde aparecem.',
@@ -164,7 +164,7 @@ const card=(a,i)=>`<button class="es-card" data-es="${a.area?'area':'tool'}" dat
 const sec=(title,body,id)=>`<section class="es-sec"${id?` id="${id}"`:''}><h2 class="es-h">${esc(title)}</h2>${body}</section>`;
 const chip=(act,i,label,sub)=>`<button class="es-chip2" data-es="${act}" data-i="${i}"><span>${esc(label)}</span>${sub?`<small>${esc(sub)}</small>`:''}</button>`;
 const row=(attrs,title,sub,lead)=>`<button class="es-row" ${attrs}>${lead||''}<span class="es-rt"><b>${esc(title)}</b>${sub?`<span>${esc(sub)}</span>`:''}</span>${ic('next')}</button>`;
-const loading=()=>`<p class="sub es-wait">${esc(t('es_load'))}</p>`;
+const loading=()=>`<div class="es-wait es-skel" role="status" aria-label="${esc(t('es_load'))}"><i></i><i></i><i></i><i></i><i></i></div>`;
 const errBox=()=>`<div class="empty"><p style="margin:0">${esc(t('es_err'))}</p><button class="btn dark sm" data-es="retry">${esc(t('es_retry'))}</button></div>`;
 function pEra(p){return era(p[5],p[6])||(p[18]&&p[18].length?era(p[18][0],p[18][1]):'')}
 function pSub(p){return[pEra(p),p[16]?t('es_vc',{n:p[7]}):''].filter(Boolean).join(' · ')}
@@ -466,10 +466,13 @@ function eventSermon(){const f=FX.e;if(!f||!IX)return;const e=IX.E[f.i];const P=
 /* ---------- Biblioteca de Estudos ---------- */
 const LIB=[{k:'people',ic:'group',t:'et_people',d:'et_people_d'},{k:'books',ic:'bible',t:'et_books',d:'et_books_d'},{k:'themes',ic:'bulb',t:'et_themes',d:'et_themes_d'},
   {k:'places',ic:'pin',t:'et_places',d:'et_places_d'},{k:'time',ic:'time',t:'et_time',d:'et_time_d'},{k:'writ',ic:'pen',t:'et_writ',d:'et_writ_d'}];
+/* UX PR 7: cada ferramenta tem uma entrada só. Personagens, Livros, Linha do tempo e «Como a Bíblia foi escrita»
+   ficam em «Mais ferramentas»; esta área reúne só Temas e Lugares, e o voltar leva para onde a pessoa veio. */
+const LIB_HUB=['themes','places'];
 function biblHtml(){const v=ES.lib;
   if(v==='home')return`${crumb()}<div class="es-top"><h1 class="h">${esc(t('ea_bibl'))}</h1><p class="sub es-lead">${esc(t('ea_bibl_d'))}</p></div>
-    <div class="es-grid">${LIB.map((a,i)=>`<button class="es-card" data-es="lib" data-v="${a.k}"><span class="dx-gl">${ic(a.ic)}</span><span class="es-ct"><b>${esc(t(a.t))}</b><span>${esc(t(a.d))}</span></span><span class="dx-go2">${ic('next')}</span></button>`).join('')}</div>`;
-  const hd=(tl)=>`${crumb('home',t('ea_bibl'))}<h1 class="h">${esc(t(tl))}</h1>`;
+    <div class="es-grid">${LIB.filter(a=>LIB_HUB.includes(a.k)).map((a,i)=>`<button class="es-card" data-es="lib" data-v="${a.k}"><span class="dx-gl">${ic(a.ic)}</span><span class="es-ct"><b>${esc(t(a.t))}</b><span>${esc(t(a.d))}</span></span><span class="dx-go2">${ic('next')}</span></button>`).join('')}</div>`;
+  const hd=(tl)=>`${LIB_HUB.includes(v)?crumb('home',t('ea_bibl')):crumb()}<h1 class="h">${esc(t(tl))}</h1>`;
   if(v==='people')return hd('et_people')+`<label class="search">${ic('search')}<input id="esPq" type="search" value="${esc(ES.pq)}" placeholder="${esc(t('es_people_ph'))}" autocomplete="off"></label><div id="esLib">${loading()}</div><p class="dx-sm">${esc(t('es_names_n'))}</p>`;
   if(v==='places')return hd('et_places')+`<label class="search">${ic('search')}<input id="esLq" type="search" value="${esc(ES.lq)}" placeholder="${esc(t('es_places_ph'))}" autocomplete="off"></label><div id="esLib">${loading()}</div>`;
   if(v==='themes')return hd('et_themes')+`<label class="search">${ic('search')}<input id="esTq" type="search" value="${esc(ES.tq)}" placeholder="${esc(t('es_themes_ph'))}" autocomplete="off"></label><div id="esLib">${loading()}</div>
