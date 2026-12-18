@@ -1652,7 +1652,7 @@ html[data-mode="dark"] .view[data-tab=bible] .bsel .book{background-color:#1C263
 .pg-where{min-height:44px}
 .pg-prog{height:4px;border-radius:var(--rd-pill)}
 .pg-prog i{border-radius:var(--rd-pill)}
-.pg-text .vq{box-shadow:inset 3px 0 0 var(--c-base);border-radius:var(--rd-md);padding:.65em .8em .65em .95em}
+.pg-text .vq{box-shadow:inset 3px 0 0 var(--c-base);border-radius:4px var(--rd-md) var(--rd-md) 4px;padding:.65em .8em .65em .95em}
 .pg-bot button{min-height:48px}
 /* índice */
 .pg .sheet .acts{gap:0;background:var(--pchip);border-radius:var(--rd-lg);overflow:hidden;margin-top:4px}
@@ -1663,3 +1663,18 @@ html[data-mode="dark"] .view[data-tab=bible] .bsel .book{background-color:#1C263
 .pg .sheet .pg-ix.cur{background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--pfg);box-shadow:inset 3px 0 0 var(--gold);font-weight:800}
 .pg .sheet .pg-ix.cur+.act::before,.pg .sheet .pg-ix.cur::before{border-top-color:transparent}
 .pg .sheet .pg-ix .ix-now{background:var(--gold);color:var(--on-gold)}
+
+/* =========================================================
+   Editor v4 · mesma linguagem da Início v4
+   barra superior translúcida, etiquetas em pílula, texto bíblico com filete dourado,
+   barra de formatação em um bloco
+   ========================================================= */
+.ed-top{background:color-mix(in srgb,var(--surface) 88%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px)}
+.ed-top .iconbtn{width:44px;height:44px}
+.ed-top .btn.sm.gold{height:40px;border-radius:var(--rd-pill);padding:0 16px;margin-left:4px}
+.ed-meta .tag{height:34px;border-radius:var(--rd-pill);padding:0 12px;font-size:var(--fs-meta)}
+.ed-meta .tag.star{width:34px!important}
+.doc blockquote{box-shadow:inset 3px 0 0 var(--gold);border-radius:4px var(--rd-md) var(--rd-md) 4px;padding:12px 14px 12px 17px}
+.tb .fmt{background:var(--surface);border-radius:var(--rd-lg);box-shadow:var(--card-edge);padding:2px 4px}
+.tb .big button{height:46px;border-radius:var(--rd-pill)}
+.tb .sty button{border-radius:var(--rd-pill)}
