@@ -1745,3 +1745,7 @@ html[data-mode="dark"] .vj-b[aria-pressed="true"] .vj-n{background:var(--on-gold
 .vj-f{flex-wrap:wrap}
 .ig-esd.today>.lbl{color:var(--gold-ink)}
 .sem-it{gap:12px;text-align:left}
+/* UX PR 9: estado vazio padrão de Minha Igreja */
+.ig-more{width:100%;text-align:left}
+.ig-more summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--gold-ink)}
+.ig-see{align-self:center}
