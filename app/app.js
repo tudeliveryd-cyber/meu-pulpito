@@ -1110,7 +1110,7 @@ function delEvent(id){agenda=agenda.filter(x=>x.id!==id);cacheAll();if(cols)cols
 function putMeta(){meta.updated=Date.now();cacheAll();if(cols)cols.m.set(JSON.parse(JSON.stringify(meta))).catch(cloudFail)}
 
 /* ===== Panel del administrador (solo el dueño) · estadísticas y acceso ===== */
-const ADMIN_EMAIL='tudeliveryd@gmail.com';const APP_VER='v195';
+const ADMIN_EMAIL='tudeliveryd@gmail.com';const APP_VER='v197';
 function isAdmin(){return !!(authU&&(authU.email||'').toLowerCase()===ADMIN_EMAIL)}
 let planState=null,blocked=false;
 function track(k){try{const u=ls.get('mp.uses',{});u[k]=(u[k]||0)+1;ls.set('mp.uses',u)}catch(e){}}
@@ -1627,7 +1627,12 @@ window.mpApp={$,$$,esc,ic,norm,t,I18N,toast,copyText,openSheet,closeSheet,go,ren
   loadCur:()=>loadCur(),cur:()=>CUR,curSearch:q=>curSearch(q),curOpen:id=>curOpen(id),curFree:id=>curFree(id),curDay:()=>CUR&&CUR.by[curDayId()],cuL:()=>cuL(),
   curGo:q=>{CV.q=q||'';CV.cat='';go('cur')},
   xrLoad:b=>xrLoad(b),xrList:(b,c,v)=>xrList(b,c,v),xrItemsHtml:(l,lang,m)=>xrItemsHtml(l,lang,m),xrGo:c=>xrGo(c),xrSheet:(b,c,v,l)=>xrSheet(b,c,v,l),
-  chooseSermon:cb=>chooseSermon(cb),insertHtmlInto:(id,html)=>insertHtmlInto(id,html),inEditor:()=>view.overlay==='editor'&&!!E,insertHere:html=>insertHtmlAfterCaret(html)};
+  chooseSermon:cb=>chooseSermon(cb),insertHtmlInto:(id,html)=>insertHtmlInto(id,html),
+  // B2: sermão novo a partir do Estudo guiado (respeita o limite do plano Grátis) e anotações do estudo numa anotação comum
+  newSermonHtml:html=>{if(!canNewSermon())return null;const s={id:uid(),html:cleanHtml(html),lang:prefs.ui,fav:false,created:Date.now(),log:[],v:2};putSermon(s,{silent:true});openEditor(s.id);return s.id},
+  studyNote:(b,c,vs)=>liveN().find(n=>n.type==='estudio'&&(p=>p&&p.b===b&&p.ch===c&&String(p.vs||'')===String(vs||''))(parseRef(n.ref||''))),
+  saveStudyNote:(b,c,vs,ref,title,text)=>{let n=liveN().find(x=>x.type==='estudio'&&(p=>p&&p.b===b&&p.ch===c&&String(p.vs||'')===String(vs||''))(parseRef(x.ref||'')));
+    if(!n){if(!String(text||'').trim())return null;n={id:uid(),type:'estudio',title,text:'',ref,created:Date.now()}}n=Object.assign({},n,{text});putNote(n,{silent:true});return n.id},inEditor:()=>view.overlay==='editor'&&!!E,insertHere:html=>insertHtmlAfterCaret(html)};
 
 /* =========================================================
    INICIO

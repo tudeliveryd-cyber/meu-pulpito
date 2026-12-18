@@ -1722,3 +1722,24 @@ html[data-mode="dark"] .view[data-tab=bible] .bsel .book{background-color:var(--
 .srx-rest{display:contents}
 .srx-more{align-self:flex-start}
 .srx{scroll-margin-top:16px}
+/* B2: Estudo guiado em 3 etapas */
+.es-steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.es-steps .chip{gap:8px}
+.es-stn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--gold);font-weight:800;font-size:var(--fs-button);flex:none}
+.es-stn.sm{width:22px;height:22px;font-size:var(--fs-caption)}
+html[data-mode="dark"] .es-stn{background:var(--gold);color:var(--on-gold)}
+.es-step{display:flex;flex-direction:column;gap:18px;scroll-margin-top:16px}
+.es-step+.es-step{margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.es-stp{display:flex;align-items:center;gap:12px}
+.es-stt{display:flex;flex-direction:column;gap:2px}
+.es-stt b{font-size:var(--fs-title,22px);font-weight:800;line-height:1.2}
+.es-stt small{font-size:var(--fs-caption);color:var(--muted);font-weight:600}
+.es-step-b{display:flex;flex-direction:column;gap:22px}
+.es-nt{min-height:120px;font-family:var(--read);font-size:var(--fs-body);line-height:1.55;resize:vertical}
+.es-nt-st{min-height:1.2em}
+.es-mk{gap:10px;flex-wrap:wrap}
+@media (min-width:900px){
+  .view[data-tab=psg] #esPsg{display:block}
+  .view[data-tab=psg] .es-step-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 28px;align-items:start}
+  .view[data-tab=psg] .es-step-b>.es-sec:first-child{grid-column:1/-1}
+}
