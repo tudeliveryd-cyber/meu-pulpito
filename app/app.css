@@ -1777,6 +1777,34 @@ html[data-mode="dark"] .es-stn{background:var(--gold);color:var(--on-gold)}
 .hj-tx b{font-size:var(--fs-button);font-weight:700;line-height:1.3}
 .hj-tx span{font-size:var(--fs-caption);color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
 .hj-empty{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:var(--surface);border-radius:var(--rd-lg);box-shadow:var(--card-edge);padding:14px 16px;color:var(--muted);font-size:var(--fs-meta,14px);line-height:1.5}
+/* UX PR 4: Editor. Etiquetas numa linha, «⋯» com o resto, salvamento com texto, barra em dois grupos */
+.em-tags{display:flex;align-items:center;gap:8px;width:100%;min-width:0;flex-wrap:nowrap}
+.em-tags>.tag{flex:none;white-space:nowrap}
+.em-tags>.tag[data-act=edCat],.em-tags>.tag[data-act=edSer]{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;display:block;line-height:34px}
+.ed-meta .em-more{width:44px;justify-content:center;padding:0}
+.em-wc{margin-left:auto;align-self:center;font-size:var(--fs-caption);white-space:nowrap}
+@media (max-width:520px){.em-wc{display:none}}
+.em-row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 14px;text-align:left}
+.em-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.em-tx b{font-size:var(--fs-button);font-weight:700}
+.em-tx span{font-size:var(--fs-caption);color:var(--muted)}
+@media (max-width:420px){.saved .st{display:inline;overflow:hidden;text-overflow:ellipsis}}
+.tb .fmt .fmt-sep{flex:none;width:1px;align-self:stretch;margin:8px 4px;background:var(--line)}
+@media (max-width:420px){.saved .sv-at .sv-w{display:none}}
+/* UX PR 3: estados padrão */
+.st-err{align-items:center}
+.st-ic{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--dangerbg);color:var(--danger)}
+.st-ic svg,.st-ic .i{width:20px;height:20px}
+#netBar.pill{left:auto;right:12px;margin:0;padding:6px 12px;font-size:var(--fs-caption);font-weight:700}
+/* UX PR 2: cabeçalho e «voltar» padrão. Toda subtela começa com «‹ Tela de origem» (44 px) e o título de 26 px */
+.subhead{flex-direction:column;align-items:flex-start;gap:2px;margin-left:0}
+.subhead .h{font-size:26px;line-height:1.15}
+.bk{display:inline-flex;align-items:center;gap:2px;align-self:flex-start;min-height:44px;margin:-6px 0 -4px -10px;padding:0 12px 0 4px;border-radius:var(--rd-pill);font-size:var(--fs-button);font-weight:700;color:var(--gold-ink);background:none}
+.bk svg,.bk .i{width:22px;height:22px;flex:none}
+.bk:hover{background:var(--chip)}
+.bk:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+html[data-mode="dark"] .bk{color:var(--gold)}
+.es-crumb.bk{margin:-6px 0 -4px -10px;padding:0 12px 0 4px;min-height:44px}
 /* B7: jornada do visitante e «Esta semana» (Minha Igreja) */
 .vj-tags{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
 .vj-st{display:flex;flex-wrap:wrap;gap:8px}
@@ -1826,3 +1854,24 @@ html[data-mode="dark"] .vj-b[aria-pressed="true"] .vj-n{background:var(--on-gold
 .es-skel i:nth-child(2n){width:86%}
 @keyframes skel{from{background-position:200% 0}to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.es-skel i{animation:none}}
+/* UX PR 6: Bíblia. Segmento Ler | Favoritos, «Leitura de hoje», barra do versículo com 3 ações com nome + Mais */
+.b-seg{align-self:flex-start}
+.b-today{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 14px;border-radius:var(--rd-lg);background:var(--surface);box-shadow:var(--card-edge);text-align:left;color:var(--fg)}
+.b-tt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.b-tt b{font-size:var(--fs-button);font-weight:700}
+.b-tt span{font-size:var(--fs-caption);color:var(--muted)}
+.b-today>svg{width:18px;height:18px;color:var(--faint)}
+.vb-a{flex:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:44px;min-height:44px;padding:2px 4px;color:var(--white);font-size:11px;font-weight:700;line-height:1}
+.vb-a svg,.vb-a .i{width:20px;height:20px}
+.vbar .btn.gold{flex:none}
+.em-row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 14px;text-align:left}
+.em-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.em-tx b{font-size:var(--fs-button);font-weight:700}
+[data-act=bMode]{position:relative}
+[data-act=bMode]::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;min-height:100%;transform:translateY(-50%)}
+/* UX PR 5: Sermões. Lista compacta, categoria numa folha */
+.l-catb{display:inline-flex;align-items:center;gap:4px}
+.l-catb svg,.l-catb .i{width:16px;height:16px}
+.l-catr{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 14px;text-align:left}
+.l-catr b{flex:1;min-width:0;font-weight:700}
+.l-catr svg,.l-catr .i{width:18px;height:18px;color:var(--gold-ink)}
