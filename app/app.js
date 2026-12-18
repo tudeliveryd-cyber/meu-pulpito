@@ -2655,11 +2655,74 @@ document.addEventListener('selectionchange',()=>{if(E)edCaretVis()});
 function edLockTop(){if(!E||view.overlay!=='editor')return;const se=document.scrollingElement;if(window.scrollY>0&&se.scrollHeight-window.innerHeight<=260)window.scrollTo(0,0)}
 window.addEventListener('scroll',edLockTop,{passive:true});if(window.visualViewport)visualViewport.addEventListener('resize',()=>setTimeout(edLockTop,80));
 if(window.visualViewport){visualViewport.addEventListener('resize',fitToolbar);visualViewport.addEventListener('resize',()=>{if(E)setTimeout(edCaretVis,60)});visualViewport.addEventListener('scroll',fitToolbar)}
+/* ---------- B5: Ensaio com retorno ----------
+   Tela própria, aberta pelo menu do Editor. O Modo Pregar não muda. Mede o tempo de cada parte,
+   calcula palavras por minuto pelo texto da parte, marca partes longas e guarda os últimos ensaios
+   no próprio sermão (campo «ens»; o texto do sermão não muda). */
+let ENS=null;
+const ENS_WPM=130; // ritmo médio de pregação, só para a estimativa antes do primeiro ensaio
+function ensParts(s){const d=numberedDoc(s);const l=sLang(s);const P=[];let cur={l:t('ens_open',null,l),w:0};
+  const words=x=>String(x||'').split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)).length;
+  for(const el of [...d.children]){const tg=el.tagName;if(tg==='H1')continue;
+    if(tg==='H2'){if(cur.w)P.push(cur);cur={l:(el.dataset.n?el.dataset.n+'. ':'')+el.textContent.trim(),w:0};continue}
+    let tx=(el.textContent||'').trim();if(!tx&&tg==='BLOCKQUOTE'&&el.getAttribute('data-ref'))tx=bibleText(el.getAttribute('data-ref'),l)||'';
+    if(tg==='P'&&(el.classList.contains('nt')||tx.startsWith('@')))continue; // lembrete pessoal não é falado
+    cur.w+=words(tx)}
+  if(cur.w)P.push(cur);return P}
+const ensFmt=x=>fmtSec(Math.max(0,Math.round(x)));
+function ensResult(P,secs){const tot=secs.reduce((a,b)=>a+b,0);const W=P.reduce((a,p)=>a+p.w,0);
+  const rows=P.map((p,i)=>({l:p.l,s:secs[i]||0,w:p.w,wpm:secs[i]>=5?Math.round(p.w/(secs[i]/60)):null}));
+  const timed=rows.filter(r=>r.s>0).map(r=>r.s).sort((a,b)=>a-b);const med=timed.length?timed[Math.floor(timed.length/2)]:0;
+  const goal=(ENS&&ENS.goal)||0;
+  rows.forEach(r=>{r.long=r.s>=60&&((timed.length>=3&&r.s>med*1.6)||(goal&&r.w&&r.s>goal*60*(r.w/Math.max(1,W))*1.3))});
+  const wpm=tot>=5?Math.round(W/(tot/60)):null;return{rows,tot,W,wpm}}
+function ensOpen(id){const s=sermons.find(x=>x.id===id);if(!s)return;const P=ensParts(s);if(!P.length){toast(t('ens_empty'));return}
+  const goal=+((s.info||{}).dur)||0;ENS={id,P,i:-1,secs:P.map(()=>0),t0:0,int:0,goal,done:false};
+  const sh=openSheet(`<div class="ens" id="ens"></div>`,{cls:'tall ens-sh',onClose:()=>{if(ENS){clearInterval(ENS.int);ENS=null}}});
+  sh.addEventListener('click',ensClick);ensDraw()}
+function ensTick(){if(!ENS||ENS.i<0||ENS.done)return;const now=Date.now();ENS.secs[ENS.i]+=(now-ENS.t0)/1000;ENS.t0=now}
+function ensDraw(){const host=$('#ens');if(!host||!ENS)return;const s=sermons.find(x=>x.id===ENS.id);if(!s)return;const P=ENS.P;
+  const ti=derive(s).title||t('untitled');const W=P.reduce((a,p)=>a+p.w,0);
+  const head=`<div class="ens-hd"><span class="lbl">${ic('mic')}${esc(t('ens_t'))}</span><button class="iconbtn" data-ens="close" aria-label="${esc(t('close'))}">${ic('x')}</button></div><h3 class="ens-ti serif">${esc(ti)}</h3>`;
+  if(ENS.i<0){const last=(s.ens||[]).slice(-3).reverse();
+    host.innerHTML=`${head}<p class="sub ens-d">${esc(t('ens_d'))}</p>
+     <div class="ens-sum"><div><b>${P.length}</b><span>${esc(t('ens_parts'))}</span></div><div><b>${W}</b><span>${esc(t('ens_words'))}</span></div><div><b>~${Math.max(1,Math.round(W/ENS_WPM))} min</b><span>${esc(t('ens_est'))}</span></div>${ENS.goal?`<div><b>${ENS.goal} min</b><span>${esc(t('ens_goal'))}</span></div>`:''}</div>
+     <div class="list4 ens-pl">${P.map(p=>`<div class="ens-pr"><span>${esc(p.l)}</span><small>${esc(t('ens_nw',{n:p.w}))}</small></div>`).join('')}</div>
+     ${last.length?`<span class="sect sect-sm">${esc(t('ens_last'))}</span><div class="list4 ens-pl">${last.map(e=>`<div class="ens-pr"><span>${esc(fmtD(todayISO(new Date(e.at))))} · ${esc(ensFmt(e.tot))}</span><small>${e.wpm?esc(t('ens_wpm',{n:e.wpm})):''}</small></div>`).join('')}</div>`:''}
+     <button class="btn gold block" data-ens="start">${ic('play')}${esc(t('ens_go'))}</button>`;return}
+  if(ENS.done){const R=ensResult(P,ENS.secs);
+    host.innerHTML=`${head}<div class="ens-sum"><div><b>${esc(ensFmt(R.tot))}</b><span>${esc(t('ens_total'))}</span></div>${R.wpm?`<div><b>${R.wpm}</b><span>${esc(t('ens_wpm_l'))}</span></div>`:''}${ENS.goal?`<div class="${R.tot>ENS.goal*60*1.05?'warn':'ok'}"><b>${ENS.goal} min</b><span>${esc(R.tot>ENS.goal*60*1.05?t('ens_over',{m:ensFmt(R.tot-ENS.goal*60)}):t('ens_in'))}</span></div>`:''}</div>
+     <div class="list4 ens-res">${R.rows.map(r=>`<div class="ens-pr${r.long?' long':''}"><span>${esc(r.l)}${r.long?` <em class="tag warn">${esc(t('ens_long'))}</em>`:''}</span><small>${esc(ensFmt(r.s))}${r.wpm?' · '+esc(t('ens_wpm',{n:r.wpm})):''} · ${esc(t('ens_nw',{n:r.w}))}</small></div>`).join('')}</div>
+     <p class="dx-sm">${esc(t('ens_note'))}</p>
+     <div class="row ens-bt"><button class="btn ghost" data-ens="again">${ic('undo')}${esc(t('ens_again'))}</button><button class="btn gold" data-ens="close">${ic('check')}${esc(t('ens_close'))}</button></div>`;return}
+  const p=P[ENS.i];const tot=ENS.secs.reduce((a,b)=>a+b,0);const last=ENS.i===P.length-1;
+  host.innerHTML=`${head}<div class="ens-run"><div class="ens-k">${esc(t('ens_k',{i:ENS.i+1,n:P.length}))}</div><b class="ens-pl1">${esc(p.l)}</b>
+    <div class="ens-clk"><span class="ens-big" id="ensPart" aria-live="off">${esc(ensFmt(ENS.secs[ENS.i]))}</span><span class="sub">${esc(t('ens_total'))} <b id="ensTot">${esc(ensFmt(tot))}</b></span></div>
+    <span class="sub">${esc(t('ens_nw',{n:p.w}))} · ${esc(t('ens_estp',{m:ensFmt(p.w/ENS_WPM*60)}))}</span></div>
+    <div class="row ens-bt"><button class="btn ghost" data-ens="prev" ${ENS.i?'':'disabled'}>${ic('back')}${esc(t('ens_prev'))}</button><button class="btn gold" data-ens="${last?'end':'next'}">${last?ic('check')+esc(t('ens_end')):esc(t('ens_next'))+ic('next')}</button></div>`}
+function ensPaint(){if(!ENS||ENS.i<0||ENS.done)return;ensTick();const a=$('#ensPart'),b=$('#ensTot');if(a)a.textContent=ensFmt(ENS.secs[ENS.i]);if(b)b.textContent=ensFmt(ENS.secs.reduce((x,y)=>x+y,0))}
+function ensClick(e){const b=e.target.closest('[data-ens]');if(!b||!ENS)return;const a=b.dataset.ens;
+  if(a==='close'){closeSheet();return}
+  if(a==='start'||a==='again'){ENS.secs=ENS.P.map(()=>0);ENS.done=false;ENS.i=0;ENS.t0=Date.now();clearInterval(ENS.int);ENS.int=setInterval(ensPaint,250);track('ensaio');ensDraw();return}
+  ensTick();
+  if(a==='next'){ENS.i=Math.min(ENS.P.length-1,ENS.i+1);ensDraw();return}
+  if(a==='prev'){ENS.i=Math.max(0,ENS.i-1);ensDraw();return}
+  if(a==='end'){clearInterval(ENS.int);ENS.done=true;const R=ensResult(ENS.P,ENS.secs);const s=sermons.find(x=>x.id===ENS.id);
+    if(s&&R.tot>=5){const e={at:Date.now(),tot:Math.round(R.tot),wpm:R.wpm||0,p:R.rows.map(r=>[r.l.slice(0,80),Math.round(r.s),r.w])};
+      s.ens=[...(s.ens||[]),e].slice(-5);if(E&&E.s.id===s.id)E.s.ens=s.ens;putSermon(s,{silent:true,keep:true})}
+    ensDraw()}}
+Object.assign(I18N.pt,{ens_t:'Ensaiar',ens_act:'Ensaiar a pregação',ens_d:'Leia o sermão em voz alta, como no dia. Toque em «Próxima parte» ao terminar cada parte. No fim você vê o tempo de cada parte e o ritmo.',ens_open:'Abertura',ens_parts:'partes',ens_words:'palavras',ens_est:'estimado',ens_goal:'tempo previsto',ens_nw:'{n} palavras',ens_last:'Últimos ensaios',ens_go:'Começar o ensaio',
+  ens_k:'Parte {i} de {n}',ens_total:'Total',ens_estp:'estimado {m}',ens_prev:'Anterior',ens_next:'Próxima parte',ens_end:'Terminar',ens_wpm:'{n} palavras/min',ens_wpm_l:'palavras por minuto',ens_over:'passou {m}',ens_in:'dentro do tempo',ens_long:'Longa',
+  ens_note:'O Modo Pregar não muda. Este resumo fica guardado no sermão; o texto não é alterado.',ens_again:'Ensaiar de novo',ens_close:'Concluir',ens_empty:'Escreva o sermão antes de ensaiar.'});
+Object.assign(I18N.es,{ens_t:'Ensayar',ens_act:'Ensayar la predicación',ens_d:'Lea el sermón en voz alta, como en el día. Toque «Siguiente parte» al terminar cada parte. Al final usted ve el tiempo de cada parte y el ritmo.',ens_open:'Apertura',ens_parts:'partes',ens_words:'palabras',ens_est:'estimado',ens_goal:'tiempo previsto',ens_nw:'{n} palabras',ens_last:'Últimos ensayos',ens_go:'Empezar el ensayo',
+  ens_k:'Parte {i} de {n}',ens_total:'Total',ens_estp:'estimado {m}',ens_prev:'Anterior',ens_next:'Siguiente parte',ens_end:'Terminar',ens_wpm:'{n} palabras/min',ens_wpm_l:'palabras por minuto',ens_over:'se pasó {m}',ens_in:'dentro del tiempo',ens_long:'Larga',
+  ens_note:'El Modo Predicar no cambia. Este resumen queda guardado en el sermón; el texto no se modifica.',ens_again:'Ensayar de nuevo',ens_close:'Concluir',ens_empty:'Escriba el sermón antes de ensayar.'});
 function edMenu(){if(!E)return;edSave();if(!sermons.find(x=>x.id===E.s.id)){toast(t('body_ph'));return}const id=E.s.id;
   openSheet(`<div class="acts">
    <button class="act" data-act="share" data-id="${esc(id)}">${ic('share')}${esc(t('act_share'))}</button>
    <button class="act" data-act="edInfo">${ic('doc')}${esc(t('details_t'))}</button>
    ${planNow().igreja&&authU&&!localMode?`<button class="act" data-act="projSend" data-id="${esc(id)}">${ic('tv')}${esc(t('pj_send'))}</button>`:''}
+   <button class="act" data-act="ensOpen" data-id="${esc(id)}">${ic('mic')}${esc(t('ens_act'))}</button>
    <button class="act" data-act="edOrg">${ic('ol')}${esc(t('organize'))}</button>
    <button class="act" data-act="recList">${ic('mic')}${esc(t('rc_list'))}</button>
    <button class="act" data-act="dicE">${ic('dict')}${esc(t('dx_ed'))}</button>
@@ -3537,7 +3600,7 @@ const ACT={
   bakGo:()=>backupNow(),
   bakNo:()=>{ls.set(BAK,Date.now()-5*864e5);render()},
   // editor
-  edBack:()=>closeEditor(),undo:()=>edUndo(),redo:()=>edRedo(),edMenu:()=>edMenu(),
+  edBack:()=>closeEditor(),ensOpen:b=>{closeSheet();ensOpen(b.dataset.id)},undo:()=>edUndo(),redo:()=>edRedo(),edMenu:()=>edMenu(),
   edPreach:()=>{edSave();if(!sermons.find(x=>x.id===E.s.id)){toast(t('body_ph'));return}openPreach(E.s.id)},
   edFav:()=>{E.s.fav=!E.s.fav;drawEdMeta();edSave(true)},
   edSer:()=>{if(!isPremium()&&!E.s.serie){planGate('ser');return}pickSeries(E.s,v=>{if(v)E.s.serie=v;else delete E.s.serie;drawEdMeta();E.dirty=true;edSave(true)})},
