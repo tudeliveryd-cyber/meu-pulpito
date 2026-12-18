@@ -72,8 +72,8 @@ test('Como a Bíblia foi escrita: 66 livros em 7 épocas, cada um abre a ficha e
   await expect(page.locator('#esBkIntro')).toContainText('Paulo', { timeout: 10000 });
   await page.locator('.es-crumb').first().click();
   await expect(page.locator('.view h1.h')).toHaveText('Como a Bíblia foi escrita');
-  // também na Biblioteca de Estudos
+  // o voltar leva de novo à Central, onde está a única entrada desta ferramenta
   await page.locator('.es-crumb').first().click();
-  await expect(page.locator('[data-es=lib][data-v=writ]')).toBeVisible();
+  await expect(page.locator('[data-es=tool]', { hasText: 'Como a Bíblia foi escrita' })).toBeVisible();
   expect(erros).toEqual([]);
 });
