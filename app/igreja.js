@@ -612,7 +612,7 @@ function igVisSheet(id){const x=Object.assign({dt:todayISO()},IGR.v.find(y=>y.id
     igPut('v',Object.assign({},x,{id:id||uid(),n,wa:$('#ivW',sh).value.trim(),dt:$('#ivD',sh).value||todayISO(),conv:$('#ivC',sh).value.trim(),obs:$('#ivO',sh).value.trim(),ok:!!x.ok}));closeSheet();toast(t('ig_saved'))};
   const del=$('#ivDel',sh);if(del)del.onclick=()=>{if(!del._s){del._s=1;del.textContent=t('rf_sure');return}igDel('v',id);closeSheet();toast(t('ig_deleted'))};
   if(isNew)setTimeout(()=>{try{$('#ivN',sh).focus()}catch(e){}},250)}
-function igHomeHtml(){if(!igOk())return'';igStart();const L=igToday();const td=todayISO();const V=IGR.t.filter(x=>!x.ok&&x.dt&&x.dt<=td);if(!L.length&&!V.length)return'';
+function igHomeHtml(){if(!igOk())return'';igStart();const L=[];/* aniversariantes de hoje: na área «Hoje» do Início */const td=todayISO();const V=IGR.t.filter(x=>!x.ok&&x.dt&&x.dt<=td);if(!L.length&&!V.length)return'';
   return`<div class="rp-card ig-home">${L.length?`<span class="sn-hd">${ic('cal')}<span>${esc(t('ig_h_t'))}</span></span><b class="rp-t">${esc(L.map(x=>igName(x.n)).join(', '))}</b><button class="btn sm gold" data-act="tab" data-k="igr" data-igt="ani">${ic('chat')}${esc(t('ig_h_go'))}</button>`:''}
    ${V.length?`<span class="sn-hd">${ic('pin')}<span>${esc(t('ig_h_vst',{n:V.length}))}</span></span><b class="rp-t">${esc(V.slice(0,3).map(x=>x.n).join(', '))}${V.length>3?'…':''}</b><button class="btn sm ghost" data-act="tab" data-k="igr" data-igt="vst">${ic('pin')}${esc(t('ig_h_vgo'))}</button>`:''}</div>`}
 document.addEventListener('input',e=>{if(e.target.id==='igQ'&&view.tab==='igr'){IGV.q=e.target.value;clearTimeout(igrHtml._t);igrHtml._t=setTimeout(()=>{if(view.tab==='igr')render()},250)}});
@@ -672,4 +672,4 @@ async function igRestore(o){if(!igOk()||!o||typeof o!=='object')return 0;await i
       if(cur&&(+x.upd||0)<=(+cur.upd||0))continue;const d=Object.assign({},x);delete d.id;C[k].doc(x.id).set(d).catch(()=>{});n++}}
   return n}
 
-;({igrHtml,igHomeHtml,igBackup,igRestore})
+;({igrHtml,igHomeHtml,igBackup,igRestore,igTodayNames:()=>{if(!igOk())return[];igStart();return igToday().map(x=>igName(x.n))}})
