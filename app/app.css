@@ -1610,3 +1610,31 @@ html[data-mode="dark"] .view[data-tab=est] .nextp.es-reading{background:linear-g
 .view[data-tab=dic] .dx-tiles .dx-go{top:16px}
 .view[data-tab=est] .cu-day{border-radius:var(--rd-lg)}
 @media (min-width:1100px){.view[data-tab=est] .es-grid:not(.es-grid-s){grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* =========================================================
+   Bíblia v4 · mesma linguagem da Início v4
+   cabeçalho compacto, busca em pílula, seletor de livro/capítulo/versículo em um só bloco,
+   texto em cartão com borda suave, resultados em lista agrupada
+   ========================================================= */
+.view[data-tab=bible] .wrap{gap:14px}
+.view[data-tab=bible] .between h1.h{font-size:var(--fs-hero);line-height:1.15}
+.view[data-tab=bible] .between .btn.sm{height:40px;border-radius:var(--rd-pill);box-shadow:var(--card-edge);background:var(--surface);font-weight:700;max-width:58%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.view[data-tab=bible] .search{height:46px;border-radius:var(--rd-pill);padding:0 18px}
+.view[data-tab=bible] .chips .chip{height:38px}
+/* seletor: um bloco só */
+.view[data-tab=bible] .bsel{background:var(--surface);border-radius:var(--rd-lg);box-shadow:var(--card-edge);padding:6px;gap:6px}
+.view[data-tab=bible] .bsel select{height:46px;border-radius:calc(var(--rd-lg) - 6px)}
+.view[data-tab=bible] .bsel .book{background-color:var(--navy)}
+.view[data-tab=bible] .bsel .chap{background-color:var(--chip);box-shadow:none}
+html[data-mode="dark"] .view[data-tab=bible] .bsel .book{background-color:#1C2638;box-shadow:0 0 0 1px rgba(214,173,85,.28) inset}
+@media (min-width:600px){.view[data-tab=bible] .bsel{flex-wrap:nowrap}.view[data-tab=bible] .bsel .book{flex:1 1 auto}.view[data-tab=bible] .bsel .chap{flex:0 0 132px;width:132px}}
+/* texto */
+.view[data-tab=bible] .verses{box-shadow:var(--card-edge);border-radius:var(--rd-xl);padding:16px 12px 18px}
+.view[data-tab=bible] .vs{padding:7px 10px}
+.view[data-tab=bible] .vs[aria-pressed="true"]{box-shadow:inset 3px 0 0 var(--gold)}
+/* resultados da busca e favoritos: lista agrupada */
+.view[data-tab=bible] .res{gap:0;background:var(--surface);border-radius:var(--rd-lg);box-shadow:var(--card-edge);overflow:hidden}
+.view[data-tab=bible] .res button{background:none;border-radius:0;padding:13px 16px;position:relative;min-height:52px}
+.view[data-tab=bible] .res button+button::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:1px solid var(--line)}
+.view[data-tab=bible] .res button:active{background:var(--chip)}
+.view[data-tab=bible] .empty{border-radius:var(--rd-lg);box-shadow:var(--card-edge)}
