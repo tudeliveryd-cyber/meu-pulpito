@@ -1777,3 +1777,8 @@ html[data-mode="dark"] .es-stn{background:var(--gold);color:var(--on-gold)}
 .hj-tx b{font-size:var(--fs-button);font-weight:700;line-height:1.3}
 .hj-tx span{font-size:var(--fs-caption);color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
 .hj-empty{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:var(--surface);border-radius:var(--rd-lg);box-shadow:var(--card-edge);padding:14px 16px;color:var(--muted);font-size:var(--fs-meta,14px);line-height:1.5}
+/* UX PR 3: estados padrão */
+.st-err{align-items:center}
+.st-ic{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--dangerbg);color:var(--danger)}
+.st-ic svg,.st-ic .i{width:20px;height:20px}
+#netBar.pill{left:auto;right:12px;margin:0;padding:6px 12px;font-size:var(--fs-caption);font-weight:700}

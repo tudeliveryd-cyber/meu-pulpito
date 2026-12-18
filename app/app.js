@@ -1083,8 +1083,12 @@ const syncHtml=()=>`<span class="dot ${sync.ok?'ok':''}"></span>${esc(t(sync.msg
 /* indicador do editor: salvo na conta, ou salvo no aparelho esperando sinal */
 const svPend=()=>!localMode&&['sync_pend','sync_off','sync_fail','sync_err'].includes(sync.msg);
 const savedHtml=()=>svPend()?`<span class="dot warn"></span><span class="st">${esc(t('sv_dev'))}</span>`:ic('check')+`<span class="st">${esc(t('saved'))}</span>`;
+/* UX PR 3: estados padrão. Erro = frase + «Tentar de novo» (mesmo componente em toda carga) */
+const errBox=(msg,attrs)=>`<div class="empty st-err" role="alert"><span class="st-ic" aria-hidden="true">${ic('x')}</span><p style="margin:0">${esc(msg)}</p><button class="btn dark" ${attrs}>${esc(t('retry'))}</button></div>`;
 function netBar(){let b=$('#netBar');const off=navigator.onLine===false;if(!b){if(!off)return;b=document.createElement('div');b.id='netBar';b.setAttribute('role','status');document.body.appendChild(b)}
-  b.className=off?'off':'back';b.innerHTML=`<span class="dot ${off?'warn':'ok'}"></span>${esc(t(off?'net_off':'net_back'))}`;clearTimeout(netBar._t);netBar._t=setTimeout(()=>b.remove(),off?6000:3500)}
+  b.className=off?'off':'back';b.innerHTML=`<span class="dot ${off?'warn':'ok'}"></span>${esc(t(off?'net_off':'net_back'))}`;clearTimeout(netBar._t);
+  // sem internet: depois do aviso completo fica só uma pílula discreta «Sem internet» enquanto durar
+  netBar._t=setTimeout(()=>{if(navigator.onLine===false){b.className='off pill';b.innerHTML=`<span class="dot warn"></span>${esc(t('net_pill'))}`}else b.remove()},off?6000:3500)}
 window.addEventListener('offline',netBar);window.addEventListener('online',netBar);setTimeout(netBar,1200);
 
 /* Gravação na nuvem agrupada: o aparelho guarda na hora (localStorage); o Firestore recebe só depois de uma pausa
@@ -1591,7 +1595,7 @@ function esRetry(){if(window.mpEst||esTry)return;esTry=true;render();
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-es-retry]'))esRetry()});
 window.addEventListener('online',()=>{if(!window.mpEst&&window.mpEstErr)esRetry()});
 const esWait=()=>!window.mpEstErr||esTry?`<div class="empty"><p style="margin:0">${esc(t('es_load'))}</p></div>`
-  :`<div class="empty"><p style="margin:0">${esc(t('es_fail'))}</p><button class="btn dark" data-es-retry>${esc(t('es_retry'))}</button></div>`;
+  :errBox(t('es_fail'),'data-es-retry');
 const WIDE=matchMedia('(min-width:768px) and (min-height:560px)');
 function drawNav(){$('#navIn').innerHTML=`<div class="nav-brand" aria-hidden="true"><span class="mark"><img class="b-d" src="mark.png" alt=""><img class="b-l" src="mark-light.png" alt=""></span><span class="wordmark"><b><span class="w1">MEU</span> <span class="w2">PÚLPITO</span></b><small class="nb-tag">${esc(t('tagline'))}</small></span></div><button class="nav-new" data-act="new">${ic('plus')}<span>${esc(t('new_sermon'))}</span></button>`
   +TABS.map(([k,i,l])=>`<button data-act="tab" data-k="${k}" ${navOn(k)?'aria-current="page"':''}>${ic(i)}<span>${esc(t(l))}</span></button>`).join('')
@@ -1747,11 +1751,11 @@ function homeHtml(){if(!CUR&&!homeHtml._cl){homeHtml._cl=1;loadCur().then(()=>{i
   ${favs.length?`<div style="display:flex;flex-direction:column;gap:10px">
     <div class="between"><span class="sect">${esc(t('favorites'))}</span><button class="lnk" data-act="list" data-f="fav">${esc(t('see_all'))}</button></div>
     <div class="favrow">${favs.slice(0,8).map(favCard).join('')}</div></div>`:''}
-  <div class="stats">
+  ${NS?`<div class="stats">
     <button class="stat" data-act="list" data-f="all"><b>${NS}</b><span>${esc(t('st_total'))}</span></button>
     <button class="stat" data-act="list" data-f="done"><b>${S.filter(isPreached).length}</b><span>${esc(t('st_done'))}</span></button>
     <button class="stat" data-act="list" data-f="fav"><b>${favs.length}</b><span>${esc(t('st_fav'))}</span></button>
-  </div>
+  </div>`:''}
   </div><div class="h-col">
   ${devoCardHtml()}
   <div class="rec2"><button data-act="recG"><span class="rc-ic">${ic('mic')}</span><span class="rc-tx"><b>${esc(t('rc2_a'))}${isPremium()?'':audLeft()?` <span class="cu-lock">${esc(t('aud_tag',{n:audLeft()}))}</span>`:` <span class="cu-lock" aria-label="Premium">Premium</span>`}</b><span>${esc(t('rc2_ad'))}</span></span></button>
@@ -1820,8 +1824,8 @@ function upHtml(up,skip){const L=up.filter(e=>e!==skip).slice(0,3);if(!L.length&
    :`<div class="up-empty"><span class="sub">${esc(t('up_none'))}</span><button class="btn sm ghost" data-act="tab" data-k="agenda">${ic('plus')}${esc(t('up_add'))}</button></div>`}</div>`}
 Object.assign(I18N.pt,{so_t:'Ordenar',so_upd:'Editados por último',so_title:'Título (A–Z)',so_new:'Criados recentemente',so_old:'Mais antigos',lf_clear:'Limpar filtros'});
 Object.assign(I18N.es,{so_t:'Ordenar',so_upd:'Editados por último',so_title:'Título (A–Z)',so_new:'Creados recientemente',so_old:'Más antiguos',lf_clear:'Quitar filtros'});
-Object.assign(I18N.pt,{sv_dev:'Salvo no aparelho',net_off:'Sem internet. Tudo o que você escrever fica salvo neste aparelho.',net_back:'Conexão de volta. Enviando suas alterações.'});
-Object.assign(I18N.es,{sv_dev:'Guardado en el equipo',net_off:'Sin internet. Todo lo que escriba queda guardado en este equipo.',net_back:'Conexión restablecida. Enviando sus cambios.'});
+Object.assign(I18N.pt,{net_pill:'Sem internet',sv_dev:'Salvo no aparelho',net_off:'Sem internet. Tudo o que você escrever fica salvo neste aparelho.',net_back:'Conexão de volta. Enviando suas alterações.'});
+Object.assign(I18N.es,{net_pill:'Sin internet',sv_dev:'Guardado en el equipo',net_off:'Sin internet. Todo lo que escriba queda guardado en este equipo.',net_back:'Conexión restablecida. Enviando sus cambios.'});
 Object.assign(I18N.pt,{p_now:'Agora'});
 Object.assign(I18N.es,{p_now:'Ahora'});
 Object.assign(I18N.pt,{org_go:'Ir para',org_dupd:'Duplicado logo abaixo. Toque em Desfazer se não quiser.'});
@@ -2105,7 +2109,7 @@ function igHomeHtml(){if(IGM)return IGM.igHomeHtml();
 function igBackup(){return igWant()?igLoad().then(m=>m.igBackup()):Promise.resolve(null)}
 function igRestore(o){return igWant()&&o?igLoad().then(m=>m.igRestore(o)):Promise.resolve(0)}
 
-function minAfter(){const k={devo:['dv','devocional.json'],sug:['sg','sugestoes.json'],man:['mn','manual.json'],lic:['lc','licoes.json'],il:['il','ilustracoes.json']}[view.tab];const tab=view.tab;if(k&&!MIN[k[0]])minLoad(k[0],k[1]).then(()=>{if(view.tab===tab)render()}).catch(()=>{const a=$('#app .empty p');if(a)a.textContent=t('dict_err')})}
+function minAfter(){const k={devo:['dv','devocional.json'],sug:['sg','sugestoes.json'],man:['mn','manual.json'],lic:['lc','licoes.json'],il:['il','ilustracoes.json']}[view.tab];const tab=view.tab;if(k&&!MIN[k[0]])minLoad(k[0],k[1]).then(()=>{if(view.tab===tab)render()}).catch(()=>{const a=$('#app .empty');if(a)a.outerHTML=errBox(t('dict_err'),'data-act="minRetry"')})}
 document.addEventListener('click',e=>{const L=lxLang(),l=mL();
   const r=e.target.closest('[data-eref]');if(r&&MINT.includes(view.tab)&&!r.closest('.ov')){compareRef(r.dataset.eref,null,L);return}
   const dv=e.target.closest('[data-dv]');if(dv&&view.tab==='devo'){const a=dv.dataset.dv,n=DV.d||doy();const ent=MIN.dv&&MIN.dv.e[n-1];
@@ -3055,7 +3059,7 @@ function bibleHtml(){const l=bver();const B=BIB[l];const names=t('books',null,vl
   const chN=B?(B[BV.b]||[]).length:1;
   let body='';
   if(BV.fav){const F=meta.favVerses;body=F.length?`<div class="res">${F.map((f,i)=>`<button data-act="bFavOpen" data-i="${i}"><b>${esc(f.ref)} · ${esc(verLabel(f.v))}</b><span>${esc(f.text)}</span></button>`).join('')}</div>`:`<div class="empty"><p style="margin:0">${esc(t('b_nofav'))}</p></div>`}
-  else if(!B){body=`<div class="empty"><p style="margin:0">${esc(t(BV.err?'b_err':'b_loading'))}</p>${BV.err?`<button class="btn dark" data-act="bRetry">${esc(t('go_on'))}</button>`:''}</div>`}
+  else if(!B){body=BV.err?errBox(t('b_err'),'data-act="bRetry"'):`<div class="empty"><p style="margin:0">${esc(t('b_loading'))}</p></div>`}
   else if(BV.q&&!parseRef(BV.q)&&BV.q.trim().length>=3){const hits=bibleSearch(BV.q,l);
     body=`<div class="sub">${esc(hits.length?t('b_res',{n:hits.length>=80?'80+':hits.length}):t('b_none'))}</div><div class="res">${hits.map(h=>`<button data-act="bGo" data-b="${h.b}" data-c="${h.c}" data-v="${h.v}"><b>${esc(names[h.b])} ${h.c}:${h.v}</b><span>${h.html}</span></button>`).join('')}</div>`}
   else{const ch=(B[BV.b]||[])[BV.c-1]||[];
@@ -3652,7 +3656,7 @@ const ACT={
   mapaBib:()=>mpMapas.passagem(BV.b,BV.c),
   mapaEd:()=>{const s=getSelection();const n=s&&s.anchorNode;const p=n&&(n.nodeType===1?n:n.parentElement);const chip=p&&p.closest&&p.closest('.ed-view p.mapa');
     if(chip){mapChip(chip);return}try{trackRange();edSave()}catch(e){}mpMapas.abrir({modo:'editor'})},
-  bRetry:()=>{BV.err=false;render()},
+  bRetry:()=>{BV.err=false;render()},minRetry:()=>{render();minAfter()},
   bSel:b=>{const v=+b.dataset.v;BV.sel.has(v)?BV.sel.delete(v):BV.sel.add(v);render()},
   bGo:b=>{BV.b=+b.dataset.b;BV.c=+b.dataset.c;BV.q='';BV.sel=new Set([+b.dataset.v]);render();setTimeout(()=>{const el=$(`.vs[data-v="${b.dataset.v}"]`);el&&el.scrollIntoView({block:'center'})},50)},
   bCopy:()=>{const x=bSelText();copyText(`${x.text}\n— ${x.ref} (${verLabel(x.v)})`).then(()=>toast(t('copied')))},
