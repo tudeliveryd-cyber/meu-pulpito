@@ -159,7 +159,7 @@ const TOOLS=[
 const ES={q:'',lib:'home',ref:null,pq:'',lq:'',tq:'',per:-1,book:null,more:{}};
 
 /* ---------- componentes ---------- */
-const crumb=(k,lbl)=>`<button class="lnk es-crumb" data-es="${k?'lib':'home'}"${k?` data-v="${k}"`:''}>${ic('back')}${esc(lbl||t('est_back'))}</button>`;
+const crumb=(k,lbl)=>`<button class="lnk es-crumb bk" data-es="${k?'lib':'home'}"${k?` data-v="${k}"`:''}>${ic('back')}${esc(lbl||t('est_back'))}</button>`;
 const card=(a,i)=>`<button class="es-card" data-es="${a.area?'area':'tool'}" data-i="${i}"><span class="dx-gl">${ic(a.ic)}</span><span class="es-ct"><b>${esc(t(a.t))}</b><span>${esc(t(a.d))}</span></span><span class="dx-go2">${ic('next')}</span></button>`;
 const sec=(title,body,id)=>`<section class="es-sec"${id?` id="${id}"`:''}><h2 class="es-h">${esc(title)}</h2>${body}</section>`;
 const chip=(act,i,label,sub)=>`<button class="es-chip2" data-es="${act}" data-i="${i}"><span>${esc(label)}</span>${sub?`<small>${esc(sub)}</small>`:''}</button>`;

@@ -429,11 +429,11 @@ function dxHtml(){const inEd=DX.ctx==='ed';
 function dxAllHtml(){return DXK.map(([k,tl])=>`<div class="dx-allsec"><div class="between"><span class="sect">${esc(t(tl))}</span><button class="lnk" data-dx="seeall" data-k="${k}">${esc(t('see_all'))}</button></div>${dxResHtml(k)}</div>`).join('')}
 async function dxAll(host,q){DX.qa=q;DXK.forEach(([k])=>DX.q[k]=q);const paint=()=>{const el=$('.dx-allres',host);if(el)el.innerHTML=q.trim()?dxAllHtml():''};paint();
   if(!q.trim())return;const miss=DXK.map(x=>x[0]).filter(k=>!(k==='b'?BIX:LXI[k]));if(miss.length){await Promise.all(miss.map(dxLoad));if(DX.qa===q)paint()}}
-function dxListHtml(v){const L=dxHists(),F=dxFavs();const back=`<button class="lnk dx-back" data-dx="hub">${ic('back')}${esc(t('dx_back'))}</button>`;
+function dxListHtml(v){const L=dxHists(),F=dxFavs();const back=`<button class="lnk dx-back bk" data-dx="hub">${ic('back')}${esc(t('dx_back'))}</button>`;
   if(v==='fav')return back+`<h2 class="dx-h2">${esc(t('dx_fav'))}</h2>`+(F.length?`<div class="res">${F.map((f,i)=>`<div class="dx-row"><button data-dx="open" data-k="${f.k}" data-id="${esc(f.id)}"><b>${esc(t(f.k==='h'?'dx_h':f.k==='a'?'dx_ar':f.k==='g'?'dx_g':'dx_b'))}</b><span ${f.k==='h'?'':''}>${esc(f.t)}</span>${f.s?`<small>${esc(f.s)}</small>`:''}</button><button class="iconbtn" data-dx="fdel" data-i="${i}" aria-label="${esc(t('dx_x'))}">${ic('trash')}</button></div>`).join('')}</div>`:`<div class="empty"><p style="margin:0">${esc(t('dx_nofav'))}</p></div>`);
   return back+`<div class="between"><h2 class="dx-h2">${esc(t('dx_hist'))}</h2>${L.length?`<button class="lnk" data-dx="hclr">${esc(t('dx_hclr'))}</button>`:''}</div>`+(L.length?`<div class="res">${L.map((h,i)=>`<div class="dx-row"><button data-dx="hq" data-i="${i}"><b>${esc(t(h.k==='h'?'dx_h':h.k==='a'?'dx_ar':h.k==='g'?'dx_g':'dx_b'))}</b><span>${esc(h.q)}</span><small>${esc(relDate(h.at))}</small></button><button class="iconbtn" data-dx="hdel" data-i="${i}" aria-label="${esc(t('dx_x'))}">${ic('x')}</button></div>`).join('')}</div>`:`<div class="empty"><p style="margin:0">${esc(t('dx_nohist'))}</p></div>`)}
 function dxDicHtml(k){const tl=k==='b'?'dx_b':k==='h'?'dx_h':k==='a'?'dx_ar':'dx_g';
-  return`<button class="lnk dx-back" data-dx="hub">${ic('back')}${esc(t('dx_back'))}</button>
+  return`<button class="lnk dx-back bk" data-dx="hub">${ic('back')}${esc(t('dx_back'))}</button>
    <div class="row"><span class="dx-gl dx-gl-${k} sm">${dxGlyph[k]}</span><h2 class="dx-h2" style="flex:1">${esc(t(tl))}</h2></div>
    <label class="search">${ic('search')}<input class="dx-q" type="search" value="${esc(DX.q[k])}" placeholder="${esc(t('dx_ph_'+k))}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label>
    <div class="dx-res">${dxResHtml(k)}</div>
@@ -630,7 +630,7 @@ function curSearch(q){const d=CUR;const l=cuL();const tk=norm(q).replace(/[^a-z0
   const out=[];d.ix.forEach((ix,i)=>{let s=0;for(const w of tk){const hq=Math.max(ix[l].includes(' '+w+' ')?3:ix[l].includes(' '+w)?2:0,ix[1-l].includes(' '+w)?1:0);const ha=ix[2+l].includes(' '+w)?1:0;s+=hq||ha}if(s)out.push([i,s])});
   const top=out.length?Math.max(...out.map(x=>x[1])):0;return out.filter(x=>x[1]>=Math.max(1,top*0.5)).sort((a,b)=>b[1]-a[1]).map(x=>d.e[x[0]])}
 function curHtml(){const l=cuL();
-  const head=`<div class="subhead"><button class="iconbtn" data-act="back" aria-label="${esc(t('close'))}">${ic('back')}</button><h1 class="h">${esc(t('cu_t'))}</h1></div>
+  const head=`<div class="subhead">${bkBtn('data-act="back"',backLbl())}<h1 class="h">${esc(t('cu_t'))}</h1></div>
    <label class="search cu-search">${ic('search')}<input id="cuQ" type="search" value="${esc(CV.q)}" placeholder="${esc(t('cu_ph'))}" autocomplete="off" enterkeyhint="search"></label>`;
   if(!CUR)return head+`<div class="empty"><p style="margin:0">${esc(t('dx_load'))}</p></div>`;
   const chips=`<div class="chips">${[['',t('cu_all')],['fav',t('cu_fav')],['hist',t('cu_hist')],...Object.entries(CUR.cats).map(([k,v])=>[k,v[l]])].map(([k,v])=>`<button class="chip" data-cu="cat" data-k="${k}" aria-pressed="${CV.cat===k}">${k==='fav'?ic('star'):k==='hist'?ic('undo'):''}${esc(v)}</button>`).join('')}</div>`;
@@ -1114,7 +1114,7 @@ function delEvent(id){agenda=agenda.filter(x=>x.id!==id);cacheAll();if(cols)cols
 function putMeta(){meta.updated=Date.now();cacheAll();if(cols)cols.m.set(JSON.parse(JSON.stringify(meta))).catch(cloudFail)}
 
 /* ===== Panel del administrador (solo el dueño) · estadísticas y acceso ===== */
-const ADMIN_EMAIL='tudeliveryd@gmail.com';const APP_VER='v202';
+const ADMIN_EMAIL='tudeliveryd@gmail.com';const APP_VER='v204';
 function isAdmin(){return !!(authU&&(authU.email||'').toLowerCase()===ADMIN_EMAIL)}
 let planState=null,blocked=false;
 function track(k){try{const u=ls.get('mp.uses',{});u[k]=(u[k]||0)+1;ls.set('mp.uses',u)}catch(e){}}
@@ -1922,7 +1922,10 @@ function doyDate(n){const y=new Date().getFullYear();return new Date(y,0,n+(isLe
 function vText(ref,L){const B=BIB[vkey(prefs.bibleVer||L)]||BIB[vkey(L)];const m=String(ref).match(/^(\d+)\.(\d+)\.(\d+)(?:-(\d+))?$/);if(!B||!m)return'';const c=(B[+m[1]]||[])[+m[2]-1]||[];const out=[];for(let v=+m[3];v<=(+m[4]||+m[3]);v++)if(c[v-1])out.push(c[v-1]);return out.join(' ')}
 const eref=(r,L)=>`<button class="tag eref" data-eref="${esc(refStr(r,L))}">${esc(refStr(r,L))}</button>`;
 function minNeedBible(){const L=lxLang();const k=vkey(prefs.bibleVer||L);if(!BIB[k])loadBible(prefs.bibleVer||L).then(()=>{if(MINT.includes(view.tab))render()}).catch(()=>{})}
-function minHead(title){return`<div class="subhead"><button class="iconbtn" data-act="back" aria-label="${esc(t('close'))}">${ic('back')}</button><h1 class="h">${esc(title)}</h1></div>`}
+/* Cabeçalho padrão das subtelas (UX PR 2): «‹ Tela de origem» de 44 px e o título embaixo */
+function backLbl(){const p=view.prev&&!SUBP.includes(view.prev)?view.prev:'home';return t({home:'nav_home',list:'nav_list',bible:'nav_bible',est:'nav_est',agenda:'nav_agenda',dic:'nav_dic'}[p]||'nav_home')}
+const bkBtn=(attrs,lbl)=>`<button class="bk" ${attrs}>${ic('back')}<span>${esc(lbl)}</span></button>`;
+function minHead(title){return`<div class="subhead">${bkBtn('data-act="back"',backLbl())}<h1 class="h">${esc(title)}</h1></div>`}
 function minNewSermon(title,html){if(!canNewSermon())return;[...$$('.ov')].filter(o=>!o._lock).forEach(o=>closeSheet(o));openEditor(null,{id:uid(),html:`<h1>${esc(title)}</h1>${html}`,lang:'',category:'',fav:false,created:Date.now(),log:[],v:2})}
 /* Devocional como imagem para Status (1080×1920) e Instagram (1080×1350) */
 function loadImg(src){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src})}
@@ -2000,7 +2003,7 @@ function sugHtml(){const L=lxLang(),l=mL();if(!MIN.sg)return minHead(t('sg_t'))+
   if(!o&&sq){const hits=[];O.forEach(oc=>oc.s.forEach((x,i)=>{if(ilNorm([oc.n[l],x.t[l],refStr(x.v,L),x.i[l],x.a[l],...x.p.map(p=>p.t[l]+' '+refStr(p.v,L))].join(' ')).includes(sq))hits.push({oc,x,i})}));
     return minHead(t('sg_t'))+ctBox('sgQ',t('sg_ph'),SG.q)+`<p class="sub" style="margin:0;font-size:var(--fs-caption,12px)">${esc(t(hits.length===1?'ct_res1':'ct_res',{n:hits.length}))}</p><div class="sg-list">${hits.length?hits.map(h=>`<button class="sg-card lc-it" data-sg="occ" data-k="${esc(h.oc.k)}" data-i="${h.i}"><span class="il-tag">${esc(h.oc.n[l])}</span><div class="between"><b>${esc(h.x.t[l])}</b>${isPremium()||h.i===0?'':`<span class="cu-lock">Premium</span>`}</div><span class="sg-v">${esc(refStr(h.x.v,L))}</span><span class="sub" style="font-size:var(--fs-meta,13px);line-height:1.45">${esc(h.x.p.map(p=>p.t[l]).join(' · '))}</span></button>`).join(''):`<div class="empty"><p style="margin:0">${esc(t('sg_none'))}</p></div>`}</div>`}
   if(!o)return minHead(t('sg_t'))+`<p class="sub" style="margin:0 0 4px;line-height:1.5">${esc(t('sg_d'))}</p>`+ctBox('sgQ',t('sg_ph'),SG.q)+`<div class="mn-grid">${O.map(x=>`<button class="mn-it" data-sg="occ" data-k="${esc(x.k)}"><b>${esc(x.n[l])}</b><span>${esc(x.d[l])}</span></button>`).join('')}</div>`;
-  return minHead(o.n[l])+`<button class="lnk dx-back" data-sg="back">${ic('back')}${esc(t('sg_all'))}</button><p class="sub" style="margin:0;line-height:1.5">${esc(o.d[l])}</p>
+  return minHead(o.n[l])+`<button class="lnk dx-back bk" data-sg="back">${ic('back')}${esc(t('sg_all'))}</button><p class="sub" style="margin:0;line-height:1.5">${esc(o.d[l])}</p>
    <div class="sg-list">${o.s.map((x,i)=>{const free=isPremium()||i===0;return`<div class="sg-card${free?'':' sg-lk'}" id="sg${i}"><div class="between"><b>${esc(x.t[l])}</b>${free?'':`<span class="cu-lock">Premium</span>`}</div><span class="sg-v">${eref(x.v,L)}</span>
      ${free?`<p>${esc(x.i[l])}</p><ol>${x.p.map(p=>`<li><span>${esc(p.t[l])}</span> ${eref(p.v,L)}</li>`).join('')}</ol><p class="sg-ap"><b>${esc(t('sg_ap'))}:</b> ${esc(x.a[l])}</p><button class="btn sm gold" data-sg="use" data-i="${i}">${ic('pen')}${esc(t('sg_use'))}</button>`:`<button class="btn sm ghost" data-sg="lock">${ic('lock')}${esc(t('sg_unlock'))}</button>`}</div>`}).join('')}</div>`}
 /* Manual do Ministro */
@@ -2010,7 +2013,7 @@ function manHtml(){const L=lxLang(),l=mL();if(!MIN.mn)return minHead(t('mn_t'))+
   if(!c&&mq){const hits=C.filter(x=>ilNorm(x.n[l]+' '+x.d[l]+' '+t('mn_cat_'+x.cat)+' '+x.ordem.map(o=>o.t[l]).join(' ')).includes(mq));
     return minHead(t('mn_t'))+ctBox('mnQ',t('mn_ph'),MN.q)+`<p class="sub" style="margin:0;font-size:var(--fs-caption,12px)">${esc(t(hits.length===1?'ct_res1':'ct_res',{n:hits.length}))}</p><div class="mn-grid">${hits.length?hits.map(x=>`<button class="mn-it" data-mn="open" data-k="${esc(x.k)}"><span class="il-tag">${esc(t('mn_cat_'+x.cat))}</span><b>${esc(x.n[l])}</b><span>${esc(x.d[l])}</span>${isPremium()||MAN_FREE.includes(x.k)?'':`<span class="cu-lock">Premium</span>`}</button>`).join(''):`<div class="empty"><p style="margin:0">${esc(t('mn_none'))}</p></div>`}</div>`}
   if(!c){const cats=[...new Set(C.map(x=>x.cat))];return minHead(t('mn_t'))+`<p class="sub" style="margin:0 0 4px;line-height:1.5">${esc(t('mn_d'))}</p>`+ctBox('mnQ',t('mn_ph'),MN.q)+cats.map(k=>`<span class="sect">${esc(t('mn_cat_'+k))}</span><div class="mn-grid">${C.filter(x=>x.cat===k).map(x=>`<button class="mn-it" data-mn="open" data-k="${esc(x.k)}"><b>${esc(x.n[l])}</b><span>${esc(x.d[l])}</span>${isPremium()||MAN_FREE.includes(x.k)?'':`<span class="cu-lock">Premium</span>`}</button>`).join('')}</div>`).join('')}
-  return minHead(c.n[l])+`<button class="lnk dx-back" data-mn="back">${ic('back')}${esc(t('mn_all'))}</button><div class="mn-page">
+  return minHead(c.n[l])+`<button class="lnk dx-back bk" data-mn="back">${ic('back')}${esc(t('mn_all'))}</button><div class="mn-page">
    <p class="mn-d">${esc(c.d[l])}</p>
    <span class="lbl">${esc(t('mn_prep'))}</span><ul class="mn-ck">${c.prep.map(x=>`<li>${ic('check')}<span>${esc(x[l])}</span></li>`).join('')}</ul>
    <span class="lbl">${esc(t('mn_ord'))}</span><ol class="mn-ord">${c.ordem.map(x=>`<li><b>${esc(x.t[l])}</b><span>${esc(x.d[l])}</span></li>`).join('')}</ol>
@@ -2032,10 +2035,10 @@ function licHtml(){const L=lxLang(),l=mL();if(!MIN.lc)return minHead(t('lc_t'))+
     return minHead(t('lc_t'))+ctBox('lcQ',t('lc_ph'),LC.q)+`<p class="sub" style="margin:0;font-size:var(--fs-caption,12px)">${esc(t(hits.length===1?'ct_res1':'ct_res',{n:hits.length}))}</p><div class="sg-list">${hits.length?hits.map(h=>`<button class="sg-card lc-it" data-lc="go" data-k="${esc(h.se.k)}" data-i="${h.i}"><span class="il-tag">${esc(h.se.n[l])} · ${esc(t('lc_les',{n:h.i+1,m:h.se.l.length}))}</span><div class="between"><b>${esc(h.y.t[l])}</b>${licOk(h.i)?'':`<span class="cu-lock">Premium</span>`}</div><span class="sg-v">${esc(refStr(h.y.v,L))}</span><span class="sub" style="font-size:var(--fs-meta,13px);line-height:1.45">${esc(h.y.obj[l])}</span></button>`).join(''):`<div class="empty"><p style="margin:0">${esc(t('lc_none'))}</p></div>`}</div>`}
   if(!sr)return minHead(t('lc_t'))+`<p class="sub" style="margin:0 0 4px;line-height:1.5">${esc(t('lc_d'))}</p>`+ctBox('lcQ',t('lc_ph'),LC.q)+`<div class="mn-grid">${SS.map(x=>`<button class="mn-it" data-lc="ser" data-k="${esc(x.k)}"><b>${esc(x.n[l])}</b><span>${esc(x.d[l])}</span><span class="sub" style="font-size:var(--fs-caption,12px)">${esc(t('lc_n',{n:x.l.length}))}</span></button>`).join('')}</div>`;
   const x=LC.i!=null&&sr.l[LC.i];
-  if(!x)return minHead(sr.n[l])+`<button class="lnk dx-back" data-lc="back">${ic('back')}${esc(t('lc_all'))}</button><p class="sub" style="margin:0;line-height:1.5">${esc(sr.d[l])}</p>
+  if(!x)return minHead(sr.n[l])+`<button class="lnk dx-back bk" data-lc="back">${ic('back')}${esc(t('lc_all'))}</button><p class="sub" style="margin:0;line-height:1.5">${esc(sr.d[l])}</p>
    <div class="sg-list">${sr.l.map((y,i)=>`<button class="sg-card lc-it" data-lc="open" data-i="${i}"><div class="between"><b>${i+1}. ${esc(y.t[l])}</b>${licOk(i)?'':`<span class="cu-lock">Premium</span>`}</div><span class="sg-v">${esc(refStr(y.v,L))}</span><span class="sub" style="font-size:var(--fs-meta,13px);line-height:1.45">${esc(y.obj[l])}</span></button>`).join('')}</div>`;
   minNeedBible();const vt=vText(x.v,L);
-  return minHead(sr.n[l])+`<button class="lnk dx-back" data-lc="list">${ic('back')}${esc(t('lc_back'))}</button><div class="mn-page lc-page">
+  return minHead(sr.n[l])+`<button class="lnk dx-back bk" data-lc="list">${ic('back')}${esc(t('lc_back'))}</button><div class="mn-page lc-page">
    <span class="lbl">${esc(t('lc_les',{n:LC.i+1,m:sr.l.length}))}</span><h2 class="dv-title">${esc(x.t[l])}</h2>
    <blockquote class="dv-verse">${vt?esc(vt):esc(t('dx_load'))}<cite>${eref(x.v,L)} <small>${esc(verLabel(prefs.bibleVer||L))}</small></cite></blockquote>
    <div class="dv-box"><span class="lbl">${esc(t('lc_obj'))}</span><p>${esc(x.obj[l])}</p></div>
@@ -2365,7 +2368,7 @@ function seriesHtml(){const S=seriesAll();if(!isPremium()&&!S.length)return`<div
     <span class="ti">${esc(x.n)}</span><span class="sub">${esc(t(x.L.length===1?'ser_count1':'ser_count',{n:x.L.length,d:x.done}))}</span>
     <span class="ser-bar"><i style="width:${pc}%"></i></span></button>`}).join('')}</div>`}
 function serieDetailHtml(n){const x=seriesAll().find(z=>z.n===n);
-  return`<button class="lnk dx-back" data-act="serBack">${ic('back')}${esc(t('ser_all'))}</button>
+  return`<button class="lnk dx-back bk" data-act="serBack">${ic('back')}${esc(t('ser_all'))}</button>
    <div class="between"><h2 class="dx-h2" style="margin:0">${esc(n)}</h2></div>
    ${x?`<p class="sub" style="margin:0">${esc(t(x.L.length===1?'ser_count1':'ser_count',{n:x.L.length,d:x.done}))}</p><span class="ser-bar"><i style="width:${Math.round(x.done/x.L.length*100)}%"></i></span>
    <div class="l-grp">${x.L.map(sermonCard).join('')}</div>`:''}
@@ -3289,7 +3292,7 @@ function evForm(id,day){const e=id?Object.assign({},agenda.find(x=>x.id===id)):{
    PERFIL
    ========================================================= */
 function profileHtml(){const lb=ls.get(BAK,null);const seg=(act,cur,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-act="${act}" data-v="${v}" aria-pressed="${cur===v}">${esc(l)}</button>`).join('')}</div>`;
-  return`<div class="subhead"><button class="iconbtn" data-act="back" aria-label="${esc(t('close'))}">${ic('back')}</button><h1 class="h">${esc(t('nav_profile'))}</h1></div>
+  return`<div class="subhead">${bkBtn('data-act="back"',backLbl())}<h1 class="h">${esc(t('nav_profile'))}</h1></div>
   <div class="card row" style="gap:14px"><button class="avatar avbtn" data-act="photo" aria-label="${esc(t(meta.photo?'photo':'photo_add'))}">${avatarIn()}<span class="avcam">${ic('cam')}</span></button>
     <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><b style="font-size:var(--fs-body,16px)">${esc(meta.name||t('pastor'))}</b><span class="sub" style="overflow-wrap:anywhere">${esc(localMode?t('local_only'):authU?authU.email:'')}</span>${localMode?`<button class="linkbtn" data-act="toLogin">${esc(t('login_btn'))}</button>`:''}${meta.photo?`<button class="linkbtn" data-act="photoRm">${esc(t('photo_rm'))}</button>`:''}</div></div>
   <div class="pgrp">
