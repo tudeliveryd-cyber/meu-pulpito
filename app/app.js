@@ -1110,7 +1110,7 @@ function delEvent(id){agenda=agenda.filter(x=>x.id!==id);cacheAll();if(cols)cols
 function putMeta(){meta.updated=Date.now();cacheAll();if(cols)cols.m.set(JSON.parse(JSON.stringify(meta))).catch(cloudFail)}
 
 /* ===== Panel del administrador (solo el dueño) · estadísticas y acceso ===== */
-const ADMIN_EMAIL='tudeliveryd@gmail.com';const APP_VER='v199';
+const ADMIN_EMAIL='tudeliveryd@gmail.com';const APP_VER='v202';
 function isAdmin(){return !!(authU&&(authU.email||'').toLowerCase()===ADMIN_EMAIL)}
 let planState=null,blocked=false;
 function track(k){try{const u=ls.get('mp.uses',{});u[k]=(u[k]||0)+1;ls.set('mp.uses',u)}catch(e){}}
@@ -3168,14 +3168,67 @@ function evCard(e,first){const s=e.sermonId&&sermons.find(x=>x.id===e.sermonId);
 let agMode='up';
 function histAllHtml(){const L=[];liveS().forEach(s=>(s.log||[]).forEach(l=>L.push({s,l})));L.sort((a,b)=>(b.l.date||'').localeCompare(a.l.date||''));
   return`<span class="sub">${esc(t('hist_n',{n:L.length}))}</span><div class="list${L.length?' list4':''}">${L.length?L.map(({s,l})=>{const d=derive(s);return`<button class="mini" data-act="hist" data-id="${esc(s.id)}">${dateBox(l.date,false)}<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span class="ti">${esc(d.title||t('untitled'))}</span><span class="sub">${esc([placeName(l),d.passage,l.min?l.min+' min':''].filter(Boolean).join(' · '))}</span></div></button>`}).join(''):`<div class="empty"><p style="margin:0;max-width:34ch">${esc(t('hist_none'))}</p></div>`}</div>`}
+/* ---------- B4: Planejamento anual (visão «Ano» dentro da Agenda) ----------
+   Não é uma segunda agenda: domingos planejados viram eventos da Agenda que já existe (mesmo formulário).
+   Temas do mês ficam no documento de preferências (meta.yp). «O que já preguei» é calculado no aparelho. */
+let agYear=0;
+function easter(Y){const a=Y%19,b=Math.floor(Y/100),c=Y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),dy=((h+l-7*m+114)%31)+1;return new Date(Y,mo-1,dy,12)}
+function nthSun(Y,M,n){const d=new Date(Y,M,1,12);const off=(7-d.getDay())%7;return new Date(Y,M,1+off+7*(n-1),12)}
+function specialDays(Y){const iso=d=>todayISO(d);const E=easter(Y);const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};const pt=prefs.ui==='pt';
+  const L=[[new Date(Y,0,1,12),'yd_new'],[add(E,-2),'yd_fri'],[E,'yd_easter'],[add(E,49),'yd_pent'],[pt?nthSun(Y,4,2):new Date(Y,4,15,12),'yd_mom'],[pt?nthSun(Y,7,2):nthSun(Y,5,3),'yd_dad'],[new Date(Y,9,31,12),'yd_ref'],[new Date(Y,11,25,12),'yd_xmas']];
+  return L.map(([d,k])=>({d:iso(d),k})).sort((a,b)=>a.d.localeCompare(b.d))}
+function baseRef(s){const r=sermonRefs(s);return r.find(x=>x.base)||r[0]||null}
+// «O que já preguei»: só sermões marcados como pregados (registro de onde e quando)
+function preachStats(){const P=liveS().filter(isPreached);const byB=new Map(),byPlace=new Map();
+  P.forEach(s=>{const r=baseRef(s);if(r)byB.set(r.b,(byB.get(r.b)||0)+1);
+    const L=(s.log&&s.log.length)?s.log:Object.keys(s.preached||{}).map(k=>({place:k}));L.forEach(l=>{const n=placeName(l);byPlace.set(n,(byPlace.get(n)||0)+1)})});
+  const books=[...byB.entries()].sort((a,b)=>b[1]-a[1]||a[0]-b[0]);const never=Array.from({length:66},(_,i)=>i).filter(i=>!byB.has(i));
+  return{n:P.length,books,never,places:[...byPlace.entries()].sort((a,b)=>b[1]-a[1])}}
+function yearHtml(){const td=todayISO();if(!agYear)agYear=+td.slice(0,4);const Y=agYear;const M=t('months');const wd=t('wd');const yp=(meta.yp||{});const names=t('books');
+  const SD=specialDays(Y);const serOf=e=>{const s=e.sermonId&&sermons.find(x=>x.id===e.sermonId&&!x.deleted);return s&&s.serie?s.serie.n:''};
+  const cm=Y===+td.slice(0,4)?+td.slice(5,7)-1:Y<+td.slice(0,4)?12:0;
+  const MS=Array.from({length:12},(_,m)=>{const key=`${Y}-${String(m+1).padStart(2,'0')}`;const th=yp[key]||'';
+    const suns=[];for(let d=nthSun(Y,m,1);d.getMonth()===m;d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+7,12))suns.push(todayISO(d));
+    const sd=SD.filter(x=>x.d.slice(0,7)===key);const past=key<td.slice(0,7);
+    const rows=suns.map(d=>{const evs=agenda.filter(e=>e.date===d);const x=new Date(d+'T12:00:00');const sp=SD.find(z=>z.d===d);
+      const lbl=`<span class="yr-dt"><b>${x.getDate()}</b><small>${esc(wd[0].slice(0,3))}</small></span>`;
+      if(evs.length)return evs.map(e=>{const s=e.sermonId&&sermons.find(z=>z.id===e.sermonId&&!z.deleted);const sr=serOf(e);
+        return`<button class="yr-row" data-act="evEdit" data-id="${esc(e.id)}">${lbl}<span class="yr-tx"><b>${esc(s?(derive(s).title||t('untitled')):(e.theme||e.type||t('tbd')))}</b><span>${esc([e.type,evPlace(e),sp?t(sp.k):''].filter(Boolean).join(' · '))}</span>${sr?`<span class="tag yr-ser">${ic('list')}${esc(sr)}</span>`:''}</span>${ic('next')}</button>`}).join('');
+      return`<button class="yr-row empty" data-act="evNewDay" data-d="${d}"${past||d<td?' disabled':''}>${lbl}<span class="yr-tx"><b>${esc(d<td?t('yr_none'):t('yr_plan'))}</b>${sp?`<span>${esc(t(sp.k))}</span>`:''}</span>${d<td?'':ic('plus')}</button>`}).join('');
+    return`<section class="yr-m${key===td.slice(0,7)?' now':''}" id="yr-${key}"><div class="yr-hd"><b>${esc(M[m])}</b><button class="lnk yr-th" data-act="ypTheme" data-m="${key}">${th?esc(th):esc(t('yr_theme'))}</button></div>
+      ${sd.filter(z=>!suns.includes(z.d)).length?`<div class="yr-sd">${sd.filter(z=>!suns.includes(z.d)).map(z=>`<span class="tag">${esc(+z.d.slice(8))} · ${esc(t(z.k))}</span>`).join('')}</div>`:''}
+      <div class="list4 yr-l">${rows}</div></section>`});
+  const months=MS.slice(cm).join('')+(cm?`<details class="yr-past"><summary>${esc(t('yr_past',{n:cm}))}</summary>${MS.slice(0,cm).join('')}</details>`:'');
+  const st=preachStats();
+  const done=st.n?`<section class="yr-stats"><span class="sect">${esc(t('yr_done'))}</span><p class="sub" style="margin:0">${esc(t('yr_done_n',{n:st.n}))}</p>
+     <div class="yr-sc"><span class="lbl">${esc(t('yr_most'))}</span><div class="yr-chips">${st.books.slice(0,6).map(([b,n])=>`<span class="tag">${esc(names[b])} · ${n}</span>`).join('')||'—'}</div></div>
+     <div class="yr-sc"><span class="lbl">${esc(t('yr_least'))}</span><div class="yr-chips">${st.books.length>6?st.books.slice(-4).reverse().map(([b,n])=>`<span class="tag">${esc(names[b])} · ${n}</span>`).join(''):'—'}</div></div>
+     <div class="yr-sc"><span class="lbl">${esc(t('yr_never',{n:st.never.length}))}</span><div class="yr-chips">${st.never.slice(0,12).map(b=>`<button class="tag" data-act="yrBook" data-b="${b}">${esc(names[b])}</button>`).join('')}${st.never.length>12?`<span class="sub">+${st.never.length-12}</span>`:''}</div></div>
+     ${st.places.length?`<div class="yr-sc"><span class="lbl">${esc(t('yr_place'))}</span><div class="yr-chips">${st.places.map(([p,n])=>`<span class="tag">${esc(p)} · ${n}</span>`).join('')}</div></div>`:''}</section>`
+    :`<section class="yr-stats"><span class="sect">${esc(t('yr_done'))}</span><p class="sub" style="margin:0">${esc(t('yr_done_0'))}</p></section>`;
+  return`<div class="yr-bar"><button class="iconbtn" data-act="agYr" data-n="-1" aria-label="${esc(t('yr_prev'))}">${ic('back')}</button><b class="yr-y">${Y}</b><button class="iconbtn" data-act="agYr" data-n="1" aria-label="${esc(t('yr_next'))}">${ic('next')}</button></div>
+   <p class="sub yr-d">${esc(t('yr_d'))}</p><div class="yr-ms">${months}</div>${done}`}
+function ypTheme(key){const yp=meta.yp||{};const [Y,m]=key.split('-');const sh=openSheet(`<h3>${esc(t('yr_theme_t',{m:t('months')[+m-1],y:Y}))}</h3>
+   <input class="inp" id="ypIn" maxlength="80" value="${esc(yp[key]||'')}" placeholder="${esc(t('yr_theme_ph'))}">
+   <div class="row" style="justify-content:flex-end;gap:8px">${yp[key]?`<button class="btn ghost" id="ypRm">${esc(t('yr_rm'))}</button>`:''}<button class="btn gold" id="ypOk">${esc(t('ig_save_g'))}</button></div>`);
+  const save=v=>{meta.yp=Object.assign({},meta.yp||{});if(v)meta.yp[key]=v;else delete meta.yp[key];putMeta();closeSheet();render()};
+  $('#ypOk',sh).onclick=()=>save($('#ypIn',sh).value.trim());const rm=$('#ypRm',sh);if(rm)rm.onclick=()=>save('')}
+Object.assign(I18N.pt,{ag_year:'Ano',yr_d:'Planeje o ano: tema de cada mês, datas especiais e o que pregar em cada domingo. Planejar um domingo cria o compromisso na sua Agenda.',yr_plan:'Planejar este domingo',yr_none:'Nada registrado',yr_theme:'Definir tema do mês',yr_theme_t:'Tema de {m} de {y}',yr_theme_ph:'Ex.: Família, Missões, Oração',yr_rm:'Tirar tema',ig_save_g:'Salvar',
+  yr_prev:'Ano anterior',yr_past:'Meses anteriores ({n})',yr_next:'Próximo ano',yr_done:'O que já preguei',yr_done_n:'{n} sermões pregados, contados pelo Texto base.',yr_done_0:'Quando você marcar sermões como pregados, aqui aparecem os livros mais e menos usados e o histórico por igreja.',
+  yr_most:'Livros mais pregados',yr_least:'Menos pregados',yr_never:'Livros ainda não pregados ({n})',yr_place:'Por igreja',
+  yd_new:'Ano-Novo',yd_fri:'Sexta-feira Santa',yd_easter:'Páscoa',yd_pent:'Pentecostes',yd_mom:'Dia das Mães',yd_dad:'Dia dos Pais',yd_ref:'Dia da Reforma',yd_xmas:'Natal'});
+Object.assign(I18N.es,{ag_year:'Año',yr_d:'Planifique el año: tema de cada mes, fechas especiales y qué predicar cada domingo. Planificar un domingo crea el compromiso en su Agenda.',yr_plan:'Planificar este domingo',yr_none:'Nada registrado',yr_theme:'Definir tema del mes',yr_theme_t:'Tema de {m} de {y}',yr_theme_ph:'Ej.: Familia, Misiones, Oración',yr_rm:'Quitar tema',ig_save_g:'Guardar',
+  yr_prev:'Año anterior',yr_past:'Meses anteriores ({n})',yr_next:'Año siguiente',yr_done:'Lo que ya prediqué',yr_done_n:'{n} sermones predicados, contados por el Texto base.',yr_done_0:'Cuando usted marque sermones como predicados, aquí aparecen los libros más y menos usados y el historial por iglesia.',
+  yr_most:'Libros más predicados',yr_least:'Menos predicados',yr_never:'Libros aún no predicados ({n})',yr_place:'Por iglesia',
+  yd_new:'Año Nuevo',yd_fri:'Viernes Santo',yd_easter:'Pascua',yd_pent:'Pentecostés',yd_mom:'Día de la Madre',yd_dad:'Día del Padre',yd_ref:'Día de la Reforma',yd_xmas:'Navidad'});
 function agendaHtml(){const td=todayISO();const d0=new Date(td+'T12:00:00');const mon=addDays(td,-((d0.getDay()+6)%7));
   const days=Array.from({length:7},(_,i)=>addDays(mon,i));const up=upcoming();const past=agenda.filter(e=>e.date<td).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,10);
   const M=t('months');
   return`<div class="between"><div style="display:flex;flex-direction:column;gap:2px"><h1 class="h">${esc(t('nav_agenda'))}</h1><span class="sub">${esc(M[d0.getMonth()])} ${d0.getFullYear()}</span></div>
     <button class="btn gold" data-act="evNew">${ic('plus')}${esc(t('schedule'))}</button></div>
    <div class="week">${days.map(d=>{const x=new Date(d+'T12:00:00');return`<div class="day ${d===td?'today':''} ${agenda.some(e=>e.date===d)?'has':''}"><span>${esc(t('wd')[x.getDay()])}</span><b>${x.getDate()}</b><i></i></div>`}).join('')}</div>
-   <div class="seg"><button data-act="agMode" data-m="up" aria-pressed="${agMode==='up'}">${esc(t('next_tab'))}</button><button data-act="agMode" data-m="month" aria-pressed="${agMode==='month'}">${esc(t('ag_month'))}</button><button data-act="agMode" data-m="hist" aria-pressed="${agMode==='hist'}">${esc(t('hist_all'))}</button></div>
-   ${agMode==='month'?monthHtml():agMode==='hist'?histAllHtml():`<span class="sect">${esc(t('upcoming'))}</span>
+   <div class="seg"><button data-act="agMode" data-m="up" aria-pressed="${agMode==='up'}">${esc(t('next_tab'))}</button><button data-act="agMode" data-m="month" aria-pressed="${agMode==='month'}">${esc(t('ag_month'))}</button><button data-act="agMode" data-m="year" aria-pressed="${agMode==='year'}">${esc(t('ag_year'))}</button><button data-act="agMode" data-m="hist" aria-pressed="${agMode==='hist'}">${esc(t('hist_all'))}</button></div>
+   ${agMode==='month'?monthHtml():agMode==='year'?yearHtml():agMode==='hist'?histAllHtml():`<span class="sect">${esc(t('upcoming'))}</span>
    <div class="list">${up.length?`<div class="ag-focus">${evCard(up[0],true)}</div>${up.length>1?`<div class="ag-grp">${up.slice(1).map(e=>evCard(e,false)).join('')}</div>`:''}`:`<div class="empty"><p style="margin:0;max-width:34ch">${esc(t('no_ev'))}</p></div>`}</div>
    ${past.length?`<span class="sect">${esc(t('past'))}</span><div class="list ag-grp">${past.map(e=>evCard(e,false)).join('')}</div>`:''}`}`}
 
@@ -3682,6 +3735,7 @@ const ACT={
   aiTest:async b=>{b.disabled=true;try{await aiCall('Responde solo: OK','OK',10);toast(t('ai_ok'))}catch(e){toast(aiErr(e))}b.disabled=false},
   edInfo:()=>infoSheet(),edOrg:()=>orgSheet(),edTpl:()=>tplSheet(),vers:()=>versSheet(),
   pgScr:()=>{if(!PG)return;if(!PG.asc&&!isPremium()){planGate('preg');return}PG.asc?ascStop():ascStart()},plans:()=>plansSheet(),install:()=>installApp(),annX:()=>{const A=annGet();if(A)ls.set('mp.ann.x',A.id);render()},instHide:()=>{ls.set('mp.instx',1);render()},planRenew:b=>planContact(b.dataset.k),pvHide:b=>{const u=b.dataset.u;ls.set(/^tr/.test(u)?'mp.trx.'+u.slice(2):'mp.pvx.'+u,1);render()},back:()=>go(view.prev&&!SUBP.includes(view.prev)?view.prev:'home'),report:()=>reportSheet(),rfHide:()=>{ls.set('mp.rfx',1);render()},support:()=>supSheet(),rlDemo:()=>rolSheet(true),refer:()=>refSheet(),depo:()=>depoSheet(false),veSend:b=>{b.disabled=true;try{authU.sendEmailVerification().then(()=>toast(t('ve_sent')),()=>{b.disabled=false;toast(t('adm_err'))})}catch(e){b.disabled=false}},onb:()=>{closeSheet();onboarding()},help:()=>helpSheet(),news:()=>newsSheet(),subCancel:()=>openSheet(`<h3>${esc(t('sub_cancel'))}</h3><p style="margin:0;line-height:1.5">${esc(t('sub_cancel_d'))}</p><button class="btn ghost block" data-act="sheetClose">${esc(t('got_it'))}</button>`),agMode:b=>{agMode=b.dataset.m;render()},
+  agYr:b=>{agYear=(agYear||+todayISO().slice(0,4))+(+b.dataset.n);render()},ypTheme:b=>ypTheme(b.dataset.m),yrBook:b=>{BV.fav=false;BV.q='';BV.b=+b.dataset.b;BV.c=1;BV.sel=new Set();go('bible')},
   lc:b=>{closeSheet();listState.cat=listState.cat===b.dataset.c?'':b.dataset.c;render()},
   lCatSheet:()=>{const cats=[...new Set([...meta.cats,...liveS().map(catOf).filter(Boolean)])];const n=c=>liveS().filter(x=>catOf(x)===c).length;
     openSheet(`<h3>${esc(t('category'))}</h3><div class="list4">${cats.map(c=>`<button class="l-catr" data-act="lc" data-c="${esc(c)}" aria-pressed="${listState.cat===c}"><b>${esc(c)}</b><span class="sub">${n(c)}</span>${listState.cat===c?ic('check'):''}</button>`).join('')}</div>${listState.cat?`<button class="btn ghost block" data-act="lc" data-c="${esc(listState.cat)}">${ic('x')}${esc(t('lf_clear'))}</button>`:''}`)},
