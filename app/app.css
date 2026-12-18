@@ -1638,3 +1638,28 @@ html[data-mode="dark"] .view[data-tab=bible] .bsel .book{background-color:#1C263
 .view[data-tab=bible] .res button+button::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:1px solid var(--line)}
 .view[data-tab=bible] .res button:active{background:var(--chip)}
 .view[data-tab=bible] .empty{border-radius:var(--rd-lg);box-shadow:var(--card-edge)}
+
+/* =========================================================
+   Modo Pregar v4 · mesma linguagem da Início v4
+   alvos de toque de 44 px na barra superior, texto bíblico com filete,
+   índice em lista agrupada com a parte atual destacada
+   ========================================================= */
+.pg-top{min-height:52px}
+.pg-top .iconbtn{width:44px;height:44px}
+.pg-lang{height:40px;min-width:48px}
+.pg-rec{height:40px;min-width:44px;justify-content:center}
+.pg-timer{height:40px}
+.pg-where{min-height:44px}
+.pg-prog{height:4px;border-radius:var(--rd-pill)}
+.pg-prog i{border-radius:var(--rd-pill)}
+.pg-text .vq{box-shadow:inset 3px 0 0 var(--c-base);border-radius:var(--rd-md);padding:.65em .8em .65em .95em}
+.pg-bot button{min-height:48px}
+/* índice */
+.pg .sheet .acts{gap:0;background:var(--pchip);border-radius:var(--rd-lg);overflow:hidden;margin-top:4px}
+.pg .sheet .acts .act{border-bottom:0;padding:0 14px;min-height:52px;position:relative;color:var(--pfg)}
+.pg .sheet .acts .act+.act::before{content:"";position:absolute;top:0;left:14px;right:0;border-top:1px solid color-mix(in srgb,var(--pfg) 10%,transparent)}
+.pg .sheet .acts .act:active{background:color-mix(in srgb,var(--pfg) 8%,transparent)}
+.pg .sheet .pg-ix.past{color:var(--pmut)}
+.pg .sheet .pg-ix.cur{background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--pfg);box-shadow:inset 3px 0 0 var(--gold);font-weight:800}
+.pg .sheet .pg-ix.cur+.act::before,.pg .sheet .pg-ix.cur::before{border-top-color:transparent}
+.pg .sheet .pg-ix .ix-now{background:var(--gold);color:var(--on-gold)}
