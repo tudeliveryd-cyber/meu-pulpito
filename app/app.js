@@ -68,7 +68,7 @@ wc:'{w} palabras · ~{m} min',models:'Modelos',model_t:'Empezar con un modelo',m
 versions:'Versiones anteriores',ver_none:'Todavía no hay versiones guardadas. Se guarda una cada vez que edita y sale del sermón.',ver_restore:'Restaurar esta versión',ver_restored:'Versión restaurada',words:'palabras',
 trash:'Papelera',trash_n:'Papelera ({n})',trash_empty:'La papelera está vacía.',trash_d:'Lo que eliminas queda aquí 30 días antes de borrarse.',restore_it:'Restaurar',del_forever:'Eliminar para siempre',moved_trash:'Movido a la papelera',restored:'Restaurado',to_trash:'Mover a la papelera',
 i_goal:'Objetivo de la predicación',i_aud:'Público',i_dur:'Duración estimada (min)',i_text:'Texto bíblico principal',i_keys:'Palabras clave',i_prep:'Fecha de preparación',i_pred:'Fecha de predicación',i_place:'Iglesia o lugar',optional:'Todos los campos son opcionales.',
-lib:'Biblioteca',n_new:'Nueva anotación',n_title:'Título',n_text:'Escriba aquí…',n_ref:'Referencia bíblica (opcional)',n_to_s:'Convertir en sermón',n_empty:'Guarde estudios, frases, ilustraciones e ideas para sus próximos sermones.',n_conv:'Sermón creado a partir de la anotación',all:'Todas',n_type:'Tipo',
+lib:'Notas',n_new:'Nueva anotación',n_title:'Título',n_text:'Escriba aquí…',n_ref:'Referencia bíblica (opcional)',n_to_s:'Convertir en sermón',n_empty:'Guarde estudios, frases, ilustraciones e ideas para sus próximos sermones.',n_conv:'Sermón creado a partir de la anotación',all:'Todas',n_type:'Tipo',
 nt_estudio:'Estudio bíblico',nt_frase:'Frase',nt_reflexion:'Reflexión',nt_ilustracion:'Ilustración',nt_nota:'Anotación',nt_idea:'Idea para sermón',nt_ref:'Referencia',
 hist_all:'Historial',hist_n:'{n} predicaciones registradas',hist_none:'Aquí aparecen las predicaciones que registras al salir del Modo Pregar o desde el menú del sermón.',next_tab:'Próximas',
 p_scroll:'Desplazamiento automático',p_speed:'Velocidad',p_font:'Tipo de letra',f_serif:'Clásica',f_sans:'Moderna',f_wide:'Muy legible',p_color:'Color del texto',c_auto:'Auto',p_align:'Alineación',a_left:'Izquierda',a_just:'Justificado',a_center:'Centro',p_margin:'Márgenes',p_pspace:'Espacio entre párrafos',p_dim:'Brillo',bg_sepia:'Sepia',scroll_pause:'Desplazamiento en pausa',scroll_end:'Fin del mensaje',g_read:'Lectura',g_screen:'Pantalla',g_nav:'Predicación',
@@ -126,7 +126,7 @@ wc:'{w} palavras · ~{m} min',models:'Modelos',model_t:'Começar com um modelo',
 versions:'Versões anteriores',ver_none:'Ainda não há versões guardadas. Uma é guardada cada vez que você edita e sai do sermão.',ver_restore:'Restaurar esta versão',ver_restored:'Versão restaurada',words:'palavras',
 trash:'Lixeira',trash_n:'Lixeira ({n})',trash_empty:'A lixeira está vazia.',trash_d:'O que você exclui fica aqui 30 dias antes de ser apagado.',restore_it:'Restaurar',del_forever:'Excluir para sempre',moved_trash:'Movido para a lixeira',restored:'Restaurado',to_trash:'Mover para a lixeira',
 i_goal:'Objetivo da pregação',i_aud:'Público',i_dur:'Duração estimada (min)',i_text:'Texto bíblico principal',i_keys:'Palavras-chave',i_prep:'Data de preparo',i_pred:'Data da pregação',i_place:'Igreja ou lugar',optional:'Todos os campos são opcionais.',
-lib:'Biblioteca',n_new:'Nova anotação',n_title:'Título',n_text:'Escreva aqui…',n_ref:'Referência bíblica (opcional)',n_to_s:'Transformar em sermão',n_empty:'Guarde estudos, frases, ilustrações e ideias para os próximos sermões.',n_conv:'Sermão criado a partir da anotação',all:'Todas',n_type:'Tipo',
+lib:'Notas',n_new:'Nova anotação',n_title:'Título',n_text:'Escreva aqui…',n_ref:'Referência bíblica (opcional)',n_to_s:'Transformar em sermão',n_empty:'Guarde estudos, frases, ilustrações e ideias para os próximos sermões.',n_conv:'Sermão criado a partir da anotação',all:'Todas',n_type:'Tipo',
 nt_estudio:'Estudo bíblico',nt_frase:'Frase',nt_reflexion:'Reflexão',nt_ilustracion:'Ilustração',nt_nota:'Anotação',nt_idea:'Ideia de sermão',nt_ref:'Referência',
 hist_all:'Histórico',hist_n:'{n} pregações registradas',hist_none:'Aqui aparecem as pregações que você registra ao sair do Modo Pregar ou pelo menu do sermão.',next_tab:'Próximas',
 p_scroll:'Rolagem automática',p_speed:'Velocidade',p_font:'Tipo de letra',f_serif:'Clássica',f_sans:'Moderna',f_wide:'Bem legível',p_color:'Cor do texto',c_auto:'Auto',p_align:'Alinhamento',a_left:'Esquerda',a_just:'Justificado',a_center:'Centro',p_margin:'Margens',p_pspace:'Espaço entre parágrafos',p_dim:'Brilho',bg_sepia:'Sépia',scroll_pause:'Rolagem pausada',scroll_end:'Fim da mensagem',g_read:'Leitura',g_screen:'Tela',g_nav:'Pregação',
@@ -429,11 +429,11 @@ function dxHtml(){const inEd=DX.ctx==='ed';
 function dxAllHtml(){return DXK.map(([k,tl])=>`<div class="dx-allsec"><div class="between"><span class="sect">${esc(t(tl))}</span><button class="lnk" data-dx="seeall" data-k="${k}">${esc(t('see_all'))}</button></div>${dxResHtml(k)}</div>`).join('')}
 async function dxAll(host,q){DX.qa=q;DXK.forEach(([k])=>DX.q[k]=q);const paint=()=>{const el=$('.dx-allres',host);if(el)el.innerHTML=q.trim()?dxAllHtml():''};paint();
   if(!q.trim())return;const miss=DXK.map(x=>x[0]).filter(k=>!(k==='b'?BIX:LXI[k]));if(miss.length){await Promise.all(miss.map(dxLoad));if(DX.qa===q)paint()}}
-function dxListHtml(v){const L=dxHists(),F=dxFavs();const back=`<button class="lnk dx-back" data-dx="hub">${ic('back')}${esc(t('dx_back'))}</button>`;
+function dxListHtml(v){const L=dxHists(),F=dxFavs();const back=`<button class="lnk dx-back bk" data-dx="hub">${ic('back')}${esc(t('dx_back'))}</button>`;
   if(v==='fav')return back+`<h2 class="dx-h2">${esc(t('dx_fav'))}</h2>`+(F.length?`<div class="res">${F.map((f,i)=>`<div class="dx-row"><button data-dx="open" data-k="${f.k}" data-id="${esc(f.id)}"><b>${esc(t(f.k==='h'?'dx_h':f.k==='a'?'dx_ar':f.k==='g'?'dx_g':'dx_b'))}</b><span ${f.k==='h'?'':''}>${esc(f.t)}</span>${f.s?`<small>${esc(f.s)}</small>`:''}</button><button class="iconbtn" data-dx="fdel" data-i="${i}" aria-label="${esc(t('dx_x'))}">${ic('trash')}</button></div>`).join('')}</div>`:`<div class="empty"><p style="margin:0">${esc(t('dx_nofav'))}</p></div>`);
   return back+`<div class="between"><h2 class="dx-h2">${esc(t('dx_hist'))}</h2>${L.length?`<button class="lnk" data-dx="hclr">${esc(t('dx_hclr'))}</button>`:''}</div>`+(L.length?`<div class="res">${L.map((h,i)=>`<div class="dx-row"><button data-dx="hq" data-i="${i}"><b>${esc(t(h.k==='h'?'dx_h':h.k==='a'?'dx_ar':h.k==='g'?'dx_g':'dx_b'))}</b><span>${esc(h.q)}</span><small>${esc(relDate(h.at))}</small></button><button class="iconbtn" data-dx="hdel" data-i="${i}" aria-label="${esc(t('dx_x'))}">${ic('x')}</button></div>`).join('')}</div>`:`<div class="empty"><p style="margin:0">${esc(t('dx_nohist'))}</p></div>`)}
 function dxDicHtml(k){const tl=k==='b'?'dx_b':k==='h'?'dx_h':k==='a'?'dx_ar':'dx_g';
-  return`<button class="lnk dx-back" data-dx="hub">${ic('back')}${esc(t('dx_back'))}</button>
+  return`<button class="lnk dx-back bk" data-dx="hub">${ic('back')}${esc(t('dx_back'))}</button>
    <div class="row"><span class="dx-gl dx-gl-${k} sm">${dxGlyph[k]}</span><h2 class="dx-h2" style="flex:1">${esc(t(tl))}</h2></div>
    <label class="search">${ic('search')}<input class="dx-q" type="search" value="${esc(DX.q[k])}" placeholder="${esc(t('dx_ph_'+k))}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label>
    <div class="dx-res">${dxResHtml(k)}</div>
@@ -630,7 +630,7 @@ function curSearch(q){const d=CUR;const l=cuL();const tk=norm(q).replace(/[^a-z0
   const out=[];d.ix.forEach((ix,i)=>{let s=0;for(const w of tk){const hq=Math.max(ix[l].includes(' '+w+' ')?3:ix[l].includes(' '+w)?2:0,ix[1-l].includes(' '+w)?1:0);const ha=ix[2+l].includes(' '+w)?1:0;s+=hq||ha}if(s)out.push([i,s])});
   const top=out.length?Math.max(...out.map(x=>x[1])):0;return out.filter(x=>x[1]>=Math.max(1,top*0.5)).sort((a,b)=>b[1]-a[1]).map(x=>d.e[x[0]])}
 function curHtml(){const l=cuL();
-  const head=`<div class="subhead"><button class="iconbtn" data-act="back" aria-label="${esc(t('close'))}">${ic('back')}</button><h1 class="h">${esc(t('cu_t'))}</h1></div>
+  const head=`<div class="subhead">${bkBtn('data-act="back"',backLbl())}<h1 class="h">${esc(t('cu_t'))}</h1></div>
    <label class="search cu-search">${ic('search')}<input id="cuQ" type="search" value="${esc(CV.q)}" placeholder="${esc(t('cu_ph'))}" autocomplete="off" enterkeyhint="search"></label>`;
   if(!CUR)return head+`<div class="empty"><p style="margin:0">${esc(t('dx_load'))}</p></div>`;
   const chips=`<div class="chips">${[['',t('cu_all')],['fav',t('cu_fav')],['hist',t('cu_hist')],...Object.entries(CUR.cats).map(([k,v])=>[k,v[l]])].map(([k,v])=>`<button class="chip" data-cu="cat" data-k="${k}" aria-pressed="${CV.cat===k}">${k==='fav'?ic('star'):k==='hist'?ic('undo'):''}${esc(v)}</button>`).join('')}</div>`;
@@ -1082,9 +1082,15 @@ window.mpC6={lsSet:(k,v)=>ls.set(k,v),cloudFail,setSync,syncMsg:()=>sync.msg,fai
 const syncHtml=()=>`<span class="dot ${sync.ok?'ok':''}"></span>${esc(t(sync.msg))}`;
 /* indicador do editor: salvo na conta, ou salvo no aparelho esperando sinal */
 const svPend=()=>!localMode&&['sync_pend','sync_off','sync_fail','sync_err'].includes(sync.msg);
-const savedHtml=()=>svPend()?`<span class="dot warn"></span><span class="st">${esc(t('sv_dev'))}</span>`:ic('check')+`<span class="st">${esc(t('saved'))}</span>`;
+const savedHtml=()=>{if(svPend())return`<span class="dot warn"></span><span class="st">${esc(t('sv_only'))}</span>`;const at=E&&E.s&&E.s.updated;
+  if(!at)return ic('check')+`<span class="st">${esc(t('saved'))}</span>`;const h=new Date(at).toLocaleTimeString(prefs.ui==='pt'?'pt-BR':'es',{hour:'2-digit',minute:'2-digit'});
+  return ic('check')+`<span class="st sv-at" aria-label="${esc(t('sv_at',{h}))}"><span class="sv-w">${esc(t('saved'))} </span><span class="sv-h">${esc(h)}</span></span>`};
+/* UX PR 3: estados padrão. Erro = frase + «Tentar de novo» (mesmo componente em toda carga) */
+const errBox=(msg,attrs)=>`<div class="empty st-err" role="alert"><span class="st-ic" aria-hidden="true">${ic('x')}</span><p style="margin:0">${esc(msg)}</p><button class="btn dark" ${attrs}>${esc(t('retry'))}</button></div>`;
 function netBar(){let b=$('#netBar');const off=navigator.onLine===false;if(!b){if(!off)return;b=document.createElement('div');b.id='netBar';b.setAttribute('role','status');document.body.appendChild(b)}
-  b.className=off?'off':'back';b.innerHTML=`<span class="dot ${off?'warn':'ok'}"></span>${esc(t(off?'net_off':'net_back'))}`;clearTimeout(netBar._t);netBar._t=setTimeout(()=>b.remove(),off?6000:3500)}
+  b.className=off?'off':'back';b.innerHTML=`<span class="dot ${off?'warn':'ok'}"></span>${esc(t(off?'net_off':'net_back'))}`;clearTimeout(netBar._t);
+  // sem internet: depois do aviso completo fica só uma pílula discreta «Sem internet» enquanto durar
+  netBar._t=setTimeout(()=>{if(navigator.onLine===false){b.className='off pill';b.innerHTML=`<span class="dot warn"></span>${esc(t('net_pill'))}`}else b.remove()},off?6000:3500)}
 window.addEventListener('offline',netBar);window.addEventListener('online',netBar);setTimeout(netBar,1200);
 
 /* Gravação na nuvem agrupada: o aparelho guarda na hora (localStorage); o Firestore recebe só depois de uma pausa
@@ -1110,7 +1116,7 @@ function delEvent(id){agenda=agenda.filter(x=>x.id!==id);cacheAll();if(cols)cols
 function putMeta(){meta.updated=Date.now();cacheAll();if(cols)cols.m.set(JSON.parse(JSON.stringify(meta))).catch(cloudFail)}
 
 /* ===== Panel del administrador (solo el dueño) · estadísticas y acceso ===== */
-const ADMIN_EMAIL='tudeliveryd@gmail.com';const APP_VER='v202';
+const ADMIN_EMAIL='tudeliveryd@gmail.com';const APP_VER='v207';
 function isAdmin(){return !!(authU&&(authU.email||'').toLowerCase()===ADMIN_EMAIL)}
 let planState=null,blocked=false;
 function track(k){try{const u=ls.get('mp.uses',{});u[k]=(u[k]||0)+1;ls.set('mp.uses',u)}catch(e){}}
@@ -1591,7 +1597,7 @@ function esRetry(){if(window.mpEst||esTry)return;esTry=true;render();
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-es-retry]'))esRetry()});
 window.addEventListener('online',()=>{if(!window.mpEst&&window.mpEstErr)esRetry()});
 const esWait=()=>!window.mpEstErr||esTry?`<div class="empty"><p style="margin:0">${esc(t('es_load'))}</p></div>`
-  :`<div class="empty"><p style="margin:0">${esc(t('es_fail'))}</p><button class="btn dark" data-es-retry>${esc(t('es_retry'))}</button></div>`;
+  :errBox(t('es_fail'),'data-es-retry');
 const WIDE=matchMedia('(min-width:768px) and (min-height:560px)');
 function drawNav(){$('#navIn').innerHTML=`<div class="nav-brand" aria-hidden="true"><span class="mark"><img class="b-d" src="mark.png" alt=""><img class="b-l" src="mark-light.png" alt=""></span><span class="wordmark"><b><span class="w1">MEU</span> <span class="w2">PÚLPITO</span></b><small class="nb-tag">${esc(t('tagline'))}</small></span></div><button class="nav-new" data-act="new">${ic('plus')}<span>${esc(t('new_sermon'))}</span></button>`
   +TABS.map(([k,i,l])=>`<button data-act="tab" data-k="${k}" ${navOn(k)?'aria-current="page"':''}>${ic(i)}<span>${esc(t(l))}</span></button>`).join('')
@@ -1747,11 +1753,11 @@ function homeHtml(){if(!CUR&&!homeHtml._cl){homeHtml._cl=1;loadCur().then(()=>{i
   ${favs.length?`<div style="display:flex;flex-direction:column;gap:10px">
     <div class="between"><span class="sect">${esc(t('favorites'))}</span><button class="lnk" data-act="list" data-f="fav">${esc(t('see_all'))}</button></div>
     <div class="favrow">${favs.slice(0,8).map(favCard).join('')}</div></div>`:''}
-  <div class="stats">
+  ${NS?`<div class="stats">
     <button class="stat" data-act="list" data-f="all"><b>${NS}</b><span>${esc(t('st_total'))}</span></button>
     <button class="stat" data-act="list" data-f="done"><b>${S.filter(isPreached).length}</b><span>${esc(t('st_done'))}</span></button>
     <button class="stat" data-act="list" data-f="fav"><b>${favs.length}</b><span>${esc(t('st_fav'))}</span></button>
-  </div>
+  </div>`:''}
   </div><div class="h-col">
   ${devoCardHtml()}
   <div class="rec2"><button data-act="recG"><span class="rc-ic">${ic('mic')}</span><span class="rc-tx"><b>${esc(t('rc2_a'))}${isPremium()?'':audLeft()?` <span class="cu-lock">${esc(t('aud_tag',{n:audLeft()}))}</span>`:` <span class="cu-lock" aria-label="Premium">Premium</span>`}</b><span>${esc(t('rc2_ad'))}</span></span></button>
@@ -1820,8 +1826,8 @@ function upHtml(up,skip){const L=up.filter(e=>e!==skip).slice(0,3);if(!L.length&
    :`<div class="up-empty"><span class="sub">${esc(t('up_none'))}</span><button class="btn sm ghost" data-act="tab" data-k="agenda">${ic('plus')}${esc(t('up_add'))}</button></div>`}</div>`}
 Object.assign(I18N.pt,{so_t:'Ordenar',so_upd:'Editados por último',so_title:'Título (A–Z)',so_new:'Criados recentemente',so_old:'Mais antigos',lf_clear:'Limpar filtros'});
 Object.assign(I18N.es,{so_t:'Ordenar',so_upd:'Editados por último',so_title:'Título (A–Z)',so_new:'Creados recientemente',so_old:'Más antiguos',lf_clear:'Quitar filtros'});
-Object.assign(I18N.pt,{vb_copy:'Copiar',vb_study:'Estudar',vb_more:'Mais',vb_ins:'Inserir',sv_dev:'Salvo no aparelho',net_off:'Sem internet. Tudo o que você escrever fica salvo neste aparelho.',net_back:'Conexão de volta. Enviando suas alterações.'});
-Object.assign(I18N.es,{vb_copy:'Copiar',vb_study:'Estudiar',vb_more:'Más',vb_ins:'Insertar',sv_dev:'Guardado en el equipo',net_off:'Sin internet. Todo lo que escriba queda guardado en este equipo.',net_back:'Conexión restablecida. Enviando sus cambios.'});
+Object.assign(I18N.pt,{vb_copy:'Copiar',vb_study:'Estudar',vb_more:'Mais',vb_ins:'Inserir',net_pill:'Sem internet',sv_only:'Só neste aparelho',sv_at:'Salvo às {h}',em_info_d:'Data, local, tempo e anotações',em_org_d:'Mover, duplicar e ir até um ponto',tb_fmt_g:'Formatar',tb_ins_g:'Inserir',sv_dev:'Salvo no aparelho',net_off:'Sem internet. Tudo o que você escrever fica salvo neste aparelho.',net_back:'Conexão de volta. Enviando suas alterações.'});
+Object.assign(I18N.es,{vb_copy:'Copiar',vb_study:'Estudiar',vb_more:'Más',vb_ins:'Insertar',net_pill:'Sin internet',sv_only:'Solo en este equipo',sv_at:'Guardado a las {h}',em_info_d:'Fecha, lugar, tiempo y notas',em_org_d:'Mover, duplicar e ir a un punto',tb_fmt_g:'Formato',tb_ins_g:'Insertar',sv_dev:'Guardado en el equipo',net_off:'Sin internet. Todo lo que escriba queda guardado en este equipo.',net_back:'Conexión restablecida. Enviando sus cambios.'});
 Object.assign(I18N.pt,{p_now:'Agora'});
 Object.assign(I18N.es,{p_now:'Ahora'});
 Object.assign(I18N.pt,{org_go:'Ir para',org_dupd:'Duplicado logo abaixo. Toque em Desfazer se não quiser.'});
@@ -1918,7 +1924,10 @@ function doyDate(n){const y=new Date().getFullYear();return new Date(y,0,n+(isLe
 function vText(ref,L){const B=BIB[vkey(prefs.bibleVer||L)]||BIB[vkey(L)];const m=String(ref).match(/^(\d+)\.(\d+)\.(\d+)(?:-(\d+))?$/);if(!B||!m)return'';const c=(B[+m[1]]||[])[+m[2]-1]||[];const out=[];for(let v=+m[3];v<=(+m[4]||+m[3]);v++)if(c[v-1])out.push(c[v-1]);return out.join(' ')}
 const eref=(r,L)=>`<button class="tag eref" data-eref="${esc(refStr(r,L))}">${esc(refStr(r,L))}</button>`;
 function minNeedBible(){const L=lxLang();const k=vkey(prefs.bibleVer||L);if(!BIB[k])loadBible(prefs.bibleVer||L).then(()=>{if(MINT.includes(view.tab))render()}).catch(()=>{})}
-function minHead(title){return`<div class="subhead"><button class="iconbtn" data-act="back" aria-label="${esc(t('close'))}">${ic('back')}</button><h1 class="h">${esc(title)}</h1></div>`}
+/* Cabeçalho padrão das subtelas (UX PR 2): «‹ Tela de origem» de 44 px e o título embaixo */
+function backLbl(){const p=view.prev&&!SUBP.includes(view.prev)?view.prev:'home';return t({home:'nav_home',list:'nav_list',bible:'nav_bible',est:'nav_est',agenda:'nav_agenda',dic:'nav_dic'}[p]||'nav_home')}
+const bkBtn=(attrs,lbl)=>`<button class="bk" ${attrs}>${ic('back')}<span>${esc(lbl)}</span></button>`;
+function minHead(title){return`<div class="subhead">${bkBtn('data-act="back"',backLbl())}<h1 class="h">${esc(title)}</h1></div>`}
 function minNewSermon(title,html){if(!canNewSermon())return;[...$$('.ov')].filter(o=>!o._lock).forEach(o=>closeSheet(o));openEditor(null,{id:uid(),html:`<h1>${esc(title)}</h1>${html}`,lang:'',category:'',fav:false,created:Date.now(),log:[],v:2})}
 /* Devocional como imagem para Status (1080×1920) e Instagram (1080×1350) */
 function loadImg(src){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src})}
@@ -1996,7 +2005,7 @@ function sugHtml(){const L=lxLang(),l=mL();if(!MIN.sg)return minHead(t('sg_t'))+
   if(!o&&sq){const hits=[];O.forEach(oc=>oc.s.forEach((x,i)=>{if(ilNorm([oc.n[l],x.t[l],refStr(x.v,L),x.i[l],x.a[l],...x.p.map(p=>p.t[l]+' '+refStr(p.v,L))].join(' ')).includes(sq))hits.push({oc,x,i})}));
     return minHead(t('sg_t'))+ctBox('sgQ',t('sg_ph'),SG.q)+`<p class="sub" style="margin:0;font-size:var(--fs-caption,12px)">${esc(t(hits.length===1?'ct_res1':'ct_res',{n:hits.length}))}</p><div class="sg-list">${hits.length?hits.map(h=>`<button class="sg-card lc-it" data-sg="occ" data-k="${esc(h.oc.k)}" data-i="${h.i}"><span class="il-tag">${esc(h.oc.n[l])}</span><div class="between"><b>${esc(h.x.t[l])}</b>${isPremium()||h.i===0?'':`<span class="cu-lock">Premium</span>`}</div><span class="sg-v">${esc(refStr(h.x.v,L))}</span><span class="sub" style="font-size:var(--fs-meta,13px);line-height:1.45">${esc(h.x.p.map(p=>p.t[l]).join(' · '))}</span></button>`).join(''):`<div class="empty"><p style="margin:0">${esc(t('sg_none'))}</p></div>`}</div>`}
   if(!o)return minHead(t('sg_t'))+`<p class="sub" style="margin:0 0 4px;line-height:1.5">${esc(t('sg_d'))}</p>`+ctBox('sgQ',t('sg_ph'),SG.q)+`<div class="mn-grid">${O.map(x=>`<button class="mn-it" data-sg="occ" data-k="${esc(x.k)}"><b>${esc(x.n[l])}</b><span>${esc(x.d[l])}</span></button>`).join('')}</div>`;
-  return minHead(o.n[l])+`<button class="lnk dx-back" data-sg="back">${ic('back')}${esc(t('sg_all'))}</button><p class="sub" style="margin:0;line-height:1.5">${esc(o.d[l])}</p>
+  return minHead(o.n[l])+`<button class="lnk dx-back bk" data-sg="back">${ic('back')}${esc(t('sg_all'))}</button><p class="sub" style="margin:0;line-height:1.5">${esc(o.d[l])}</p>
    <div class="sg-list">${o.s.map((x,i)=>{const free=isPremium()||i===0;return`<div class="sg-card${free?'':' sg-lk'}" id="sg${i}"><div class="between"><b>${esc(x.t[l])}</b>${free?'':`<span class="cu-lock">Premium</span>`}</div><span class="sg-v">${eref(x.v,L)}</span>
      ${free?`<p>${esc(x.i[l])}</p><ol>${x.p.map(p=>`<li><span>${esc(p.t[l])}</span> ${eref(p.v,L)}</li>`).join('')}</ol><p class="sg-ap"><b>${esc(t('sg_ap'))}:</b> ${esc(x.a[l])}</p><button class="btn sm gold" data-sg="use" data-i="${i}">${ic('pen')}${esc(t('sg_use'))}</button>`:`<button class="btn sm ghost" data-sg="lock">${ic('lock')}${esc(t('sg_unlock'))}</button>`}</div>`}).join('')}</div>`}
 /* Manual do Ministro */
@@ -2006,7 +2015,7 @@ function manHtml(){const L=lxLang(),l=mL();if(!MIN.mn)return minHead(t('mn_t'))+
   if(!c&&mq){const hits=C.filter(x=>ilNorm(x.n[l]+' '+x.d[l]+' '+t('mn_cat_'+x.cat)+' '+x.ordem.map(o=>o.t[l]).join(' ')).includes(mq));
     return minHead(t('mn_t'))+ctBox('mnQ',t('mn_ph'),MN.q)+`<p class="sub" style="margin:0;font-size:var(--fs-caption,12px)">${esc(t(hits.length===1?'ct_res1':'ct_res',{n:hits.length}))}</p><div class="mn-grid">${hits.length?hits.map(x=>`<button class="mn-it" data-mn="open" data-k="${esc(x.k)}"><span class="il-tag">${esc(t('mn_cat_'+x.cat))}</span><b>${esc(x.n[l])}</b><span>${esc(x.d[l])}</span>${isPremium()||MAN_FREE.includes(x.k)?'':`<span class="cu-lock">Premium</span>`}</button>`).join(''):`<div class="empty"><p style="margin:0">${esc(t('mn_none'))}</p></div>`}</div>`}
   if(!c){const cats=[...new Set(C.map(x=>x.cat))];return minHead(t('mn_t'))+`<p class="sub" style="margin:0 0 4px;line-height:1.5">${esc(t('mn_d'))}</p>`+ctBox('mnQ',t('mn_ph'),MN.q)+cats.map(k=>`<span class="sect">${esc(t('mn_cat_'+k))}</span><div class="mn-grid">${C.filter(x=>x.cat===k).map(x=>`<button class="mn-it" data-mn="open" data-k="${esc(x.k)}"><b>${esc(x.n[l])}</b><span>${esc(x.d[l])}</span>${isPremium()||MAN_FREE.includes(x.k)?'':`<span class="cu-lock">Premium</span>`}</button>`).join('')}</div>`).join('')}
-  return minHead(c.n[l])+`<button class="lnk dx-back" data-mn="back">${ic('back')}${esc(t('mn_all'))}</button><div class="mn-page">
+  return minHead(c.n[l])+`<button class="lnk dx-back bk" data-mn="back">${ic('back')}${esc(t('mn_all'))}</button><div class="mn-page">
    <p class="mn-d">${esc(c.d[l])}</p>
    <span class="lbl">${esc(t('mn_prep'))}</span><ul class="mn-ck">${c.prep.map(x=>`<li>${ic('check')}<span>${esc(x[l])}</span></li>`).join('')}</ul>
    <span class="lbl">${esc(t('mn_ord'))}</span><ol class="mn-ord">${c.ordem.map(x=>`<li><b>${esc(x.t[l])}</b><span>${esc(x.d[l])}</span></li>`).join('')}</ol>
@@ -2028,10 +2037,10 @@ function licHtml(){const L=lxLang(),l=mL();if(!MIN.lc)return minHead(t('lc_t'))+
     return minHead(t('lc_t'))+ctBox('lcQ',t('lc_ph'),LC.q)+`<p class="sub" style="margin:0;font-size:var(--fs-caption,12px)">${esc(t(hits.length===1?'ct_res1':'ct_res',{n:hits.length}))}</p><div class="sg-list">${hits.length?hits.map(h=>`<button class="sg-card lc-it" data-lc="go" data-k="${esc(h.se.k)}" data-i="${h.i}"><span class="il-tag">${esc(h.se.n[l])} · ${esc(t('lc_les',{n:h.i+1,m:h.se.l.length}))}</span><div class="between"><b>${esc(h.y.t[l])}</b>${licOk(h.i)?'':`<span class="cu-lock">Premium</span>`}</div><span class="sg-v">${esc(refStr(h.y.v,L))}</span><span class="sub" style="font-size:var(--fs-meta,13px);line-height:1.45">${esc(h.y.obj[l])}</span></button>`).join(''):`<div class="empty"><p style="margin:0">${esc(t('lc_none'))}</p></div>`}</div>`}
   if(!sr)return minHead(t('lc_t'))+`<p class="sub" style="margin:0 0 4px;line-height:1.5">${esc(t('lc_d'))}</p>`+ctBox('lcQ',t('lc_ph'),LC.q)+`<div class="mn-grid">${SS.map(x=>`<button class="mn-it" data-lc="ser" data-k="${esc(x.k)}"><b>${esc(x.n[l])}</b><span>${esc(x.d[l])}</span><span class="sub" style="font-size:var(--fs-caption,12px)">${esc(t('lc_n',{n:x.l.length}))}</span></button>`).join('')}</div>`;
   const x=LC.i!=null&&sr.l[LC.i];
-  if(!x)return minHead(sr.n[l])+`<button class="lnk dx-back" data-lc="back">${ic('back')}${esc(t('lc_all'))}</button><p class="sub" style="margin:0;line-height:1.5">${esc(sr.d[l])}</p>
+  if(!x)return minHead(sr.n[l])+`<button class="lnk dx-back bk" data-lc="back">${ic('back')}${esc(t('lc_all'))}</button><p class="sub" style="margin:0;line-height:1.5">${esc(sr.d[l])}</p>
    <div class="sg-list">${sr.l.map((y,i)=>`<button class="sg-card lc-it" data-lc="open" data-i="${i}"><div class="between"><b>${i+1}. ${esc(y.t[l])}</b>${licOk(i)?'':`<span class="cu-lock">Premium</span>`}</div><span class="sg-v">${esc(refStr(y.v,L))}</span><span class="sub" style="font-size:var(--fs-meta,13px);line-height:1.45">${esc(y.obj[l])}</span></button>`).join('')}</div>`;
   minNeedBible();const vt=vText(x.v,L);
-  return minHead(sr.n[l])+`<button class="lnk dx-back" data-lc="list">${ic('back')}${esc(t('lc_back'))}</button><div class="mn-page lc-page">
+  return minHead(sr.n[l])+`<button class="lnk dx-back bk" data-lc="list">${ic('back')}${esc(t('lc_back'))}</button><div class="mn-page lc-page">
    <span class="lbl">${esc(t('lc_les',{n:LC.i+1,m:sr.l.length}))}</span><h2 class="dv-title">${esc(x.t[l])}</h2>
    <blockquote class="dv-verse">${vt?esc(vt):esc(t('dx_load'))}<cite>${eref(x.v,L)} <small>${esc(verLabel(prefs.bibleVer||L))}</small></cite></blockquote>
    <div class="dv-box"><span class="lbl">${esc(t('lc_obj'))}</span><p>${esc(x.obj[l])}</p></div>
@@ -2105,7 +2114,7 @@ function igHomeHtml(){if(IGM)return IGM.igHomeHtml();
 function igBackup(){return igWant()?igLoad().then(m=>m.igBackup()):Promise.resolve(null)}
 function igRestore(o){return igWant()&&o?igLoad().then(m=>m.igRestore(o)):Promise.resolve(0)}
 
-function minAfter(){const k={devo:['dv','devocional.json'],sug:['sg','sugestoes.json'],man:['mn','manual.json'],lic:['lc','licoes.json'],il:['il','ilustracoes.json']}[view.tab];const tab=view.tab;if(k&&!MIN[k[0]])minLoad(k[0],k[1]).then(()=>{if(view.tab===tab)render()}).catch(()=>{const a=$('#app .empty p');if(a)a.textContent=t('dict_err')})}
+function minAfter(){const k={devo:['dv','devocional.json'],sug:['sg','sugestoes.json'],man:['mn','manual.json'],lic:['lc','licoes.json'],il:['il','ilustracoes.json']}[view.tab];const tab=view.tab;if(k&&!MIN[k[0]])minLoad(k[0],k[1]).then(()=>{if(view.tab===tab)render()}).catch(()=>{const a=$('#app .empty');if(a)a.outerHTML=errBox(t('dict_err'),'data-act="minRetry"')})}
 document.addEventListener('click',e=>{const L=lxLang(),l=mL();
   const r=e.target.closest('[data-eref]');if(r&&MINT.includes(view.tab)&&!r.closest('.ov')){compareRef(r.dataset.eref,null,L);return}
   const dv=e.target.closest('[data-dv]');if(dv&&view.tab==='devo'){const a=dv.dataset.dv,n=DV.d||doy();const ent=MIN.dv&&MIN.dv.e[n-1];
@@ -2331,13 +2340,13 @@ function filtered(){const Q=qTerms(listState.q);const mon=Date.now()-30*864e5;
   else if(so==='new')arr.sort((a,b)=>(b.created||0)-(a.created||0));else if(so==='old')arr.sort((a,b)=>(a.created||0)-(b.created||0));
   if(Q)arr=arr.map((s,i)=>[s,i]).sort((a,b)=>rank.get(a[0])-rank.get(b[0])||a[1]-b[1]).map(x=>x[0]);
   return arr}
-function sermonCard(s){const d=derive(s);const c=catOf(s);const Q=qTerms(listState.q);const hit=Q&&!nk(d.title).includes(Q.ph)?hitLine(s,Q):'';const pv=hit?'':previewOf(s,150);
+function sermonCard(s){const d=derive(s);const c=catOf(s);const Q=qTerms(listState.q);const hit=Q&&!nk(d.title).includes(Q.ph)?hitLine(s,Q):'';
   return`<div class="sm-card">
    <div class="top"><button class="open" data-act="open" data-id="${esc(s.id)}"><span class="ti">${esc(d.title||t('untitled'))}</span>
      ${d.passage?`<span class="ref">${esc(d.passage)}</span>`:''}</button>
      <button class="iconbtn star ${s.fav?'on':''}" data-act="fav" data-id="${esc(s.id)}" aria-label="${esc(t(s.fav?'act_unfav':'act_fav'))}" aria-pressed="${!!s.fav}">${ic('star')}</button>
      <button class="iconbtn" data-act="menu" data-id="${esc(s.id)}" aria-label="${esc(t('more'))}">${ic('more')}</button></div>
-   ${hit?`<div class="hit">${hit}</div>`:`<button class="pv" data-act="open" data-id="${esc(s.id)}">${esc(pv||t('no_prev'))}</button>`}
+   ${hit?`<div class="hit">${hit}</div>`:''}
    <div class="ft"><span class="dt">${s.serie?`<span class="ser-tag">${esc(s.serie.n)} · ${s.serie.p||1}</span> `:''}${esc(t('edited_c'))} ${esc(relDate(s.updated))}${c?` · ${esc(c)}`:''}</span>${statusTag(s)}</div>
   </div>`}
 
@@ -2361,7 +2370,7 @@ function seriesHtml(){const S=seriesAll();if(!isPremium()&&!S.length)return`<div
     <span class="ti">${esc(x.n)}</span><span class="sub">${esc(t(x.L.length===1?'ser_count1':'ser_count',{n:x.L.length,d:x.done}))}</span>
     <span class="ser-bar"><i style="width:${pc}%"></i></span></button>`}).join('')}</div>`}
 function serieDetailHtml(n){const x=seriesAll().find(z=>z.n===n);
-  return`<button class="lnk dx-back" data-act="serBack">${ic('back')}${esc(t('ser_all'))}</button>
+  return`<button class="lnk dx-back bk" data-act="serBack">${ic('back')}${esc(t('ser_all'))}</button>
    <div class="between"><h2 class="dx-h2" style="margin:0">${esc(n)}</h2></div>
    ${x?`<p class="sub" style="margin:0">${esc(t(x.L.length===1?'ser_count1':'ser_count',{n:x.L.length,d:x.done}))}</p><span class="ser-bar"><i style="width:${Math.round(x.done/x.L.length*100)}%"></i></span>
    <div class="l-grp">${x.L.map(sermonCard).join('')}</div>`:''}
@@ -2378,13 +2387,13 @@ function lMonths(arr){const so=listState.sort;if(so==='title'||qTerms(listState.
 function listHtml(){if(listState.mode==='n')return notesHtml();
   const arr=filtered();const cats=[...new Set([...meta.cats,...liveS().map(catOf).filter(Boolean)])];const tr=sermons.filter(s=>s.deleted).length+notes.filter(n=>n.deleted).length;
   const F=[['all','f_all'],['ser','f_ser'],['recent','f_recent'],['fav','f_fav'],['done','f_done'],['todo','f_todo']];
-  return`<div class="between"><h1 class="h">${esc(t('my_sermons'))}</h1><button class="iconbtn gold" data-act="new" aria-label="${esc(t('new_sermon'))}">${ic('plus')}</button></div>
+  return`<div class="between"><h1 class="h">${esc(t('nav_list'))}</h1><button class="iconbtn gold" data-act="new" aria-label="${esc(t('new_sermon'))}">${ic('plus')}</button></div>
   ${modeSeg()}
   <div class="l-bar"><label class="search">${ic('search')}<input id="lq" type="search" value="${esc(listState.q)}" placeholder="${esc(t('search_ph'))}" autocomplete="off" data-input="listQ"></label>
   ${listState.f!=='ser'&&liveS().length>1?`<label class="l-sort${listState.sort!=='upd'?' on':''}" title="${esc(t('so_t'))}: ${esc(t('so_'+listState.sort))}">${ic('sliders')}<span class="vh">${esc(t('so_t'))}</span><select data-input="lSort" aria-label="${esc(t('so_t'))}">${['upd','title','new','old'].map(k=>`<option value="${k}"${listState.sort===k?' selected':''}>${esc(t('so_'+k))}</option>`).join('')}</select></label>`:''}</div>
-  <div class="chips">${F.map(([k,l])=>`<button class="chip" data-act="lf" data-f="${k}" aria-pressed="${listState.f===k}">${esc(t(l))}</button>`).join('')}</div>
+  <div class="chips">${F.map(([k,l])=>`<button class="chip" data-act="lf" data-f="${k}" aria-pressed="${listState.f===k}">${esc(t(l))}</button>`).join('')}${cats.length&&listState.f!=='ser'?`<button class="chip l-catb" data-act="lCatSheet" aria-pressed="${!!listState.cat}" aria-haspopup="dialog">${esc(listState.cat||t('category'))} ${ic('down')}</button>`:''}</div>
   ${listState.f!=='ser'&&liveS().length>1&&(listState.q.trim()||listState.f!=='all'||listState.cat)?`<div class="l-tools"><button class="lnk" data-act="lClear">${ic('x')}${esc(t('lf_clear'))}</button></div>`:''}
-  ${cats.length?`<div class="chips"><span class="lbl" style="align-self:center;flex:none">${esc(t('category'))}</span>${cats.map(c=>`<button class="chip cat" data-act="lc" data-c="${esc(c)}" aria-pressed="${listState.cat===c}">${esc(c)}</button>`).join('')}</div>`:''}
+
   ${listState.f==='ser'?(listState.ser?serieDetailHtml(listState.ser):seriesHtml()):`<div class="list">${!liveS().length?`<div class="empty"><img class="logo" src="logo.jpg" alt="" style="width:80px;height:80px;border-radius:20px"><h3>${esc(t('empty_t'))}</h3><p style="margin:0;max-width:34ch">${esc(t('empty_d'))}</p><button class="btn gold" data-act="new">${ic('plus')}${esc(t('new_sermon'))}</button></div>`
     :arr.length?(listState.q.trim()||listState.f!=='all'||listState.cat?`<p class="res-n" role="status">${esc(t(arr.length===1?'res_1':'res_n',{n:arr.length}))}</p>`:'')+lMonths(arr):`<div class="empty"><p style="margin:0">${esc(t('no_res'))}</p><button class="btn ghost sm" data-act="lClear">${esc(t('lf_clear'))}</button></div>`}</div>`}
   ${tr?`<button class="lnk" data-act="trash" style="align-self:center;padding:10px">${ic('trash')} ${esc(t('trash_n',{n:tr}))}</button>`:''}`}
@@ -2537,6 +2546,7 @@ function openEditor(id,fresh){
        <button data-act="fmtU" data-keep aria-label="${esc(t('tb_under'))}" id="tbU" style="text-decoration:underline;font-weight:600">U</button>
        <button data-act="fmtOl" data-keep aria-label="${esc(t('tb_list'))}">${ic('ol')}</button>
        <button data-act="fmtHl" data-keep aria-label="${esc(t('tb_hl'))}">${ic('hl')}</button>
+       <span class="fmt-sep" role="separator" aria-label="${esc(t('tb_ins_g'))}"></span>
        <button data-act="fmtNote" data-keep aria-label="${esc(t('tb_note'))}" style="font-size:var(--fs-sermon,18px)">@</button>
        <button data-act="fmtImp" data-keep aria-label="${esc(t('imp'))}">${ic('star')}</button>
        ${aiVis()?`<button data-act="aiOpen" data-keep aria-label="${esc(t('ai'))}" style="color:var(--gold-ink)">${ic('spark')}</button>`:''}
@@ -2560,14 +2570,18 @@ function placeholders(){const ed=$('#ed');if(!ed)return;const h1=ed.querySelecto
   $$('p.ph',ed).forEach(p=>p.setAttribute('data-ph',t('body_ph')))}
 function drawEdMeta(){if(!E)return;const s=E.s;const c=catOf(s);const l=sLang(s);
   const empty=!edText().replace(/\s/g,'');
-  $('#edMeta').innerHTML=`<button class="tag star ${s.fav?'on':''}" data-act="edFav" aria-pressed="${!!s.fav}" aria-label="${esc(t(s.fav?'act_unfav':'act_fav'))}" style="width:34px;justify-content:center;padding:0">${ic('star')}</button>
+  $('#edMeta').innerHTML=`<div class="em-tags"><button class="tag star ${s.fav?'on':''}" data-act="edFav" aria-pressed="${!!s.fav}" aria-label="${esc(t(s.fav?'act_unfav':'act_fav'))}" style="width:34px;justify-content:center;padding:0">${ic('star')}</button>
    <button class="tag ${c?'':'add'}" data-act="edCat">${esc(c||'+ '+t('category'))}</button>
    <button class="tag ${s.serie?'ser':'add'}" data-act="edSer">${s.serie?esc(s.serie.n)+' · '+esc(t('ser_pn',{n:s.serie.p||1})):(isPremium()?'+ ':'')+esc(t('ser_one'))+(isPremium()?'':' '+ic('lock'))}</button>
-   <button class="tag add" data-act="edLang" aria-label="${esc(t('lang_msg'))}">${l==='pt'?'PT':'ES'}</button>
-   <button class="tag add" data-act="edInfo">${esc(t('details'))}</button>
-   ${empty?`<button class="tag add" data-act="edTpl" style="box-shadow:0 0 0 1.5px var(--gold) inset;color:var(--fg)">${esc(t('models'))}</button>`:`<button class="tag add" data-act="edOrg">${esc(t('organize'))}</button>`}
-   <span class="sub" id="edWc" style="margin-left:auto;align-self:center;font-size:var(--fs-caption,12.5px)"></span>${longTitleHtml()}`;updWc()
+   ${empty?`<button class="tag add" data-act="edTpl" style="box-shadow:0 0 0 1.5px var(--gold) inset;color:var(--fg)">${esc(t('models'))}</button>`:''}
+   <button class="tag add em-more" data-act="edMetaMore" aria-label="${esc(t('more'))}">${ic('more')}</button>
+   <span class="sub em-wc" id="edWc"></span></div>${longTitleHtml()}`;updWc()
   $$('#edMeta svg').forEach(s=>{s.style.width='16px';s.style.height='16px'})}
+/* UX PR 4: o que saiu da linha de etiquetas fica aqui, com nome */
+function edMetaMore(){if(!E)return;const l=sLang(E.s);const empty=!edText().replace(/\s/g,'');const w=(edText().match(/\S+/g)||[]).length;
+  const row=(act,icn,tt,sub)=>`<button class="em-row" data-act="${act}"><span class="dx-gl sm">${ic(icn)}</span><span class="em-tx"><b>${esc(tt)}</b>${sub?`<span>${esc(sub)}</span>`:''}</span></button>`;
+  openSheet(`<h3>${esc(t('more'))}</h3>${w?`<p class="sub" style="margin:0">${esc(t('wc',{w,m:Math.max(1,Math.round(w/130))}))}</p>`:''}
+   <div class="list4 em-list">${row('edLang','globe',t('lang_msg'),l==='pt'?'Português':'Español')}${row('edInfo','doc',t('details'),t('em_info_d'))}${empty?row('edTpl','list',t('models'),''):row('edOrg','list',t('organize'),t('em_org_d'))}</div>`)}
 function splitLongTitle(){const h1=$('#ed h1');if(!h1)return null;const tx=h1.textContent.trim();if(tx.length<=120)return null;
   const parts=(tx.match(/[^.!?…]+[.!?…]*/g)||[tx]).map(x=>x.trim()).filter(Boolean);let title=parts.length>1?parts[parts.length-1]:'';
   if(!title||title.length>110){title=parts[0].length<=110?parts[0]:'';}if(!title)return null;const rest=tx.replace(title,'').trim();return{title,rest}}
@@ -3115,7 +3129,7 @@ function bibleHtml(){const l=bver();const B=BIB[l];const names=t('books',null,vl
   const chN=B?(B[BV.b]||[]).length:1;
   let body='';
   if(BV.fav){const F=meta.favVerses;body=F.length?`<div class="res">${F.map((f,i)=>`<button data-act="bFavOpen" data-i="${i}"><b>${esc(f.ref)} · ${esc(verLabel(f.v))}</b><span>${esc(f.text)}</span></button>`).join('')}</div>`:`<div class="empty"><p style="margin:0">${esc(t('b_nofav'))}</p></div>`}
-  else if(!B){body=`<div class="empty"><p style="margin:0">${esc(t(BV.err?'b_err':'b_loading'))}</p>${BV.err?`<button class="btn dark" data-act="bRetry">${esc(t('go_on'))}</button>`:''}</div>`}
+  else if(!B){body=BV.err?errBox(t('b_err'),'data-act="bRetry"'):`<div class="empty"><p style="margin:0">${esc(t('b_loading'))}</p></div>`}
   else if(BV.q&&!parseRef(BV.q)&&BV.q.trim().length>=3){const hits=bibleSearch(BV.q,l);
     body=`<div class="sub">${esc(hits.length?t('b_res',{n:hits.length>=80?'80+':hits.length}):t('b_none'))}</div><div class="res">${hits.map(h=>`<button data-act="bGo" data-b="${h.b}" data-c="${h.c}" data-v="${h.v}"><b>${esc(names[h.b])} ${h.c}:${h.v}</b><span>${h.html}</span></button>`).join('')}</div>`}
   else{const ch=(B[BV.b]||[])[BV.c-1]||[];
@@ -3289,7 +3303,7 @@ function evForm(id,day){const e=id?Object.assign({},agenda.find(x=>x.id===id)):{
    PERFIL
    ========================================================= */
 function profileHtml(){const lb=ls.get(BAK,null);const seg=(act,cur,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-act="${act}" data-v="${v}" aria-pressed="${cur===v}">${esc(l)}</button>`).join('')}</div>`;
-  return`<div class="subhead"><button class="iconbtn" data-act="back" aria-label="${esc(t('close'))}">${ic('back')}</button><h1 class="h">${esc(t('nav_profile'))}</h1></div>
+  return`<div class="subhead">${bkBtn('data-act="back"',backLbl())}<h1 class="h">${esc(t('nav_profile'))}</h1></div>
   <div class="card row" style="gap:14px"><button class="avatar avbtn" data-act="photo" aria-label="${esc(t(meta.photo?'photo':'photo_add'))}">${avatarIn()}<span class="avcam">${ic('cam')}</span></button>
     <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><b style="font-size:var(--fs-body,16px)">${esc(meta.name||t('pastor'))}</b><span class="sub" style="overflow-wrap:anywhere">${esc(localMode?t('local_only'):authU?authU.email:'')}</span>${localMode?`<button class="linkbtn" data-act="toLogin">${esc(t('login_btn'))}</button>`:''}${meta.photo?`<button class="linkbtn" data-act="photoRm">${esc(t('photo_rm'))}</button>`:''}</div></div>
   <div class="pgrp">
@@ -3737,10 +3751,12 @@ const ACT={
   aiOpen:()=>aiSheet(),recE:()=>{if(E){edSave();trackRange();recSheet(E.s.id)}},recG:()=>recSheet(null),
   aiGoKey:()=>{closeSheet();closeEditor(()=>go('profile'))},
   aiTest:async b=>{b.disabled=true;try{await aiCall('Responde solo: OK','OK',10);toast(t('ai_ok'))}catch(e){toast(aiErr(e))}b.disabled=false},
-  edInfo:()=>infoSheet(),edOrg:()=>orgSheet(),edTpl:()=>tplSheet(),vers:()=>versSheet(),
+  edInfo:()=>{closeSheet();infoSheet()},edOrg:()=>{closeSheet();orgSheet()},edTpl:()=>{closeSheet();tplSheet()},edMetaMore:()=>edMetaMore(),vers:()=>versSheet(),
   pgScr:()=>{if(!PG)return;if(!PG.asc&&!isPremium()){planGate('preg');return}PG.asc?ascStop():ascStart()},plans:()=>plansSheet(),install:()=>installApp(),annX:()=>{const A=annGet();if(A)ls.set('mp.ann.x',A.id);render()},instHide:()=>{ls.set('mp.instx',1);render()},planRenew:b=>planContact(b.dataset.k),pvHide:b=>{const u=b.dataset.u;ls.set(/^tr/.test(u)?'mp.trx.'+u.slice(2):'mp.pvx.'+u,1);render()},back:()=>go(view.prev&&!SUBP.includes(view.prev)?view.prev:'home'),report:()=>reportSheet(),rfHide:()=>{ls.set('mp.rfx',1);render()},support:()=>supSheet(),rlDemo:()=>rolSheet(true),refer:()=>refSheet(),depo:()=>depoSheet(false),veSend:b=>{b.disabled=true;try{authU.sendEmailVerification().then(()=>toast(t('ve_sent')),()=>{b.disabled=false;toast(t('adm_err'))})}catch(e){b.disabled=false}},onb:()=>{closeSheet();onboarding()},help:()=>helpSheet(),news:()=>newsSheet(),subCancel:()=>openSheet(`<h3>${esc(t('sub_cancel'))}</h3><p style="margin:0;line-height:1.5">${esc(t('sub_cancel_d'))}</p><button class="btn ghost block" data-act="sheetClose">${esc(t('got_it'))}</button>`),agMode:b=>{agMode=b.dataset.m;render()},
   agYr:b=>{agYear=(agYear||+todayISO().slice(0,4))+(+b.dataset.n);render()},ypTheme:b=>ypTheme(b.dataset.m),yrBook:b=>{BV.fav=false;BV.q='';BV.b=+b.dataset.b;BV.c=1;BV.sel=new Set();go('bible')},
-  lc:b=>{listState.cat=listState.cat===b.dataset.c?'':b.dataset.c;render()},
+  lc:b=>{closeSheet();listState.cat=listState.cat===b.dataset.c?'':b.dataset.c;render()},
+  lCatSheet:()=>{const cats=[...new Set([...meta.cats,...liveS().map(catOf).filter(Boolean)])];const n=c=>liveS().filter(x=>catOf(x)===c).length;
+    openSheet(`<h3>${esc(t('category'))}</h3><div class="list4">${cats.map(c=>`<button class="l-catr" data-act="lc" data-c="${esc(c)}" aria-pressed="${listState.cat===c}"><b>${esc(c)}</b><span class="sub">${n(c)}</span>${listState.cat===c?ic('check'):''}</button>`).join('')}</div>${listState.cat?`<button class="btn ghost block" data-act="lc" data-c="${esc(listState.cat)}">${ic('x')}${esc(t('lf_clear'))}</button>`:''}`)},
   resGo:()=>{const r=getResume();if(r)openPreach(r.id,{resume:true})},
   resNo:()=>{ls.set(RES,null);render()},
   bakGo:()=>backupNow(),
@@ -3752,7 +3768,7 @@ const ACT={
   edSer:()=>{if(!isPremium()&&!E.s.serie){planGate('ser');return}pickSeries(E.s,v=>{if(v)E.s.serie=v;else delete E.s.serie;drawEdMeta();E.dirty=true;edSave(true)})},
   serOpen:b=>{listState.ser=b.dataset.n;listState.f='ser';render();window.scrollTo(0,0)},serBack:()=>{listState.ser='';render()},serNew:()=>{if(!planGate('ser'))return;newSermonInSeries(listState.ser)},
   edCat:()=>pickCategory(c=>{E.s.category=c;delete E.s.series;drawEdMeta();edSave(true)},catOf(E.s)),
-  edLang:()=>{E.s.lang=sLang(E.s)==='pt'?'es':'pt';E.s.langSet=true;drawEdMeta();$('#ed').lang=E.s.lang==='pt'?'pt-BR':'es';edSave(true);toast(t('lang_msg')+': '+(E.s.lang==='pt'?'Português':'Español'))},
+  edLang:()=>{closeSheet();E.s.lang=sLang(E.s)==='pt'?'es':'pt';E.s.langSet=true;drawEdMeta();$('#ed').lang=E.s.lang==='pt'?'pt-BR':'es';edSave(true);toast(t('lang_msg')+': '+(E.s.lang==='pt'?'Português':'Español'))},
   fmtB:()=>fmt('bold'),fmtI:()=>fmt('italic'),fmtU:()=>fmt('underline'),fmtOl:()=>fmt('insertOrderedList'),
   fmtImp:()=>{let b=curBlock();while(b&&b.tagName!=='H2')b=b.previousElementSibling;if(!b){toast(t('imp_need'));return}snap();b.classList.toggle('imp');onEdInput();snap();toast(t(b.classList.contains('imp')?'imp_on':'imp_off'))},
   pgIdx:()=>pgIndex(),pgLang:()=>pgLang(),
@@ -3770,7 +3786,7 @@ const ACT={
   mapaBib:()=>mpMapas.passagem(BV.b,BV.c),
   mapaEd:()=>{const s=getSelection();const n=s&&s.anchorNode;const p=n&&(n.nodeType===1?n:n.parentElement);const chip=p&&p.closest&&p.closest('.ed-view p.mapa');
     if(chip){mapChip(chip);return}try{trackRange();edSave()}catch(e){}mpMapas.abrir({modo:'editor'})},
-  bRetry:()=>{BV.err=false;render()},vbMore:()=>vbMore(),vbGo:b=>{closeSheet();const f=ACT[b.dataset.a];if(f)f(b)},
+  bRetry:()=>{BV.err=false;render()},minRetry:()=>{render();minAfter()},vbMore:()=>vbMore(),vbGo:b=>{closeSheet();const f=ACT[b.dataset.a];if(f)f(b)},
   bSel:b=>{const v=+b.dataset.v;BV.sel.has(v)?BV.sel.delete(v):BV.sel.add(v);render()},
   bGo:b=>{BV.b=+b.dataset.b;BV.c=+b.dataset.c;BV.q='';BV.sel=new Set([+b.dataset.v]);render();setTimeout(()=>{const el=$(`.vs[data-v="${b.dataset.v}"]`);el&&el.scrollIntoView({block:'center'})},50)},
   bCopy:()=>{const x=bSelText();copyText(`${x.text}\n— ${x.ref} (${verLabel(x.v)})`).then(()=>toast(t('copied')))},
