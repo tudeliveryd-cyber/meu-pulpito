@@ -1779,3 +1779,18 @@ html[data-mode="dark"] .es-stn{background:var(--gold);color:var(--on-gold)}
 .hj-empty{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:var(--surface);border-radius:var(--rd-lg);box-shadow:var(--card-edge);padding:14px 16px;color:var(--muted);font-size:var(--fs-meta,14px);line-height:1.5}
 .wk-tx{min-height:46vh;font-family:var(--read);font-size:var(--fs-body);line-height:1.55;resize:vertical}
 .wk-bt{gap:8px;flex-wrap:wrap}.wk-bt .btn{flex:1 1 auto}
+/* UX PR 6: Bíblia. Segmento Ler | Favoritos, «Leitura de hoje», barra do versículo com 3 ações com nome + Mais */
+.b-seg{align-self:flex-start}
+.b-today{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 14px;border-radius:var(--rd-lg);background:var(--surface);box-shadow:var(--card-edge);text-align:left;color:var(--fg)}
+.b-tt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.b-tt b{font-size:var(--fs-button);font-weight:700}
+.b-tt span{font-size:var(--fs-caption);color:var(--muted)}
+.b-today>svg{width:18px;height:18px;color:var(--faint)}
+.vb-a{flex:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:44px;min-height:44px;padding:2px 4px;color:var(--white);font-size:11px;font-weight:700;line-height:1}
+.vb-a svg,.vb-a .i{width:20px;height:20px}
+.vbar .btn.gold{flex:none}
+.em-row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 14px;text-align:left}
+.em-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.em-tx b{font-size:var(--fs-button);font-weight:700}
+[data-act=bMode]{position:relative}
+[data-act=bMode]::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;min-height:100%;transform:translateY(-50%)}
