@@ -1848,3 +1848,9 @@ html[data-mode="dark"] .vj-b[aria-pressed="true"] .vj-n{background:var(--on-gold
 .yr-chips{display:flex;gap:6px;flex-wrap:wrap}
 .wk-tx{min-height:46vh;font-family:var(--read);font-size:var(--fs-body);line-height:1.55;resize:vertical}
 .wk-bt{gap:8px;flex-wrap:wrap}.wk-bt .btn{flex:1 1 auto}
+/* UX PR 5: Sermões. Lista compacta, categoria numa folha */
+.l-catb{display:inline-flex;align-items:center;gap:4px}
+.l-catb svg,.l-catb .i{width:16px;height:16px}
+.l-catr{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 14px;text-align:left}
+.l-catr b{flex:1;min-width:0;font-weight:700}
+.l-catr svg,.l-catr .i{width:18px;height:18px;color:var(--gold-ink)}
