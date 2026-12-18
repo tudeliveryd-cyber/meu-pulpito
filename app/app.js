@@ -780,6 +780,8 @@ async function xrSheet(b,c,v,lang){lang=lang||lxLang();const sh=openSheet(`<div 
 function xrGo(code){const [b,c,vs]=code.split('.');[...$$('.ov')].filter(o=>!o._lock).forEach(o=>closeSheet(o));BV.fav=false;BV.b=+b;BV.c=+c;BV.sel=new Set(vs.split(',').map(Number));
   if(view.overlay==='editor'||view.overlay==='preach'){toast(refName(+b,+c,[...BV.sel],lxLang()));return}
   go('bible');setTimeout(()=>{const el=$(`.vs[data-v="${vs.split(',')[0]}"]`);el&&el.scrollIntoView({block:'center',behavior:'smooth'})},250)}
+Object.assign(I18N.es,{sr_t:'Sus sermones con este texto',sr_base:'Texto base',sr_all:'Ver los {n} sermones',sr_chip:'Sus sermones ({n})'});
+Object.assign(I18N.pt,{sr_t:'Seus sermões com este texto',sr_base:'Texto base',sr_all:'Ver os {n} sermões',sr_chip:'Seus sermões ({n})'});
 Object.assign(I18N.es,{xr_t:'Versículos relacionados',xr_d:'{n} textos que se relacionan con este versículo, los más citados primero. Toque para abrir en la Biblia.',xr_none:'No hay referencias cruzadas para este versículo.',xr_src:'Referencias cruzadas: OpenBible.info (CC BY), basadas en el Treasury of Scripture Knowledge.',xr_more:'Ver todos los relacionados ({n})',xr_btn:'Relacionados'});
 Object.assign(I18N.pt,{xr_t:'Versículos relacionados',xr_d:'{n} textos que se relacionam com este versículo, os mais citados primeiro. Toque para abrir na Bíblia.',xr_none:'Não há referências cruzadas para este versículo.',xr_src:'Referências cruzadas: OpenBible.info (CC BY), baseadas no Treasury of Scripture Knowledge.',xr_more:'Ver todos os relacionados ({n})',xr_btn:'Relacionados'});
 
@@ -1016,6 +1018,44 @@ function derive(s){
 const isPreached=s=>(s.log&&s.log.length)||Object.keys(s.preached||{}).length;
 function lastPreach(s){let best=null;(s.log||[]).forEach(l=>{if(!best||l.date>best.date)best=l});
   if(!best){const p=s.preached||{};Object.keys(p).forEach(k=>{if(!best||p[k]>best.date)best={place:k,date:p[k]}})}return best}
+/* ---------- B1: índice de referências dos sermões ----------
+   Calculado no aparelho a partir do texto de cada sermão. Nada é gravado e nada muda no Firestore.
+   Acha o Texto base, os versículos inseridos (data-ref) e as citações escritas no meio do texto
+   (Jo 3:16, João 3.16, Juan 3:16, 1 Co 13.4-7, San Juan 3:16…). */
+const RX_SCAN=/(?:(?:[1-3]|i{1,3})\s*)?(?:san\s+|s\.\s*)?[a-zà-ÿ]{2,}\.?(?:\s+de\s+los\s+[a-zà-ÿ]+)?\s+\d{1,3}\s*[:.]\s*\d{1,3}(?:\s*[-–]\s*\d{1,3})?(?![\d.,]\d)/gi;
+const RIX=new Map();
+// «João 3.16»: o ponto entre capítulo e versículo vira dois-pontos antes do parseRef (que usa o ponto só nas abreviações)
+const pRef=x=>parseRef(String(x||'').replace(/(\d)\s*\.\s*(\d)/g,'$1:$2'));
+function refOk(p,sepDot,vtxt){if(!p||p.b==null||!p.ch||p.ch>(CHN[p.b]||150))return false;if(!p.vs)return true;
+  if(p.vs.some(v=>v<1||v>176))return false;
+  // «os 3.150 soldados»: com ponto, versículo de 3 algarismos só vale no Salmo 119
+  if(sepDot&&vtxt&&(/^0/.test(vtxt)||vtxt.length>2&&!(p.b===18&&p.ch===119)))return false;return true}
+function scanRefs(txt){const out=[];if(!txt)return out;RX_SCAN.lastIndex=0;let m;
+  while((m=RX_SCAN.exec(txt))){if(m.index&&/[a-zà-ÿ0-9]/i.test(txt[m.index-1])){RX_SCAN.lastIndex=m.index+1;continue}const raw=m[0];const mm=raw.match(/(\d{1,3})\s*([:.])\s*(\d{1,3})/);
+    let p=pRef(raw);if(!p){const sh=raw.replace(/^(?:[1-3]|i{1,3})\s*(?=[a-zà-ÿ])/i,'');if(sh!==raw)p=pRef(sh)}
+    if(refOk(p,mm&&mm[2]==='.',mm&&mm[3]))out.push(p)}
+  return out}
+const unEnt=h=>h.replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+function sermonRefs(s){const html=getHtml(s)||'';const k=(s.updated||0)+'|'+html.length+'|'+(s.passage||'');const c=RIX.get(s.id);if(c&&c.k===k)return c.r;
+  const r=[];const add=(p,base)=>{if(!p)return;const o=r.find(x=>x.b===p.b&&x.ch===p.ch&&String(x.vs)===String(p.vs));if(o){if(base)o.base=true}else r.push({b:p.b,ch:p.ch,vs:p.vs,base:!!base})};
+  const dr=[...html.matchAll(/data-ref="([^"]*)"/g)].map(x=>unEnt(x[1]));
+  const txt=unEnt(html.replace(/<(br|\/p|\/h[1-3]|\/li|\/blockquote)[^>]*>/gi,'\n').replace(/<[^>]+>/g,' '));
+  let base=(s.passage||'').trim()||dr[0]||'';if(!base){const m=txt.match(/texto\s*base\s*:\s*([^\n]{3,40})/i);if(m)base=cleanRef(m[1])}
+  const bp=base?pRef(base):null;if(refOk(bp))add(bp,true);
+  dr.forEach(x=>{const p=pRef(x);if(refOk(p))add(p)});
+  scanRefs(txt).forEach(p=>add(p));
+  RIX.set(s.id,{k,r});return r}
+// Sermões que citam o livro b, capítulo c (e, se vs vier, algum desses versículos)
+function sermonsFor(b,c,vs){const want=vs&&vs.length?new Set(vs):null;const out=[];
+  for(const s of liveS()){const hit=sermonRefs(s).filter(x=>x.b===b&&x.ch===c&&(!want||!x.vs||x.vs.some(v=>want.has(v))));
+    if(hit.length)out.push({s,refs:hit,base:hit.some(x=>x.base)})}
+  return out.sort((a,b)=>(b.base-a.base)||(b.refs.length-a.refs.length)||((b.s.updated||0)-(a.s.updated||0)))}
+function sermRowsHtml(list,max){const L=prefs.ui==='pt'?'pt':'es';const all=list.length>max;
+  const row=o=>{const d=derive(o.s);const refs=[...new Set(o.refs.map(x=>refName(x.b,x.ch,x.vs,L)))];
+    return`<button class="mini srx-it" data-act="open" data-id="${esc(o.s.id)}"><span class="srx-tx"><span class="ti">${esc(d.title||t('untitled'))}</span><span class="ref">${esc(refs.slice(0,3).join(' · '))}${refs.length>3?' …':''}</span><span class="mt">${o.base?`<span class="srx-b">${esc(t('sr_base'))}</span><span class="sep">·</span>`:''}${isPreached(o.s)?`<span class="ok">${esc(t('preached'))}</span>`:`<span class="warn">${esc(t('pending'))}</span>`}</span></span>${ic('next')}</button>`};
+  return`<div class="list4 srx-l">${list.slice(0,max).map(row).join('')}${all?`<span class="srx-rest" hidden>${list.slice(max).map(row).join('')}</span>`:''}</div>${all?`<button class="lnk srx-more" data-act="srxAll">${esc(t('sr_all',{n:list.length}))}</button>`:''}`}
+function sermBibleHtml(b,c,vs){const list=sermonsFor(b,c,vs);if(!list.length)return'';
+  return`<section class="srx" aria-label="${esc(t('sr_t'))}"><h2 class="srx-h">${esc(t('sr_t'))} <small>${list.length}</small></h2>${sermRowsHtml(list,4)}</section>`}
 const placeName=l=>l?(l.place==='sede'?t('sede'):l.place==='anexo'?t('anexo'):(l.placeName||t('other'))):'';
 const catOf=s=>(s.category??s.series??'').trim();
 const sLang=s=>{if(s.langSet&&s.lang)return s.lang;const k=s.id+'|'+(s.updated||0)+'|'+(s.html||'').length;if(!LDC.has(k)){const d=derive(s);LDC.set(k,detectSure(d.title+' '+d.text))}if(LDC.get(k))return LDC.get(k);if(s.lang)return s.lang;const tx=derive(s).text;return tx.trim().length>40?detectLang(tx):(prefs.ui==='pt'?'pt':'es')};
@@ -1070,7 +1110,7 @@ function delEvent(id){agenda=agenda.filter(x=>x.id!==id);cacheAll();if(cols)cols
 function putMeta(){meta.updated=Date.now();cacheAll();if(cols)cols.m.set(JSON.parse(JSON.stringify(meta))).catch(cloudFail)}
 
 /* ===== Panel del administrador (solo el dueño) · estadísticas y acceso ===== */
-const ADMIN_EMAIL='tudeliveryd@gmail.com';const APP_VER='v194';
+const ADMIN_EMAIL='tudeliveryd@gmail.com';const APP_VER='v195';
 function isAdmin(){return !!(authU&&(authU.email||'').toLowerCase()===ADMIN_EMAIL)}
 let planState=null,blocked=false;
 function track(k){try{const u=ls.get('mp.uses',{});u[k]=(u[k]||0)+1;ls.set('mp.uses',u)}catch(e){}}
@@ -1578,7 +1618,7 @@ function render(anim){
 /* Ponte para os módulos em arquivos separados (app/estudos.js, app/mapas.js): só o que eles precisam, sem expor dados da conta */
 window.mpApp={$,$$,esc,ic,norm,t,I18N,toast,copyText,openSheet,closeSheet,go,render:()=>render(),track:(...a)=>track(...a),
   view:()=>view,lang:()=>lxLang(),isPremium:()=>isPremium(),planGate:k=>planGate(k),dicQuota:()=>dicQuota(),
-  parseRef,refName,refStr:(r,L)=>refStr(r,L),loadBible,bibleText,bver:()=>bver(),vl:k=>vl(k),compareRef:(r,h,l)=>compareRef(r,h,l),
+  parseRef,refName,sermonsFor:(b,c,vs)=>sermonsFor(b,c,vs),sermRowsHtml:(l,m)=>sermRowsHtml(l,m),refStr:(r,L)=>refStr(r,L),loadBible,bibleText,bver:()=>bver(),vl:k=>vl(k),compareRef:(r,h,l)=>compareRef(r,h,l),
   openBible:(b,c,vs)=>{BV.fav=false;BV.q='';BV.b=b;BV.c=c;BV.sel=new Set(vs||[]);go('bible');if(vs&&vs.length)setTimeout(()=>{const el=$(`.vs[data-v="${vs[0]}"]`);el&&el.scrollIntoView({block:'center',behavior:'smooth'})},250)},
   bibleSel:()=>({b:BV.b,c:BV.c,vs:[...BV.sel].sort((a,b)=>a-b)}),
   dxOpen:(k,id)=>dxOpen(k,id),lxIdx:k=>lxIdx(k),lxSearch:(k,q)=>lxSearch(k,q),lx:k=>LXI[k],lxLoad:k=>dxLoad(k),lxCat:(mo,L)=>lxCat(mo,L),
@@ -2929,9 +2969,9 @@ function bibleHtml(){const l=bver();const B=BIB[l];const names=t('books',null,vl
   else if(BV.q&&!parseRef(BV.q)&&BV.q.trim().length>=3){const hits=bibleSearch(BV.q,l);
     body=`<div class="sub">${esc(hits.length?t('b_res',{n:hits.length>=80?'80+':hits.length}):t('b_none'))}</div><div class="res">${hits.map(h=>`<button data-act="bGo" data-b="${h.b}" data-c="${h.c}" data-v="${h.v}"><b>${esc(names[h.b])} ${h.c}:${h.v}</b><span>${h.html}</span></button>`).join('')}</div>`}
   else{const ch=(B[BV.b]||[])[BV.c-1]||[];
-    body=`<div class="verses">${ch.map((v,i)=>v?`<button class="vs" data-act="bSel" data-v="${i+1}" aria-pressed="${BV.sel.has(i+1)}"><sup>${i+1}</sup>${esc(v)}</button>`:'').join('')}</div>`}
-  const sel=[...BV.sel];const head=`<div class="between"><h1 class="h">${esc(t('nav_bible'))}</h1><button class="btn sm ghost" data-act="bVer">${esc(verLabel(l))}${ic('down')}</button></div>`;
-  const chips=`<div class="chips"><button class="chip" data-act="bMode" data-f="0" aria-pressed="${!BV.fav}">${esc(t('b_read'))}</button><button class="chip" data-act="bMode" data-f="1" aria-pressed="${BV.fav}">${ic('star')}${esc(t('b_favs_s'))}</button>${!BV.fav&&B&&window.mpEst?`<button class="chip es-chip" data-es="studyCh">${ic('study')}${esc(t('es_study_ch'))}</button>`:''}</div>`;
+    body=`<div class="verses">${ch.map((v,i)=>v?`<button class="vs" data-act="bSel" data-v="${i+1}" aria-pressed="${BV.sel.has(i+1)}"><sup>${i+1}</sup>${esc(v)}</button>`:'').join('')}</div>${sermBibleHtml(BV.b,BV.c,[...BV.sel])}`}
+  const sel=[...BV.sel];const srxN=!BV.fav&&B&&body.includes('class="srx"')?sermonsFor(BV.b,BV.c,sel).length:0;const head=`<div class="between"><h1 class="h">${esc(t('nav_bible'))}</h1><button class="btn sm ghost" data-act="bVer">${esc(verLabel(l))}${ic('down')}</button></div>`;
+  const chips=`<div class="chips"><button class="chip" data-act="bMode" data-f="0" aria-pressed="${!BV.fav}">${esc(t('b_read'))}</button><button class="chip" data-act="bMode" data-f="1" aria-pressed="${BV.fav}">${ic('star')}${esc(t('b_favs_s'))}</button>${srxN?`<button class="chip srx-chip" data-act="srxGo">${ic('doc')}${esc(t('sr_chip',{n:srxN}))}</button>`:''}${!BV.fav&&B&&window.mpEst?`<button class="chip es-chip" data-es="studyCh">${ic('study')}${esc(t('es_study_ch'))}</button>`:''}</div>`;
   return`${head}
    <form class="search" data-form="bSearch" role="search">${ic('search')}<input id="bq" type="search" value="${esc(BV.q)}" placeholder="${esc(t('b_search'))}" autocomplete="off" enterkeyhint="search" data-input="bQ"></form>
    ${chips}
@@ -3467,6 +3507,8 @@ const ACT={
   lClear:()=>{listState.q='';listState.f='all';listState.cat='';listState.ser='';render()},
   lib:()=>{listState.mode='n';listState.q='';listState.nt='';go('list')},ser:()=>{listState.mode='s';listState.f='ser';listState.ser='';listState.cat='';listState.q='';go('list')},
   open:b=>openEditor(b.dataset.id),
+  srxGo:()=>{const x=$('.srx');if(x)x.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})},
+  srxAll:b=>{const r=b.previousElementSibling&&b.previousElementSibling.querySelector('.srx-rest');if(r){r.hidden=false;r.replaceWith(...r.childNodes)}b.remove()},
   preach:b=>{closeSheet();openPreach(b.dataset.id)},
   fav:b=>{const s=sermons.find(x=>x.id===b.dataset.id);if(!s)return;s.fav=!s.fav;putSermon(s);closeSheet();toast(t(s.fav?'fav_add':'fav_rm'))},
   menu:b=>sermonMenu(b.dataset.id),

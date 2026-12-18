@@ -248,6 +248,7 @@ async function psgAfter(){const i=$('#esRef');if(i)i.onkeydown=e=>{if(e.key==='E
   const dl=(l,v)=>v?`<div><dt>${esc(l)}</dt><dd>${linkRefs(v)}</dd></div>`:'';
   host.innerHTML=
     sec(t('es_s_text'),tx?`<blockquote class="es-q"><span>${esc(tx)}${!R.v1&&ch.v.length>3?' …':''}</span><small>${esc(txRef)}</small></blockquote>`:`<p class="sub">${esc(t('es_nodata'))}</p>`)
+   +((ms=>ms.length?sec(t('sr_t'),A.sermRowsHtml(ms,4),'esMy'):'')(A.sermonsFor?A.sermonsFor(R.b,R.c,R.v1?range(R.v1,R.v2):null):[]))
    +(bi?sec(t('es_s_ctx'),`<dl class="es-dl">${dl(t('es_author'),bi.a)}${dl(t('es_dest'),bi.d)}${dl(t('es_bdate'),bi.dt)}</dl>${dvBox(bi.dv)}<p class="sd-p">${linkRefs(bi.ctx)}</p>${pc?`<p class="sd-p"><b>${esc(t('es_period'))}: ${esc(pc.t)}.</b> ${linkRefs(pc.ctx)}</p>`:''}<button class="lnk" data-es="book" data-b="${R.b}">${esc(t('es_book_intro'))} ›</button>`):'')
    +(S?sec(t('es_s_lit'),`<div class="es-lits">${secRow(t('es_before'),Sp)}${secRow(t('es_here'),S,1)}${secRow(t('es_after'),Sn)}</div>`):'')
    +(bi?sec(t('es_s_mean'),`${S?`<p class="sd-p"><b>${esc(t('es_mean_sec'))}:</b> ${linkRefs(sS(S))}</p>`:''}${evCtx.map(([j,c])=>`<p class="sd-p"><b>${esc(en(d.E[j]))}:</b> ${linkRefs(c.ctx)}</p>`).join('')}<p class="sd-p"><b>${esc(t('es_mean_book'))}:</b> ${linkRefs(bi.msg)}</p><p class="dx-sm">${esc(t('es_mean_n'))}</p>`):'')

@@ -1711,3 +1711,14 @@ html[data-mode="dark"] .view[data-tab=bible] .bsel .book{background-color:var(--
 @media (max-width:359px){.view[data-tab=bible] [data-act=bVer]{max-width:66%;padding-left:10px;padding-right:8px;gap:4px}}
 /* Modo Pregar em 320 px: todos os botões do topo cabem e mantêm 44 px; o cronômetro mostra só o tempo */
 @media (max-width:359px){.pg-top{gap:4px}.pg-top .iconbtn,.pg-top .pg-rec,.pg-top .pg-lang{flex:none}.pg-timer{padding:0 10px;min-width:0;flex-shrink:1}.pg-timer small{display:none}}
+/* B1: «Seus sermões com este texto» (Bíblia e Estudo da Passagem) */
+.srx{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.srx-h{margin:0;font-size:var(--fs-section);font-weight:800}
+.srx-h small{font-size:var(--fs-caption);font-weight:700;color:var(--muted);margin-left:4px}
+.srx-l>.mini{gap:12px}.srx-l>.mini>.i{color:var(--faint);flex:none}
+.srx-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.srx-tx .ref{font-size:var(--fs-caption);font-weight:700;color:var(--gold-ink);letter-spacing:.02em;overflow-wrap:anywhere}
+.srx-b{font-weight:700;color:var(--ink)}
+.srx-rest{display:contents}
+.srx-more{align-self:flex-start}
+.srx{scroll-margin-top:16px}
