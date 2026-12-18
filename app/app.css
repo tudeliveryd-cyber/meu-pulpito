@@ -1733,3 +1733,15 @@ html[data-mode="dark"] .view[data-tab=bible] .bsel .book{background-color:var(--
 .hj-tx b{font-size:var(--fs-button);font-weight:700;line-height:1.3}
 .hj-tx span{font-size:var(--fs-caption);color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
 .hj-empty{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:var(--surface);border-radius:var(--rd-lg);box-shadow:var(--card-edge);padding:14px 16px;color:var(--muted);font-size:var(--fs-meta,14px);line-height:1.5}
+/* B7: jornada do visitante e «Esta semana» (Minha Igreja) */
+.vj-tags{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+.vj-st{display:flex;flex-wrap:wrap;gap:8px}
+.vj-b{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-size:var(--fs-caption);font-weight:700;cursor:pointer}
+.vj-n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--chip);color:var(--gold-ink);font-size:12px;font-weight:800}
+.vj-b[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.vj-b[aria-pressed="true"] .vj-n{background:var(--gold);color:var(--on-gold)}
+html[data-mode="dark"] .vj-b[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+html[data-mode="dark"] .vj-b[aria-pressed="true"] .vj-n{background:var(--on-gold);color:var(--gold)}
+.vj-f{flex-wrap:wrap}
+.ig-esd.today>.lbl{color:var(--gold-ink)}
+.sem-it{gap:12px;text-align:left}

@@ -13,7 +13,7 @@ const IGR={m:[],v:[],p:[],f:[],c:[],e:[],a:[],o:[],t:[],g:[],x:[],on:false,ok:{}
 const IG_COL={m:'membros',v:'visitantes',p:'presenca',f:'financas',c:'celulas',e:'escalas',a:'agenda',o:'oracao',t:'visitas',g:'igreja',x:'turmas'};
 let IGV={tab:null,ym:null,oF:'a',aP:false,q:'',f:'',mo:null,pd:null,pt:'culto',sel:null,selK:''};
 const igOk=()=>!!planNow().igreja&&!!authU&&!localMode;
-const IG_SEC=[['mem','user'],['ani','cal'],['vis','plus'],['pre','check'],['fin','coin'],['cel','group'],['ebd','bible'],['esc','list'],['age','cal'],['ora','heart'],['vst','pin'],['doc','star'],['rel','doc']];
+const IG_SEC=[['sem','cal'],['mem','user'],['ani','cal'],['vis','plus'],['pre','check'],['fin','coin'],['cel','group'],['ebd','bible'],['esc','list'],['age','cal'],['ora','heart'],['vst','pin'],['doc','star'],['rel','doc']];
 const IG_PT=['culto','celula','ebd','outro'];
 function igCols(){const d=firebase.firestore().collection('pulpito').doc(authU.uid);const o={};for(const k in IG_COL)o[k]=d.collection(IG_COL[k]);return o}
 function igStart(){if(IGR.on||!igOk())return;IGR.on=true;const C=igCols();
@@ -48,9 +48,9 @@ function igrHtml(){
   if(!igOk())return igLockHtml();
   igStart();if(!IGR.ok.m)return minHead(t('ig_t'))+`<div class="empty"><p style="margin:0">${esc(t('dx_load'))}</p></div>`;
   const now=new Date();const mo=now.getMonth()+1;const yr=now.getFullYear();
-  if(IGV.tab&&IG_SEC.some(x=>x[0]===IGV.tab))return igHead(IGV.tab)+({mem:igMemHtml,ani:igAniHtml,vis:igVisHtml,pre:igPreHtml,fin:igFinHtml,cel:igCelHtml,ebd:igEbdHtml,esc:igEscHtml,age:igAgeHtml,ora:igOraHtml,vst:igVstHtml,doc:igDocHtml,rel:igRelHtml}[IGV.tab])(null,mo,yr);
+  if(IGV.tab&&IG_SEC.some(x=>x[0]===IGV.tab))return igHead(IGV.tab)+({sem:igSemHtml,mem:igMemHtml,ani:igAniHtml,vis:igVisHtml,pre:igPreHtml,fin:igFinHtml,cel:igCelHtml,ebd:igEbdHtml,esc:igEscHtml,age:igAgeHtml,ora:igOraHtml,vst:igVstHtml,doc:igDocHtml,rel:igRelHtml}[IGV.tab])(null,mo,yr);
   const v30=IGR.v.filter(x=>x.dt&&Date.now()-new Date(x.dt+'T12:00:00')<=30*864e5).length;const td=todayISO();
-  const sd={mem:t('ig_cnt',{n:IGR.m.length}),ani:t('ig_sd_ani',{n:igBdays(mo).length}),vis:t('ig_sd_vis',{n:IGR.v.filter(x=>!x.ok).length}),pre:t('ig_sd_pre'),
+  const sd={sem:t('ig_sd_sem',{n:igSemItems().n}),mem:t('ig_cnt',{n:IGR.m.length}),ani:t('ig_sd_ani',{n:igBdays(mo).length}),vis:t('ig_sd_vis',{n:IGR.v.filter(x=>!x.ok).length}),pre:t('ig_sd_pre'),
     fin:(()=>{const ym=td.slice(0,7);const L=IGR.f.filter(x=>(x.dt||'').startsWith(ym));const e=L.filter(x=>x.tp==='e').reduce((a,x)=>a+(+x.v||0),0),o=L.filter(x=>x.tp==='s').reduce((a,x)=>a+(+x.v||0),0);return t('ig_sd_fin',{v:igMoney(e-o)})})(),
     cel:t('ig_sd_cel',{n:IGR.c.length}),ebd:t('ig_sd_ebd',{n:IGR.x.length}),esc:t('ig_sd_esc',{n:IGR.e.filter(x=>(x.dt||'')>=td).length}),age:t('ig_sd_age',{n:IGR.a.filter(x=>(x.dt||'')>=td).length}),
     ora:t('ig_sd_ora',{n:IGR.o.filter(x=>x.st!=='r').length}),vst:t('ig_sd_vst',{n:IGR.t.filter(x=>!x.ok).length}),doc:t('ig_sd_doc'),rel:t('ig_sd_rel',{y:yr})};
@@ -79,10 +79,12 @@ function igAniHtml(_a,mo0,yr){const mo=IGV.mo||mo0;const L=igBdays(mo);const td=
    ${L.length?`<div class="ig-list">${L.map(x=>{const today=x.nasc.slice(5)===td;const age=igAge(x.nasc,yr);const ln=igWaLink(x.wa,igT('ig_bday_msg',{n:igName(x.n).split(' ')[0],p:igSig()}));
      return`<div class="ig-row${today?' today':''}"><button class="ig-open" data-ig="m" data-id="${esc(x.id)}"><span class="ig-day"><b>${+x.nasc.slice(8,10)}</b></span><span class="ig-rt"><b>${esc(igName(x.n))}</b><span>${today?esc(t('ig_today'))+' · ':''}${age?esc(t('ig_age',{n:age})):esc(igSit(x.sit))}</span></span></button>${ln?`<a class="btn sm ${today?'gold':'ghost'}" href="${esc(ln)}" target="_blank" rel="noopener">${ic('chat')}${esc(t('ig_bday_btn'))}</a>`:''}</div>`}).join('')}</div>`:`<div class="empty"><p style="margin:0">${esc(t('ig_noani'))}</p></div>`}
    <p class="sub" style="margin:0;font-size:12px">${esc(t('ig_ani_n'))}</p>`}
-function igVisHtml(){const L=IGR.v.slice().sort((a,b)=>(b.dt||'').localeCompare(a.dt||'')||(b.upd||0)-(a.upd||0));
+function igVisHtml(){const vf=IGV.vf||'';const L=IGR.v.filter(x=>!vf||(vf==='due'?vjDue(x):vjOf(x)===vf)).sort((a,b)=>(b.dt||'').localeCompare(a.dt||'')||(b.upd||0)-(a.upd||0));
+  const due=IGR.v.filter(x=>vjDue(x)).length;
   return`<button class="btn gold block" data-ig="newv">${ic('plus')}${esc(t('ig_newv'))}</button>
+   ${IGR.v.length?`<div class="chips vj-f"><button class="chip" data-ig="vf" data-k="" aria-pressed="${!vf}">${esc(t('ig_vj_all'))} · ${IGR.v.length}</button>${due?`<button class="chip" data-ig="vf" data-k="due" aria-pressed="${vf==='due'}">${esc(t('ig_vj_today'))} · ${due}</button>`:''}${VJ.map(k=>`<button class="chip" data-ig="vf" data-k="${k}" aria-pressed="${vf===k}">${esc(t('ig_vj_'+k))} · ${IGR.v.filter(x=>vjOf(x)===k).length}</button>`).join('')}</div>`:''}
    ${L.length?`<div class="ig-list">${L.map(x=>{const ln=igWaLink(x.wa,igT('ig_vis_msg',{n:igName(x.n).split(' ')[0],p:igSig()}));
-     return`<div class="ig-card"><button class="ig-open" data-ig="v" data-id="${esc(x.id)}"><span class="ig-av">${esc(igIni(x.n))}</span><span class="ig-rt"><b>${esc(igName(x.n))}</b><span>${esc(igDay(x.dt))}${x.conv?' · '+esc(t('ig_conv_by',{n:x.conv})):''}</span></span>${x.ok?`<span class="tag ok">${esc(t('ig_v_ok'))}</span>`:`<span class="tag warn">${esc(t('ig_v_pend'))}</span>`}</button>
+     return`<div class="ig-card"><button class="ig-open" data-ig="v" data-id="${esc(x.id)}"><span class="ig-av">${esc(igIni(x.n))}</span><span class="ig-rt"><b>${esc(igName(x.n))}</b><span>${esc(igDay(x.dt))}${x.conv?' · '+esc(t('ig_conv_by',{n:x.conv})):''}</span></span><span class="vj-tags">${vjTags(x)}</span></button>
        <div class="row" style="gap:8px;flex-wrap:wrap">${ln?`<a class="btn sm ghost" href="${esc(ln)}" target="_blank" rel="noopener" data-ig="vwa" data-id="${esc(x.id)}">${ic('chat')}${esc(t('ig_v_wa'))}</a>`:''}${x.ok?'':`<button class="btn sm ghost" data-ig="vok" data-id="${esc(x.id)}">${ic('check')}${esc(t('ig_v_mark'))}</button>`}<button class="btn sm ghost" data-ig="vmem" data-id="${esc(x.id)}">${ic('user')}${esc(t('ig_v_mem'))}</button></div></div>`}).join('')}</div>`:`<div class="empty"><p style="margin:0">${esc(t('ig_novis'))}</p></div>`}`}
 function igPtName(k){if(String(k).startsWith('cel:')){const c=IGR.c.find(x=>'cel:'+x.id===k);return t('ig_pt_celula')+': '+(c?c.n:'—')}if(String(k).startsWith('ebd:')){const c=IGR.x.find(x=>'ebd:'+x.id===k);return t('ig_pt_ebd')+': '+(c?c.n:'—')}return t('ig_pt_'+k)}
 function igPreKey(){return(IGV.pd||todayISO())+'_'+IGV.pt}
@@ -108,7 +110,7 @@ function igRelData(yr){const ms=x=>x.sit||'m';const by={};IGR.m.filter(x=>x.sit!
 function igRelText(yr){const R=igRelData(yr);const o=[t('ig_rel_t',{y:yr}),'',t('ig_st_m')+': '+R.m,t('ig_st_c')+': '+R.c,t('ig_s_a')+': '+R.a,'',t('ig_r_bat',{y:yr})+': '+R.bat,t('ig_r_nov',{y:yr})+': '+R.nov,t('ig_r_vm')+': '+R.vm,t('ig_r_vy',{y:yr})+': '+R.vy];
   if(R.avg!=null)o.push(t('ig_r_avg',{n:R.nc})+': '+R.avg);o.push(t('ig_r_cel')+': '+R.cel,t('ig_r_vst',{y:yr})+': '+R.vst,t('ig_r_ora')+': '+R.ora,t('ig_r_orr',{y:yr})+': '+R.orr,'',t('ig_r_fin')+': '+t('ig_f_in').toLowerCase()+' '+igMoney(R.fin.e)+', '+t('ig_f_out').toLowerCase()+' '+igMoney(R.fin.s)+', '+t('ig_f_bal').toLowerCase()+' '+igMoney(R.fin.b));if(R.min.length){o.push('',t('ig_r_min')+':');R.min.forEach(([k,n])=>o.push('· '+k+': '+n))}o.push('','— Meu Púlpito');return o.join('\n')}
 function igRelHtml(_a,_m,yr){const R=igRelData(yr);const it=(l,v)=>`<div class="ig-ri"><span>${esc(l)}</span><b>${v}</b></div>`;
-  return`<div class="ig-rel"><span class="lbl">${esc(t('ig_rel_t',{y:yr}))}</span>
+  return`${igRelMonHtml()}<div class="ig-rel"><span class="lbl">${esc(t('ig_rel_t',{y:yr}))}</span>
    ${it(t('ig_st_m'),R.m)}${it(t('ig_st_c'),R.c)}${it(t('ig_s_a'),R.a)}${it(t('ig_r_bat',{y:yr}),R.bat)}${it(t('ig_r_nov',{y:yr}),R.nov)}${it(t('ig_r_vm'),R.vm)}${it(t('ig_r_vy',{y:yr}),R.vy)}${R.avg!=null?it(t('ig_r_avg',{n:R.nc}),R.avg):''}${it(t('ig_r_cel'),R.cel)}${it(t('ig_r_vst',{y:yr}),R.vst)}${it(t('ig_r_ora'),R.ora)}${it(t('ig_r_orr',{y:yr}),R.orr)}</div>
    <div class="ig-rel"><span class="lbl">${esc(t('ig_r_fin'))}</span>${it(t('ig_f_in'),esc(igMoney(R.fin.e)))}${it(t('ig_f_out'),esc(igMoney(R.fin.s)))}${it(t('ig_f_bal'),esc(igMoney(R.fin.b)))}</div>
    ${R.min.length?`<div class="ig-rel"><span class="lbl">${esc(t('ig_r_min'))}</span>${R.min.map(([k,n])=>it(k,n)).join('')}</div>`:''}
@@ -604,30 +606,36 @@ function igVisSheet(id){const x=Object.assign({dt:todayISO()},IGR.v.find(y=>y.id
    <label class="fld"><span class="lb">${esc(t('ig_f_n'))}</span><input class="inp" id="ivN" value="${esc(x.n||'')}" autocomplete="off" autocapitalize="words"></label>
    <label class="fld"><span class="lb">WhatsApp</span><input class="inp" id="ivW" type="tel" inputmode="tel" value="${esc(x.wa||'')}" placeholder="${esc(t('ig_f_wa_ph'))}"></label>
    <div class="two"><label class="fld"><span class="lb">${esc(t('ig_f_vdt'))}</span><input class="inp" type="date" id="ivD" value="${esc(x.dt||'')}"></label><label class="fld"><span class="lb">${esc(t('ig_f_conv'))}</span><input class="inp" id="ivC" value="${esc(x.conv||'')}" autocomplete="off"></label></div>
+   <div class="fld"><span class="lb">${esc(t('ig_vj_t'))}</span>${vjSel(x)}</div>
+   <label class="fld"><span class="lb">${esc(t('ig_vj_px'))}</span><input class="inp" type="date" id="ivPx" value="${esc(x.px||'')}"><small class="sub">${esc(t('ig_vj_px_h'))}</small></label>
    <label class="fld"><span class="lb">${esc(t('ig_f_obs'))}</span><textarea class="inp" id="ivO" rows="2" placeholder="${esc(t('ig_f_vobs_ph'))}">${esc(x.obs||'')}</textarea></label>
    <p class="sub" id="ivE" style="margin:0;color:var(--bad,#c0392b)" hidden></p>
    <button class="btn gold block" id="ivOk">${esc(t('ig_save'))}</button>
    ${!isNew?`<button class="btn ghost block" id="ivDel">${ic('trash')}${esc(t('ig_del'))}</button>`:''}`);
   $('#ivOk',sh).onclick=()=>{const n=igName($('#ivN',sh).value);if(!n){const e=$('#ivE',sh);e.textContent=t('ig_need_n');e.hidden=false;return}
-    igPut('v',Object.assign({},x,{id:id||uid(),n,wa:$('#ivW',sh).value.trim(),dt:$('#ivD',sh).value||todayISO(),conv:$('#ivC',sh).value.trim(),obs:$('#ivO',sh).value.trim(),ok:!!x.ok}));closeSheet();toast(t('ig_saved'))};
+    const pb=$('.vj-b[aria-pressed="true"]',sh);const et=pb?pb.dataset.k:vjOf(x);const o=Object.assign({},x,{id:id||uid(),n,wa:$('#ivW',sh).value.trim(),dt:$('#ivD',sh).value||todayISO(),conv:$('#ivC',sh).value.trim(),obs:$('#ivO',sh).value.trim(),ok:!!x.ok||et!=='v1'});
+    const px=$('#ivPx',sh).value;if(px)o.px=px;else delete o.px;
+    if(et!==vjOf(x)||x.et){o.et=et;if(et!==vjOf(x))o.hs=(Array.isArray(x.hs)?x.hs:[]).concat([{et,dt:todayISO()}]).slice(-20)}
+    igPut('v',o);closeSheet();toast(t('ig_saved'))};
   const del=$('#ivDel',sh);if(del)del.onclick=()=>{if(!del._s){del._s=1;del.textContent=t('rf_sure');return}igDel('v',id);closeSheet();toast(t('ig_deleted'))};
   if(isNew)setTimeout(()=>{try{$('#ivN',sh).focus()}catch(e){}},250)}
-function igHomeHtml(){if(!igOk())return'';igStart();const L=[];/* aniversariantes de hoje: na área «Hoje» do Início */const td=todayISO();const V=IGR.t.filter(x=>!x.ok&&x.dt&&x.dt<=td);if(!L.length&&!V.length)return'';
+function igHomeHtml(){if(!igOk())return'';igStart();const L=[];/* aniversariantes de hoje: na área «Hoje» do Início */const td=todayISO();const V=IGR.t.filter(x=>!x.ok&&x.dt&&x.dt<=td);const VD=IGR.v.filter(x=>vjDue(x,td));if(!L.length&&!V.length&&!VD.length)return'';
   return`<div class="rp-card ig-home">${L.length?`<span class="sn-hd">${ic('cal')}<span>${esc(t('ig_h_t'))}</span></span><b class="rp-t">${esc(L.map(x=>igName(x.n)).join(', '))}</b><button class="btn sm gold" data-act="tab" data-k="igr" data-igt="ani">${ic('chat')}${esc(t('ig_h_go'))}</button>`:''}
-   ${V.length?`<span class="sn-hd">${ic('pin')}<span>${esc(t('ig_h_vst',{n:V.length}))}</span></span><b class="rp-t">${esc(V.slice(0,3).map(x=>x.n).join(', '))}${V.length>3?'…':''}</b><button class="btn sm ghost" data-act="tab" data-k="igr" data-igt="vst">${ic('pin')}${esc(t('ig_h_vgo'))}</button>`:''}</div>`}
+   ${V.length?`<span class="sn-hd">${ic('pin')}<span>${esc(t('ig_h_vst',{n:V.length}))}</span></span><b class="rp-t">${esc(V.slice(0,3).map(x=>x.n).join(', '))}${V.length>3?'…':''}</b><button class="btn sm ghost" data-act="tab" data-k="igr" data-igt="vst">${ic('pin')}${esc(t('ig_h_vgo'))}</button>`:''}
+   ${VD.length?`<span class="sn-hd">${ic('plus')}<span>${esc(t('ig_vj_due',{n:VD.length}))}</span></span><b class="rp-t">${esc(VD.slice(0,3).map(x=>igName(x.n)).join(', '))}${VD.length>3?'…':''}</b><button class="btn sm ghost" data-act="tab" data-k="igr" data-igt="vis" data-vf="due">${ic('chat')}${esc(t('ig_h_go'))}</button>`:''}</div>`}
 document.addEventListener('input',e=>{if(e.target.id==='igQ'&&view.tab==='igr'){IGV.q=e.target.value;clearTimeout(igrHtml._t);igrHtml._t=setTimeout(()=>{if(view.tab==='igr')render()},250)}});
 document.addEventListener('change',e=>{if(view.tab!=='igr')return;if(e.target.id==='igPd'){IGV.pd=e.target.value||null;render()}else if(e.target.id==='igPt'){IGV.pt=e.target.value;render()}});
-document.addEventListener('click',e=>{const h=e.target.closest('[data-igt]');if(h){IGV.tab=h.dataset.igt;IGV.mo=null;if(view.tab==='igr')render();return}
+document.addEventListener('click',e=>{const h=e.target.closest('[data-igt]');if(h){IGV.tab=h.dataset.igt;IGV.mo=null;IGV.vf=h.dataset.vf||'';if(view.tab==='igr')render();return}
   const b=e.target.closest('[data-ig]');if(!b||view.tab!=='igr')return;const a=b.dataset.ig,id=b.dataset.id;const yr=new Date().getFullYear();
   if(a==='plans'){plansSheet(t('ig_lock_why'));return}
   if(!igOk())return;
-  if(a==='tab'){IGV.tab=b.dataset.k;IGV.f=b.dataset.f||'';IGV.ym=null;render();scrollTo(0,0);return}
+  if(a==='tab'){IGV.tab=b.dataset.k;IGV.f=b.dataset.f||'';IGV.vf='';IGV.ym=null;render();scrollTo(0,0);return}
   if(a==='menu'){IGV.tab=null;render();scrollTo(0,0);return}
   if(a==='f'){IGV.f=b.dataset.k;render()}else if(a==='newm')igMemSheet(null)
   else if(a==='m')igMemSheet(id)
   else if(a==='mo'){const m=(IGV.mo||new Date().getMonth()+1)+ +b.dataset.d;IGV.mo=m<1?12:m>12?1:m;render()}
   else if(a==='newv')igVisSheet(null);else if(a==='v')igVisSheet(id)
-  else if(a==='vok'||a==='vwa'){const v=IGR.v.find(x=>x.id===id);if(v&&!v.ok){v.ok=true;igPut('v',v);if(a==='vok')render()}}
+  else if(a==='vok'||a==='vwa'){const v=IGR.v.find(x=>x.id===id);if(v&&!v.ok){v.ok=true;if(vjOf(Object.assign({},v,{ok:false}))==='v1'&&!v.et){v.et='ct';v.hs=(Array.isArray(v.hs)?v.hs:[]).concat([{et:'ct',dt:todayISO()}])}igPut('v',v);if(a==='vok')render()}}
   else if(a==='vmem'){const v=IGR.v.find(x=>x.id===id);if(v)igMemSheet(null,{n:v.n,wa:v.wa,sit:'c',obs:v.obs||'',vis:v.id})}
   else if(a==='pk'){IGV.sel.has(id)?IGV.sel.delete(id):IGV.sel.add(id);b.setAttribute('aria-pressed',String(IGV.sel.has(id)));const c=$('#igPc');if(c)c.textContent=t('ig_p_cnt',{n:IGV.sel.size,m:$$('#app .ig-pk').length})}
   else if(a==='pall'){const L=$$('#app .ig-pk').map(x=>({id:x.dataset.id}));if(IGV.sel.size===L.length)IGV.sel=new Set();else IGV.sel=new Set(L.map(x=>x.id));render()}
@@ -662,6 +670,78 @@ Object.assign(I18N.pt,{ig_gs_t:'Primeiros passos',ig_gs_d:'{n} de {m} concluído
   ig_gs_3:'Cadastre os membros',ig_gs_3d:'Um por um ou colando uma lista de uma vez.',
   ig_gs_4:'Registre o primeiro dízimo ou oferta',ig_gs_4d:'O saldo do mês aparece no relatório.',
   ig_gs_5:'Gere o primeiro documento',ig_gs_5d:'Certificado, carta ou carteirinha com o logo da igreja.'});
+
+/* ---- B7: jornada do visitante, «Esta semana» e relatório do mês ----
+   Campos novos e opcionais no documento do visitante: et (etapa), px (próximo contato, AAAA-MM-DD), hs ([{et,dt}]).
+   Visitantes antigos (sem et) continuam abrindo: a etapa vem de ok (contatado) ou é a 1ª visita. */
+const VJ=['v1','ct','cel','dec','bat'];
+const vjOf=x=>VJ.includes(x.et)?x.et:(x.ok?'ct':'v1');
+const vjDue=(x,td)=>!!(x.px&&!x.mem&&x.px<=(td||todayISO()));
+function vjTags(x){const td=todayISO();const s=vjOf(x);
+  return`<span class="tag ${s==='v1'?'warn':'ok'}">${esc(t('ig_vj_'+s))}</span>${vjDue(x,td)?`<span class="tag warn">${esc(x.px<td?t('ig_vj_late'):t('ig_vj_today'))}</span>`:''}`}
+function vjSel(x){const s=vjOf(x);return`<div class="vj-st" role="group" aria-label="${esc(t('ig_vj_t'))}">${VJ.map((k,i)=>`<button type="button" class="vj-b" data-k="${k}" aria-pressed="${k===s}"><span class="vj-n">${i+1}</span>${esc(t('ig_vj_'+k))}</button>`).join('')}</div>`}
+/* semana de segunda a domingo */
+function igWeek(){const td=todayISO();const d0=new Date(td+'T12:00:00');const mon=new Date(d0.getTime()-((d0.getDay()+6)%7)*864e5);return Array.from({length:7},(_,i)=>todayISO(new Date(mon.getTime()+i*864e5)))}
+function igSemItems(){const W=igWeek();const td=todayISO();const by={};W.forEach(d=>by[d]=[]);const add=(d,o)=>{if(by[d])by[d].push(o)};
+  IGR.m.filter(x=>x.nasc&&x.sit!=='x').forEach(x=>{const d=W.find(w=>w.slice(5)===x.nasc.slice(5));if(d)add(d,{k:'ani',i:'cal',b:igName(x.n),s:t('ig_sem_ani'),act:'tab',key:'ani'})});
+  IGR.e.filter(x=>by[x.dt]).forEach(x=>add(x.dt,{k:'esc',i:'list',b:x.f,s:x.p,act:'e',id:x.id}));
+  IGR.a.filter(x=>by[x.dt]).forEach(x=>add(x.dt,{k:'age',i:'cal',b:x.t,s:[x.hr,x.loc].filter(Boolean).join(' · '),act:'a',id:x.id,hr:x.hr||''}));
+  IGR.c.filter(c=>c.dia!==''&&c.dia!=null).forEach(c=>{const d=W.find(w=>new Date(w+'T12:00:00').getDay()===+c.dia);if(d)add(d,{k:'cel',i:'group',b:c.n,s:[t('ig_sem_cel'),c.hr,c.lid].filter(Boolean).join(' · '),act:'c',id:c.id,hr:c.hr||''})});
+  IGR.v.filter(x=>x.px&&!x.mem).forEach(x=>{const d=x.px<W[0]||(x.px<td&&by[x.px])?(W.includes(td)?td:W[0]):x.px;add(d,{k:'vis',i:'plus',b:igName(x.n),s:t('ig_sem_vis')+(x.px<td?' · '+t('ig_vj_late'):''),act:'v',id:x.id})});
+  IGR.t.filter(x=>!x.ok&&by[x.dt]).forEach(x=>add(x.dt,{k:'vst',i:'pin',b:x.n,s:t('ig_sem_vst'),act:'tab',key:'vst'}));
+  W.forEach(d=>by[d].sort((a,b)=>(a.hr||'99').localeCompare(b.hr||'99')));return{W,by,n:W.reduce((s,d)=>s+by[d].length,0)}}
+function igSemHtml(){const {W,by,n}=igSemItems();const td=todayISO();
+  if(!n)return`<div class="empty"><p style="margin:0">${esc(t('ig_sem_none'))}</p></div>`;
+  return`<p class="sub" style="margin:0">${esc(t('ig_sem_d'))}</p>${W.filter(d=>by[d].length).map(d=>`<div class="ig-esd${d===td?' today':''}"><span class="lbl">${esc(igDw(d))}${d===td?' · '+esc(t('ig_today')):''}</span><div class="ig-list">${by[d].map(o=>`<button class="ig-row ig-open sem-it" data-ig="${o.act==='tab'?'tab':o.act}" ${o.key?`data-k="${o.key}"`:''} ${o.id?`data-id="${esc(o.id)}"`:''}><span class="dx-gl sm">${ic(o.i)}</span><span class="ig-rt"><b>${esc(o.b)}</b><span>${esc(o.s)}</span></span></button>`).join('')}</div></div>`).join('')}`}
+/* relatório do mês */
+function igMonData(ym){const inM=s=>(s||'').startsWith(ym);const msIn=ms=>ms&&todayISO(new Date(ms)).startsWith(ym);
+  const V=IGR.v.filter(x=>inM(x.dt));const st={};VJ.forEach(k=>st[k]=0);
+  IGR.v.forEach(x=>{(Array.isArray(x.hs)?x.hs:[]).forEach(h=>{if(inM(h.dt)&&st[h.et]!=null&&h.et!=='v1')st[h.et]++})});st.v1=V.length;
+  const cul=IGR.p.filter(x=>x.tipo==='culto'&&inM(x.dt));const cel=IGR.p.filter(x=>String(x.tipo).startsWith('cel:')&&inM(x.dt));
+  const mo=+ym.slice(5,7);
+  return{vis:V.length,st,conv:IGR.v.filter(x=>x.mem&&inM(x.dt)).length,nov:IGR.m.filter(x=>msIn(x.cad)).length,bat:IGR.m.filter(x=>inM(x.bat)).length,
+    cul:cul.length,avg:cul.length?Math.round(cul.reduce((s,r)=>s+(r.p||[]).length+(+r.v||0),0)/cul.length):null,cel:cel.length,
+    ani:igBdays(mo).length,esc:IGR.e.filter(x=>inM(x.dt)).length,age:IGR.a.filter(x=>inM(x.dt)).length,
+    vst:IGR.t.filter(x=>x.ok&&inM(x.df||x.dt)).length,ora:IGR.o.filter(x=>inM(x.dt)).length,orr:IGR.o.filter(x=>x.st==='r'&&inM(x.dr||x.dt)).length,
+    fin:igFinSum(IGR.f.filter(x=>inM(x.dt)))}}
+function igMonRows(R){return[[t('ig_rm_vis'),R.vis],...VJ.slice(1).map(k=>[t('ig_rm_st',{e:t('ig_vj_'+k)}),R.st[k]]),[t('ig_rm_nov'),R.nov],[t('ig_rm_bat'),R.bat],
+  [t('ig_rm_cul'),R.cul],...(R.avg!=null?[[t('ig_rm_avg'),R.avg]]:[]),[t('ig_rm_cel'),R.cel],[t('ig_rm_ani'),R.ani],[t('ig_rm_esc'),R.esc],[t('ig_rm_age'),R.age],[t('ig_rm_vst'),R.vst],[t('ig_rm_ora'),R.ora],[t('ig_rm_orr'),R.orr]]}
+function igRelMonHtml(){const ym=igYM();const R=igMonData(ym);const it=(l,v)=>`<div class="ig-ri"><span>${esc(l)}</span><b>${v}</b></div>`;
+  return`<span class="sect">${esc(t('ig_rm_t'))}</span>${igMonNav()}<div class="ig-rel" id="igRm">${igMonRows(R).map(([l,v])=>it(l,v)).join('')}
+   ${it(t('ig_f_in'),esc(igMoney(R.fin.e)))}${it(t('ig_f_out'),esc(igMoney(R.fin.s)))}${it(t('ig_f_bal'),esc(igMoney(R.fin.b)))}</div>
+   <div class="two"><button class="btn ghost" data-ig="rmcopy">${ic('copy')}${esc(t('copy_txt'))}</button><button class="btn gold" data-ig="rmpdf">${ic('doc')}${esc(t('ig_rm_pdf'))}</button></div>
+   <span class="sect" style="margin-top:10px">${esc(t('ig_rm_year'))}</span>`}
+function igMonTitle(ym){const d=new Date(ym+'-15T12:00:00');return t('ig_rm_tt',{m:igCap(d.toLocaleDateString(igLoc(),{month:'long',year:'numeric'}))})}
+function igMonText(){const ym=igYM();const R=igMonData(ym);return[igMonTitle(ym),igChurch(),'',...igMonRows(R).map(([l,v])=>l+': '+v),'',
+  t('ig_r_fin')+': '+t('ig_f_in').toLowerCase()+' '+igMoney(R.fin.e)+', '+t('ig_f_out').toLowerCase()+' '+igMoney(R.fin.s)+', '+t('ig_f_bal').toLowerCase()+' '+igMoney(R.fin.b),'','— Meu Púlpito'].filter((x,i)=>i!==1||x).join('\n')}
+function igMonPdfHtml(){const [ink]=igCol();const ym=igYM();const R=igMonData(ym);
+  const tb=(tt,rows)=>`<table class="lt-sum"><thead><tr><th>${esc(tt)}</th><th></th></tr></thead><tbody>${rows.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(String(v))}</td></tr>`).join('')}</tbody></table>`;
+  const rows=igMonRows(R);
+  return`<div class="lt lt-wide" style="--ink:${ink}">${igHeadHtml()}<h1>${esc(igMonTitle(ym))}</h1><div class="lt-orn"><i></i><b></b><i></i></div>
+   <div class="lt-kpi"><div><span>${esc(t('ig_rm_vis'))}</span><b>${R.vis}</b></div><div><span>${esc(t('ig_rm_nov'))}</span><b>${R.nov}</b></div><div><span>${esc(t('ig_f_bal'))}</span><b>${esc(igMoney(R.fin.b))}</b></div></div>
+   <div class="lt-two">${tb(t('ig_rm_pg'),rows.slice(0,7))}${tb(t('ig_rm_act'),rows.slice(7))}</div>
+   ${tb(t('ig_r_fin'),[[t('ig_f_in'),igMoney(R.fin.e)],[t('ig_f_out'),igMoney(R.fin.s)],[t('ig_f_bal'),igMoney(R.fin.b)]])}
+   <p class="lt-pre" style="margin-top:14px">${esc(igLongDate(todayISO()))}</p>${igFootHtml()}</div>`}
+document.addEventListener('click',e=>{if(view.tab!=='igr'||!igOk())return;
+  const vb=e.target.closest('.vj-b');if(vb){const g=vb.parentNode;g.querySelectorAll('.vj-b').forEach(x=>x.setAttribute('aria-pressed',x===vb?'true':'false'));return}
+  const b=e.target.closest('[data-ig]');if(!b)return;const a=b.dataset.ig;
+  if(a==='vf'){IGV.vf=b.dataset.k||'';render()}
+  else if(a==='rmpdf'){const html=igIn(()=>igMonPdfHtml());igPrint(html,false)}
+  else if(a==='rmcopy'){copyText(igIn(()=>igMonText())).then(()=>toast(t('copied')))}});
+Object.assign(I18N.pt,{ig_tab_sem:'Esta semana',ig_sd_sem:'{n} itens nesta semana',ig_sem_d:'Aniversários, escalas, células, agenda e contatos de visitantes, de segunda a domingo.',ig_sem_none:'Nada marcado para esta semana.',
+  ig_sem_ani:'Aniversário',ig_sem_cel:'Reunião da célula',ig_sem_vis:'Contatar visitante',ig_sem_vst:'Visita pastoral',
+  ig_vj_t:'Etapa do visitante',ig_vj_v1:'1ª visita',ig_vj_ct:'Contato feito',ig_vj_cel:'Na célula',ig_vj_dec:'Decisão',ig_vj_bat:'Batismo',ig_vj_all:'Todos',
+  ig_vj_px:'Próximo contato',ig_vj_px_h:'Aparece em «Esta semana» e no Início no dia marcado.',ig_vj_today:'Contatar hoje',ig_vj_late:'Contato atrasado',ig_vj_due:'Visitantes para contatar ({n})',
+  ig_rm_t:'Relatório do mês',ig_rm_year:'Resumo do ano',ig_rm_tt:'Relatório de {m}',ig_rm_pdf:'PDF do mês',ig_rm_pg:'Pessoas',ig_rm_act:'Atividades',
+  ig_rm_vis:'Visitantes no mês',ig_rm_st:'Visitantes que chegaram a: {e}',ig_rm_nov:'Novos membros',ig_rm_bat:'Batismos',ig_rm_cul:'Cultos com presença registrada',ig_rm_avg:'Média de presença nos cultos',
+  ig_rm_cel:'Reuniões de célula registradas',ig_rm_ani:'Aniversariantes do mês',ig_rm_esc:'Escalas do mês',ig_rm_age:'Eventos na agenda',ig_rm_vst:'Visitas pastorais feitas',ig_rm_ora:'Pedidos de oração recebidos',ig_rm_orr:'Orações respondidas'});
+Object.assign(I18N.es,{ig_tab_sem:'Esta semana',ig_sd_sem:'{n} ítems esta semana',ig_sem_d:'Cumpleaños, turnos, células, agenda y contactos de visitantes, de lunes a domingo.',ig_sem_none:'Nada programado para esta semana.',
+  ig_sem_ani:'Cumpleaños',ig_sem_cel:'Reunión de la célula',ig_sem_vis:'Contactar visitante',ig_sem_vst:'Visita pastoral',
+  ig_vj_t:'Etapa del visitante',ig_vj_v1:'1ª visita',ig_vj_ct:'Contacto hecho',ig_vj_cel:'En la célula',ig_vj_dec:'Decisión',ig_vj_bat:'Bautismo',ig_vj_all:'Todos',
+  ig_vj_px:'Próximo contacto',ig_vj_px_h:'Aparece en «Esta semana» y en el Inicio el día marcado.',ig_vj_today:'Contactar hoy',ig_vj_late:'Contacto atrasado',ig_vj_due:'Visitantes para contactar ({n})',
+  ig_rm_t:'Informe del mes',ig_rm_year:'Resumen del año',ig_rm_tt:'Informe de {m}',ig_rm_pdf:'PDF del mes',ig_rm_pg:'Personas',ig_rm_act:'Actividades',
+  ig_rm_vis:'Visitantes en el mes',ig_rm_st:'Visitantes que llegaron a: {e}',ig_rm_nov:'Nuevos miembros',ig_rm_bat:'Bautismos',ig_rm_cul:'Cultos con asistencia registrada',ig_rm_avg:'Promedio de asistencia en los cultos',
+  ig_rm_cel:'Reuniones de célula registradas',ig_rm_ani:'Cumpleañeros del mes',ig_rm_esc:'Turnos del mes',ig_rm_age:'Eventos en la agenda',ig_rm_vst:'Visitas pastorales hechas',ig_rm_ora:'Pedidos de oración recibidos',ig_rm_orr:'Oraciones respondidas'});
 
 /* ---- Cópia de segurança dos dados da igreja (usada pelo "Baixar tudo" do Perfil) ---- */
 function igWait(){igStart();const t0=Date.now();return new Promise(ok=>{const f=()=>{if(Object.keys(IG_COL).every(k=>IGR.ok[k])||Date.now()-t0>10000)ok();else setTimeout(f,150)};f()})}
