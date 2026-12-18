@@ -90,12 +90,12 @@ test('Bíblia v4: todas as ações da tela continuam respondendo', async ({ page
   await abrir(page);
   const base = '.view[data-tab=bible]';
   // cabeçalho, filtros e um versículo
-  const [n1, s1] = await testar(page, `${base} .between [data-act], ${base} .chips [data-act], ${base} .chips [data-es], ${base} .verses .vs:first-child`);
+  const [n1, s1] = await testar(page, `${base} .between [data-act], ${base} .seg [data-act], ${base} .chips [data-act], ${base} .chips [data-es], ${base} .verses .vs:first-child`);
   // barra de ações do versículo selecionado
   const [n2, s2] = await testar(page, '.vbar [data-act], .vbar [data-es]', async () => { await page.locator('.verses .vs').nth(1).click(); await page.waitForSelector('.vbar'); });
   // favoritos
-  const [n3, s3] = await testar(page, `${base} .res [data-act]`, async () => { await page.locator(`${base} .chips [data-f="1"]`).click(); await page.waitForTimeout(200); });
-  expect(n1).toBeGreaterThan(3); expect(n2).toBeGreaterThan(4); expect(n3).toBeGreaterThan(0);
+  const [n3, s3] = await testar(page, `${base} .res [data-act]`, async () => { await page.locator(`${base} .seg [data-f="1"]`).click(); await page.waitForTimeout(200); });
+  expect(n1).toBeGreaterThan(3); expect(n2).toBeGreaterThan(3); expect(n3).toBeGreaterThan(0);
   const sem = [...s1, ...s2, ...s3];
   expect(sem, 'ações sem efeito: ' + sem.join(', ')).toEqual([]);
   expect(erros).toEqual([]);

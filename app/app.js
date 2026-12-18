@@ -1116,7 +1116,7 @@ function delEvent(id){agenda=agenda.filter(x=>x.id!==id);cacheAll();if(cols)cols
 function putMeta(){meta.updated=Date.now();cacheAll();if(cols)cols.m.set(JSON.parse(JSON.stringify(meta))).catch(cloudFail)}
 
 /* ===== Panel del administrador (solo el dueño) · estadísticas y acceso ===== */
-const ADMIN_EMAIL='tudeliveryd@gmail.com';const APP_VER='v206';
+const ADMIN_EMAIL='tudeliveryd@gmail.com';const APP_VER='v207';
 function isAdmin(){return !!(authU&&(authU.email||'').toLowerCase()===ADMIN_EMAIL)}
 let planState=null,blocked=false;
 function track(k){try{const u=ls.get('mp.uses',{});u[k]=(u[k]||0)+1;ls.set('mp.uses',u)}catch(e){}}
@@ -1826,8 +1826,8 @@ function upHtml(up,skip){const L=up.filter(e=>e!==skip).slice(0,3);if(!L.length&
    :`<div class="up-empty"><span class="sub">${esc(t('up_none'))}</span><button class="btn sm ghost" data-act="tab" data-k="agenda">${ic('plus')}${esc(t('up_add'))}</button></div>`}</div>`}
 Object.assign(I18N.pt,{so_t:'Ordenar',so_upd:'Editados por último',so_title:'Título (A–Z)',so_new:'Criados recentemente',so_old:'Mais antigos',lf_clear:'Limpar filtros'});
 Object.assign(I18N.es,{so_t:'Ordenar',so_upd:'Editados por último',so_title:'Título (A–Z)',so_new:'Creados recientemente',so_old:'Más antiguos',lf_clear:'Quitar filtros'});
-Object.assign(I18N.pt,{net_pill:'Sem internet',sv_only:'Só neste aparelho',sv_at:'Salvo às {h}',em_info_d:'Data, local, tempo e anotações',em_org_d:'Mover, duplicar e ir até um ponto',tb_fmt_g:'Formatar',tb_ins_g:'Inserir',sv_dev:'Salvo no aparelho',net_off:'Sem internet. Tudo o que você escrever fica salvo neste aparelho.',net_back:'Conexão de volta. Enviando suas alterações.'});
-Object.assign(I18N.es,{net_pill:'Sin internet',sv_only:'Solo en este equipo',sv_at:'Guardado a las {h}',em_info_d:'Fecha, lugar, tiempo y notas',em_org_d:'Mover, duplicar e ir a un punto',tb_fmt_g:'Formato',tb_ins_g:'Insertar',sv_dev:'Guardado en el equipo',net_off:'Sin internet. Todo lo que escriba queda guardado en este equipo.',net_back:'Conexión restablecida. Enviando sus cambios.'});
+Object.assign(I18N.pt,{vb_copy:'Copiar',vb_study:'Estudar',vb_more:'Mais',vb_ins:'Inserir',net_pill:'Sem internet',sv_only:'Só neste aparelho',sv_at:'Salvo às {h}',em_info_d:'Data, local, tempo e anotações',em_org_d:'Mover, duplicar e ir até um ponto',tb_fmt_g:'Formatar',tb_ins_g:'Inserir',sv_dev:'Salvo no aparelho',net_off:'Sem internet. Tudo o que você escrever fica salvo neste aparelho.',net_back:'Conexão de volta. Enviando suas alterações.'});
+Object.assign(I18N.es,{vb_copy:'Copiar',vb_study:'Estudiar',vb_more:'Más',vb_ins:'Insertar',net_pill:'Sin internet',sv_only:'Solo en este equipo',sv_at:'Guardado a las {h}',em_info_d:'Fecha, lugar, tiempo y notas',em_org_d:'Mover, duplicar e ir a un punto',tb_fmt_g:'Formato',tb_ins_g:'Insertar',sv_dev:'Guardado en el equipo',net_off:'Sin internet. Todo lo que escriba queda guardado en este equipo.',net_back:'Conexión restablecida. Enviando sus cambios.'});
 Object.assign(I18N.pt,{p_now:'Agora'});
 Object.assign(I18N.es,{p_now:'Ahora'});
 Object.assign(I18N.pt,{org_go:'Ir para',org_dupd:'Duplicado logo abaixo. Toque em Desfazer se não quiser.'});
@@ -3135,7 +3135,10 @@ function bibleHtml(){const l=bver();const B=BIB[l];const names=t('books',null,vl
   else{const ch=(B[BV.b]||[])[BV.c-1]||[];
     body=`<div class="verses">${ch.map((v,i)=>v?`<button class="vs" data-act="bSel" data-v="${i+1}" aria-pressed="${BV.sel.has(i+1)}"><sup>${i+1}</sup>${esc(v)}</button>`:'').join('')}</div>${sermBibleHtml(BV.b,BV.c,[...BV.sel])}`}
   const sel=[...BV.sel];const srxN=!BV.fav&&B&&body.includes('class="srx"')?sermonsFor(BV.b,BV.c,sel).length:0;const head=`<div class="between"><h1 class="h">${esc(t('nav_bible'))}</h1><button class="btn sm ghost" data-act="bVer">${esc(verLabel(l))}${ic('down')}</button></div>`;
-  const chips=`<div class="chips"><button class="chip" data-act="bMode" data-f="0" aria-pressed="${!BV.fav}">${esc(t('b_read'))}</button><button class="chip" data-act="bMode" data-f="1" aria-pressed="${BV.fav}">${ic('star')}${esc(t('b_favs_s'))}</button>${srxN?`<button class="chip srx-chip" data-act="srxGo">${ic('doc')}${esc(t('sr_chip',{n:srxN}))}</button>`:''}${!BV.fav&&B&&window.mpEst?`<button class="chip es-chip" data-es="studyCh">${ic('study')}${esc(t('es_study_ch'))}</button>`:''}</div>`;
+  const xr=!BV.fav&&rpToday();const chs=xr&&!xr.fin&&xr.day<=xr.cur?rpDay(xr.R.k,xr.day):[];
+  const today=chs.length?`<button class="b-today" data-act="rpRead" data-d="${xr.day}"><span class="dx-gl sm">${ic('bible')}</span><span class="b-tt"><b>${esc(t('hj_read'))}</b><span>${esc(rpLabel(chs,lxLang()))}</span></span>${ic('next')}</button>`:'';
+  const seg=`<div class="seg b-seg"><button data-act="bMode" data-f="0" aria-pressed="${!BV.fav}">${esc(t('b_read'))}</button><button data-act="bMode" data-f="1" aria-pressed="${BV.fav}">${esc(t('b_favs_s'))}</button></div>`;
+  const ex=`${srxN?`<button class="chip srx-chip" data-act="srxGo">${ic('doc')}${esc(t('sr_chip',{n:srxN}))}</button>`:''}${!BV.fav&&B&&window.mpEst?`<button class="chip es-chip" data-es="studyCh">${ic('study')}${esc(t('es_study_ch'))}</button>`:''}`;const chips=seg+today+(ex?`<div class="chips">${ex}</div>`:'');
   return`${head}
    <form class="search" data-form="bSearch" role="search">${ic('search')}<input id="bq" type="search" value="${esc(BV.q)}" placeholder="${esc(t('b_search'))}" autocomplete="off" enterkeyhint="search" data-input="bQ"></form>
    ${chips}
@@ -3144,13 +3147,14 @@ function bibleHtml(){const l=bver();const B=BIB[l];const names=t('books',null,vl
      <select class="chap" id="bVers" aria-label="${esc(t('vers'))}"><option value="">${esc(t('vers'))}</option>${Array.from({length:B?((B[BV.b]||[])[BV.c-1]||[]).length:0},(_,i)=>`<option value="${i+1}" ${BV.sel.size===1&&BV.sel.has(i+1)?'selected':''}>${esc(t('vers'))} ${i+1}</option>`).join('')}</select></div>`:''}
    ${body}
    ${sel.length&&!BV.fav?`<div class="vbar"><span class="ref">${esc(refName(BV.b,BV.c,sel,vl(l)))}</span>
-     <button class="iconbtn" data-act="bCopy" aria-label="${esc(t('copy_txt'))}">${ic('copy')}</button>
-     <button class="iconbtn" data-act="bFav" aria-label="${esc(t('act_fav'))}">${ic('star')}</button>
-     <button class="iconbtn" data-act="bCmp" aria-label="${esc(t('cmp'))}">${ic('lang')}</button>
-     <button class="iconbtn" data-act="bXr" aria-label="${esc(t('xr_t'))}">${ic('link')}</button>
-     <button class="iconbtn" data-es="studySel" aria-label="${esc(t('es_study'))}">${ic('study')}</button>
-     <button class="iconbtn" data-act="mapaBib" aria-label="${esc(t('mp_btn'))}">${MP_IC}</button>
-     <button class="btn sm gold" data-act="bIns">${esc(t('ins_s'))}</button></div>`:''}`}
+     <button class="vb-a" data-act="bCopy" aria-label="${esc(t('copy_txt'))}">${ic('copy')}<span>${esc(t('vb_copy'))}</span></button>
+     <button class="vb-a" data-es="studySel" aria-label="${esc(t('es_study'))}">${ic('study')}<span>${esc(t('vb_study'))}</span></button>
+     <button class="vb-a" data-act="vbMore" aria-label="${esc(t('more'))}">${ic('more')}<span>${esc(t('vb_more'))}</span></button>
+     <button class="btn sm gold" data-act="bIns" aria-label="${esc(t('ins_s'))}">${ic('plus')}${esc(t('vb_ins'))}</button></div>`:''}`}
+/* UX PR 6: o que saiu da barra do versículo fica em «Mais», com nome */
+function vbMore(){const l=bver();const sel=[...BV.sel];if(!sel.length)return;
+  const row=(a,icn,tt)=>`<button class="em-row" data-act="vbGo" data-a="${a}"><span class="dx-gl sm">${icn}</span><span class="em-tx"><b>${esc(tt)}</b></span></button>`;
+  openSheet(`<h3>${esc(refName(BV.b,BV.c,sel,vl(l)))}</h3><div class="list4">${row('bFav',ic('star'),t('act_fav'))}${row('bCmp',ic('lang'),t('cmp'))}${row('bXr',ic('link'),t('xr_t'))}${row('mapaBib',MP_IC,t('mp_btn'))}</div>`)}
 function bibleAfter(){const l=bver();if(!BIB[l]&&!BV.err)loadBible(l).then(()=>{if(view.tab==='bible'&&!view.overlay)render()}).catch(()=>{BV.err=true;if(view.tab==='bible')render()});
   const bb=$('#bBook'),bc=$('#bChap');if(bb)bb.onchange=()=>{BV.b=+bb.value;BV.c=1;BV.sel.clear();render()};if(bc)bc.onchange=()=>{BV.c=+bc.value;BV.sel.clear();render()};const bv=$('#bVers');if(bv)bv.onchange=()=>{const v=+bv.value;if(!v)return;BV.sel=new Set([v]);render();setTimeout(()=>{const el=$(`.vs[data-v="${v}"]`);el&&el.scrollIntoView({block:'center',behavior:'smooth'})},60)}}
 let BIDX={};
@@ -3782,7 +3786,7 @@ const ACT={
   mapaBib:()=>mpMapas.passagem(BV.b,BV.c),
   mapaEd:()=>{const s=getSelection();const n=s&&s.anchorNode;const p=n&&(n.nodeType===1?n:n.parentElement);const chip=p&&p.closest&&p.closest('.ed-view p.mapa');
     if(chip){mapChip(chip);return}try{trackRange();edSave()}catch(e){}mpMapas.abrir({modo:'editor'})},
-  bRetry:()=>{BV.err=false;render()},minRetry:()=>{render();minAfter()},
+  bRetry:()=>{BV.err=false;render()},minRetry:()=>{render();minAfter()},vbMore:()=>vbMore(),vbGo:b=>{closeSheet();const f=ACT[b.dataset.a];if(f)f(b)},
   bSel:b=>{const v=+b.dataset.v;BV.sel.has(v)?BV.sel.delete(v):BV.sel.add(v);render()},
   bGo:b=>{BV.b=+b.dataset.b;BV.c=+b.dataset.c;BV.q='';BV.sel=new Set([+b.dataset.v]);render();setTimeout(()=>{const el=$(`.vs[data-v="${b.dataset.v}"]`);el&&el.scrollIntoView({block:'center'})},50)},
   bCopy:()=>{const x=bSelText();copyText(`${x.text}\n— ${x.ref} (${verLabel(x.v)})`).then(()=>toast(t('copied')))},
