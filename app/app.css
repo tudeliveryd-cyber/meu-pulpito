@@ -1722,6 +1722,50 @@ html[data-mode="dark"] .view[data-tab=bible] .bsel .book{background-color:var(--
 .srx-rest{display:contents}
 .srx-more{align-self:flex-start}
 .srx{scroll-margin-top:16px}
+/* B5: Ensaio com retorno */
+.ens{display:flex;flex-direction:column;gap:14px}
+.ens-hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ens-hd .lbl{display:inline-flex;align-items:center;gap:6px;color:var(--gold-ink);font-weight:800}
+.ens-ti{margin:0;font-size:var(--fs-section);line-height:1.3}
+.ens-d{margin:0;line-height:1.5}
+.ens-sum{display:flex;gap:8px;flex-wrap:wrap}
+.ens-sum>div{flex:1 1 0;min-width:88px;background:var(--surface);border-radius:var(--rd-md);box-shadow:var(--card-edge);padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.ens-sum b{font-size:var(--fs-section);font-weight:800}
+.ens-sum span{font-size:var(--fs-caption);color:var(--muted)}
+.ens-sum .warn b{color:var(--warn)}
+.ens-pl,.ens-res{max-height:none}
+.ens-pr{display:flex;flex-direction:column;gap:2px;padding:12px 16px;min-height:44px;justify-content:center;position:relative}
+.ens-pr+.ens-pr::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:1px solid var(--line)}
+.ens-pr>span{font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.ens-pr>small{font-size:var(--fs-caption);color:var(--muted)}
+.ens-pr em.tag{font-style:normal;margin-left:6px;vertical-align:1px}
+.ens-run{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:18px 8px;background:var(--surface);border-radius:var(--rd-lg);box-shadow:var(--card-edge)}
+.ens-k{font-size:var(--fs-caption);font-weight:800;color:var(--gold-ink);letter-spacing:.04em;text-transform:uppercase}
+.ens-pl1{font-family:var(--read);font-size:var(--fs-section);line-height:1.35;overflow-wrap:anywhere}
+.ens-clk{display:flex;flex-direction:column;align-items:center;gap:2px}
+.ens-big{font-size:44px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.ens-bt{gap:10px}.ens-bt .btn{flex:1}
+/* B2: Estudo guiado em 3 etapas */
+.es-steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.es-steps .chip{gap:8px}
+.es-stn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--gold);font-weight:800;font-size:var(--fs-button);flex:none}
+.es-stn.sm{width:22px;height:22px;font-size:var(--fs-caption)}
+html[data-mode="dark"] .es-stn{background:var(--gold);color:var(--on-gold)}
+.es-step{display:flex;flex-direction:column;gap:18px;scroll-margin-top:16px}
+.es-step+.es-step{margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.es-stp{display:flex;align-items:center;gap:12px}
+.es-stt{display:flex;flex-direction:column;gap:2px}
+.es-stt b{font-size:var(--fs-title,22px);font-weight:800;line-height:1.2}
+.es-stt small{font-size:var(--fs-caption);color:var(--muted);font-weight:600}
+.es-step-b{display:flex;flex-direction:column;gap:22px}
+.es-nt{min-height:120px;font-family:var(--read);font-size:var(--fs-body);line-height:1.55;resize:vertical}
+.es-nt-st{min-height:1.2em}
+.es-mk{gap:10px;flex-wrap:wrap}
+@media (min-width:900px){
+  .view[data-tab=psg] #esPsg{display:block}
+  .view[data-tab=psg] .es-step-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 28px;align-items:start}
+  .view[data-tab=psg] .es-step-b>.es-sec:first-child{grid-column:1/-1}
+}
 /* B3: área «Hoje» no Início */
 .hj4{display:flex;flex-direction:column;gap:10px}
 .hj-hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -1733,6 +1777,34 @@ html[data-mode="dark"] .view[data-tab=bible] .bsel .book{background-color:var(--
 .hj-tx b{font-size:var(--fs-button);font-weight:700;line-height:1.3}
 .hj-tx span{font-size:var(--fs-caption);color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
 .hj-empty{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:var(--surface);border-radius:var(--rd-lg);box-shadow:var(--card-edge);padding:14px 16px;color:var(--muted);font-size:var(--fs-meta,14px);line-height:1.5}
+/* UX PR 4: Editor. Etiquetas numa linha, «⋯» com o resto, salvamento com texto, barra em dois grupos */
+.em-tags{display:flex;align-items:center;gap:8px;width:100%;min-width:0;flex-wrap:nowrap}
+.em-tags>.tag{flex:none;white-space:nowrap}
+.em-tags>.tag[data-act=edCat],.em-tags>.tag[data-act=edSer]{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;display:block;line-height:34px}
+.ed-meta .em-more{width:44px;justify-content:center;padding:0}
+.em-wc{margin-left:auto;align-self:center;font-size:var(--fs-caption);white-space:nowrap}
+@media (max-width:520px){.em-wc{display:none}}
+.em-row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 14px;text-align:left}
+.em-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.em-tx b{font-size:var(--fs-button);font-weight:700}
+.em-tx span{font-size:var(--fs-caption);color:var(--muted)}
+@media (max-width:420px){.saved .st{display:inline;overflow:hidden;text-overflow:ellipsis}}
+.tb .fmt .fmt-sep{flex:none;width:1px;align-self:stretch;margin:8px 4px;background:var(--line)}
+@media (max-width:420px){.saved .sv-at .sv-w{display:none}}
+/* UX PR 3: estados padrão */
+.st-err{align-items:center}
+.st-ic{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--dangerbg);color:var(--danger)}
+.st-ic svg,.st-ic .i{width:20px;height:20px}
+#netBar.pill{left:auto;right:12px;margin:0;padding:6px 12px;font-size:var(--fs-caption);font-weight:700}
+/* UX PR 2: cabeçalho e «voltar» padrão. Toda subtela começa com «‹ Tela de origem» (44 px) e o título de 26 px */
+.subhead{flex-direction:column;align-items:flex-start;gap:2px;margin-left:0}
+.subhead .h{font-size:26px;line-height:1.15}
+.bk{display:inline-flex;align-items:center;gap:2px;align-self:flex-start;min-height:44px;margin:-6px 0 -4px -10px;padding:0 12px 0 4px;border-radius:var(--rd-pill);font-size:var(--fs-button);font-weight:700;color:var(--gold-ink);background:none}
+.bk svg,.bk .i{width:22px;height:22px;flex:none}
+.bk:hover{background:var(--chip)}
+.bk:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+html[data-mode="dark"] .bk{color:var(--gold)}
+.es-crumb.bk{margin:-6px 0 -4px -10px;padding:0 12px 0 4px;min-height:44px}
 /* B7: jornada do visitante e «Esta semana» (Minha Igreja) */
 .vj-tags{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
 .vj-st{display:flex;flex-wrap:wrap;gap:8px}
@@ -1749,3 +1821,65 @@ html[data-mode="dark"] .vj-b[aria-pressed="true"] .vj-n{background:var(--on-gold
 .ig-more{width:100%;text-align:left}
 .ig-more summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--gold-ink)}
 .ig-see{align-self:center}
+/* B4: visão «Ano» na Agenda */
+.yr-bar{display:flex;align-items:center;justify-content:center;gap:14px}
+.yr-y{font-size:var(--fs-title,22px);font-weight:800;font-variant-numeric:tabular-nums}
+.yr-d{margin:0;line-height:1.5}
+.yr-ms{display:flex;flex-direction:column;gap:22px}
+.yr-m{display:flex;flex-direction:column;gap:10px;scroll-margin-top:12px}
+.yr-hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.yr-hd>b{font-size:var(--fs-section);font-weight:800}
+.yr-m.now .yr-hd>b{color:var(--gold-ink)}
+.yr-th{max-width:60%;text-align:right;overflow-wrap:anywhere}
+.yr-sd{display:flex;gap:6px;flex-wrap:wrap}
+.yr-row{display:flex;align-items:center;gap:12px;padding:10px 16px;min-height:56px;width:100%;text-align:left;position:relative}
+.yr-row+.yr-row::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:1px solid var(--line)}
+.yr-row>.i{color:var(--faint);flex:none}
+.yr-row:disabled{cursor:default}
+.yr-row.empty .yr-tx b{font-weight:600;color:var(--muted)}
+.yr-dt{display:flex;flex-direction:column;align-items:center;width:40px;flex:none;line-height:1.1}
+.yr-dt b{font-size:var(--fs-section);font-weight:800}
+.yr-dt small{font-size:var(--fs-caption);color:var(--muted);text-transform:uppercase}
+.yr-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+.yr-tx b{font-size:var(--fs-button);line-height:1.3;overflow-wrap:anywhere}
+.yr-tx>span:not(.tag){font-size:var(--fs-caption);color:var(--muted)}
+.yr-ser{display:inline-flex;align-items:center;gap:4px}
+.yr-past{display:flex;flex-direction:column;gap:22px}
+.yr-past>summary{cursor:pointer;font-weight:700;color:var(--gold-ink);min-height:44px;display:flex;align-items:center}
+.yr-past[open]>summary{margin-bottom:12px}
+.yr-stats{display:flex;flex-direction:column;gap:10px;background:var(--surface);border-radius:var(--rd-lg);box-shadow:var(--card-edge);padding:16px}
+.yr-sc{display:flex;flex-direction:column;gap:6px}
+.yr-chips{display:flex;gap:6px;flex-wrap:wrap}
+.wk-tx{min-height:46vh;font-family:var(--read);font-size:var(--fs-body);line-height:1.55;resize:vertical}
+.wk-bt{gap:8px;flex-wrap:wrap}.wk-bt .btn{flex:1 1 auto}
+/* UX PR 8: Configurações em grupos com nome; «×» das categorias com alvo de 44 px */
+.pf-h{margin:14px 2px -2px;font-family:var(--head);font-size:var(--fs-caption);font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.catlist .tag button{position:relative;display:inline-grid;place-items:center;min-width:24px;min-height:24px}
+.catlist .tag button::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+/* UX PR 7: esqueleto de carregamento da Central */
+.es-skel{display:flex;flex-direction:column;gap:10px}
+.es-skel i{display:block;height:52px;border-radius:var(--rd-md);background:linear-gradient(90deg,var(--chip) 0%,var(--surface-2) 50%,var(--chip) 100%);background-size:200% 100%;animation:skel 1.2s ease-in-out infinite}
+.es-skel i:nth-child(2n){width:86%}
+@keyframes skel{from{background-position:200% 0}to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.es-skel i{animation:none}}
+/* UX PR 6: Bíblia. Segmento Ler | Favoritos, «Leitura de hoje», barra do versículo com 3 ações com nome + Mais */
+.b-seg{align-self:flex-start}
+.b-today{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 14px;border-radius:var(--rd-lg);background:var(--surface);box-shadow:var(--card-edge);text-align:left;color:var(--fg)}
+.b-tt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.b-tt b{font-size:var(--fs-button);font-weight:700}
+.b-tt span{font-size:var(--fs-caption);color:var(--muted)}
+.b-today>svg{width:18px;height:18px;color:var(--faint)}
+.vb-a{flex:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:44px;min-height:44px;padding:2px 4px;color:var(--white);font-size:11px;font-weight:700;line-height:1}
+.vb-a svg,.vb-a .i{width:20px;height:20px}
+.vbar .btn.gold{flex:none}
+.em-row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 14px;text-align:left}
+.em-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.em-tx b{font-size:var(--fs-button);font-weight:700}
+[data-act=bMode]{position:relative}
+[data-act=bMode]::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;min-height:100%;transform:translateY(-50%)}
+/* UX PR 5: Sermões. Lista compacta, categoria numa folha */
+.l-catb{display:inline-flex;align-items:center;gap:4px}
+.l-catb svg,.l-catb .i{width:16px;height:16px}
+.l-catr{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 14px;text-align:left}
+.l-catr b{flex:1;min-width:0;font-weight:700}
+.l-catr svg,.l-catr .i{width:18px;height:18px;color:var(--gold-ink)}

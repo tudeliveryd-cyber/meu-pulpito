@@ -68,7 +68,7 @@ wc:'{w} palabras · ~{m} min',models:'Modelos',model_t:'Empezar con un modelo',m
 versions:'Versiones anteriores',ver_none:'Todavía no hay versiones guardadas. Se guarda una cada vez que edita y sale del sermón.',ver_restore:'Restaurar esta versión',ver_restored:'Versión restaurada',words:'palabras',
 trash:'Papelera',trash_n:'Papelera ({n})',trash_empty:'La papelera está vacía.',trash_d:'Lo que eliminas queda aquí 30 días antes de borrarse.',restore_it:'Restaurar',del_forever:'Eliminar para siempre',moved_trash:'Movido a la papelera',restored:'Restaurado',to_trash:'Mover a la papelera',
 i_goal:'Objetivo de la predicación',i_aud:'Público',i_dur:'Duración estimada (min)',i_text:'Texto bíblico principal',i_keys:'Palabras clave',i_prep:'Fecha de preparación',i_pred:'Fecha de predicación',i_place:'Iglesia o lugar',optional:'Todos los campos son opcionales.',
-lib:'Biblioteca',n_new:'Nueva anotación',n_title:'Título',n_text:'Escriba aquí…',n_ref:'Referencia bíblica (opcional)',n_to_s:'Convertir en sermón',n_empty:'Guarde estudios, frases, ilustraciones e ideas para sus próximos sermones.',n_conv:'Sermón creado a partir de la anotación',all:'Todas',n_type:'Tipo',
+lib:'Notas',n_new:'Nueva anotación',n_title:'Título',n_text:'Escriba aquí…',n_ref:'Referencia bíblica (opcional)',n_to_s:'Convertir en sermón',n_empty:'Guarde estudios, frases, ilustraciones e ideas para sus próximos sermones.',n_conv:'Sermón creado a partir de la anotación',all:'Todas',n_type:'Tipo',
 nt_estudio:'Estudio bíblico',nt_frase:'Frase',nt_reflexion:'Reflexión',nt_ilustracion:'Ilustración',nt_nota:'Anotación',nt_idea:'Idea para sermón',nt_ref:'Referencia',
 hist_all:'Historial',hist_n:'{n} predicaciones registradas',hist_none:'Aquí aparecen las predicaciones que registras al salir del Modo Pregar o desde el menú del sermón.',next_tab:'Próximas',
 p_scroll:'Desplazamiento automático',p_speed:'Velocidad',p_font:'Tipo de letra',f_serif:'Clásica',f_sans:'Moderna',f_wide:'Muy legible',p_color:'Color del texto',c_auto:'Auto',p_align:'Alineación',a_left:'Izquierda',a_just:'Justificado',a_center:'Centro',p_margin:'Márgenes',p_pspace:'Espacio entre párrafos',p_dim:'Brillo',bg_sepia:'Sepia',scroll_pause:'Desplazamiento en pausa',scroll_end:'Fin del mensaje',g_read:'Lectura',g_screen:'Pantalla',g_nav:'Predicación',
@@ -126,7 +126,7 @@ wc:'{w} palavras · ~{m} min',models:'Modelos',model_t:'Começar com um modelo',
 versions:'Versões anteriores',ver_none:'Ainda não há versões guardadas. Uma é guardada cada vez que você edita e sai do sermão.',ver_restore:'Restaurar esta versão',ver_restored:'Versão restaurada',words:'palavras',
 trash:'Lixeira',trash_n:'Lixeira ({n})',trash_empty:'A lixeira está vazia.',trash_d:'O que você exclui fica aqui 30 dias antes de ser apagado.',restore_it:'Restaurar',del_forever:'Excluir para sempre',moved_trash:'Movido para a lixeira',restored:'Restaurado',to_trash:'Mover para a lixeira',
 i_goal:'Objetivo da pregação',i_aud:'Público',i_dur:'Duração estimada (min)',i_text:'Texto bíblico principal',i_keys:'Palavras-chave',i_prep:'Data de preparo',i_pred:'Data da pregação',i_place:'Igreja ou lugar',optional:'Todos os campos são opcionais.',
-lib:'Biblioteca',n_new:'Nova anotação',n_title:'Título',n_text:'Escreva aqui…',n_ref:'Referência bíblica (opcional)',n_to_s:'Transformar em sermão',n_empty:'Guarde estudos, frases, ilustrações e ideias para os próximos sermões.',n_conv:'Sermão criado a partir da anotação',all:'Todas',n_type:'Tipo',
+lib:'Notas',n_new:'Nova anotação',n_title:'Título',n_text:'Escreva aqui…',n_ref:'Referência bíblica (opcional)',n_to_s:'Transformar em sermão',n_empty:'Guarde estudos, frases, ilustrações e ideias para os próximos sermões.',n_conv:'Sermão criado a partir da anotação',all:'Todas',n_type:'Tipo',
 nt_estudio:'Estudo bíblico',nt_frase:'Frase',nt_reflexion:'Reflexão',nt_ilustracion:'Ilustração',nt_nota:'Anotação',nt_idea:'Ideia de sermão',nt_ref:'Referência',
 hist_all:'Histórico',hist_n:'{n} pregações registradas',hist_none:'Aqui aparecem as pregações que você registra ao sair do Modo Pregar ou pelo menu do sermão.',next_tab:'Próximas',
 p_scroll:'Rolagem automática',p_speed:'Velocidade',p_font:'Tipo de letra',f_serif:'Clássica',f_sans:'Moderna',f_wide:'Bem legível',p_color:'Cor do texto',c_auto:'Auto',p_align:'Alinhamento',a_left:'Esquerda',a_just:'Justificado',a_center:'Centro',p_margin:'Margens',p_pspace:'Espaço entre parágrafos',p_dim:'Brilho',bg_sepia:'Sépia',scroll_pause:'Rolagem pausada',scroll_end:'Fim da mensagem',g_read:'Leitura',g_screen:'Tela',g_nav:'Pregação',
@@ -429,11 +429,11 @@ function dxHtml(){const inEd=DX.ctx==='ed';
 function dxAllHtml(){return DXK.map(([k,tl])=>`<div class="dx-allsec"><div class="between"><span class="sect">${esc(t(tl))}</span><button class="lnk" data-dx="seeall" data-k="${k}">${esc(t('see_all'))}</button></div>${dxResHtml(k)}</div>`).join('')}
 async function dxAll(host,q){DX.qa=q;DXK.forEach(([k])=>DX.q[k]=q);const paint=()=>{const el=$('.dx-allres',host);if(el)el.innerHTML=q.trim()?dxAllHtml():''};paint();
   if(!q.trim())return;const miss=DXK.map(x=>x[0]).filter(k=>!(k==='b'?BIX:LXI[k]));if(miss.length){await Promise.all(miss.map(dxLoad));if(DX.qa===q)paint()}}
-function dxListHtml(v){const L=dxHists(),F=dxFavs();const back=`<button class="lnk dx-back" data-dx="hub">${ic('back')}${esc(t('dx_back'))}</button>`;
+function dxListHtml(v){const L=dxHists(),F=dxFavs();const back=`<button class="lnk dx-back bk" data-dx="hub">${ic('back')}${esc(t('dx_back'))}</button>`;
   if(v==='fav')return back+`<h2 class="dx-h2">${esc(t('dx_fav'))}</h2>`+(F.length?`<div class="res">${F.map((f,i)=>`<div class="dx-row"><button data-dx="open" data-k="${f.k}" data-id="${esc(f.id)}"><b>${esc(t(f.k==='h'?'dx_h':f.k==='a'?'dx_ar':f.k==='g'?'dx_g':'dx_b'))}</b><span ${f.k==='h'?'':''}>${esc(f.t)}</span>${f.s?`<small>${esc(f.s)}</small>`:''}</button><button class="iconbtn" data-dx="fdel" data-i="${i}" aria-label="${esc(t('dx_x'))}">${ic('trash')}</button></div>`).join('')}</div>`:`<div class="empty"><p style="margin:0">${esc(t('dx_nofav'))}</p></div>`);
   return back+`<div class="between"><h2 class="dx-h2">${esc(t('dx_hist'))}</h2>${L.length?`<button class="lnk" data-dx="hclr">${esc(t('dx_hclr'))}</button>`:''}</div>`+(L.length?`<div class="res">${L.map((h,i)=>`<div class="dx-row"><button data-dx="hq" data-i="${i}"><b>${esc(t(h.k==='h'?'dx_h':h.k==='a'?'dx_ar':h.k==='g'?'dx_g':'dx_b'))}</b><span>${esc(h.q)}</span><small>${esc(relDate(h.at))}</small></button><button class="iconbtn" data-dx="hdel" data-i="${i}" aria-label="${esc(t('dx_x'))}">${ic('x')}</button></div>`).join('')}</div>`:`<div class="empty"><p style="margin:0">${esc(t('dx_nohist'))}</p></div>`)}
 function dxDicHtml(k){const tl=k==='b'?'dx_b':k==='h'?'dx_h':k==='a'?'dx_ar':'dx_g';
-  return`<button class="lnk dx-back" data-dx="hub">${ic('back')}${esc(t('dx_back'))}</button>
+  return`<button class="lnk dx-back bk" data-dx="hub">${ic('back')}${esc(t('dx_back'))}</button>
    <div class="row"><span class="dx-gl dx-gl-${k} sm">${dxGlyph[k]}</span><h2 class="dx-h2" style="flex:1">${esc(t(tl))}</h2></div>
    <label class="search">${ic('search')}<input class="dx-q" type="search" value="${esc(DX.q[k])}" placeholder="${esc(t('dx_ph_'+k))}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label>
    <div class="dx-res">${dxResHtml(k)}</div>
@@ -630,7 +630,7 @@ function curSearch(q){const d=CUR;const l=cuL();const tk=norm(q).replace(/[^a-z0
   const out=[];d.ix.forEach((ix,i)=>{let s=0;for(const w of tk){const hq=Math.max(ix[l].includes(' '+w+' ')?3:ix[l].includes(' '+w)?2:0,ix[1-l].includes(' '+w)?1:0);const ha=ix[2+l].includes(' '+w)?1:0;s+=hq||ha}if(s)out.push([i,s])});
   const top=out.length?Math.max(...out.map(x=>x[1])):0;return out.filter(x=>x[1]>=Math.max(1,top*0.5)).sort((a,b)=>b[1]-a[1]).map(x=>d.e[x[0]])}
 function curHtml(){const l=cuL();
-  const head=`<div class="subhead"><button class="iconbtn" data-act="back" aria-label="${esc(t('close'))}">${ic('back')}</button><h1 class="h">${esc(t('cu_t'))}</h1></div>
+  const head=`<div class="subhead">${bkBtn('data-act="back"',backLbl())}<h1 class="h">${esc(t('cu_t'))}</h1></div>
    <label class="search cu-search">${ic('search')}<input id="cuQ" type="search" value="${esc(CV.q)}" placeholder="${esc(t('cu_ph'))}" autocomplete="off" enterkeyhint="search"></label>`;
   if(!CUR)return head+`<div class="empty"><p style="margin:0">${esc(t('dx_load'))}</p></div>`;
   const chips=`<div class="chips">${[['',t('cu_all')],['fav',t('cu_fav')],['hist',t('cu_hist')],...Object.entries(CUR.cats).map(([k,v])=>[k,v[l]])].map(([k,v])=>`<button class="chip" data-cu="cat" data-k="${k}" aria-pressed="${CV.cat===k}">${k==='fav'?ic('star'):k==='hist'?ic('undo'):''}${esc(v)}</button>`).join('')}</div>`;
@@ -1082,9 +1082,15 @@ window.mpC6={lsSet:(k,v)=>ls.set(k,v),cloudFail,setSync,syncMsg:()=>sync.msg,fai
 const syncHtml=()=>`<span class="dot ${sync.ok?'ok':''}"></span>${esc(t(sync.msg))}`;
 /* indicador do editor: salvo na conta, ou salvo no aparelho esperando sinal */
 const svPend=()=>!localMode&&['sync_pend','sync_off','sync_fail','sync_err'].includes(sync.msg);
-const savedHtml=()=>svPend()?`<span class="dot warn"></span><span class="st">${esc(t('sv_dev'))}</span>`:ic('check')+`<span class="st">${esc(t('saved'))}</span>`;
+const savedHtml=()=>{if(svPend())return`<span class="dot warn"></span><span class="st">${esc(t('sv_only'))}</span>`;const at=E&&E.s&&E.s.updated;
+  if(!at)return ic('check')+`<span class="st">${esc(t('saved'))}</span>`;const h=new Date(at).toLocaleTimeString(prefs.ui==='pt'?'pt-BR':'es',{hour:'2-digit',minute:'2-digit'});
+  return ic('check')+`<span class="st sv-at" aria-label="${esc(t('sv_at',{h}))}"><span class="sv-w">${esc(t('saved'))} </span><span class="sv-h">${esc(h)}</span></span>`};
+/* UX PR 3: estados padrão. Erro = frase + «Tentar de novo» (mesmo componente em toda carga) */
+const errBox=(msg,attrs)=>`<div class="empty st-err" role="alert"><span class="st-ic" aria-hidden="true">${ic('x')}</span><p style="margin:0">${esc(msg)}</p><button class="btn dark" ${attrs}>${esc(t('retry'))}</button></div>`;
 function netBar(){let b=$('#netBar');const off=navigator.onLine===false;if(!b){if(!off)return;b=document.createElement('div');b.id='netBar';b.setAttribute('role','status');document.body.appendChild(b)}
-  b.className=off?'off':'back';b.innerHTML=`<span class="dot ${off?'warn':'ok'}"></span>${esc(t(off?'net_off':'net_back'))}`;clearTimeout(netBar._t);netBar._t=setTimeout(()=>b.remove(),off?6000:3500)}
+  b.className=off?'off':'back';b.innerHTML=`<span class="dot ${off?'warn':'ok'}"></span>${esc(t(off?'net_off':'net_back'))}`;clearTimeout(netBar._t);
+  // sem internet: depois do aviso completo fica só uma pílula discreta «Sem internet» enquanto durar
+  netBar._t=setTimeout(()=>{if(navigator.onLine===false){b.className='off pill';b.innerHTML=`<span class="dot warn"></span>${esc(t('net_pill'))}`}else b.remove()},off?6000:3500)}
 window.addEventListener('offline',netBar);window.addEventListener('online',netBar);setTimeout(netBar,1200);
 
 /* Gravação na nuvem agrupada: o aparelho guarda na hora (localStorage); o Firestore recebe só depois de uma pausa
@@ -1110,7 +1116,7 @@ function delEvent(id){agenda=agenda.filter(x=>x.id!==id);cacheAll();if(cols)cols
 function putMeta(){meta.updated=Date.now();cacheAll();if(cols)cols.m.set(JSON.parse(JSON.stringify(meta))).catch(cloudFail)}
 
 /* ===== Panel del administrador (solo el dueño) · estadísticas y acceso ===== */
-const ADMIN_EMAIL='tudeliveryd@gmail.com';const APP_VER='v196';
+const ADMIN_EMAIL='tudeliveryd@gmail.com';const APP_VER='v211';
 function isAdmin(){return !!(authU&&(authU.email||'').toLowerCase()===ADMIN_EMAIL)}
 let planState=null,blocked=false;
 function track(k){try{const u=ls.get('mp.uses',{});u[k]=(u[k]||0)+1;ls.set('mp.uses',u)}catch(e){}}
@@ -1591,7 +1597,7 @@ function esRetry(){if(window.mpEst||esTry)return;esTry=true;render();
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-es-retry]'))esRetry()});
 window.addEventListener('online',()=>{if(!window.mpEst&&window.mpEstErr)esRetry()});
 const esWait=()=>!window.mpEstErr||esTry?`<div class="empty"><p style="margin:0">${esc(t('es_load'))}</p></div>`
-  :`<div class="empty"><p style="margin:0">${esc(t('es_fail'))}</p><button class="btn dark" data-es-retry>${esc(t('es_retry'))}</button></div>`;
+  :errBox(t('es_fail'),'data-es-retry');
 const WIDE=matchMedia('(min-width:768px) and (min-height:560px)');
 function drawNav(){$('#navIn').innerHTML=`<div class="nav-brand" aria-hidden="true"><span class="mark"><img class="b-d" src="mark.png" alt=""><img class="b-l" src="mark-light.png" alt=""></span><span class="wordmark"><b><span class="w1">MEU</span> <span class="w2">PÚLPITO</span></b><small class="nb-tag">${esc(t('tagline'))}</small></span></div><button class="nav-new" data-act="new">${ic('plus')}<span>${esc(t('new_sermon'))}</span></button>`
   +TABS.map(([k,i,l])=>`<button data-act="tab" data-k="${k}" ${navOn(k)?'aria-current="page"':''}>${ic(i)}<span>${esc(t(l))}</span></button>`).join('')
@@ -1627,7 +1633,12 @@ window.mpApp={$,$$,esc,ic,norm,t,I18N,toast,copyText,openSheet,closeSheet,go,ren
   loadCur:()=>loadCur(),cur:()=>CUR,curSearch:q=>curSearch(q),curOpen:id=>curOpen(id),curFree:id=>curFree(id),curDay:()=>CUR&&CUR.by[curDayId()],cuL:()=>cuL(),
   curGo:q=>{CV.q=q||'';CV.cat='';go('cur')},
   xrLoad:b=>xrLoad(b),xrList:(b,c,v)=>xrList(b,c,v),xrItemsHtml:(l,lang,m)=>xrItemsHtml(l,lang,m),xrGo:c=>xrGo(c),xrSheet:(b,c,v,l)=>xrSheet(b,c,v,l),
-  chooseSermon:cb=>chooseSermon(cb),insertHtmlInto:(id,html)=>insertHtmlInto(id,html),inEditor:()=>view.overlay==='editor'&&!!E,insertHere:html=>insertHtmlAfterCaret(html)};
+  chooseSermon:cb=>chooseSermon(cb),insertHtmlInto:(id,html)=>insertHtmlInto(id,html),
+  // B2: sermão novo a partir do Estudo guiado (respeita o limite do plano Grátis) e anotações do estudo numa anotação comum
+  newSermonHtml:html=>{if(!canNewSermon())return null;const s={id:uid(),html:cleanHtml(html),lang:prefs.ui,fav:false,created:Date.now(),log:[],v:2};putSermon(s,{silent:true});openEditor(s.id);return s.id},
+  studyNote:(b,c,vs)=>liveN().find(n=>n.type==='estudio'&&(p=>p&&p.b===b&&p.ch===c&&String(p.vs||'')===String(vs||''))(parseRef(n.ref||''))),
+  saveStudyNote:(b,c,vs,ref,title,text)=>{let n=liveN().find(x=>x.type==='estudio'&&(p=>p&&p.b===b&&p.ch===c&&String(p.vs||'')===String(vs||''))(parseRef(x.ref||'')));
+    if(!n){if(!String(text||'').trim())return null;n={id:uid(),type:'estudio',title,text:'',ref,created:Date.now()}}n=Object.assign({},n,{text});putNote(n,{silent:true});return n.id},inEditor:()=>view.overlay==='editor'&&!!E,insertHere:html=>insertHtmlAfterCaret(html)};
 
 /* =========================================================
    INICIO
@@ -1742,11 +1753,11 @@ function homeHtml(){if(!CUR&&!homeHtml._cl){homeHtml._cl=1;loadCur().then(()=>{i
   ${favs.length?`<div style="display:flex;flex-direction:column;gap:10px">
     <div class="between"><span class="sect">${esc(t('favorites'))}</span><button class="lnk" data-act="list" data-f="fav">${esc(t('see_all'))}</button></div>
     <div class="favrow">${favs.slice(0,8).map(favCard).join('')}</div></div>`:''}
-  <div class="stats">
+  ${NS?`<div class="stats">
     <button class="stat" data-act="list" data-f="all"><b>${NS}</b><span>${esc(t('st_total'))}</span></button>
     <button class="stat" data-act="list" data-f="done"><b>${S.filter(isPreached).length}</b><span>${esc(t('st_done'))}</span></button>
     <button class="stat" data-act="list" data-f="fav"><b>${favs.length}</b><span>${esc(t('st_fav'))}</span></button>
-  </div>
+  </div>`:''}
   </div><div class="h-col">
   ${devoCardHtml()}
   <div class="rec2"><button data-act="recG"><span class="rc-ic">${ic('mic')}</span><span class="rc-tx"><b>${esc(t('rc2_a'))}${isPremium()?'':audLeft()?` <span class="cu-lock">${esc(t('aud_tag',{n:audLeft()}))}</span>`:` <span class="cu-lock" aria-label="Premium">Premium</span>`}</b><span>${esc(t('rc2_ad'))}</span></span></button>
@@ -1815,8 +1826,8 @@ function upHtml(up,skip){const L=up.filter(e=>e!==skip).slice(0,3);if(!L.length&
    :`<div class="up-empty"><span class="sub">${esc(t('up_none'))}</span><button class="btn sm ghost" data-act="tab" data-k="agenda">${ic('plus')}${esc(t('up_add'))}</button></div>`}</div>`}
 Object.assign(I18N.pt,{so_t:'Ordenar',so_upd:'Editados por último',so_title:'Título (A–Z)',so_new:'Criados recentemente',so_old:'Mais antigos',lf_clear:'Limpar filtros'});
 Object.assign(I18N.es,{so_t:'Ordenar',so_upd:'Editados por último',so_title:'Título (A–Z)',so_new:'Creados recientemente',so_old:'Más antiguos',lf_clear:'Quitar filtros'});
-Object.assign(I18N.pt,{sv_dev:'Salvo no aparelho',net_off:'Sem internet. Tudo o que você escrever fica salvo neste aparelho.',net_back:'Conexão de volta. Enviando suas alterações.'});
-Object.assign(I18N.es,{sv_dev:'Guardado en el equipo',net_off:'Sin internet. Todo lo que escriba queda guardado en este equipo.',net_back:'Conexión restablecida. Enviando sus cambios.'});
+Object.assign(I18N.pt,{pf_g_acc:'Conta, aparência e Bíblia',pf_g_serm:'Sermões',pf_g_data:'Dados e cópias',pf_g_sec:'Segurança',pf_g_sub:'Assinatura',pf_g_priv:'Comunidade e privacidade',pf_g_share:'Compartilhar e apresentar',pf_g_media:'Gravações e vídeos',pf_g_help:'Ajuda',pf_g_ai:'Inteligência artificial',pf_g_adm:'Administração',vb_copy:'Copiar',vb_study:'Estudar',vb_more:'Mais',vb_ins:'Inserir',net_pill:'Sem internet',sv_only:'Só neste aparelho',sv_at:'Salvo às {h}',em_info_d:'Data, local, tempo e anotações',em_org_d:'Mover, duplicar e ir até um ponto',tb_fmt_g:'Formatar',tb_ins_g:'Inserir',sv_dev:'Salvo no aparelho',net_off:'Sem internet. Tudo o que você escrever fica salvo neste aparelho.',net_back:'Conexão de volta. Enviando suas alterações.'});
+Object.assign(I18N.es,{pf_g_acc:'Cuenta, apariencia y Biblia',pf_g_serm:'Sermones',pf_g_data:'Datos y copias',pf_g_sec:'Seguridad',pf_g_sub:'Suscripción',pf_g_priv:'Comunidad y privacidad',pf_g_share:'Compartir y presentar',pf_g_media:'Grabaciones y videos',pf_g_help:'Ayuda',pf_g_ai:'Inteligencia artificial',pf_g_adm:'Administración',vb_copy:'Copiar',vb_study:'Estudiar',vb_more:'Más',vb_ins:'Insertar',net_pill:'Sin internet',sv_only:'Solo en este equipo',sv_at:'Guardado a las {h}',em_info_d:'Fecha, lugar, tiempo y notas',em_org_d:'Mover, duplicar e ir a un punto',tb_fmt_g:'Formato',tb_ins_g:'Insertar',sv_dev:'Guardado en el equipo',net_off:'Sin internet. Todo lo que escriba queda guardado en este equipo.',net_back:'Conexión restablecida. Enviando sus cambios.'});
 Object.assign(I18N.pt,{p_now:'Agora'});
 Object.assign(I18N.es,{p_now:'Ahora'});
 Object.assign(I18N.pt,{org_go:'Ir para',org_dupd:'Duplicado logo abaixo. Toque em Desfazer se não quiser.'});
@@ -1913,7 +1924,10 @@ function doyDate(n){const y=new Date().getFullYear();return new Date(y,0,n+(isLe
 function vText(ref,L){const B=BIB[vkey(prefs.bibleVer||L)]||BIB[vkey(L)];const m=String(ref).match(/^(\d+)\.(\d+)\.(\d+)(?:-(\d+))?$/);if(!B||!m)return'';const c=(B[+m[1]]||[])[+m[2]-1]||[];const out=[];for(let v=+m[3];v<=(+m[4]||+m[3]);v++)if(c[v-1])out.push(c[v-1]);return out.join(' ')}
 const eref=(r,L)=>`<button class="tag eref" data-eref="${esc(refStr(r,L))}">${esc(refStr(r,L))}</button>`;
 function minNeedBible(){const L=lxLang();const k=vkey(prefs.bibleVer||L);if(!BIB[k])loadBible(prefs.bibleVer||L).then(()=>{if(MINT.includes(view.tab))render()}).catch(()=>{})}
-function minHead(title){return`<div class="subhead"><button class="iconbtn" data-act="back" aria-label="${esc(t('close'))}">${ic('back')}</button><h1 class="h">${esc(title)}</h1></div>`}
+/* Cabeçalho padrão das subtelas (UX PR 2): «‹ Tela de origem» de 44 px e o título embaixo */
+function backLbl(){const p=view.prev&&!SUBP.includes(view.prev)?view.prev:'home';return t({home:'nav_home',list:'nav_list',bible:'nav_bible',est:'nav_est',agenda:'nav_agenda',dic:'nav_dic'}[p]||'nav_home')}
+const bkBtn=(attrs,lbl)=>`<button class="bk" ${attrs}>${ic('back')}<span>${esc(lbl)}</span></button>`;
+function minHead(title){return`<div class="subhead">${bkBtn('data-act="back"',backLbl())}<h1 class="h">${esc(title)}</h1></div>`}
 function minNewSermon(title,html){if(!canNewSermon())return;[...$$('.ov')].filter(o=>!o._lock).forEach(o=>closeSheet(o));openEditor(null,{id:uid(),html:`<h1>${esc(title)}</h1>${html}`,lang:'',category:'',fav:false,created:Date.now(),log:[],v:2})}
 /* Devocional como imagem para Status (1080×1920) e Instagram (1080×1350) */
 function loadImg(src){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src})}
@@ -1991,7 +2005,7 @@ function sugHtml(){const L=lxLang(),l=mL();if(!MIN.sg)return minHead(t('sg_t'))+
   if(!o&&sq){const hits=[];O.forEach(oc=>oc.s.forEach((x,i)=>{if(ilNorm([oc.n[l],x.t[l],refStr(x.v,L),x.i[l],x.a[l],...x.p.map(p=>p.t[l]+' '+refStr(p.v,L))].join(' ')).includes(sq))hits.push({oc,x,i})}));
     return minHead(t('sg_t'))+ctBox('sgQ',t('sg_ph'),SG.q)+`<p class="sub" style="margin:0;font-size:var(--fs-caption,12px)">${esc(t(hits.length===1?'ct_res1':'ct_res',{n:hits.length}))}</p><div class="sg-list">${hits.length?hits.map(h=>`<button class="sg-card lc-it" data-sg="occ" data-k="${esc(h.oc.k)}" data-i="${h.i}"><span class="il-tag">${esc(h.oc.n[l])}</span><div class="between"><b>${esc(h.x.t[l])}</b>${isPremium()||h.i===0?'':`<span class="cu-lock">Premium</span>`}</div><span class="sg-v">${esc(refStr(h.x.v,L))}</span><span class="sub" style="font-size:var(--fs-meta,13px);line-height:1.45">${esc(h.x.p.map(p=>p.t[l]).join(' · '))}</span></button>`).join(''):`<div class="empty"><p style="margin:0">${esc(t('sg_none'))}</p></div>`}</div>`}
   if(!o)return minHead(t('sg_t'))+`<p class="sub" style="margin:0 0 4px;line-height:1.5">${esc(t('sg_d'))}</p>`+ctBox('sgQ',t('sg_ph'),SG.q)+`<div class="mn-grid">${O.map(x=>`<button class="mn-it" data-sg="occ" data-k="${esc(x.k)}"><b>${esc(x.n[l])}</b><span>${esc(x.d[l])}</span></button>`).join('')}</div>`;
-  return minHead(o.n[l])+`<button class="lnk dx-back" data-sg="back">${ic('back')}${esc(t('sg_all'))}</button><p class="sub" style="margin:0;line-height:1.5">${esc(o.d[l])}</p>
+  return minHead(o.n[l])+`<button class="lnk dx-back bk" data-sg="back">${ic('back')}${esc(t('sg_all'))}</button><p class="sub" style="margin:0;line-height:1.5">${esc(o.d[l])}</p>
    <div class="sg-list">${o.s.map((x,i)=>{const free=isPremium()||i===0;return`<div class="sg-card${free?'':' sg-lk'}" id="sg${i}"><div class="between"><b>${esc(x.t[l])}</b>${free?'':`<span class="cu-lock">Premium</span>`}</div><span class="sg-v">${eref(x.v,L)}</span>
      ${free?`<p>${esc(x.i[l])}</p><ol>${x.p.map(p=>`<li><span>${esc(p.t[l])}</span> ${eref(p.v,L)}</li>`).join('')}</ol><p class="sg-ap"><b>${esc(t('sg_ap'))}:</b> ${esc(x.a[l])}</p><button class="btn sm gold" data-sg="use" data-i="${i}">${ic('pen')}${esc(t('sg_use'))}</button>`:`<button class="btn sm ghost" data-sg="lock">${ic('lock')}${esc(t('sg_unlock'))}</button>`}</div>`}).join('')}</div>`}
 /* Manual do Ministro */
@@ -2001,7 +2015,7 @@ function manHtml(){const L=lxLang(),l=mL();if(!MIN.mn)return minHead(t('mn_t'))+
   if(!c&&mq){const hits=C.filter(x=>ilNorm(x.n[l]+' '+x.d[l]+' '+t('mn_cat_'+x.cat)+' '+x.ordem.map(o=>o.t[l]).join(' ')).includes(mq));
     return minHead(t('mn_t'))+ctBox('mnQ',t('mn_ph'),MN.q)+`<p class="sub" style="margin:0;font-size:var(--fs-caption,12px)">${esc(t(hits.length===1?'ct_res1':'ct_res',{n:hits.length}))}</p><div class="mn-grid">${hits.length?hits.map(x=>`<button class="mn-it" data-mn="open" data-k="${esc(x.k)}"><span class="il-tag">${esc(t('mn_cat_'+x.cat))}</span><b>${esc(x.n[l])}</b><span>${esc(x.d[l])}</span>${isPremium()||MAN_FREE.includes(x.k)?'':`<span class="cu-lock">Premium</span>`}</button>`).join(''):`<div class="empty"><p style="margin:0">${esc(t('mn_none'))}</p></div>`}</div>`}
   if(!c){const cats=[...new Set(C.map(x=>x.cat))];return minHead(t('mn_t'))+`<p class="sub" style="margin:0 0 4px;line-height:1.5">${esc(t('mn_d'))}</p>`+ctBox('mnQ',t('mn_ph'),MN.q)+cats.map(k=>`<span class="sect">${esc(t('mn_cat_'+k))}</span><div class="mn-grid">${C.filter(x=>x.cat===k).map(x=>`<button class="mn-it" data-mn="open" data-k="${esc(x.k)}"><b>${esc(x.n[l])}</b><span>${esc(x.d[l])}</span>${isPremium()||MAN_FREE.includes(x.k)?'':`<span class="cu-lock">Premium</span>`}</button>`).join('')}</div>`).join('')}
-  return minHead(c.n[l])+`<button class="lnk dx-back" data-mn="back">${ic('back')}${esc(t('mn_all'))}</button><div class="mn-page">
+  return minHead(c.n[l])+`<button class="lnk dx-back bk" data-mn="back">${ic('back')}${esc(t('mn_all'))}</button><div class="mn-page">
    <p class="mn-d">${esc(c.d[l])}</p>
    <span class="lbl">${esc(t('mn_prep'))}</span><ul class="mn-ck">${c.prep.map(x=>`<li>${ic('check')}<span>${esc(x[l])}</span></li>`).join('')}</ul>
    <span class="lbl">${esc(t('mn_ord'))}</span><ol class="mn-ord">${c.ordem.map(x=>`<li><b>${esc(x.t[l])}</b><span>${esc(x.d[l])}</span></li>`).join('')}</ol>
@@ -2023,10 +2037,10 @@ function licHtml(){const L=lxLang(),l=mL();if(!MIN.lc)return minHead(t('lc_t'))+
     return minHead(t('lc_t'))+ctBox('lcQ',t('lc_ph'),LC.q)+`<p class="sub" style="margin:0;font-size:var(--fs-caption,12px)">${esc(t(hits.length===1?'ct_res1':'ct_res',{n:hits.length}))}</p><div class="sg-list">${hits.length?hits.map(h=>`<button class="sg-card lc-it" data-lc="go" data-k="${esc(h.se.k)}" data-i="${h.i}"><span class="il-tag">${esc(h.se.n[l])} · ${esc(t('lc_les',{n:h.i+1,m:h.se.l.length}))}</span><div class="between"><b>${esc(h.y.t[l])}</b>${licOk(h.i)?'':`<span class="cu-lock">Premium</span>`}</div><span class="sg-v">${esc(refStr(h.y.v,L))}</span><span class="sub" style="font-size:var(--fs-meta,13px);line-height:1.45">${esc(h.y.obj[l])}</span></button>`).join(''):`<div class="empty"><p style="margin:0">${esc(t('lc_none'))}</p></div>`}</div>`}
   if(!sr)return minHead(t('lc_t'))+`<p class="sub" style="margin:0 0 4px;line-height:1.5">${esc(t('lc_d'))}</p>`+ctBox('lcQ',t('lc_ph'),LC.q)+`<div class="mn-grid">${SS.map(x=>`<button class="mn-it" data-lc="ser" data-k="${esc(x.k)}"><b>${esc(x.n[l])}</b><span>${esc(x.d[l])}</span><span class="sub" style="font-size:var(--fs-caption,12px)">${esc(t('lc_n',{n:x.l.length}))}</span></button>`).join('')}</div>`;
   const x=LC.i!=null&&sr.l[LC.i];
-  if(!x)return minHead(sr.n[l])+`<button class="lnk dx-back" data-lc="back">${ic('back')}${esc(t('lc_all'))}</button><p class="sub" style="margin:0;line-height:1.5">${esc(sr.d[l])}</p>
+  if(!x)return minHead(sr.n[l])+`<button class="lnk dx-back bk" data-lc="back">${ic('back')}${esc(t('lc_all'))}</button><p class="sub" style="margin:0;line-height:1.5">${esc(sr.d[l])}</p>
    <div class="sg-list">${sr.l.map((y,i)=>`<button class="sg-card lc-it" data-lc="open" data-i="${i}"><div class="between"><b>${i+1}. ${esc(y.t[l])}</b>${licOk(i)?'':`<span class="cu-lock">Premium</span>`}</div><span class="sg-v">${esc(refStr(y.v,L))}</span><span class="sub" style="font-size:var(--fs-meta,13px);line-height:1.45">${esc(y.obj[l])}</span></button>`).join('')}</div>`;
   minNeedBible();const vt=vText(x.v,L);
-  return minHead(sr.n[l])+`<button class="lnk dx-back" data-lc="list">${ic('back')}${esc(t('lc_back'))}</button><div class="mn-page lc-page">
+  return minHead(sr.n[l])+`<button class="lnk dx-back bk" data-lc="list">${ic('back')}${esc(t('lc_back'))}</button><div class="mn-page lc-page">
    <span class="lbl">${esc(t('lc_les',{n:LC.i+1,m:sr.l.length}))}</span><h2 class="dv-title">${esc(x.t[l])}</h2>
    <blockquote class="dv-verse">${vt?esc(vt):esc(t('dx_load'))}<cite>${eref(x.v,L)} <small>${esc(verLabel(prefs.bibleVer||L))}</small></cite></blockquote>
    <div class="dv-box"><span class="lbl">${esc(t('lc_obj'))}</span><p>${esc(x.obj[l])}</p></div>
@@ -2100,7 +2114,7 @@ function igHomeHtml(){if(IGM)return IGM.igHomeHtml();
 function igBackup(){return igWant()?igLoad().then(m=>m.igBackup()):Promise.resolve(null)}
 function igRestore(o){return igWant()&&o?igLoad().then(m=>m.igRestore(o)):Promise.resolve(0)}
 
-function minAfter(){const k={devo:['dv','devocional.json'],sug:['sg','sugestoes.json'],man:['mn','manual.json'],lic:['lc','licoes.json'],il:['il','ilustracoes.json']}[view.tab];const tab=view.tab;if(k&&!MIN[k[0]])minLoad(k[0],k[1]).then(()=>{if(view.tab===tab)render()}).catch(()=>{const a=$('#app .empty p');if(a)a.textContent=t('dict_err')})}
+function minAfter(){const k={devo:['dv','devocional.json'],sug:['sg','sugestoes.json'],man:['mn','manual.json'],lic:['lc','licoes.json'],il:['il','ilustracoes.json']}[view.tab];const tab=view.tab;if(k&&!MIN[k[0]])minLoad(k[0],k[1]).then(()=>{if(view.tab===tab)render()}).catch(()=>{const a=$('#app .empty');if(a)a.outerHTML=errBox(t('dict_err'),'data-act="minRetry"')})}
 document.addEventListener('click',e=>{const L=lxLang(),l=mL();
   const r=e.target.closest('[data-eref]');if(r&&MINT.includes(view.tab)&&!r.closest('.ov')){compareRef(r.dataset.eref,null,L);return}
   const dv=e.target.closest('[data-dv]');if(dv&&view.tab==='devo'){const a=dv.dataset.dv,n=DV.d||doy();const ent=MIN.dv&&MIN.dv.e[n-1];
@@ -2326,13 +2340,13 @@ function filtered(){const Q=qTerms(listState.q);const mon=Date.now()-30*864e5;
   else if(so==='new')arr.sort((a,b)=>(b.created||0)-(a.created||0));else if(so==='old')arr.sort((a,b)=>(a.created||0)-(b.created||0));
   if(Q)arr=arr.map((s,i)=>[s,i]).sort((a,b)=>rank.get(a[0])-rank.get(b[0])||a[1]-b[1]).map(x=>x[0]);
   return arr}
-function sermonCard(s){const d=derive(s);const c=catOf(s);const Q=qTerms(listState.q);const hit=Q&&!nk(d.title).includes(Q.ph)?hitLine(s,Q):'';const pv=hit?'':previewOf(s,150);
+function sermonCard(s){const d=derive(s);const c=catOf(s);const Q=qTerms(listState.q);const hit=Q&&!nk(d.title).includes(Q.ph)?hitLine(s,Q):'';
   return`<div class="sm-card">
    <div class="top"><button class="open" data-act="open" data-id="${esc(s.id)}"><span class="ti">${esc(d.title||t('untitled'))}</span>
      ${d.passage?`<span class="ref">${esc(d.passage)}</span>`:''}</button>
      <button class="iconbtn star ${s.fav?'on':''}" data-act="fav" data-id="${esc(s.id)}" aria-label="${esc(t(s.fav?'act_unfav':'act_fav'))}" aria-pressed="${!!s.fav}">${ic('star')}</button>
      <button class="iconbtn" data-act="menu" data-id="${esc(s.id)}" aria-label="${esc(t('more'))}">${ic('more')}</button></div>
-   ${hit?`<div class="hit">${hit}</div>`:`<button class="pv" data-act="open" data-id="${esc(s.id)}">${esc(pv||t('no_prev'))}</button>`}
+   ${hit?`<div class="hit">${hit}</div>`:''}
    <div class="ft"><span class="dt">${s.serie?`<span class="ser-tag">${esc(s.serie.n)} · ${s.serie.p||1}</span> `:''}${esc(t('edited_c'))} ${esc(relDate(s.updated))}${c?` · ${esc(c)}`:''}</span>${statusTag(s)}</div>
   </div>`}
 
@@ -2356,7 +2370,7 @@ function seriesHtml(){const S=seriesAll();if(!isPremium()&&!S.length)return`<div
     <span class="ti">${esc(x.n)}</span><span class="sub">${esc(t(x.L.length===1?'ser_count1':'ser_count',{n:x.L.length,d:x.done}))}</span>
     <span class="ser-bar"><i style="width:${pc}%"></i></span></button>`}).join('')}</div>`}
 function serieDetailHtml(n){const x=seriesAll().find(z=>z.n===n);
-  return`<button class="lnk dx-back" data-act="serBack">${ic('back')}${esc(t('ser_all'))}</button>
+  return`<button class="lnk dx-back bk" data-act="serBack">${ic('back')}${esc(t('ser_all'))}</button>
    <div class="between"><h2 class="dx-h2" style="margin:0">${esc(n)}</h2></div>
    ${x?`<p class="sub" style="margin:0">${esc(t(x.L.length===1?'ser_count1':'ser_count',{n:x.L.length,d:x.done}))}</p><span class="ser-bar"><i style="width:${Math.round(x.done/x.L.length*100)}%"></i></span>
    <div class="l-grp">${x.L.map(sermonCard).join('')}</div>`:''}
@@ -2373,13 +2387,13 @@ function lMonths(arr){const so=listState.sort;if(so==='title'||qTerms(listState.
 function listHtml(){if(listState.mode==='n')return notesHtml();
   const arr=filtered();const cats=[...new Set([...meta.cats,...liveS().map(catOf).filter(Boolean)])];const tr=sermons.filter(s=>s.deleted).length+notes.filter(n=>n.deleted).length;
   const F=[['all','f_all'],['ser','f_ser'],['recent','f_recent'],['fav','f_fav'],['done','f_done'],['todo','f_todo']];
-  return`<div class="between"><h1 class="h">${esc(t('my_sermons'))}</h1><button class="iconbtn gold" data-act="new" aria-label="${esc(t('new_sermon'))}">${ic('plus')}</button></div>
+  return`<div class="between"><h1 class="h">${esc(t('nav_list'))}</h1><button class="iconbtn gold" data-act="new" aria-label="${esc(t('new_sermon'))}">${ic('plus')}</button></div>
   ${modeSeg()}
   <div class="l-bar"><label class="search">${ic('search')}<input id="lq" type="search" value="${esc(listState.q)}" placeholder="${esc(t('search_ph'))}" autocomplete="off" data-input="listQ"></label>
   ${listState.f!=='ser'&&liveS().length>1?`<label class="l-sort${listState.sort!=='upd'?' on':''}" title="${esc(t('so_t'))}: ${esc(t('so_'+listState.sort))}">${ic('sliders')}<span class="vh">${esc(t('so_t'))}</span><select data-input="lSort" aria-label="${esc(t('so_t'))}">${['upd','title','new','old'].map(k=>`<option value="${k}"${listState.sort===k?' selected':''}>${esc(t('so_'+k))}</option>`).join('')}</select></label>`:''}</div>
-  <div class="chips">${F.map(([k,l])=>`<button class="chip" data-act="lf" data-f="${k}" aria-pressed="${listState.f===k}">${esc(t(l))}</button>`).join('')}</div>
+  <div class="chips">${F.map(([k,l])=>`<button class="chip" data-act="lf" data-f="${k}" aria-pressed="${listState.f===k}">${esc(t(l))}</button>`).join('')}${cats.length&&listState.f!=='ser'?`<button class="chip l-catb" data-act="lCatSheet" aria-pressed="${!!listState.cat}" aria-haspopup="dialog">${esc(listState.cat||t('category'))} ${ic('down')}</button>`:''}</div>
   ${listState.f!=='ser'&&liveS().length>1&&(listState.q.trim()||listState.f!=='all'||listState.cat)?`<div class="l-tools"><button class="lnk" data-act="lClear">${ic('x')}${esc(t('lf_clear'))}</button></div>`:''}
-  ${cats.length?`<div class="chips"><span class="lbl" style="align-self:center;flex:none">${esc(t('category'))}</span>${cats.map(c=>`<button class="chip cat" data-act="lc" data-c="${esc(c)}" aria-pressed="${listState.cat===c}">${esc(c)}</button>`).join('')}</div>`:''}
+
   ${listState.f==='ser'?(listState.ser?serieDetailHtml(listState.ser):seriesHtml()):`<div class="list">${!liveS().length?`<div class="empty"><img class="logo" src="logo.jpg" alt="" style="width:80px;height:80px;border-radius:20px"><h3>${esc(t('empty_t'))}</h3><p style="margin:0;max-width:34ch">${esc(t('empty_d'))}</p><button class="btn gold" data-act="new">${ic('plus')}${esc(t('new_sermon'))}</button></div>`
     :arr.length?(listState.q.trim()||listState.f!=='all'||listState.cat?`<p class="res-n" role="status">${esc(t(arr.length===1?'res_1':'res_n',{n:arr.length}))}</p>`:'')+lMonths(arr):`<div class="empty"><p style="margin:0">${esc(t('no_res'))}</p><button class="btn ghost sm" data-act="lClear">${esc(t('lf_clear'))}</button></div>`}</div>`}
   ${tr?`<button class="lnk" data-act="trash" style="align-self:center;padding:10px">${ic('trash')} ${esc(t('trash_n',{n:tr}))}</button>`:''}`}
@@ -2425,6 +2439,64 @@ function trashSheet(){const S=sermons.filter(s=>s.deleted),N=notes.filter(n=>n.d
   openSheet(`<h3>${esc(t('trash'))}</h3><p class="sub" style="margin:0">${esc(t('trash_d'))}</p>
    ${S.length||N.length?S.map(s=>row(t('nav_list'),s,derive(s).title)).join('')+N.map(n=>row(t('lib'),n,n.title||(n.text||'').slice(0,40))).join(''):`<p class="sub">${esc(t('trash_empty'))}</p>`}`)}
 
+/* ---------- B6: Um sermão, a semana inteira ----------
+   Cinco materiais montados por modelos (sem IA) a partir do título, do Texto base, dos pontos e da aplicação.
+   Cada um abre para edição e só é salvo (como anotação ligada ao sermão) ou enviado quando o pastor decide.
+   O sermão original nunca é alterado. */
+const WK_KINDS=['cel','ebd','dev','wa','qs'];
+function wkParts(s){const d=numberedDoc(s);const dv=derive(s);const intro=[],app=[],pts=[];let cur=null,sec=null;
+  const first=(x,n)=>{x=String(x||'').replace(/\s+/g,' ').trim();if(x.length<=n)return x;const k=x.indexOf('. ',40);return k>0&&k<n?x.slice(0,k+1):x.slice(0,n).replace(/\s+\S*$/,'')+'…'};
+  for(const el of [...d.children]){const tg=el.tagName;if(tg==='H1')continue;
+    if(tg==='H2'){const k=secOf(el.textContent);if(k){sec=k;cur=null}else{sec=null;cur={t:el.textContent.trim(),x:[]};pts.push(cur)}continue}
+    if(tg==='P'&&(el.classList.contains('nt')||el.textContent.trim().startsWith('@')))continue;
+    const tx=(el.textContent||'').trim();if(!tx||tg==='BLOCKQUOTE')continue;
+    if(cur)cur.x.push(tx);else if(sec==='concl')app.push(tx);else if(sec==='intro'||!pts.length)intro.push(tx)}
+  return{title:dv.title||t('untitled'),passage:dv.passage||'',intro:first(intro.join(' '),260),app:first(app.join(' '),260),pts:pts.map(p=>({t:p.t,x:first(p.x.join(' '),220)}))}}
+function wkBuild(k,s){const P=wkParts(s);const l=sLang(s);const T=(key,v)=>t(key,v,l);const nm=(meta.name||'').trim();
+  const pass=P.passage?P.passage:T('wk_nopass');const pts=P.pts.length?P.pts:[{t:P.title,x:P.intro}];const L=[];
+  if(k==='cel'){L.push(T('wk_cel_h',{t:P.title}),T('wk_text')+': '+pass,'',T('wk_ice'),T('wk_ice_q'),'',T('wk_read'),pass,'',T('wk_talk'));
+    pts.forEach((p,i)=>L.push(`${i+1}. ${p.t}`+(p.x?` — ${p.x}`:''),'   '+T('wk_q_cel',{p:p.t})));
+    L.push('',T('wk_app'),P.app||T('wk_app_q'),'',T('wk_pray'),T('wk_pray_cel'))}
+  else if(k==='ebd'){L.push(T('wk_ebd_h',{t:P.title}),T('wk_text')+': '+pass,'',T('wk_goal'),T('wk_goal_x',{t:P.title}),'',T('wk_intro'),P.intro||T('wk_intro_x',{p:pass}),'',T('wk_dev'));
+    pts.forEach((p,i)=>L.push(`${i+1}. ${p.t}`,p.x?'   '+p.x:'',''));
+    L.push(T('wk_qs_h'));pts.slice(0,4).forEach((p,i)=>L.push(`${i+1}. ${T('wk_q_ebd',{p:p.t})}`));
+    L.push('',T('wk_app'),P.app||T('wk_app_q'),'',T('wk_end'),T('wk_end_x'))}
+  else if(k==='dev'){L.push(T('wk_dev_h',{t:P.title}),T('wk_text')+': '+pass,'');
+    const days=[...pts.slice(0,5)];const extra=[{t:T('wk_d_intro'),x:P.intro,q:P.title},{t:T('wk_d_app'),x:P.app,q:P.title}];while(days.length<5&&extra.length)days.push(extra.shift());while(days.length<5)days.push({t:P.title,x:''});
+    days.forEach((p,i)=>L.push(T('wk_day',{n:i+1})+' — '+p.t,T('wk_read')+': '+pass,p.x||'',T('wk_think')+': '+T('wk_think_q',{p:p.q||p.t}),T('wk_pray')+': '+T('wk_pray_dev'),''))}
+  else if(k==='wa'){L.push(`*${P.title}*`,P.passage?`📖 ${P.passage}`:'','');pts.forEach(p=>L.push('• '+p.t));if(P.app)L.push('',P.app);L.push('',nm?'— '+nm:'')}
+  else if(k==='qs'){L.push(T('wk_qs_t',{t:P.title}),T('wk_text')+': '+pass,'',T('wk_qs_obs'));pts.forEach((p,i)=>L.push(`${i+1}. ${T('wk_q_obs',{p:p.t})}`));
+    L.push('',T('wk_qs_int'),'1. '+T('wk_q_int1',{p:pass}),'2. '+T('wk_q_int2'),'',T('wk_qs_app'),'1. '+T('wk_q_app1'),'2. '+T('wk_q_app2'),'3. '+T('wk_q_app3'))}
+  return L.join('\n').replace(/\n{3,}/g,'\n\n').trim()}
+function wkSheet(id){const s=sermons.find(x=>x.id===id);if(!s)return;if(E&&E.s.id===id)edSave();closeSheet();
+  const saved=k=>liveN().find(n=>n.sid===id&&n.wk===k);
+  const sh=openSheet(`<h3>${esc(t('wk_t'))}</h3><p class="sub" style="margin:0 0 4px">${esc(t('wk_d'))}</p><div class="acts wk-l">${WK_KINDS.map(k=>`<button class="act" data-wk="${k}">${ic(k==='wa'?'chat':k==='dev'?'cal':k==='qs'?'list':k==='ebd'?'study':'group')}<span style="display:flex;flex-direction:column;text-align:left"><span>${esc(t('wk_'+k))}</span><span class="sub">${esc(saved(k)?t('wk_saved'):t('wk_'+k+'_d'))}</span></span></button>`).join('')}</div>`);
+  sh.addEventListener('click',e=>{const b=e.target.closest('[data-wk]');if(b){wkEdit(id,b.dataset.wk)}})}
+function wkEdit(id,k){const s=sermons.find(x=>x.id===id);if(!s)return;closeSheet();const prev=liveN().find(n=>n.sid===id&&n.wk===k);
+  const txt=prev?prev.text:wkBuild(k,s);const ti=t('wk_'+k)+' · '+(derive(s).title||t('untitled'));
+  const sh=openSheet(`<h3>${esc(t('wk_'+k))}</h3><p class="sub" style="margin:0">${esc(prev?t('wk_edit_saved'):t('wk_edit_new'))}</p>
+   <textarea class="inp wk-tx" id="wkTx" rows="14" aria-label="${esc(t('wk_'+k))}">${esc(txt)}</textarea>
+   <div class="row wk-bt"><button class="btn ghost" data-wkb="share">${ic(k==='wa'?'chat':'share')}${esc(t(k==='wa'?'wk_send':'share'))}</button><button class="btn ghost" data-wkb="copy">${ic('copy')}${esc(t('copy_txt'))}</button><button class="btn gold" data-wkb="save">${ic('check')}${esc(t('wk_save'))}</button></div>`,{cls:'tall'});
+  sh.addEventListener('click',e=>{const b=e.target.closest('[data-wkb]');if(!b)return;const v=$('#wkTx',sh).value;
+    if(b.dataset.wkb==='copy'){copyText(v).then(()=>toast(t('copied')));return}
+    if(b.dataset.wkb==='share'){if(k==='wa'){window.open('https://wa.me/?text='+encodeURIComponent(v),'_blank','noopener');return}if(navigator.share)navigator.share({text:v}).catch(()=>{});else copyText(v).then(()=>toast(t('copied')));return}
+    if(b.dataset.wkb==='save'){const n=prev?Object.assign({},prev,{text:v}):{id:uid(),type:k==='qs'?'reflexion':'estudio',title:ti,text:v,ref:derive(s).passage||'',created:Date.now(),sid:id,wk:k};putNote(n,{silent:true});toast(t('wk_ok'));closeSheet();wkSheet(id)}})}
+Object.assign(I18N.pt,{wk_t:'Um sermão, a semana inteira',wk_d:'Materiais montados a partir deste sermão. Você revisa e edita cada um; nada é salvo ou enviado sem você tocar em Salvar ou Enviar. O sermão não muda.',
+  wk_cel:'Lição de célula',wk_cel_d:'Quebra-gelo, leitura, conversa e oração',wk_ebd:'Lição de Escola Dominical',wk_ebd_d:'Objetivo, desenvolvimento, perguntas e aplicação',wk_dev:'Devocional de 5 dias',wk_dev_d:'Um dia para cada ponto',wk_wa:'Resumo para WhatsApp',wk_wa_d:'Mensagem curta para a igreja',wk_qs:'Perguntas para estudo',wk_qs_d:'Observar, entender e aplicar',
+  wk_saved:'Salvo nas anotações · toque para editar',wk_edit_new:'Revise e edite antes de salvar ou enviar.',wk_edit_saved:'Este material já está nas suas anotações.',wk_save:'Salvar nas anotações',wk_send:'Enviar pelo WhatsApp',wk_ok:'Salvo nas anotações',
+  wk_cel_h:'Lição de célula — {t}',wk_ebd_h:'Escola Dominical — {t}',wk_dev_h:'Devocional de 5 dias — {t}',wk_qs_t:'Perguntas para estudo — {t}',wk_text:'Texto',wk_nopass:'(escolha o texto bíblico)',
+  wk_ice:'Quebra-gelo',wk_ice_q:'Em uma frase: o que mais marcou você na mensagem de domingo?',wk_read:'Leitura',wk_talk:'Para conversar',wk_q_cel:'O que este ponto mostra sobre Deus? E sobre nós?',wk_app:'Aplicação',wk_app_q:'O que Deus está pedindo de nós esta semana?',wk_pray:'Oração',wk_pray_cel:'Orem em duplas pelo que cada um decidiu praticar.',
+  wk_goal:'Objetivo',wk_goal_x:'Ao final da aula, a turma deve entender e praticar o ensino de «{t}».',wk_intro:'Introdução',wk_intro_x:'Leiam juntos {p}.',wk_dev:'Desenvolvimento',wk_qs_h:'Perguntas para a turma',wk_q_ebd:'Como você explicaria «{p}» com as suas palavras?',wk_end:'Conclusão',wk_end_x:'Termine com uma oração e um desafio para a semana.',
+  wk_day:'Dia {n}',wk_d_intro:'Introdução',wk_d_app:'Aplicação',wk_think:'Para refletir',wk_think_q:'O que «{p}» muda no meu dia de hoje?',wk_pray_dev:'Senhor, ajuda-me a viver esta verdade hoje. Amém.',
+  wk_qs_obs:'Observar',wk_q_obs:'O que o texto diz sobre «{p}»?',wk_qs_int:'Entender',wk_q_int1:'Qual é a ideia principal de {p}?',wk_q_int2:'Que outros textos da Bíblia ajudam a entender esta passagem?',wk_qs_app:'Aplicar',wk_q_app1:'O que preciso mudar ou começar a fazer?',wk_q_app2:'Por quem vou orar esta semana a partir desta mensagem?',wk_q_app3:'Com quem vou compartilhar o que aprendi?'});
+Object.assign(I18N.es,{wk_t:'Un sermón, toda la semana',wk_d:'Materiales armados a partir de este sermón. Usted revisa y edita cada uno; nada se guarda ni se envía sin que usted toque Guardar o Enviar. El sermón no cambia.',
+  wk_cel:'Lección de célula',wk_cel_d:'Rompehielo, lectura, conversación y oración',wk_ebd:'Lección de Escuela Dominical',wk_ebd_d:'Objetivo, desarrollo, preguntas y aplicación',wk_dev:'Devocional de 5 días',wk_dev_d:'Un día para cada punto',wk_wa:'Resumen para WhatsApp',wk_wa_d:'Mensaje corto para la iglesia',wk_qs:'Preguntas de estudio',wk_qs_d:'Observar, entender y aplicar',
+  wk_saved:'Guardado en anotaciones · toque para editar',wk_edit_new:'Revise y edite antes de guardar o enviar.',wk_edit_saved:'Este material ya está en sus anotaciones.',wk_save:'Guardar en anotaciones',wk_send:'Enviar por WhatsApp',wk_ok:'Guardado en anotaciones',
+  wk_cel_h:'Lección de célula — {t}',wk_ebd_h:'Escuela Dominical — {t}',wk_dev_h:'Devocional de 5 días — {t}',wk_qs_t:'Preguntas de estudio — {t}',wk_text:'Texto',wk_nopass:'(elija el texto bíblico)',
+  wk_ice:'Rompehielo',wk_ice_q:'En una frase: ¿qué fue lo que más le marcó del mensaje del domingo?',wk_read:'Lectura',wk_talk:'Para conversar',wk_q_cel:'¿Qué muestra este punto sobre Dios? ¿Y sobre nosotros?',wk_app:'Aplicación',wk_app_q:'¿Qué nos está pidiendo Dios esta semana?',wk_pray:'Oración',wk_pray_cel:'Oren en parejas por lo que cada uno decidió practicar.',
+  wk_goal:'Objetivo',wk_goal_x:'Al final de la clase, el grupo debe entender y practicar la enseñanza de «{t}».',wk_intro:'Introducción',wk_intro_x:'Lean juntos {p}.',wk_dev:'Desarrollo',wk_qs_h:'Preguntas para la clase',wk_q_ebd:'¿Cómo explicaría «{p}» con sus propias palabras?',wk_end:'Conclusión',wk_end_x:'Termine con una oración y un desafío para la semana.',
+  wk_day:'Día {n}',wk_d_intro:'Introducción',wk_d_app:'Aplicación',wk_think:'Para reflexionar',wk_think_q:'¿Qué cambia «{p}» en mi día de hoy?',wk_pray_dev:'Señor, ayúdame a vivir esta verdad hoy. Amén.',
+  wk_qs_obs:'Observar',wk_q_obs:'¿Qué dice el texto sobre «{p}»?',wk_qs_int:'Entender',wk_q_int1:'¿Cuál es la idea principal de {p}?',wk_q_int2:'¿Qué otros textos de la Biblia ayudan a entender este pasaje?',wk_qs_app:'Aplicar',wk_q_app1:'¿Qué necesito cambiar o empezar a hacer?',wk_q_app2:'¿Por quién voy a orar esta semana a partir de este mensaje?',wk_q_app3:'¿Con quién voy a compartir lo que aprendí?'});
 function sermonMenu(id){const s=sermons.find(x=>x.id===id);if(!s)return;const d=derive(s);
   const sh=openSheet(`<h3 class="serif">${esc(d.title||t('untitled'))}</h3><div class="acts">
    <button class="act" data-act="open" data-id="${esc(id)}">${ic('pen')}${esc(t('act_edit'))}</button>
@@ -2432,6 +2504,7 @@ function sermonMenu(id){const s=sermons.find(x=>x.id===id);if(!s)return;const d=
    <button class="act" data-act="fav" data-id="${esc(id)}">${ic('star')}${esc(t(s.fav?'act_unfav':'act_fav'))}</button>
    <button class="act" data-act="dup" data-id="${esc(id)}">${ic('copy')}${esc(t('act_dup'))}</button>
    <button class="act" data-act="share" data-id="${esc(id)}">${ic('share')}${esc(t('act_share'))}</button>
+   <button class="act" data-act="wkOpen" data-id="${esc(id)}">${ic('cal')}${esc(t('wk_t'))}</button>
    <button class="act" data-act="trans" data-id="${esc(id)}">${ic('lang')}${esc(t('tr_to',{l:sLang(s)==='pt'?'Español':'Português'}))}</button>
    <button class="act" data-act="video" data-id="${esc(id)}">${ic('video')}${esc(t('vd_act'))}</button>
    <button class="act" data-act="hist" data-id="${esc(id)}">${ic('cal')}${esc(t('act_hist'))}</button>
@@ -2473,6 +2546,7 @@ function openEditor(id,fresh){
        <button data-act="fmtU" data-keep aria-label="${esc(t('tb_under'))}" id="tbU" style="text-decoration:underline;font-weight:600">U</button>
        <button data-act="fmtOl" data-keep aria-label="${esc(t('tb_list'))}">${ic('ol')}</button>
        <button data-act="fmtHl" data-keep aria-label="${esc(t('tb_hl'))}">${ic('hl')}</button>
+       <span class="fmt-sep" role="separator" aria-label="${esc(t('tb_ins_g'))}"></span>
        <button data-act="fmtNote" data-keep aria-label="${esc(t('tb_note'))}" style="font-size:var(--fs-sermon,18px)">@</button>
        <button data-act="fmtImp" data-keep aria-label="${esc(t('imp'))}">${ic('star')}</button>
        ${aiVis()?`<button data-act="aiOpen" data-keep aria-label="${esc(t('ai'))}" style="color:var(--gold-ink)">${ic('spark')}</button>`:''}
@@ -2496,14 +2570,18 @@ function placeholders(){const ed=$('#ed');if(!ed)return;const h1=ed.querySelecto
   $$('p.ph',ed).forEach(p=>p.setAttribute('data-ph',t('body_ph')))}
 function drawEdMeta(){if(!E)return;const s=E.s;const c=catOf(s);const l=sLang(s);
   const empty=!edText().replace(/\s/g,'');
-  $('#edMeta').innerHTML=`<button class="tag star ${s.fav?'on':''}" data-act="edFav" aria-pressed="${!!s.fav}" aria-label="${esc(t(s.fav?'act_unfav':'act_fav'))}" style="width:34px;justify-content:center;padding:0">${ic('star')}</button>
+  $('#edMeta').innerHTML=`<div class="em-tags"><button class="tag star ${s.fav?'on':''}" data-act="edFav" aria-pressed="${!!s.fav}" aria-label="${esc(t(s.fav?'act_unfav':'act_fav'))}" style="width:34px;justify-content:center;padding:0">${ic('star')}</button>
    <button class="tag ${c?'':'add'}" data-act="edCat">${esc(c||'+ '+t('category'))}</button>
    <button class="tag ${s.serie?'ser':'add'}" data-act="edSer">${s.serie?esc(s.serie.n)+' · '+esc(t('ser_pn',{n:s.serie.p||1})):(isPremium()?'+ ':'')+esc(t('ser_one'))+(isPremium()?'':' '+ic('lock'))}</button>
-   <button class="tag add" data-act="edLang" aria-label="${esc(t('lang_msg'))}">${l==='pt'?'PT':'ES'}</button>
-   <button class="tag add" data-act="edInfo">${esc(t('details'))}</button>
-   ${empty?`<button class="tag add" data-act="edTpl" style="box-shadow:0 0 0 1.5px var(--gold) inset;color:var(--fg)">${esc(t('models'))}</button>`:`<button class="tag add" data-act="edOrg">${esc(t('organize'))}</button>`}
-   <span class="sub" id="edWc" style="margin-left:auto;align-self:center;font-size:var(--fs-caption,12.5px)"></span>${longTitleHtml()}`;updWc()
+   ${empty?`<button class="tag add" data-act="edTpl" style="box-shadow:0 0 0 1.5px var(--gold) inset;color:var(--fg)">${esc(t('models'))}</button>`:''}
+   <button class="tag add em-more" data-act="edMetaMore" aria-label="${esc(t('more'))}">${ic('more')}</button>
+   <span class="sub em-wc" id="edWc"></span></div>${longTitleHtml()}`;updWc()
   $$('#edMeta svg').forEach(s=>{s.style.width='16px';s.style.height='16px'})}
+/* UX PR 4: o que saiu da linha de etiquetas fica aqui, com nome */
+function edMetaMore(){if(!E)return;const l=sLang(E.s);const empty=!edText().replace(/\s/g,'');const w=(edText().match(/\S+/g)||[]).length;
+  const row=(act,icn,tt,sub)=>`<button class="em-row" data-act="${act}"><span class="dx-gl sm">${ic(icn)}</span><span class="em-tx"><b>${esc(tt)}</b>${sub?`<span>${esc(sub)}</span>`:''}</span></button>`;
+  openSheet(`<h3>${esc(t('more'))}</h3>${w?`<p class="sub" style="margin:0">${esc(t('wc',{w,m:Math.max(1,Math.round(w/130))}))}</p>`:''}
+   <div class="list4 em-list">${row('edLang','globe',t('lang_msg'),l==='pt'?'Português':'Español')}${row('edInfo','doc',t('details'),t('em_info_d'))}${empty?row('edTpl','list',t('models'),''):row('edOrg','list',t('organize'),t('em_org_d'))}</div>`)}
 function splitLongTitle(){const h1=$('#ed h1');if(!h1)return null;const tx=h1.textContent.trim();if(tx.length<=120)return null;
   const parts=(tx.match(/[^.!?…]+[.!?…]*/g)||[tx]).map(x=>x.trim()).filter(Boolean);let title=parts.length>1?parts[parts.length-1]:'';
   if(!title||title.length>110){title=parts[0].length<=110?parts[0]:'';}if(!title)return null;const rest=tx.replace(title,'').trim();return{title,rest}}
@@ -2677,11 +2755,75 @@ document.addEventListener('selectionchange',()=>{if(E)edCaretVis()});
 function edLockTop(){if(!E||view.overlay!=='editor')return;const se=document.scrollingElement;if(window.scrollY>0&&se.scrollHeight-window.innerHeight<=260)window.scrollTo(0,0)}
 window.addEventListener('scroll',edLockTop,{passive:true});if(window.visualViewport)visualViewport.addEventListener('resize',()=>setTimeout(edLockTop,80));
 if(window.visualViewport){visualViewport.addEventListener('resize',fitToolbar);visualViewport.addEventListener('resize',()=>{if(E)setTimeout(edCaretVis,60)});visualViewport.addEventListener('scroll',fitToolbar)}
+/* ---------- B5: Ensaio com retorno ----------
+   Tela própria, aberta pelo menu do Editor. O Modo Pregar não muda. Mede o tempo de cada parte,
+   calcula palavras por minuto pelo texto da parte, marca partes longas e guarda os últimos ensaios
+   no próprio sermão (campo «ens»; o texto do sermão não muda). */
+let ENS=null;
+const ENS_WPM=130; // ritmo médio de pregação, só para a estimativa antes do primeiro ensaio
+function ensParts(s){const d=numberedDoc(s);const l=sLang(s);const P=[];let cur={l:t('ens_open',null,l),w:0};
+  const words=x=>String(x||'').split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)).length;
+  for(const el of [...d.children]){const tg=el.tagName;if(tg==='H1')continue;
+    if(tg==='H2'){if(cur.w)P.push(cur);cur={l:(el.dataset.n?el.dataset.n+'. ':'')+el.textContent.trim(),w:0};continue}
+    let tx=(el.textContent||'').trim();if(!tx&&tg==='BLOCKQUOTE'&&el.getAttribute('data-ref'))tx=bibleText(el.getAttribute('data-ref'),l)||'';
+    if(tg==='P'&&(el.classList.contains('nt')||tx.startsWith('@')))continue; // lembrete pessoal não é falado
+    cur.w+=words(tx)}
+  if(cur.w)P.push(cur);return P}
+const ensFmt=x=>fmtSec(Math.max(0,Math.round(x)));
+function ensResult(P,secs){const tot=secs.reduce((a,b)=>a+b,0);const W=P.reduce((a,p)=>a+p.w,0);
+  const rows=P.map((p,i)=>({l:p.l,s:secs[i]||0,w:p.w,wpm:secs[i]>=5?Math.round(p.w/(secs[i]/60)):null}));
+  const timed=rows.filter(r=>r.s>0).map(r=>r.s).sort((a,b)=>a-b);const med=timed.length?timed[Math.floor(timed.length/2)]:0;
+  const goal=(ENS&&ENS.goal)||0;
+  rows.forEach(r=>{r.long=r.s>=60&&((timed.length>=3&&r.s>med*1.6)||(goal&&r.w&&r.s>goal*60*(r.w/Math.max(1,W))*1.3))});
+  const wpm=tot>=5?Math.round(W/(tot/60)):null;return{rows,tot,W,wpm}}
+function ensOpen(id){const s=sermons.find(x=>x.id===id);if(!s)return;const P=ensParts(s);if(!P.length){toast(t('ens_empty'));return}
+  const goal=+((s.info||{}).dur)||0;ENS={id,P,i:-1,secs:P.map(()=>0),t0:0,int:0,goal,done:false};
+  const sh=openSheet(`<div class="ens" id="ens"></div>`,{cls:'tall ens-sh',onClose:()=>{if(ENS){clearInterval(ENS.int);ENS=null}}});
+  sh.addEventListener('click',ensClick);ensDraw()}
+function ensTick(){if(!ENS||ENS.i<0||ENS.done)return;const now=Date.now();ENS.secs[ENS.i]+=(now-ENS.t0)/1000;ENS.t0=now}
+function ensDraw(){const host=$('#ens');if(!host||!ENS)return;const s=sermons.find(x=>x.id===ENS.id);if(!s)return;const P=ENS.P;
+  const ti=derive(s).title||t('untitled');const W=P.reduce((a,p)=>a+p.w,0);
+  const head=`<div class="ens-hd"><span class="lbl">${ic('mic')}${esc(t('ens_t'))}</span><button class="iconbtn" data-ens="close" aria-label="${esc(t('close'))}">${ic('x')}</button></div><h3 class="ens-ti serif">${esc(ti)}</h3>`;
+  if(ENS.i<0){const last=(s.ens||[]).slice(-3).reverse();
+    host.innerHTML=`${head}<p class="sub ens-d">${esc(t('ens_d'))}</p>
+     <div class="ens-sum"><div><b>${P.length}</b><span>${esc(t('ens_parts'))}</span></div><div><b>${W}</b><span>${esc(t('ens_words'))}</span></div><div><b>~${Math.max(1,Math.round(W/ENS_WPM))} min</b><span>${esc(t('ens_est'))}</span></div>${ENS.goal?`<div><b>${ENS.goal} min</b><span>${esc(t('ens_goal'))}</span></div>`:''}</div>
+     <div class="list4 ens-pl">${P.map(p=>`<div class="ens-pr"><span>${esc(p.l)}</span><small>${esc(t('ens_nw',{n:p.w}))}</small></div>`).join('')}</div>
+     ${last.length?`<span class="sect sect-sm">${esc(t('ens_last'))}</span><div class="list4 ens-pl">${last.map(e=>`<div class="ens-pr"><span>${esc(fmtD(todayISO(new Date(e.at))))} · ${esc(ensFmt(e.tot))}</span><small>${e.wpm?esc(t('ens_wpm',{n:e.wpm})):''}</small></div>`).join('')}</div>`:''}
+     <button class="btn gold block" data-ens="start">${ic('play')}${esc(t('ens_go'))}</button>`;return}
+  if(ENS.done){const R=ensResult(P,ENS.secs);
+    host.innerHTML=`${head}<div class="ens-sum"><div><b>${esc(ensFmt(R.tot))}</b><span>${esc(t('ens_total'))}</span></div>${R.wpm?`<div><b>${R.wpm}</b><span>${esc(t('ens_wpm_l'))}</span></div>`:''}${ENS.goal?`<div class="${R.tot>ENS.goal*60*1.05?'warn':'ok'}"><b>${ENS.goal} min</b><span>${esc(R.tot>ENS.goal*60*1.05?t('ens_over',{m:ensFmt(R.tot-ENS.goal*60)}):t('ens_in'))}</span></div>`:''}</div>
+     <div class="list4 ens-res">${R.rows.map(r=>`<div class="ens-pr${r.long?' long':''}"><span>${esc(r.l)}${r.long?` <em class="tag warn">${esc(t('ens_long'))}</em>`:''}</span><small>${esc(ensFmt(r.s))}${r.wpm?' · '+esc(t('ens_wpm',{n:r.wpm})):''} · ${esc(t('ens_nw',{n:r.w}))}</small></div>`).join('')}</div>
+     <p class="dx-sm">${esc(t('ens_note'))}</p>
+     <div class="row ens-bt"><button class="btn ghost" data-ens="again">${ic('undo')}${esc(t('ens_again'))}</button><button class="btn gold" data-ens="close">${ic('check')}${esc(t('ens_close'))}</button></div>`;return}
+  const p=P[ENS.i];const tot=ENS.secs.reduce((a,b)=>a+b,0);const last=ENS.i===P.length-1;
+  host.innerHTML=`${head}<div class="ens-run"><div class="ens-k">${esc(t('ens_k',{i:ENS.i+1,n:P.length}))}</div><b class="ens-pl1">${esc(p.l)}</b>
+    <div class="ens-clk"><span class="ens-big" id="ensPart" aria-live="off">${esc(ensFmt(ENS.secs[ENS.i]))}</span><span class="sub">${esc(t('ens_total'))} <b id="ensTot">${esc(ensFmt(tot))}</b></span></div>
+    <span class="sub">${esc(t('ens_nw',{n:p.w}))} · ${esc(t('ens_estp',{m:ensFmt(p.w/ENS_WPM*60)}))}</span></div>
+    <div class="row ens-bt"><button class="btn ghost" data-ens="prev" ${ENS.i?'':'disabled'}>${ic('back')}${esc(t('ens_prev'))}</button><button class="btn gold" data-ens="${last?'end':'next'}">${last?ic('check')+esc(t('ens_end')):esc(t('ens_next'))+ic('next')}</button></div>`}
+function ensPaint(){if(!ENS||ENS.i<0||ENS.done)return;ensTick();const a=$('#ensPart'),b=$('#ensTot');if(a)a.textContent=ensFmt(ENS.secs[ENS.i]);if(b)b.textContent=ensFmt(ENS.secs.reduce((x,y)=>x+y,0))}
+function ensClick(e){const b=e.target.closest('[data-ens]');if(!b||!ENS)return;const a=b.dataset.ens;
+  if(a==='close'){closeSheet();return}
+  if(a==='start'||a==='again'){ENS.secs=ENS.P.map(()=>0);ENS.done=false;ENS.i=0;ENS.t0=Date.now();clearInterval(ENS.int);ENS.int=setInterval(ensPaint,250);track('ensaio');ensDraw();return}
+  ensTick();
+  if(a==='next'){ENS.i=Math.min(ENS.P.length-1,ENS.i+1);ensDraw();return}
+  if(a==='prev'){ENS.i=Math.max(0,ENS.i-1);ensDraw();return}
+  if(a==='end'){clearInterval(ENS.int);ENS.done=true;const R=ensResult(ENS.P,ENS.secs);const s=sermons.find(x=>x.id===ENS.id);
+    if(s&&R.tot>=5){const e={at:Date.now(),tot:Math.round(R.tot),wpm:R.wpm||0,p:R.rows.map(r=>[r.l.slice(0,80),Math.round(r.s),r.w])};
+      s.ens=[...(s.ens||[]),e].slice(-5);if(E&&E.s.id===s.id)E.s.ens=s.ens;putSermon(s,{silent:true,keep:true})}
+    ensDraw()}}
+Object.assign(I18N.pt,{ens_t:'Ensaiar',ens_act:'Ensaiar a pregação',ens_d:'Leia o sermão em voz alta, como no dia. Toque em «Próxima parte» ao terminar cada parte. No fim você vê o tempo de cada parte e o ritmo.',ens_open:'Abertura',ens_parts:'partes',ens_words:'palavras',ens_est:'estimado',ens_goal:'tempo previsto',ens_nw:'{n} palavras',ens_last:'Últimos ensaios',ens_go:'Começar o ensaio',
+  ens_k:'Parte {i} de {n}',ens_total:'Total',ens_estp:'estimado {m}',ens_prev:'Anterior',ens_next:'Próxima parte',ens_end:'Terminar',ens_wpm:'{n} palavras/min',ens_wpm_l:'palavras por minuto',ens_over:'passou {m}',ens_in:'dentro do tempo',ens_long:'Longa',
+  ens_note:'O Modo Pregar não muda. Este resumo fica guardado no sermão; o texto não é alterado.',ens_again:'Ensaiar de novo',ens_close:'Concluir',ens_empty:'Escreva o sermão antes de ensaiar.'});
+Object.assign(I18N.es,{ens_t:'Ensayar',ens_act:'Ensayar la predicación',ens_d:'Lea el sermón en voz alta, como en el día. Toque «Siguiente parte» al terminar cada parte. Al final usted ve el tiempo de cada parte y el ritmo.',ens_open:'Apertura',ens_parts:'partes',ens_words:'palabras',ens_est:'estimado',ens_goal:'tiempo previsto',ens_nw:'{n} palabras',ens_last:'Últimos ensayos',ens_go:'Empezar el ensayo',
+  ens_k:'Parte {i} de {n}',ens_total:'Total',ens_estp:'estimado {m}',ens_prev:'Anterior',ens_next:'Siguiente parte',ens_end:'Terminar',ens_wpm:'{n} palabras/min',ens_wpm_l:'palabras por minuto',ens_over:'se pasó {m}',ens_in:'dentro del tiempo',ens_long:'Larga',
+  ens_note:'El Modo Predicar no cambia. Este resumen queda guardado en el sermón; el texto no se modifica.',ens_again:'Ensayar de nuevo',ens_close:'Concluir',ens_empty:'Escriba el sermón antes de ensayar.'});
 function edMenu(){if(!E)return;edSave();if(!sermons.find(x=>x.id===E.s.id)){toast(t('body_ph'));return}const id=E.s.id;
   openSheet(`<div class="acts">
    <button class="act" data-act="share" data-id="${esc(id)}">${ic('share')}${esc(t('act_share'))}</button>
    <button class="act" data-act="edInfo">${ic('doc')}${esc(t('details_t'))}</button>
    ${planNow().igreja&&authU&&!localMode?`<button class="act" data-act="projSend" data-id="${esc(id)}">${ic('tv')}${esc(t('pj_send'))}</button>`:''}
+   <button class="act" data-act="ensOpen" data-id="${esc(id)}">${ic('mic')}${esc(t('ens_act'))}</button>
+   <button class="act" data-act="wkOpen" data-id="${esc(id)}">${ic('cal')}${esc(t('wk_t'))}</button>
    <button class="act" data-act="edOrg">${ic('ol')}${esc(t('organize'))}</button>
    <button class="act" data-act="recList">${ic('mic')}${esc(t('rc_list'))}</button>
    <button class="act" data-act="dicE">${ic('dict')}${esc(t('dx_ed'))}</button>
@@ -2987,13 +3129,16 @@ function bibleHtml(){const l=bver();const B=BIB[l];const names=t('books',null,vl
   const chN=B?(B[BV.b]||[]).length:1;
   let body='';
   if(BV.fav){const F=meta.favVerses;body=F.length?`<div class="res">${F.map((f,i)=>`<button data-act="bFavOpen" data-i="${i}"><b>${esc(f.ref)} · ${esc(verLabel(f.v))}</b><span>${esc(f.text)}</span></button>`).join('')}</div>`:`<div class="empty"><p style="margin:0">${esc(t('b_nofav'))}</p></div>`}
-  else if(!B){body=`<div class="empty"><p style="margin:0">${esc(t(BV.err?'b_err':'b_loading'))}</p>${BV.err?`<button class="btn dark" data-act="bRetry">${esc(t('go_on'))}</button>`:''}</div>`}
+  else if(!B){body=BV.err?errBox(t('b_err'),'data-act="bRetry"'):`<div class="empty"><p style="margin:0">${esc(t('b_loading'))}</p></div>`}
   else if(BV.q&&!parseRef(BV.q)&&BV.q.trim().length>=3){const hits=bibleSearch(BV.q,l);
     body=`<div class="sub">${esc(hits.length?t('b_res',{n:hits.length>=80?'80+':hits.length}):t('b_none'))}</div><div class="res">${hits.map(h=>`<button data-act="bGo" data-b="${h.b}" data-c="${h.c}" data-v="${h.v}"><b>${esc(names[h.b])} ${h.c}:${h.v}</b><span>${h.html}</span></button>`).join('')}</div>`}
   else{const ch=(B[BV.b]||[])[BV.c-1]||[];
     body=`<div class="verses">${ch.map((v,i)=>v?`<button class="vs" data-act="bSel" data-v="${i+1}" aria-pressed="${BV.sel.has(i+1)}"><sup>${i+1}</sup>${esc(v)}</button>`:'').join('')}</div>${sermBibleHtml(BV.b,BV.c,[...BV.sel])}`}
   const sel=[...BV.sel];const srxN=!BV.fav&&B&&body.includes('class="srx"')?sermonsFor(BV.b,BV.c,sel).length:0;const head=`<div class="between"><h1 class="h">${esc(t('nav_bible'))}</h1><button class="btn sm ghost" data-act="bVer">${esc(verLabel(l))}${ic('down')}</button></div>`;
-  const chips=`<div class="chips"><button class="chip" data-act="bMode" data-f="0" aria-pressed="${!BV.fav}">${esc(t('b_read'))}</button><button class="chip" data-act="bMode" data-f="1" aria-pressed="${BV.fav}">${ic('star')}${esc(t('b_favs_s'))}</button>${srxN?`<button class="chip srx-chip" data-act="srxGo">${ic('doc')}${esc(t('sr_chip',{n:srxN}))}</button>`:''}${!BV.fav&&B&&window.mpEst?`<button class="chip es-chip" data-es="studyCh">${ic('study')}${esc(t('es_study_ch'))}</button>`:''}</div>`;
+  const xr=!BV.fav&&rpToday();const chs=xr&&!xr.fin&&xr.day<=xr.cur?rpDay(xr.R.k,xr.day):[];
+  const today=chs.length?`<button class="b-today" data-act="rpRead" data-d="${xr.day}"><span class="dx-gl sm">${ic('bible')}</span><span class="b-tt"><b>${esc(t('hj_read'))}</b><span>${esc(rpLabel(chs,lxLang()))}</span></span>${ic('next')}</button>`:'';
+  const seg=`<div class="seg b-seg"><button data-act="bMode" data-f="0" aria-pressed="${!BV.fav}">${esc(t('b_read'))}</button><button data-act="bMode" data-f="1" aria-pressed="${BV.fav}">${esc(t('b_favs_s'))}</button></div>`;
+  const ex=`${srxN?`<button class="chip srx-chip" data-act="srxGo">${ic('doc')}${esc(t('sr_chip',{n:srxN}))}</button>`:''}${!BV.fav&&B&&window.mpEst?`<button class="chip es-chip" data-es="studyCh">${ic('study')}${esc(t('es_study_ch'))}</button>`:''}`;const chips=seg+today+(ex?`<div class="chips">${ex}</div>`:'');
   return`${head}
    <form class="search" data-form="bSearch" role="search">${ic('search')}<input id="bq" type="search" value="${esc(BV.q)}" placeholder="${esc(t('b_search'))}" autocomplete="off" enterkeyhint="search" data-input="bQ"></form>
    ${chips}
@@ -3002,13 +3147,14 @@ function bibleHtml(){const l=bver();const B=BIB[l];const names=t('books',null,vl
      <select class="chap" id="bVers" aria-label="${esc(t('vers'))}"><option value="">${esc(t('vers'))}</option>${Array.from({length:B?((B[BV.b]||[])[BV.c-1]||[]).length:0},(_,i)=>`<option value="${i+1}" ${BV.sel.size===1&&BV.sel.has(i+1)?'selected':''}>${esc(t('vers'))} ${i+1}</option>`).join('')}</select></div>`:''}
    ${body}
    ${sel.length&&!BV.fav?`<div class="vbar"><span class="ref">${esc(refName(BV.b,BV.c,sel,vl(l)))}</span>
-     <button class="iconbtn" data-act="bCopy" aria-label="${esc(t('copy_txt'))}">${ic('copy')}</button>
-     <button class="iconbtn" data-act="bFav" aria-label="${esc(t('act_fav'))}">${ic('star')}</button>
-     <button class="iconbtn" data-act="bCmp" aria-label="${esc(t('cmp'))}">${ic('lang')}</button>
-     <button class="iconbtn" data-act="bXr" aria-label="${esc(t('xr_t'))}">${ic('link')}</button>
-     <button class="iconbtn" data-es="studySel" aria-label="${esc(t('es_study'))}">${ic('study')}</button>
-     <button class="iconbtn" data-act="mapaBib" aria-label="${esc(t('mp_btn'))}">${MP_IC}</button>
-     <button class="btn sm gold" data-act="bIns">${esc(t('ins_s'))}</button></div>`:''}`}
+     <button class="vb-a" data-act="bCopy" aria-label="${esc(t('copy_txt'))}">${ic('copy')}<span>${esc(t('vb_copy'))}</span></button>
+     <button class="vb-a" data-es="studySel" aria-label="${esc(t('es_study'))}">${ic('study')}<span>${esc(t('vb_study'))}</span></button>
+     <button class="vb-a" data-act="vbMore" aria-label="${esc(t('more'))}">${ic('more')}<span>${esc(t('vb_more'))}</span></button>
+     <button class="btn sm gold" data-act="bIns" aria-label="${esc(t('ins_s'))}">${ic('plus')}${esc(t('vb_ins'))}</button></div>`:''}`}
+/* UX PR 6: o que saiu da barra do versículo fica em «Mais», com nome */
+function vbMore(){const l=bver();const sel=[...BV.sel];if(!sel.length)return;
+  const row=(a,icn,tt)=>`<button class="em-row" data-act="vbGo" data-a="${a}"><span class="dx-gl sm">${icn}</span><span class="em-tx"><b>${esc(tt)}</b></span></button>`;
+  openSheet(`<h3>${esc(refName(BV.b,BV.c,sel,vl(l)))}</h3><div class="list4">${row('bFav',ic('star'),t('act_fav'))}${row('bCmp',ic('lang'),t('cmp'))}${row('bXr',ic('link'),t('xr_t'))}${row('mapaBib',MP_IC,t('mp_btn'))}</div>`)}
 function bibleAfter(){const l=bver();if(!BIB[l]&&!BV.err)loadBible(l).then(()=>{if(view.tab==='bible'&&!view.overlay)render()}).catch(()=>{BV.err=true;if(view.tab==='bible')render()});
   const bb=$('#bBook'),bc=$('#bChap');if(bb)bb.onchange=()=>{BV.b=+bb.value;BV.c=1;BV.sel.clear();render()};if(bc)bc.onchange=()=>{BV.c=+bc.value;BV.sel.clear();render()};const bv=$('#bVers');if(bv)bv.onchange=()=>{const v=+bv.value;if(!v)return;BV.sel=new Set([v]);render();setTimeout(()=>{const el=$(`.vs[data-v="${v}"]`);el&&el.scrollIntoView({block:'center',behavior:'smooth'})},60)}}
 let BIDX={};
@@ -3040,14 +3186,67 @@ function evCard(e,first){const s=e.sermonId&&sermons.find(x=>x.id===e.sermonId);
 let agMode='up';
 function histAllHtml(){const L=[];liveS().forEach(s=>(s.log||[]).forEach(l=>L.push({s,l})));L.sort((a,b)=>(b.l.date||'').localeCompare(a.l.date||''));
   return`<span class="sub">${esc(t('hist_n',{n:L.length}))}</span><div class="list${L.length?' list4':''}">${L.length?L.map(({s,l})=>{const d=derive(s);return`<button class="mini" data-act="hist" data-id="${esc(s.id)}">${dateBox(l.date,false)}<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span class="ti">${esc(d.title||t('untitled'))}</span><span class="sub">${esc([placeName(l),d.passage,l.min?l.min+' min':''].filter(Boolean).join(' · '))}</span></div></button>`}).join(''):`<div class="empty"><p style="margin:0;max-width:34ch">${esc(t('hist_none'))}</p></div>`}</div>`}
+/* ---------- B4: Planejamento anual (visão «Ano» dentro da Agenda) ----------
+   Não é uma segunda agenda: domingos planejados viram eventos da Agenda que já existe (mesmo formulário).
+   Temas do mês ficam no documento de preferências (meta.yp). «O que já preguei» é calculado no aparelho. */
+let agYear=0;
+function easter(Y){const a=Y%19,b=Math.floor(Y/100),c=Y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),dy=((h+l-7*m+114)%31)+1;return new Date(Y,mo-1,dy,12)}
+function nthSun(Y,M,n){const d=new Date(Y,M,1,12);const off=(7-d.getDay())%7;return new Date(Y,M,1+off+7*(n-1),12)}
+function specialDays(Y){const iso=d=>todayISO(d);const E=easter(Y);const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};const pt=prefs.ui==='pt';
+  const L=[[new Date(Y,0,1,12),'yd_new'],[add(E,-2),'yd_fri'],[E,'yd_easter'],[add(E,49),'yd_pent'],[pt?nthSun(Y,4,2):new Date(Y,4,15,12),'yd_mom'],[pt?nthSun(Y,7,2):nthSun(Y,5,3),'yd_dad'],[new Date(Y,9,31,12),'yd_ref'],[new Date(Y,11,25,12),'yd_xmas']];
+  return L.map(([d,k])=>({d:iso(d),k})).sort((a,b)=>a.d.localeCompare(b.d))}
+function baseRef(s){const r=sermonRefs(s);return r.find(x=>x.base)||r[0]||null}
+// «O que já preguei»: só sermões marcados como pregados (registro de onde e quando)
+function preachStats(){const P=liveS().filter(isPreached);const byB=new Map(),byPlace=new Map();
+  P.forEach(s=>{const r=baseRef(s);if(r)byB.set(r.b,(byB.get(r.b)||0)+1);
+    const L=(s.log&&s.log.length)?s.log:Object.keys(s.preached||{}).map(k=>({place:k}));L.forEach(l=>{const n=placeName(l);byPlace.set(n,(byPlace.get(n)||0)+1)})});
+  const books=[...byB.entries()].sort((a,b)=>b[1]-a[1]||a[0]-b[0]);const never=Array.from({length:66},(_,i)=>i).filter(i=>!byB.has(i));
+  return{n:P.length,books,never,places:[...byPlace.entries()].sort((a,b)=>b[1]-a[1])}}
+function yearHtml(){const td=todayISO();if(!agYear)agYear=+td.slice(0,4);const Y=agYear;const M=t('months');const wd=t('wd');const yp=(meta.yp||{});const names=t('books');
+  const SD=specialDays(Y);const serOf=e=>{const s=e.sermonId&&sermons.find(x=>x.id===e.sermonId&&!x.deleted);return s&&s.serie?s.serie.n:''};
+  const cm=Y===+td.slice(0,4)?+td.slice(5,7)-1:Y<+td.slice(0,4)?12:0;
+  const MS=Array.from({length:12},(_,m)=>{const key=`${Y}-${String(m+1).padStart(2,'0')}`;const th=yp[key]||'';
+    const suns=[];for(let d=nthSun(Y,m,1);d.getMonth()===m;d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+7,12))suns.push(todayISO(d));
+    const sd=SD.filter(x=>x.d.slice(0,7)===key);const past=key<td.slice(0,7);
+    const rows=suns.map(d=>{const evs=agenda.filter(e=>e.date===d);const x=new Date(d+'T12:00:00');const sp=SD.find(z=>z.d===d);
+      const lbl=`<span class="yr-dt"><b>${x.getDate()}</b><small>${esc(wd[0].slice(0,3))}</small></span>`;
+      if(evs.length)return evs.map(e=>{const s=e.sermonId&&sermons.find(z=>z.id===e.sermonId&&!z.deleted);const sr=serOf(e);
+        return`<button class="yr-row" data-act="evEdit" data-id="${esc(e.id)}">${lbl}<span class="yr-tx"><b>${esc(s?(derive(s).title||t('untitled')):(e.theme||e.type||t('tbd')))}</b><span>${esc([e.type,evPlace(e),sp?t(sp.k):''].filter(Boolean).join(' · '))}</span>${sr?`<span class="tag yr-ser">${ic('list')}${esc(sr)}</span>`:''}</span>${ic('next')}</button>`}).join('');
+      return`<button class="yr-row empty" data-act="evNewDay" data-d="${d}"${past||d<td?' disabled':''}>${lbl}<span class="yr-tx"><b>${esc(d<td?t('yr_none'):t('yr_plan'))}</b>${sp?`<span>${esc(t(sp.k))}</span>`:''}</span>${d<td?'':ic('plus')}</button>`}).join('');
+    return`<section class="yr-m${key===td.slice(0,7)?' now':''}" id="yr-${key}"><div class="yr-hd"><b>${esc(M[m])}</b><button class="lnk yr-th" data-act="ypTheme" data-m="${key}">${th?esc(th):esc(t('yr_theme'))}</button></div>
+      ${sd.filter(z=>!suns.includes(z.d)).length?`<div class="yr-sd">${sd.filter(z=>!suns.includes(z.d)).map(z=>`<span class="tag">${esc(+z.d.slice(8))} · ${esc(t(z.k))}</span>`).join('')}</div>`:''}
+      <div class="list4 yr-l">${rows}</div></section>`});
+  const months=MS.slice(cm).join('')+(cm?`<details class="yr-past"><summary>${esc(t('yr_past',{n:cm}))}</summary>${MS.slice(0,cm).join('')}</details>`:'');
+  const st=preachStats();
+  const done=st.n?`<section class="yr-stats"><span class="sect">${esc(t('yr_done'))}</span><p class="sub" style="margin:0">${esc(t('yr_done_n',{n:st.n}))}</p>
+     <div class="yr-sc"><span class="lbl">${esc(t('yr_most'))}</span><div class="yr-chips">${st.books.slice(0,6).map(([b,n])=>`<span class="tag">${esc(names[b])} · ${n}</span>`).join('')||'—'}</div></div>
+     <div class="yr-sc"><span class="lbl">${esc(t('yr_least'))}</span><div class="yr-chips">${st.books.length>6?st.books.slice(-4).reverse().map(([b,n])=>`<span class="tag">${esc(names[b])} · ${n}</span>`).join(''):'—'}</div></div>
+     <div class="yr-sc"><span class="lbl">${esc(t('yr_never',{n:st.never.length}))}</span><div class="yr-chips">${st.never.slice(0,12).map(b=>`<button class="tag" data-act="yrBook" data-b="${b}">${esc(names[b])}</button>`).join('')}${st.never.length>12?`<span class="sub">+${st.never.length-12}</span>`:''}</div></div>
+     ${st.places.length?`<div class="yr-sc"><span class="lbl">${esc(t('yr_place'))}</span><div class="yr-chips">${st.places.map(([p,n])=>`<span class="tag">${esc(p)} · ${n}</span>`).join('')}</div></div>`:''}</section>`
+    :`<section class="yr-stats"><span class="sect">${esc(t('yr_done'))}</span><p class="sub" style="margin:0">${esc(t('yr_done_0'))}</p></section>`;
+  return`<div class="yr-bar"><button class="iconbtn" data-act="agYr" data-n="-1" aria-label="${esc(t('yr_prev'))}">${ic('back')}</button><b class="yr-y">${Y}</b><button class="iconbtn" data-act="agYr" data-n="1" aria-label="${esc(t('yr_next'))}">${ic('next')}</button></div>
+   <p class="sub yr-d">${esc(t('yr_d'))}</p><div class="yr-ms">${months}</div>${done}`}
+function ypTheme(key){const yp=meta.yp||{};const [Y,m]=key.split('-');const sh=openSheet(`<h3>${esc(t('yr_theme_t',{m:t('months')[+m-1],y:Y}))}</h3>
+   <input class="inp" id="ypIn" maxlength="80" value="${esc(yp[key]||'')}" placeholder="${esc(t('yr_theme_ph'))}">
+   <div class="row" style="justify-content:flex-end;gap:8px">${yp[key]?`<button class="btn ghost" id="ypRm">${esc(t('yr_rm'))}</button>`:''}<button class="btn gold" id="ypOk">${esc(t('ig_save_g'))}</button></div>`);
+  const save=v=>{meta.yp=Object.assign({},meta.yp||{});if(v)meta.yp[key]=v;else delete meta.yp[key];putMeta();closeSheet();render()};
+  $('#ypOk',sh).onclick=()=>save($('#ypIn',sh).value.trim());const rm=$('#ypRm',sh);if(rm)rm.onclick=()=>save('')}
+Object.assign(I18N.pt,{ag_year:'Ano',yr_d:'Planeje o ano: tema de cada mês, datas especiais e o que pregar em cada domingo. Planejar um domingo cria o compromisso na sua Agenda.',yr_plan:'Planejar este domingo',yr_none:'Nada registrado',yr_theme:'Definir tema do mês',yr_theme_t:'Tema de {m} de {y}',yr_theme_ph:'Ex.: Família, Missões, Oração',yr_rm:'Tirar tema',ig_save_g:'Salvar',
+  yr_prev:'Ano anterior',yr_past:'Meses anteriores ({n})',yr_next:'Próximo ano',yr_done:'O que já preguei',yr_done_n:'{n} sermões pregados, contados pelo Texto base.',yr_done_0:'Quando você marcar sermões como pregados, aqui aparecem os livros mais e menos usados e o histórico por igreja.',
+  yr_most:'Livros mais pregados',yr_least:'Menos pregados',yr_never:'Livros ainda não pregados ({n})',yr_place:'Por igreja',
+  yd_new:'Ano-Novo',yd_fri:'Sexta-feira Santa',yd_easter:'Páscoa',yd_pent:'Pentecostes',yd_mom:'Dia das Mães',yd_dad:'Dia dos Pais',yd_ref:'Dia da Reforma',yd_xmas:'Natal'});
+Object.assign(I18N.es,{ag_year:'Año',yr_d:'Planifique el año: tema de cada mes, fechas especiales y qué predicar cada domingo. Planificar un domingo crea el compromiso en su Agenda.',yr_plan:'Planificar este domingo',yr_none:'Nada registrado',yr_theme:'Definir tema del mes',yr_theme_t:'Tema de {m} de {y}',yr_theme_ph:'Ej.: Familia, Misiones, Oración',yr_rm:'Quitar tema',ig_save_g:'Guardar',
+  yr_prev:'Año anterior',yr_past:'Meses anteriores ({n})',yr_next:'Año siguiente',yr_done:'Lo que ya prediqué',yr_done_n:'{n} sermones predicados, contados por el Texto base.',yr_done_0:'Cuando usted marque sermones como predicados, aquí aparecen los libros más y menos usados y el historial por iglesia.',
+  yr_most:'Libros más predicados',yr_least:'Menos predicados',yr_never:'Libros aún no predicados ({n})',yr_place:'Por iglesia',
+  yd_new:'Año Nuevo',yd_fri:'Viernes Santo',yd_easter:'Pascua',yd_pent:'Pentecostés',yd_mom:'Día de la Madre',yd_dad:'Día del Padre',yd_ref:'Día de la Reforma',yd_xmas:'Navidad'});
 function agendaHtml(){const td=todayISO();const d0=new Date(td+'T12:00:00');const mon=addDays(td,-((d0.getDay()+6)%7));
   const days=Array.from({length:7},(_,i)=>addDays(mon,i));const up=upcoming();const past=agenda.filter(e=>e.date<td).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,10);
   const M=t('months');
   return`<div class="between"><div style="display:flex;flex-direction:column;gap:2px"><h1 class="h">${esc(t('nav_agenda'))}</h1><span class="sub">${esc(M[d0.getMonth()])} ${d0.getFullYear()}</span></div>
     <button class="btn gold" data-act="evNew">${ic('plus')}${esc(t('schedule'))}</button></div>
    <div class="week">${days.map(d=>{const x=new Date(d+'T12:00:00');return`<div class="day ${d===td?'today':''} ${agenda.some(e=>e.date===d)?'has':''}"><span>${esc(t('wd')[x.getDay()])}</span><b>${x.getDate()}</b><i></i></div>`}).join('')}</div>
-   <div class="seg"><button data-act="agMode" data-m="up" aria-pressed="${agMode==='up'}">${esc(t('next_tab'))}</button><button data-act="agMode" data-m="month" aria-pressed="${agMode==='month'}">${esc(t('ag_month'))}</button><button data-act="agMode" data-m="hist" aria-pressed="${agMode==='hist'}">${esc(t('hist_all'))}</button></div>
-   ${agMode==='month'?monthHtml():agMode==='hist'?histAllHtml():`<span class="sect">${esc(t('upcoming'))}</span>
+   <div class="seg"><button data-act="agMode" data-m="up" aria-pressed="${agMode==='up'}">${esc(t('next_tab'))}</button><button data-act="agMode" data-m="month" aria-pressed="${agMode==='month'}">${esc(t('ag_month'))}</button><button data-act="agMode" data-m="year" aria-pressed="${agMode==='year'}">${esc(t('ag_year'))}</button><button data-act="agMode" data-m="hist" aria-pressed="${agMode==='hist'}">${esc(t('hist_all'))}</button></div>
+   ${agMode==='month'?monthHtml():agMode==='year'?yearHtml():agMode==='hist'?histAllHtml():`<span class="sect">${esc(t('upcoming'))}</span>
    <div class="list">${up.length?`<div class="ag-focus">${evCard(up[0],true)}</div>${up.length>1?`<div class="ag-grp">${up.slice(1).map(e=>evCard(e,false)).join('')}</div>`:''}`:`<div class="empty"><p style="margin:0;max-width:34ch">${esc(t('no_ev'))}</p></div>`}</div>
    ${past.length?`<span class="sect">${esc(t('past'))}</span><div class="list ag-grp">${past.map(e=>evCard(e,false)).join('')}</div>`:''}`}`}
 
@@ -3104,20 +3303,20 @@ function evForm(id,day){const e=id?Object.assign({},agenda.find(x=>x.id===id)):{
    PERFIL
    ========================================================= */
 function profileHtml(){const lb=ls.get(BAK,null);const seg=(act,cur,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-act="${act}" data-v="${v}" aria-pressed="${cur===v}">${esc(l)}</button>`).join('')}</div>`;
-  return`<div class="subhead"><button class="iconbtn" data-act="back" aria-label="${esc(t('close'))}">${ic('back')}</button><h1 class="h">${esc(t('nav_profile'))}</h1></div>
+  return`<div class="subhead">${bkBtn('data-act="back"',backLbl())}<h1 class="h">${esc(t('nav_profile'))}</h1></div>
   <div class="card row" style="gap:14px"><button class="avatar avbtn" data-act="photo" aria-label="${esc(t(meta.photo?'photo':'photo_add'))}">${avatarIn()}<span class="avcam">${ic('cam')}</span></button>
     <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><b style="font-size:var(--fs-body,16px)">${esc(meta.name||t('pastor'))}</b><span class="sub" style="overflow-wrap:anywhere">${esc(localMode?t('local_only'):authU?authU.email:'')}</span>${localMode?`<button class="linkbtn" data-act="toLogin">${esc(t('login_btn'))}</button>`:''}${meta.photo?`<button class="linkbtn" data-act="photoRm">${esc(t('photo_rm'))}</button>`:''}</div></div>
-  <div class="pgrp">
+  <h2 class="pf-h">${esc(t('pf_g_acc'))}</h2><div class="pgrp">
     <div class="prow"><label class="k" for="pName">${esc(t('your_name'))}</label><input class="inp" id="pName" value="${esc(meta.name||'')}" placeholder="${esc(t('pastor'))}" style="max-width:220px;height:42px" data-input="pName"></div>
     ${!localMode?`<div class="prow"><span class="k">WhatsApp</span><button class="btn sm ghost" data-act="waEdit">${meta.wa?esc(waShow(meta.wa)):esc(t('wa_add'))}</button></div>`:''}
     <div class="prow"><span class="k">${esc(t('language'))}</span>${seg('pUi',prefs.ui,[['es','Español'],['pt','Português']])}</div>
     <div class="prow"><span class="k">${esc(t('appearance'))}</span>${seg('pTheme',prefs.theme,[['light',t('light')],['dark',t('dark')],['auto',t('auto')]])}</div>
     <div class="prow"><span class="k">${esc(t('def_bible'))}</span><button class="btn sm ghost" data-act="pBibleSel">${esc(VNAME[vkey(prefs.bibleVer||prefs.ui)])}${ic('down')}</button></div>
   </div>
-  <div class="pgrp"><div class="prow" style="flex-direction:column;align-items:stretch"><span class="k">${esc(t('categories'))}</span>
+  <h2 class="pf-h">${esc(t('pf_g_serm'))}</h2><div class="pgrp"><div class="prow" style="flex-direction:column;align-items:stretch"><span class="k">${esc(t('categories'))}</span>
     <div class="catlist">${meta.cats.map((c,i)=>`<span class="tag">${esc(c)}<button data-act="catRm" data-i="${i}" aria-label="${esc(t('act_del'))} ${esc(c)}">${ic('x')}</button></span>`).join('')}</div>
     <form class="row" data-form="catAdd"><input class="inp" id="catNew" placeholder="${esc(t('add_cat'))}" style="height:42px"><button class="btn sm dark">${esc(t('add'))}</button></form></div></div>
-  <div class="pgrp">
+  <h2 class="pf-h">${esc(t('pf_g_data'))}</h2><div class="pgrp">
     <div class="prow"><span><span class="k">${esc(t('backup'))}</span><span class="s">${esc(t('last_bak',{d:lb?fmtD(todayISO(new Date(lb))):t('never')}))}</span></span><button class="btn sm ghost" data-act="bakGo">${esc(t('copy_now'))}</button></div>
     <div class="prow"><span><span class="k">${esc(t('bk_all'))}</span><span class="s">${esc(t('bk_all_d'))}</span></span><button class="btn sm gold" data-act="bakFile">${ic('dl')}${esc(t('bk_dl'))}</button></div>
     ${isAdmin()||prefs.mmEmail?`<div class="prow"><span><label class="k" for="pMail">${esc(t('tr_mail'))}</label><span class="s">${esc(t('tr_mail_d'))}</span></span><input class="inp" id="pMail" type="email" value="${esc(prefs.mmEmail||'')}" placeholder="—" style="max-width:220px;height:42px" data-input="pMail"></div>`:''}
@@ -3125,25 +3324,25 @@ function profileHtml(){const lb=ls.get(BAK,null);const seg=(act,cur,opts)=>`<div
     <div class="prow"><span class="k">${esc(t('restore'))}</span><button class="btn sm ghost" data-act="impOpen">${ic('clip')}${esc(t('import'))}</button></div>
     <div class="prow"><span class="sync" data-sync>${syncHtml()}</span>${localMode?`<button class="btn sm dark" data-act="toLogin">${esc(t('login_btn'))}</button>`:''}</div>
   </div>
-  <div class="pgrp">
+  <h2 class="pf-h">${esc(t('pf_g_sec'))}</h2><div class="pgrp">
     <div class="prow"><span><span class="k">${esc(t('lock'))}</span><span class="s">${esc(t('lock_d'))}</span></span>${seg('lockT',lockCfg()?'on':'off',[['off',t('no')],['on',t('yes')]])}</div>
     ${lockCfg()&&window.PublicKeyCredential?`<div class="prow"><span class="k">${esc(t('bio'))}</span>${seg('bioT',lockCfg().bio?'on':'off',[['off',t('no')],['on',t('yes')]])}</div>`:''}
   </div>
-  ${subHtml()}
-  ${aiVis()?`<div class="pgrp"><div class="prow" style="flex-direction:column;align-items:stretch;gap:8px"><span><span class="k">${ic('spark')} ${esc(t('ai'))}</span><span class="s">${esc(t('ai_d'))}</span></span>
+  ${(x=>x?`<h2 class="pf-h">${esc(t('pf_g_sub'))}</h2>`+x:'')(subHtml())}
+  ${aiVis()?`<h2 class="pf-h">${esc(t('pf_g_ai'))}</h2><div class="pgrp"><div class="prow" style="flex-direction:column;align-items:stretch;gap:8px"><span><span class="k">${ic('spark')} ${esc(t('ai'))}</span><span class="s">${esc(t('ai_d'))}</span></span>
     <label class="s" for="pAi">${esc(t('ai_key'))} · ${esc(t('ai_key_d'))}</label>
     <div class="row"><input class="inp" id="pAi" type="password" autocomplete="off" value="${esc(aiKey())}" placeholder="sk-ant-…" style="height:42px" data-input="pAi"><button class="btn sm dark" data-act="aiTest">${esc(t('ai_test'))}</button></div></div></div>`:''}
-  ${isAdmin()?`<div class="pgrp"><a class="prow plink" href="/escritorio/" data-ext="1" rel="noopener"><span><span class="k">${ic('sliders')} ${esc(t('es_t'))}</span><span class="s">${esc(t('es_d'))}</span></span>${ic('next')}</a><button class="prow plink" data-act="rlDemo"><span><span class="k">${ic('star')} ${esc(t('rl_test'))}</span><span class="s">${esc(t('rl_test_d'))}</span></span>${ic('next')}</button></div>`:''}
-  <div class="pgrp">
+  ${isAdmin()?`<h2 class="pf-h">${esc(t('pf_g_adm'))}</h2><div class="pgrp"><a class="prow plink" href="/escritorio/" data-ext="1" rel="noopener"><span><span class="k">${ic('sliders')} ${esc(t('es_t'))}</span><span class="s">${esc(t('es_d'))}</span></span>${ic('next')}</a><button class="prow plink" data-act="rlDemo"><span><span class="k">${ic('star')} ${esc(t('rl_test'))}</span><span class="s">${esc(t('rl_test_d'))}</span></span>${ic('next')}</button></div>`:''}
+  <h2 class="pf-h">${esc(t('pf_g_priv'))}</h2><div class="pgrp">
     <a class="prow plink" href="https://whatsapp.com/channel/0029Vb9d3dXFHWpvOk3CTm3J" target="_blank" rel="noopener"><span><span class="k">${esc(t('ch_t'))}</span><span class="s">${esc(t('ch_d'))}</span></span>${ic('next')}</a>
     <button class="prow plink" data-act="privacy"><span><span class="k">${esc(t('priv'))}</span><span class="s">${esc(t('priv_d'))}</span></span>${ic('next')}</button>
     ${!localMode&&authU?`<button class="prow plink" data-act="delAcc"><span><span class="k" style="color:var(--danger)">${esc(t('del_acc'))}</span><span class="s">${esc(t('del_acc_d'))}</span></span>${ic('next')}</button>`:''}
   </div>
   <details class="credits"><summary>${esc(t('src_t'))}</summary><p class="sub" style="margin:8px 0 0;font-size:var(--fs-caption,12px);line-height:1.5">${esc(t('credits'))}</p></details>
-  ${!localMode&&authU?`<div class="pgrp"><button class="prow plink" data-act="castView"><span><span class="k">${ic('tab')} ${esc(t('cs_t'))}</span><span class="s">${esc(t('cs_view'))}</span></span>${ic('next')}</button><button class="prow plink" data-act="projPage"><span><span class="k">${ic('tv')} ${esc(t('pj_t'))}</span><span class="s">${esc(t('pj_home'))}</span></span>${ic('next')}</button><button class="prow plink" data-act="pubPage"><span><span class="k">${ic('globe')} ${esc(t('pb_t'))}</span><span class="s">${esc(pubCfg().on?t('pb_on'):t('pb_d'))}</span></span>${ic('next')}</button><button class="prow plink" data-act="refer"><span><span class="k">${ic('share')} ${esc(t('rf_btn'))}</span><span class="s">${esc(t('rf_btn_d'))}</span></span>${ic('next')}</button>${isAdmin()?'':`<button class="prow plink" data-act="depo"><span><span class="k">${ic('star')} ${esc(t('dp_btn'))}</span><span class="s">${esc(t('dp_btn_d'))}</span></span>${ic('next')}</button>`}</div>`:''}
-  <div class="pgrp"><button class="prow plink" data-act="recAll"><span><span class="k">${ic('mic')} ${esc(t('rc_all'))}</span></span>${ic('next')}</button><button class="prow plink" data-act="video"><span><span class="k">${ic('video')} ${esc(t('vd_t'))}</span><span class="s">${esc(t('vd_home'))}</span></span>${ic('next')}</button></div>
-  ${!localMode&&authU?`<div class="pgrp"><button class="prow plink" data-act="support"><span><span class="k">${ic('chat')} ${esc(t('su_btn'))} <span class="su-badge" id="supBadge" ${SUP.uu?'':'hidden'}>${SUP.uu}</span></span><span class="s">${esc(t('su_btn_d'))}</span></span>${ic('next')}</button></div>`:''}
-  <div class="pgrp"><button class="prow plink" data-act="help"><span><span class="k">${ic('doc')} ${esc(t('hp_t'))}</span><span class="s">${esc(t('hp_d'))}</span></span>${ic('next')}</button><button class="prow plink" data-act="news"><span><span class="k">${ic('spark')} ${esc(t('nw_btn'))}</span></span>${ic('next')}</button><button class="prow plink" data-act="report"><span><span class="k">${ic('chat')} ${esc(t('rp_btn'))}</span></span>${ic('next')}</button><button class="prow plink" data-act="onb"><span><span class="k">${ic('play')} ${esc(t('ob_btn'))}</span></span>${ic('next')}</button></div>
+  ${!localMode&&authU?`<h2 class="pf-h">${esc(t('pf_g_share'))}</h2><div class="pgrp"><button class="prow plink" data-act="castView"><span><span class="k">${ic('tab')} ${esc(t('cs_t'))}</span><span class="s">${esc(t('cs_view'))}</span></span>${ic('next')}</button><button class="prow plink" data-act="projPage"><span><span class="k">${ic('tv')} ${esc(t('pj_t'))}</span><span class="s">${esc(t('pj_home'))}</span></span>${ic('next')}</button><button class="prow plink" data-act="pubPage"><span><span class="k">${ic('globe')} ${esc(t('pb_t'))}</span><span class="s">${esc(pubCfg().on?t('pb_on'):t('pb_d'))}</span></span>${ic('next')}</button><button class="prow plink" data-act="refer"><span><span class="k">${ic('share')} ${esc(t('rf_btn'))}</span><span class="s">${esc(t('rf_btn_d'))}</span></span>${ic('next')}</button>${isAdmin()?'':`<button class="prow plink" data-act="depo"><span><span class="k">${ic('star')} ${esc(t('dp_btn'))}</span><span class="s">${esc(t('dp_btn_d'))}</span></span>${ic('next')}</button>`}</div>`:''}
+  <h2 class="pf-h">${esc(t('pf_g_media'))}</h2><div class="pgrp"><button class="prow plink" data-act="recAll"><span><span class="k">${ic('mic')} ${esc(t('rc_all'))}</span></span>${ic('next')}</button><button class="prow plink" data-act="video"><span><span class="k">${ic('video')} ${esc(t('vd_t'))}</span><span class="s">${esc(t('vd_home'))}</span></span>${ic('next')}</button></div>
+  ${!localMode&&authU?`<h2 class="pf-h">${esc(t('pf_g_help'))}</h2><div class="pgrp"><button class="prow plink" data-act="support"><span><span class="k">${ic('chat')} ${esc(t('su_btn'))} <span class="su-badge" id="supBadge" ${SUP.uu?'':'hidden'}>${SUP.uu}</span></span><span class="s">${esc(t('su_btn_d'))}</span></span>${ic('next')}</button></div>`:''}
+  ${!localMode&&authU?'':`<h2 class="pf-h">${esc(t('pf_g_help'))}</h2>`}<div class="pgrp"><button class="prow plink" data-act="help"><span><span class="k">${ic('doc')} ${esc(t('hp_t'))}</span><span class="s">${esc(t('hp_d'))}</span></span>${ic('next')}</button><button class="prow plink" data-act="news"><span><span class="k">${ic('spark')} ${esc(t('nw_btn'))}</span></span>${ic('next')}</button><button class="prow plink" data-act="report"><span><span class="k">${ic('chat')} ${esc(t('rp_btn'))}</span></span>${ic('next')}</button><button class="prow plink" data-act="onb"><span><span class="k">${ic('play')} ${esc(t('ob_btn'))}</span></span>${ic('next')}</button></div>
   ${!localMode&&authU?`<button class="btn ghost block" data-act="logout" style="color:var(--danger)">${ic('out')}${esc(t('logout'))}</button>`:''}
   <div class="foot-brand"><span class="mark sm"><img class="b-d" src="mark.png" alt=""><img class="b-l" src="mark-light.png" alt=""></span>
     <b><span class="w1">MEU</span> <span class="w2">PÚLPITO</span></b><small>${esc(t('tagline'))}</small>
@@ -3552,21 +3751,24 @@ const ACT={
   aiOpen:()=>aiSheet(),recE:()=>{if(E){edSave();trackRange();recSheet(E.s.id)}},recG:()=>recSheet(null),
   aiGoKey:()=>{closeSheet();closeEditor(()=>go('profile'))},
   aiTest:async b=>{b.disabled=true;try{await aiCall('Responde solo: OK','OK',10);toast(t('ai_ok'))}catch(e){toast(aiErr(e))}b.disabled=false},
-  edInfo:()=>infoSheet(),edOrg:()=>orgSheet(),edTpl:()=>tplSheet(),vers:()=>versSheet(),
+  edInfo:()=>{closeSheet();infoSheet()},edOrg:()=>{closeSheet();orgSheet()},edTpl:()=>{closeSheet();tplSheet()},edMetaMore:()=>edMetaMore(),vers:()=>versSheet(),
   pgScr:()=>{if(!PG)return;if(!PG.asc&&!isPremium()){planGate('preg');return}PG.asc?ascStop():ascStart()},plans:()=>plansSheet(),install:()=>installApp(),annX:()=>{const A=annGet();if(A)ls.set('mp.ann.x',A.id);render()},instHide:()=>{ls.set('mp.instx',1);render()},planRenew:b=>planContact(b.dataset.k),pvHide:b=>{const u=b.dataset.u;ls.set(/^tr/.test(u)?'mp.trx.'+u.slice(2):'mp.pvx.'+u,1);render()},back:()=>go(view.prev&&!SUBP.includes(view.prev)?view.prev:'home'),report:()=>reportSheet(),rfHide:()=>{ls.set('mp.rfx',1);render()},support:()=>supSheet(),rlDemo:()=>rolSheet(true),refer:()=>refSheet(),depo:()=>depoSheet(false),veSend:b=>{b.disabled=true;try{authU.sendEmailVerification().then(()=>toast(t('ve_sent')),()=>{b.disabled=false;toast(t('adm_err'))})}catch(e){b.disabled=false}},onb:()=>{closeSheet();onboarding()},help:()=>helpSheet(),news:()=>newsSheet(),subCancel:()=>openSheet(`<h3>${esc(t('sub_cancel'))}</h3><p style="margin:0;line-height:1.5">${esc(t('sub_cancel_d'))}</p><button class="btn ghost block" data-act="sheetClose">${esc(t('got_it'))}</button>`),agMode:b=>{agMode=b.dataset.m;render()},
-  lc:b=>{listState.cat=listState.cat===b.dataset.c?'':b.dataset.c;render()},
+  agYr:b=>{agYear=(agYear||+todayISO().slice(0,4))+(+b.dataset.n);render()},ypTheme:b=>ypTheme(b.dataset.m),yrBook:b=>{BV.fav=false;BV.q='';BV.b=+b.dataset.b;BV.c=1;BV.sel=new Set();go('bible')},
+  lc:b=>{closeSheet();listState.cat=listState.cat===b.dataset.c?'':b.dataset.c;render()},
+  lCatSheet:()=>{const cats=[...new Set([...meta.cats,...liveS().map(catOf).filter(Boolean)])];const n=c=>liveS().filter(x=>catOf(x)===c).length;
+    openSheet(`<h3>${esc(t('category'))}</h3><div class="list4">${cats.map(c=>`<button class="l-catr" data-act="lc" data-c="${esc(c)}" aria-pressed="${listState.cat===c}"><b>${esc(c)}</b><span class="sub">${n(c)}</span>${listState.cat===c?ic('check'):''}</button>`).join('')}</div>${listState.cat?`<button class="btn ghost block" data-act="lc" data-c="${esc(listState.cat)}">${ic('x')}${esc(t('lf_clear'))}</button>`:''}`)},
   resGo:()=>{const r=getResume();if(r)openPreach(r.id,{resume:true})},
   resNo:()=>{ls.set(RES,null);render()},
   bakGo:()=>backupNow(),
   bakNo:()=>{ls.set(BAK,Date.now()-5*864e5);render()},
   // editor
-  edBack:()=>closeEditor(),undo:()=>edUndo(),redo:()=>edRedo(),edMenu:()=>edMenu(),
+  edBack:()=>closeEditor(),ensOpen:b=>{closeSheet();ensOpen(b.dataset.id)},wkOpen:b=>wkSheet(b.dataset.id),undo:()=>edUndo(),redo:()=>edRedo(),edMenu:()=>edMenu(),
   edPreach:()=>{edSave();if(!sermons.find(x=>x.id===E.s.id)){toast(t('body_ph'));return}openPreach(E.s.id)},
   edFav:()=>{E.s.fav=!E.s.fav;drawEdMeta();edSave(true)},
   edSer:()=>{if(!isPremium()&&!E.s.serie){planGate('ser');return}pickSeries(E.s,v=>{if(v)E.s.serie=v;else delete E.s.serie;drawEdMeta();E.dirty=true;edSave(true)})},
   serOpen:b=>{listState.ser=b.dataset.n;listState.f='ser';render();window.scrollTo(0,0)},serBack:()=>{listState.ser='';render()},serNew:()=>{if(!planGate('ser'))return;newSermonInSeries(listState.ser)},
   edCat:()=>pickCategory(c=>{E.s.category=c;delete E.s.series;drawEdMeta();edSave(true)},catOf(E.s)),
-  edLang:()=>{E.s.lang=sLang(E.s)==='pt'?'es':'pt';E.s.langSet=true;drawEdMeta();$('#ed').lang=E.s.lang==='pt'?'pt-BR':'es';edSave(true);toast(t('lang_msg')+': '+(E.s.lang==='pt'?'Português':'Español'))},
+  edLang:()=>{closeSheet();E.s.lang=sLang(E.s)==='pt'?'es':'pt';E.s.langSet=true;drawEdMeta();$('#ed').lang=E.s.lang==='pt'?'pt-BR':'es';edSave(true);toast(t('lang_msg')+': '+(E.s.lang==='pt'?'Português':'Español'))},
   fmtB:()=>fmt('bold'),fmtI:()=>fmt('italic'),fmtU:()=>fmt('underline'),fmtOl:()=>fmt('insertOrderedList'),
   fmtImp:()=>{let b=curBlock();while(b&&b.tagName!=='H2')b=b.previousElementSibling;if(!b){toast(t('imp_need'));return}snap();b.classList.toggle('imp');onEdInput();snap();toast(t(b.classList.contains('imp')?'imp_on':'imp_off'))},
   pgIdx:()=>pgIndex(),pgLang:()=>pgLang(),
@@ -3584,7 +3786,7 @@ const ACT={
   mapaBib:()=>mpMapas.passagem(BV.b,BV.c),
   mapaEd:()=>{const s=getSelection();const n=s&&s.anchorNode;const p=n&&(n.nodeType===1?n:n.parentElement);const chip=p&&p.closest&&p.closest('.ed-view p.mapa');
     if(chip){mapChip(chip);return}try{trackRange();edSave()}catch(e){}mpMapas.abrir({modo:'editor'})},
-  bRetry:()=>{BV.err=false;render()},
+  bRetry:()=>{BV.err=false;render()},minRetry:()=>{render();minAfter()},vbMore:()=>vbMore(),vbGo:b=>{closeSheet();const f=ACT[b.dataset.a];if(f)f(b)},
   bSel:b=>{const v=+b.dataset.v;BV.sel.has(v)?BV.sel.delete(v):BV.sel.add(v);render()},
   bGo:b=>{BV.b=+b.dataset.b;BV.c=+b.dataset.c;BV.q='';BV.sel=new Set([+b.dataset.v]);render();setTimeout(()=>{const el=$(`.vs[data-v="${b.dataset.v}"]`);el&&el.scrollIntoView({block:'center'})},50)},
   bCopy:()=>{const x=bSelText();copyText(`${x.text}\n— ${x.ref} (${verLabel(x.v)})`).then(()=>toast(t('copied')))},
