@@ -71,7 +71,9 @@ test('passo a passo segue a ordem de Atos', async ({ page }) => {
 test('Bíblia: em Atos 16 o botão de mapa leva à 2ª viagem, no passo de Filipos', async ({ page }) => {
   await abrir(page);
   await page.evaluate(() => mpDS.bible('43.16.12'));
-  await page.locator('[data-act=mapaBib]').first().click();
+  // UX PR 6: o mapa da passagem fica em «Mais» na barra do versículo
+  await page.locator('.vbar [data-act=vbMore]').click();
+  await page.locator('.sheet [data-a=mapaBib]').click();
   const sh = page.locator('.sheet').last();
   await expect(sh).toContainText('Segunda viagem missionária de Paulo');
   await expect(sh).toContainText('Filipos');
