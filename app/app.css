@@ -1678,3 +1678,12 @@ html[data-mode="dark"] .view[data-tab=bible] .bsel .book{background-color:#1C263
 .tb .fmt{background:var(--surface);border-radius:var(--rd-lg);box-shadow:var(--card-edge);padding:2px 4px}
 .tb .big button{height:46px;border-radius:var(--rd-pill)}
 .tb .sty button{border-radius:var(--rd-pill)}
+
+/* Central · Como a Bíblia foi escrita (livros na ordem aproximada da escrita) */
+.es-writ .es-tli.es-wi{grid-template-columns:1fr;gap:2px;padding:10px 0 12px 16px}
+.es-writ .es-tli.es-wi::before{top:15px}
+.es-writ .es-wi .es-tly{order:2;font-weight:700}
+.es-writ .es-wi .es-tlt{order:1;display:flex;flex-direction:column;gap:1px}
+.es-writ .es-wi .es-tlt b{font-size:var(--fs-button);font-weight:800}
+.es-writ .es-wi .es-wa{font-size:var(--fs-meta);font-weight:600;color:var(--fg);opacity:.82}
+.es-writ .es-wc{white-space:nowrap;font-size:var(--fs-caption);font-weight:700;color:var(--muted);letter-spacing:0;text-transform:none;margin-left:6px}

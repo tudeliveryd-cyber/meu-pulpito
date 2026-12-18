@@ -44,7 +44,7 @@ test('Estudos v4: painel de leitura, áreas 2×2 e lista de ferramentas', async 
     const [a, b] = [await cards.nth(0).boundingBox(), await cards.nth(1).boundingBox()];
     expect(Math.abs(a.y - b.y)).toBeLessThan(2); // lado a lado
   }
-  await expect(page.locator('.es-grid-s .es-card')).toHaveCount(4);
+  await expect(page.locator('.es-grid-s .es-card')).toHaveCount(5);
   for (const c of await page.locator('.es-card').all()) { const r = await c.boundingBox(); expect(r.height).toBeGreaterThanOrEqual(44); }
 });
 
