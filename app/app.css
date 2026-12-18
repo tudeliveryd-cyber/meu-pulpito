@@ -1777,5 +1777,46 @@ html[data-mode="dark"] .es-stn{background:var(--gold);color:var(--on-gold)}
 .hj-tx b{font-size:var(--fs-button);font-weight:700;line-height:1.3}
 .hj-tx span{font-size:var(--fs-caption);color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
 .hj-empty{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:var(--surface);border-radius:var(--rd-lg);box-shadow:var(--card-edge);padding:14px 16px;color:var(--muted);font-size:var(--fs-meta,14px);line-height:1.5}
+/* B7: jornada do visitante e «Esta semana» (Minha Igreja) */
+.vj-tags{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+.vj-st{display:flex;flex-wrap:wrap;gap:8px}
+.vj-b{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-size:var(--fs-caption);font-weight:700;cursor:pointer}
+.vj-n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--chip);color:var(--gold-ink);font-size:12px;font-weight:800}
+.vj-b[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.vj-b[aria-pressed="true"] .vj-n{background:var(--gold);color:var(--on-gold)}
+html[data-mode="dark"] .vj-b[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+html[data-mode="dark"] .vj-b[aria-pressed="true"] .vj-n{background:var(--on-gold);color:var(--gold)}
+.vj-f{flex-wrap:wrap}
+.ig-esd.today>.lbl{color:var(--gold-ink)}
+.sem-it{gap:12px;text-align:left}
+/* B4: visão «Ano» na Agenda */
+.yr-bar{display:flex;align-items:center;justify-content:center;gap:14px}
+.yr-y{font-size:var(--fs-title,22px);font-weight:800;font-variant-numeric:tabular-nums}
+.yr-d{margin:0;line-height:1.5}
+.yr-ms{display:flex;flex-direction:column;gap:22px}
+.yr-m{display:flex;flex-direction:column;gap:10px;scroll-margin-top:12px}
+.yr-hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.yr-hd>b{font-size:var(--fs-section);font-weight:800}
+.yr-m.now .yr-hd>b{color:var(--gold-ink)}
+.yr-th{max-width:60%;text-align:right;overflow-wrap:anywhere}
+.yr-sd{display:flex;gap:6px;flex-wrap:wrap}
+.yr-row{display:flex;align-items:center;gap:12px;padding:10px 16px;min-height:56px;width:100%;text-align:left;position:relative}
+.yr-row+.yr-row::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:1px solid var(--line)}
+.yr-row>.i{color:var(--faint);flex:none}
+.yr-row:disabled{cursor:default}
+.yr-row.empty .yr-tx b{font-weight:600;color:var(--muted)}
+.yr-dt{display:flex;flex-direction:column;align-items:center;width:40px;flex:none;line-height:1.1}
+.yr-dt b{font-size:var(--fs-section);font-weight:800}
+.yr-dt small{font-size:var(--fs-caption);color:var(--muted);text-transform:uppercase}
+.yr-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+.yr-tx b{font-size:var(--fs-button);line-height:1.3;overflow-wrap:anywhere}
+.yr-tx>span:not(.tag){font-size:var(--fs-caption);color:var(--muted)}
+.yr-ser{display:inline-flex;align-items:center;gap:4px}
+.yr-past{display:flex;flex-direction:column;gap:22px}
+.yr-past>summary{cursor:pointer;font-weight:700;color:var(--gold-ink);min-height:44px;display:flex;align-items:center}
+.yr-past[open]>summary{margin-bottom:12px}
+.yr-stats{display:flex;flex-direction:column;gap:10px;background:var(--surface);border-radius:var(--rd-lg);box-shadow:var(--card-edge);padding:16px}
+.yr-sc{display:flex;flex-direction:column;gap:6px}
+.yr-chips{display:flex;gap:6px;flex-wrap:wrap}
 .wk-tx{min-height:46vh;font-family:var(--read);font-size:var(--fs-body);line-height:1.55;resize:vertical}
 .wk-bt{gap:8px;flex-wrap:wrap}.wk-bt .btn{flex:1 1 auto}
