@@ -68,6 +68,7 @@ test('Editor: duplicar um ponto e ir até ele', async ({ page }) => {
   await abrir(page);
   await page.evaluate(() => mpDS.edit('a'));
   await page.waitForTimeout(500);
+  await page.locator('[data-act=edMetaMore]').click();
   await page.locator('[data-act=edOrg]').click();
   const linhas = page.locator('.org-row');
   await expect(linhas).toHaveCount(4);
