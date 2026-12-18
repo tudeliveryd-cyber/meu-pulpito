@@ -1082,7 +1082,9 @@ window.mpC6={lsSet:(k,v)=>ls.set(k,v),cloudFail,setSync,syncMsg:()=>sync.msg,fai
 const syncHtml=()=>`<span class="dot ${sync.ok?'ok':''}"></span>${esc(t(sync.msg))}`;
 /* indicador do editor: salvo na conta, ou salvo no aparelho esperando sinal */
 const svPend=()=>!localMode&&['sync_pend','sync_off','sync_fail','sync_err'].includes(sync.msg);
-const savedHtml=()=>svPend()?`<span class="dot warn"></span><span class="st">${esc(t('sv_dev'))}</span>`:ic('check')+`<span class="st">${esc(t('saved'))}</span>`;
+const savedHtml=()=>{if(svPend())return`<span class="dot warn"></span><span class="st">${esc(t('sv_only'))}</span>`;const at=E&&E.s&&E.s.updated;
+  if(!at)return ic('check')+`<span class="st">${esc(t('saved'))}</span>`;const h=new Date(at).toLocaleTimeString(prefs.ui==='pt'?'pt-BR':'es',{hour:'2-digit',minute:'2-digit'});
+  return ic('check')+`<span class="st sv-at" aria-label="${esc(t('sv_at',{h}))}"><span class="sv-w">${esc(t('saved'))} </span><span class="sv-h">${esc(h)}</span></span>`};
 function netBar(){let b=$('#netBar');const off=navigator.onLine===false;if(!b){if(!off)return;b=document.createElement('div');b.id='netBar';b.setAttribute('role','status');document.body.appendChild(b)}
   b.className=off?'off':'back';b.innerHTML=`<span class="dot ${off?'warn':'ok'}"></span>${esc(t(off?'net_off':'net_back'))}`;clearTimeout(netBar._t);netBar._t=setTimeout(()=>b.remove(),off?6000:3500)}
 window.addEventListener('offline',netBar);window.addEventListener('online',netBar);setTimeout(netBar,1200);
@@ -1820,8 +1822,8 @@ function upHtml(up,skip){const L=up.filter(e=>e!==skip).slice(0,3);if(!L.length&
    :`<div class="up-empty"><span class="sub">${esc(t('up_none'))}</span><button class="btn sm ghost" data-act="tab" data-k="agenda">${ic('plus')}${esc(t('up_add'))}</button></div>`}</div>`}
 Object.assign(I18N.pt,{so_t:'Ordenar',so_upd:'Editados por último',so_title:'Título (A–Z)',so_new:'Criados recentemente',so_old:'Mais antigos',lf_clear:'Limpar filtros'});
 Object.assign(I18N.es,{so_t:'Ordenar',so_upd:'Editados por último',so_title:'Título (A–Z)',so_new:'Creados recientemente',so_old:'Más antiguos',lf_clear:'Quitar filtros'});
-Object.assign(I18N.pt,{sv_dev:'Salvo no aparelho',net_off:'Sem internet. Tudo o que você escrever fica salvo neste aparelho.',net_back:'Conexão de volta. Enviando suas alterações.'});
-Object.assign(I18N.es,{sv_dev:'Guardado en el equipo',net_off:'Sin internet. Todo lo que escriba queda guardado en este equipo.',net_back:'Conexión restablecida. Enviando sus cambios.'});
+Object.assign(I18N.pt,{sv_only:'Só neste aparelho',sv_at:'Salvo às {h}',em_info_d:'Data, local, tempo e anotações',em_org_d:'Mover, duplicar e ir até um ponto',tb_fmt_g:'Formatar',tb_ins_g:'Inserir',sv_dev:'Salvo no aparelho',net_off:'Sem internet. Tudo o que você escrever fica salvo neste aparelho.',net_back:'Conexão de volta. Enviando suas alterações.'});
+Object.assign(I18N.es,{sv_only:'Solo en este equipo',sv_at:'Guardado a las {h}',em_info_d:'Fecha, lugar, tiempo y notas',em_org_d:'Mover, duplicar e ir a un punto',tb_fmt_g:'Formato',tb_ins_g:'Insertar',sv_dev:'Guardado en el equipo',net_off:'Sin internet. Todo lo que escriba queda guardado en este equipo.',net_back:'Conexión restablecida. Enviando sus cambios.'});
 Object.assign(I18N.pt,{p_now:'Agora'});
 Object.assign(I18N.es,{p_now:'Ahora'});
 Object.assign(I18N.pt,{org_go:'Ir para',org_dupd:'Duplicado logo abaixo. Toque em Desfazer se não quiser.'});
@@ -2478,6 +2480,7 @@ function openEditor(id,fresh){
        <button data-act="fmtU" data-keep aria-label="${esc(t('tb_under'))}" id="tbU" style="text-decoration:underline;font-weight:600">U</button>
        <button data-act="fmtOl" data-keep aria-label="${esc(t('tb_list'))}">${ic('ol')}</button>
        <button data-act="fmtHl" data-keep aria-label="${esc(t('tb_hl'))}">${ic('hl')}</button>
+       <span class="fmt-sep" role="separator" aria-label="${esc(t('tb_ins_g'))}"></span>
        <button data-act="fmtNote" data-keep aria-label="${esc(t('tb_note'))}" style="font-size:var(--fs-sermon,18px)">@</button>
        <button data-act="fmtImp" data-keep aria-label="${esc(t('imp'))}">${ic('star')}</button>
        ${aiVis()?`<button data-act="aiOpen" data-keep aria-label="${esc(t('ai'))}" style="color:var(--gold-ink)">${ic('spark')}</button>`:''}
@@ -2501,14 +2504,18 @@ function placeholders(){const ed=$('#ed');if(!ed)return;const h1=ed.querySelecto
   $$('p.ph',ed).forEach(p=>p.setAttribute('data-ph',t('body_ph')))}
 function drawEdMeta(){if(!E)return;const s=E.s;const c=catOf(s);const l=sLang(s);
   const empty=!edText().replace(/\s/g,'');
-  $('#edMeta').innerHTML=`<button class="tag star ${s.fav?'on':''}" data-act="edFav" aria-pressed="${!!s.fav}" aria-label="${esc(t(s.fav?'act_unfav':'act_fav'))}" style="width:34px;justify-content:center;padding:0">${ic('star')}</button>
+  $('#edMeta').innerHTML=`<div class="em-tags"><button class="tag star ${s.fav?'on':''}" data-act="edFav" aria-pressed="${!!s.fav}" aria-label="${esc(t(s.fav?'act_unfav':'act_fav'))}" style="width:34px;justify-content:center;padding:0">${ic('star')}</button>
    <button class="tag ${c?'':'add'}" data-act="edCat">${esc(c||'+ '+t('category'))}</button>
    <button class="tag ${s.serie?'ser':'add'}" data-act="edSer">${s.serie?esc(s.serie.n)+' · '+esc(t('ser_pn',{n:s.serie.p||1})):(isPremium()?'+ ':'')+esc(t('ser_one'))+(isPremium()?'':' '+ic('lock'))}</button>
-   <button class="tag add" data-act="edLang" aria-label="${esc(t('lang_msg'))}">${l==='pt'?'PT':'ES'}</button>
-   <button class="tag add" data-act="edInfo">${esc(t('details'))}</button>
-   ${empty?`<button class="tag add" data-act="edTpl" style="box-shadow:0 0 0 1.5px var(--gold) inset;color:var(--fg)">${esc(t('models'))}</button>`:`<button class="tag add" data-act="edOrg">${esc(t('organize'))}</button>`}
-   <span class="sub" id="edWc" style="margin-left:auto;align-self:center;font-size:var(--fs-caption,12.5px)"></span>${longTitleHtml()}`;updWc()
+   ${empty?`<button class="tag add" data-act="edTpl" style="box-shadow:0 0 0 1.5px var(--gold) inset;color:var(--fg)">${esc(t('models'))}</button>`:''}
+   <button class="tag add em-more" data-act="edMetaMore" aria-label="${esc(t('more'))}">${ic('more')}</button>
+   <span class="sub em-wc" id="edWc"></span></div>${longTitleHtml()}`;updWc()
   $$('#edMeta svg').forEach(s=>{s.style.width='16px';s.style.height='16px'})}
+/* UX PR 4: o que saiu da linha de etiquetas fica aqui, com nome */
+function edMetaMore(){if(!E)return;const l=sLang(E.s);const empty=!edText().replace(/\s/g,'');const w=(edText().match(/\S+/g)||[]).length;
+  const row=(act,icn,tt,sub)=>`<button class="em-row" data-act="${act}"><span class="dx-gl sm">${ic(icn)}</span><span class="em-tx"><b>${esc(tt)}</b>${sub?`<span>${esc(sub)}</span>`:''}</span></button>`;
+  openSheet(`<h3>${esc(t('more'))}</h3>${w?`<p class="sub" style="margin:0">${esc(t('wc',{w,m:Math.max(1,Math.round(w/130))}))}</p>`:''}
+   <div class="list4 em-list">${row('edLang','globe',t('lang_msg'),l==='pt'?'Português':'Español')}${row('edInfo','doc',t('details'),t('em_info_d'))}${empty?row('edTpl','list',t('models'),''):row('edOrg','list',t('organize'),t('em_org_d'))}</div>`)}
 function splitLongTitle(){const h1=$('#ed h1');if(!h1)return null;const tx=h1.textContent.trim();if(tx.length<=120)return null;
   const parts=(tx.match(/[^.!?…]+[.!?…]*/g)||[tx]).map(x=>x.trim()).filter(Boolean);let title=parts.length>1?parts[parts.length-1]:'';
   if(!title||title.length>110){title=parts[0].length<=110?parts[0]:'';}if(!title)return null;const rest=tx.replace(title,'').trim();return{title,rest}}
@@ -3620,7 +3627,7 @@ const ACT={
   aiOpen:()=>aiSheet(),recE:()=>{if(E){edSave();trackRange();recSheet(E.s.id)}},recG:()=>recSheet(null),
   aiGoKey:()=>{closeSheet();closeEditor(()=>go('profile'))},
   aiTest:async b=>{b.disabled=true;try{await aiCall('Responde solo: OK','OK',10);toast(t('ai_ok'))}catch(e){toast(aiErr(e))}b.disabled=false},
-  edInfo:()=>infoSheet(),edOrg:()=>orgSheet(),edTpl:()=>tplSheet(),vers:()=>versSheet(),
+  edInfo:()=>{closeSheet();infoSheet()},edOrg:()=>{closeSheet();orgSheet()},edTpl:()=>{closeSheet();tplSheet()},edMetaMore:()=>edMetaMore(),vers:()=>versSheet(),
   pgScr:()=>{if(!PG)return;if(!PG.asc&&!isPremium()){planGate('preg');return}PG.asc?ascStop():ascStart()},plans:()=>plansSheet(),install:()=>installApp(),annX:()=>{const A=annGet();if(A)ls.set('mp.ann.x',A.id);render()},instHide:()=>{ls.set('mp.instx',1);render()},planRenew:b=>planContact(b.dataset.k),pvHide:b=>{const u=b.dataset.u;ls.set(/^tr/.test(u)?'mp.trx.'+u.slice(2):'mp.pvx.'+u,1);render()},back:()=>go(view.prev&&!SUBP.includes(view.prev)?view.prev:'home'),report:()=>reportSheet(),rfHide:()=>{ls.set('mp.rfx',1);render()},support:()=>supSheet(),rlDemo:()=>rolSheet(true),refer:()=>refSheet(),depo:()=>depoSheet(false),veSend:b=>{b.disabled=true;try{authU.sendEmailVerification().then(()=>toast(t('ve_sent')),()=>{b.disabled=false;toast(t('adm_err'))})}catch(e){b.disabled=false}},onb:()=>{closeSheet();onboarding()},help:()=>helpSheet(),news:()=>newsSheet(),subCancel:()=>openSheet(`<h3>${esc(t('sub_cancel'))}</h3><p style="margin:0;line-height:1.5">${esc(t('sub_cancel_d'))}</p><button class="btn ghost block" data-act="sheetClose">${esc(t('got_it'))}</button>`),agMode:b=>{agMode=b.dataset.m;render()},
   lc:b=>{listState.cat=listState.cat===b.dataset.c?'':b.dataset.c;render()},
   resGo:()=>{const r=getResume();if(r)openPreach(r.id,{resume:true})},
@@ -3634,7 +3641,7 @@ const ACT={
   edSer:()=>{if(!isPremium()&&!E.s.serie){planGate('ser');return}pickSeries(E.s,v=>{if(v)E.s.serie=v;else delete E.s.serie;drawEdMeta();E.dirty=true;edSave(true)})},
   serOpen:b=>{listState.ser=b.dataset.n;listState.f='ser';render();window.scrollTo(0,0)},serBack:()=>{listState.ser='';render()},serNew:()=>{if(!planGate('ser'))return;newSermonInSeries(listState.ser)},
   edCat:()=>pickCategory(c=>{E.s.category=c;delete E.s.series;drawEdMeta();edSave(true)},catOf(E.s)),
-  edLang:()=>{E.s.lang=sLang(E.s)==='pt'?'es':'pt';E.s.langSet=true;drawEdMeta();$('#ed').lang=E.s.lang==='pt'?'pt-BR':'es';edSave(true);toast(t('lang_msg')+': '+(E.s.lang==='pt'?'Português':'Español'))},
+  edLang:()=>{closeSheet();E.s.lang=sLang(E.s)==='pt'?'es':'pt';E.s.langSet=true;drawEdMeta();$('#ed').lang=E.s.lang==='pt'?'pt-BR':'es';edSave(true);toast(t('lang_msg')+': '+(E.s.lang==='pt'?'Português':'Español'))},
   fmtB:()=>fmt('bold'),fmtI:()=>fmt('italic'),fmtU:()=>fmt('underline'),fmtOl:()=>fmt('insertOrderedList'),
   fmtImp:()=>{let b=curBlock();while(b&&b.tagName!=='H2')b=b.previousElementSibling;if(!b){toast(t('imp_need'));return}snap();b.classList.toggle('imp');onEdInput();snap();toast(t(b.classList.contains('imp')?'imp_on':'imp_off'))},
   pgIdx:()=>pgIndex(),pgLang:()=>pgLang(),
