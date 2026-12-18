@@ -1110,7 +1110,7 @@ function delEvent(id){agenda=agenda.filter(x=>x.id!==id);cacheAll();if(cols)cols
 function putMeta(){meta.updated=Date.now();cacheAll();if(cols)cols.m.set(JSON.parse(JSON.stringify(meta))).catch(cloudFail)}
 
 /* ===== Panel del administrador (solo el dueño) · estadísticas y acceso ===== */
-const ADMIN_EMAIL='tudeliveryd@gmail.com';const APP_VER='v195';
+const ADMIN_EMAIL='tudeliveryd@gmail.com';const APP_VER='v198';
 function isAdmin(){return !!(authU&&(authU.email||'').toLowerCase()===ADMIN_EMAIL)}
 let planState=null,blocked=false;
 function track(k){try{const u=ls.get('mp.uses',{});u[k]=(u[k]||0)+1;ls.set('mp.uses',u)}catch(e){}}
@@ -1134,7 +1134,7 @@ function beat(force){if(!authU||localMode||!window.firebase||document.hidden)ret
   if(!beatDue(now,beat._at||0,!!force,sec,beat._sec))return;beat._at=now;beat._sec=sec;
   try{firebase.firestore().collection('stats').doc(authU.uid).set({on:now,seen:now,sec,ver:APP_VER},{merge:true}).catch(()=>{})}catch(e){}}
 window.mpC3={beatDue,BEAT_MAX,BEAT_MIN,ADMP_EVERY:()=>ADMP_EVERY}; // usado pelos testes automáticos (tests/c3)
-window.mpDS={local:()=>startLocal(),ref:x=>parseRef(x),go:t=>go(t),edit:id=>openEditor(id),preach:id=>openPreach(id),newSermon:()=>newSermon(),sermons:()=>sermons.map(s=>s.id),i18n:()=>({pt:Object.keys(I18N.pt),es:Object.keys(I18N.es)}),i18nV:()=>({pt:I18N.pt,es:I18N.es}),theme:m=>{prefs.theme=m;applyTheme()},bible:code=>xrGo(code)}; // usado pelos testes visuais (tests/visual)
+window.mpDS={local:()=>startLocal(),ref:x=>parseRef(x),go:t=>go(t),edit:id=>openEditor(id),preach:id=>openPreach(id),newSermon:()=>newSermon(),sermons:()=>sermons.map(s=>s.id),i18n:()=>({pt:Object.keys(I18N.pt),es:Object.keys(I18N.es)}),i18nV:()=>({pt:I18N.pt,es:I18N.es}),theme:m=>{prefs.theme=m;applyTheme()},bible:code=>xrGo(code),hjBd:n=>{HJBD=n;render()}}; // usado pelos testes visuais (tests/visual)
 setInterval(()=>beat(),60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)beat(true)});
 let planLoaded=false;
 const waitingOk=()=>!!(PCFG.gate&&planLoaded&&!isAdmin()&&!(planState&&(planState.ok||PMON[planState.plan])));
@@ -1627,7 +1627,12 @@ window.mpApp={$,$$,esc,ic,norm,t,I18N,toast,copyText,openSheet,closeSheet,go,ren
   loadCur:()=>loadCur(),cur:()=>CUR,curSearch:q=>curSearch(q),curOpen:id=>curOpen(id),curFree:id=>curFree(id),curDay:()=>CUR&&CUR.by[curDayId()],cuL:()=>cuL(),
   curGo:q=>{CV.q=q||'';CV.cat='';go('cur')},
   xrLoad:b=>xrLoad(b),xrList:(b,c,v)=>xrList(b,c,v),xrItemsHtml:(l,lang,m)=>xrItemsHtml(l,lang,m),xrGo:c=>xrGo(c),xrSheet:(b,c,v,l)=>xrSheet(b,c,v,l),
-  chooseSermon:cb=>chooseSermon(cb),insertHtmlInto:(id,html)=>insertHtmlInto(id,html),inEditor:()=>view.overlay==='editor'&&!!E,insertHere:html=>insertHtmlAfterCaret(html)};
+  chooseSermon:cb=>chooseSermon(cb),insertHtmlInto:(id,html)=>insertHtmlInto(id,html),
+  // B2: sermão novo a partir do Estudo guiado (respeita o limite do plano Grátis) e anotações do estudo numa anotação comum
+  newSermonHtml:html=>{if(!canNewSermon())return null;const s={id:uid(),html:cleanHtml(html),lang:prefs.ui,fav:false,created:Date.now(),log:[],v:2};putSermon(s,{silent:true});openEditor(s.id);return s.id},
+  studyNote:(b,c,vs)=>liveN().find(n=>n.type==='estudio'&&(p=>p&&p.b===b&&p.ch===c&&String(p.vs||'')===String(vs||''))(parseRef(n.ref||''))),
+  saveStudyNote:(b,c,vs,ref,title,text)=>{let n=liveN().find(x=>x.type==='estudio'&&(p=>p&&p.b===b&&p.ch===c&&String(p.vs||'')===String(vs||''))(parseRef(x.ref||'')));
+    if(!n){if(!String(text||'').trim())return null;n={id:uid(),type:'estudio',title,text:'',ref,created:Date.now()}}n=Object.assign({},n,{text});putNote(n,{silent:true});return n.id},inEditor:()=>view.overlay==='editor'&&!!E,insertHere:html=>insertHtmlAfterCaret(html)};
 
 /* =========================================================
    INICIO
@@ -1731,6 +1736,7 @@ function homeHtml(){if(!CUR&&!homeHtml._cl){homeHtml._cl=1;loadCur().then(()=>{i
   <div class="hello hd4-tab"><span class="sub">${esc(greet())}</span><b>${esc(meta.name||t('pastor'))}</b></div>
   <form class="search" data-form="homeSearch" role="search">${ic('search')}<input id="hq" name="q" type="search" placeholder="${esc(t('search_ph'))}" autocomplete="off" enterkeyhint="search"></form>
   <div class="h-col">${(f=>f.trim()?`<section class="focus4">${f}</section>`:'')(contHtml(S)+soonHtml(ev,evS))}
+  ${todayHtml(ev)}
   ${(b=>b.trim()?`<div class="notes4">${b}</div>`:'')(bannersHtml())}
   <button class="hero" data-act="new"><span><span class="k">${esc(t('prepare'))}</span><span class="t" style="display:block">${esc(t('new_sermon'))}</span><span class="d">${esc(t('new_desc'))}</span></span><span class="plus">${ic('plus')}</span></button>
   ${scutHtml()}
@@ -1783,6 +1789,27 @@ function contHtml(S){const r=getResume();const rs=r&&(r.tSec>0||r.top>200)&&serm
    <button class="sn-tx" data-act="${rs?'resGo':'open'}" data-id="${id}" style="text-align:left"><span class="serif">${esc(d.title||t('untitled'))}</span>${sub?`<span>${esc(sub)}</span>`:''}</button>
    <div class="row">${rs?`<button class="btn sm ghost" data-act="resNo">${esc(t('end'))}</button><button class="btn sm gold" data-act="resGo">${ic('lectern')}${esc(t('ct_go_on'))}</button>`
      :`<button class="btn sm ghost" data-act="preach" data-id="${id}">${ic('lectern')}${esc(t('act_preach'))}</button><button class="btn sm gold" data-act="open" data-id="${id}">${ic('pen')}${esc(t('ct_cont'))}</button>`}</div></div>`}
+/* ---------- B3: área «Hoje» no Início ----------
+   Um bloco só, com até 5 linhas que só aparecem quando há dado. Lê o que já existe (plano de leitura,
+   Agenda, Minha Igreja, histórico do Estudo da Passagem); não grava nada e não cria tela nova. */
+let HJBD=null; // só para os testes visuais (mpDS.hjBd): Minha Igreja precisa de conta real
+function todayRows(ev){const td=todayISO();const L=lxLang();const R=[];
+  const x=rpToday();if(x&&!x.fin){const chs=rpDay(x.R.k,x.day);if(chs.length&&x.day<=x.cur)R.push({k:'rp',ic:'bible',t:t('hj_read'),s:rpLabel(chs,L)+(x.behind?' · '+t('rp_behind',{n:x.behind}):''),a:`data-act="rpRead" data-d="${x.day}"`})}
+  const evs=agenda.filter(e=>e.date===td&&!(ev&&e===ev&&soonDays(ev))).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+  evs.slice(0,2).forEach(e=>{const s=e.sermonId&&sermons.find(z=>z.id===e.sermonId&&!z.deleted);
+    R.push({k:'ev',ic:'cal',t:[e.time,evPlace(e)+(e.type?' · '+e.type:'')].filter(Boolean).join(' · '),s:s?(derive(s).title||t('untitled')):(e.theme||t('hj_ev')),a:s?`data-act="open" data-id="${esc(s.id)}"`:`data-act="evPick" data-id="${esc(e.id)}"`})});
+  if(evs.length>2)R.push({k:'evm',ic:'cal',t:t('hj_more',{n:evs.length-2}),s:t('up_all'),a:`data-act="tab" data-k="agenda"`});
+  const bd=HJBD||(IGM&&IGM.igTodayNames?IGM.igTodayNames():[]);if(bd.length)R.push({k:'bd',ic:'heart',t:t('hj_bd'),s:bd.slice(0,3).join(', ')+(bd.length>3?'…':''),a:`data-act="tab" data-k="igr" data-igt="ani"`});
+  let h=null;try{h=(JSON.parse(localStorage.getItem('mp.esHist')||'[]')||[]).find(z=>z&&z.k==='psg')}catch(e){}
+  if(h&&window.mpEst&&h.b!=null&&h.c){const vs=h.v1?Array.from({length:Math.max(1,(h.v2||h.v1)-h.v1+1)},(_,i)=>h.v1+i):null;R.push({k:'es',ic:'study',t:t('hj_study'),s:refName(h.b,h.c,vs,L),a:`data-act="hjStudy" data-b="${h.b}" data-c="${h.c}"${h.v1?` data-v1="${h.v1}" data-v2="${h.v2||h.v1}"`:''}`})}
+  return R.slice(0,5)}
+function todayHtml(ev){const R=todayRows(ev);const loc=prefs.ui==='pt'?'pt-BR':'es-PY';
+  let dl='';try{dl=new Date().toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long'})}catch(e){}
+  const row=r=>`<button class="mini hj-it" data-hj="${r.k}" ${r.a}><span class="hj-ic">${ic(r.ic)}</span><span class="hj-tx"><b>${esc(r.t)}</b><span>${esc(r.s)}</span></span><span class="chev">${ic('next')}</span></button>`;
+  return`<section class="hj4" aria-label="${esc(t('hj_t'))}"><div class="hj-hd"><span class="sect">${esc(t('hj_t'))}</span>${dl?`<span class="hj-dt">${esc(dl)}</span>`:''}</div>
+   ${R.length?`<div class="list4">${R.map(row).join('')}</div>`:`<div class="hj-empty"><span>${esc(t('hj_none'))}</span>${rpGet()?'':`<button class="lnk" data-act="rpOpen">${esc(t('hj_rp'))}</button>`}</div>`}</section>`}
+Object.assign(I18N.pt,{hj_t:'Hoje',hj_bd:'Aniversariantes de hoje',hj_read:'Leitura do dia',hj_study:'Continuar estudo',hj_ev:'Compromisso na Agenda',hj_more:'Mais {n} compromissos hoje',hj_none:'Nada marcado para hoje. Um bom dia de preparo!',hj_rp:'Começar um plano de leitura'});
+Object.assign(I18N.es,{hj_t:'Hoy',hj_bd:'Cumpleaños de hoy',hj_read:'Lectura del día',hj_study:'Continuar estudio',hj_ev:'Compromiso en la Agenda',hj_more:'{n} compromisos más hoy',hj_none:'Nada programado para hoy. ¡Que tenga un buen día de preparación!',hj_rp:'Empezar un plan de lectura'});
 function scutHtml(){const X=[['tab','agenda','cal','nav_agenda'],['tab','bible','bible','nav_bible'],['lib','','text','lib'],['ser','','list','series']];
   return`<nav class="scut" aria-label="${esc(t('sc_t'))}">${X.map(([a,k,i,l])=>`<button data-act="${a}"${k?` data-k="${k}"`:''}><span class="sc-ic">${ic(i)}</span><span class="sc-l">${esc(t(l))}</span></button>`).join('')}</nav>`}
 function upHtml(up,skip){const L=up.filter(e=>e!==skip).slice(0,3);if(!L.length&&skip)return'';
@@ -3570,6 +3597,7 @@ const ACT={
   lClear:()=>{listState.q='';listState.f='all';listState.cat='';listState.ser='';render()},
   lib:()=>{listState.mode='n';listState.q='';listState.nt='';go('list')},ser:()=>{listState.mode='s';listState.f='ser';listState.ser='';listState.cat='';listState.q='';go('list')},
   open:b=>openEditor(b.dataset.id),
+  hjStudy:b=>{if(window.mpEst&&mpEst.openPsg)mpEst.openPsg(+b.dataset.b,+b.dataset.c,b.dataset.v1?+b.dataset.v1:null,b.dataset.v2?+b.dataset.v2:null)},
   srxGo:()=>{const x=$('.srx');if(x)x.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})},
   srxAll:b=>{const r=b.previousElementSibling&&b.previousElementSibling.querySelector('.srx-rest');if(r){r.hidden=false;r.replaceWith(...r.childNodes)}b.remove()},
   preach:b=>{closeSheet();openPreach(b.dataset.id)},
