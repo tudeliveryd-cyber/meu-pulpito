@@ -37,15 +37,15 @@ test('Central: quatro áreas com página própria e o botão Estudos continua ma
   await expect(page.locator('h1')).toHaveText('Central de Estudos Bíblicos');
   const areas = page.locator('.es-card[data-es="area"]');
   await expect(areas).toHaveCount(4);
-  await expect(areas).toContainText(['Mapas Bíblicos', 'Dicionários Bíblicos', 'Curiosidades Bíblicas', 'Biblioteca de Estudos']);
+  await expect(areas).toContainText(['Mapas Bíblicos', 'Dicionários Bíblicos', 'Curiosidades Bíblicas', 'Temas e lugares']);
   // Dicionários: tudo igual, com caminho de volta
   await areas.nth(1).click();
   await expect(page.locator('.dx-tile')).toHaveCount(4);
   await expect(barra(page).locator('[data-k="est"]')).toHaveAttribute('aria-current', 'page');
   await page.locator('.es-crumb').click();
-  // Biblioteca
+  // Temas e lugares: só o que não está em «Mais ferramentas» (UX PR 7, uma entrada por ferramenta)
   await page.locator('.es-card[data-es="area"]').nth(3).click();
-  await expect(page.locator('.view[data-tab="bibl"] .es-card')).toHaveCount(6); // + Como a Bíblia foi escrita
+  await expect(page.locator('.view[data-tab="bibl"] .es-card')).toHaveCount(2);
   await page.locator('.es-crumb').click();
   // Mapas: a biblioteca do Atlas dentro da Central
   await page.locator('.es-card[data-es="area"]').nth(0).click();
@@ -126,17 +126,17 @@ test('Levar para o sermão: o resumo do estudo entra num sermão existente', asy
 test('Biblioteca: personagens, livros e linha do tempo com datas aproximadas', async ({ page }) => {
   await abrir(page);
   await irEstudos(page);
-  await page.locator('.es-card[data-es="area"]').nth(3).click();
-  await page.locator('.es-card[data-v="people"]').click();
+  const ferramenta = (txt) => page.locator('.es-card[data-es="tool"]', { hasText: txt }).click();
+  await ferramenta('Personagens');
   await page.locator('#esPq').fill('Moisés');
   await expect(page.locator('#esLib .es-row').first()).toContainText('Moisés');
   await page.locator('.es-crumb').click();
-  await page.locator('.es-card[data-v="books"]').click();
+  await ferramenta('Livros da Bíblia');
   await page.locator('.es-bk', { hasText: 'Rute' }).click();
   await expect(page.locator('.es-c')).toHaveCount(4);
   await page.locator('.es-crumb').click();
   await page.locator('.es-crumb').click();
-  await page.locator('.es-card[data-v="time"]').click();
+  await ferramenta('Linha do tempo');
   await expect(page.locator('.es-tlh').first()).toHaveText('Origens');
   await expect(page.locator('.es-tli', { hasText: 'Êxodo do Egito' })).toBeVisible();
   await page.locator('[data-es="per"][data-p="9"]').click();
@@ -336,8 +336,7 @@ test('Auditoria: Isaías abre com texto, nomes traduzidos, Jó sem data inventad
   await page.evaluate(() => { const m = document.getElementById('mpm'); if (m) m.remove(); });
   // linha do tempo: todas as datas aproximadas e as discutidas marcadas
   await irEstudos(page);
-  await page.locator('.es-card[data-es="area"]').nth(3).click();
-  await page.locator('.es-card[data-v="time"]').click();
+  await page.locator('.es-card[data-es="tool"]', { hasText: 'Linha do tempo' }).click();
   await expect(page.getByText(/«Data discutida» indica/)).toBeVisible();
   await expect(page.locator('.es-tdv').first()).toHaveText('Data discutida');
   await expect(page.locator('.es-tly', { hasText: /^\d/ })).toHaveCount(0);

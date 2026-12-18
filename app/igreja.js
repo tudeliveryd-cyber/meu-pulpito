@@ -44,7 +44,7 @@ function igDemo(){const pt=prefs.ui==='pt';const N=pt?['Ana Ribeiro','Bruno Alme
   return N.map((n,i)=>({id:'d'+i,n,min:M[i],sit:i===4?'c':'m',wa:'1',nasc:'1990-'+String(new Date().getMonth()+1).padStart(2,'0')+'-'+String(3+i*4).padStart(2,'0')}))}
 function igHead(k){return`<div class="subhead">${bkBtn('data-ig="menu"',t('ig_t'))}<h1 class="h">${esc(t('ig_tab_'+k))}</h1></div>`}
 function igrHtml(){
-  if(localMode||!authU)return minHead(t('ig_t'))+`<div class="empty"><p style="margin:0">${esc(t('ig_login'))}</p><button class="btn gold" data-act="toLogin">${esc(t('login_btn'))}</button></div>`;
+  if(localMode||!authU)return igLockHtml(true);
   if(!igOk())return igLockHtml();
   igStart();if(!IGR.ok.m)return minHead(t('ig_t'))+`<div class="empty"><p style="margin:0">${esc(t('dx_load'))}</p></div>`;
   const now=new Date();const mo=now.getMonth()+1;const yr=now.getFullYear();
@@ -60,11 +60,15 @@ function igrHtml(){
     <button data-ig="tab" data-k="ani"><b>${igBdays(mo).length}</b><span>${esc(t('ig_st_a'))}</span></button>
     <button data-ig="tab" data-k="vis"><b>${v30}</b><span>${esc(t('ig_st_v'))}</span></button></div>
     <div class="ig-menu">${IG_SEC.map(([k,i])=>`<button data-ig="tab" data-k="${k}"><span class="dx-gl sm">${ic(i)}</span><span class="ig-mt"><b>${esc(t('ig_tab_'+k))}</b><span>${esc(sd[k])}</span></span></button>`).join('')}<button data-ig="cfg"><span class="dx-gl sm">${ic('gear')}</span><span class="ig-mt"><b>${esc(t('ig_tab_cfg'))}</b><span>${esc(igChurch()||t('ig_sd_cfg'))}</span></span></button></div>`}
-function igLockHtml(){const D=igDemo();
+/* UX PR 9: estado vazio padrão de Minha Igreja: 3 benefícios, o resto em «Ver tudo», exemplo e o próximo passo
+   («Entrar» sem conta; «Conhecer o plano» sem o plano). */
+function igLockHtml(login){const D=igDemo();const F=['ig_f10','ig_f11','ig_f1','ig_f2','ig_f3','ig_f4','ig_f6','ig_f7','ig_f8','ig_f9','ig_f5'];const li=k=>`<li>${ic('check')}<span>${esc(t(k))}</span></li>`;
   return minHead(t('ig_t'))+`<div class="ig-lock"><span class="pk-ic">${ic('group')}</span><span class="prem">${esc(t('ig_pl').toUpperCase())}</span><h3>${esc(t('ig_lock_t'))}</h3><p>${esc(t('ig_lock_d'))}</p>
-    <ul class="pl-f">${['ig_f10','ig_f11','ig_f1','ig_f2','ig_f3','ig_f4','ig_f6','ig_f7','ig_f8','ig_f9','ig_f5'].map(k=>`<li>${ic('check')}<span>${esc(t(k))}</span></li>`).join('')}</ul>
-    <button class="btn gold block" data-ig="plans">${esc(t('ig_lock_go'))}</button></div>
-    <span class="sect">${esc(t('ig_demo'))}</span><div class="ig-demo" aria-hidden="true">${D.map(x=>`<div class="ig-row"><span class="ig-av">${esc(igIni(x.n))}</span><span class="ig-rt"><b>${esc(x.n)}</b><span>${esc(x.min)} · ${esc(igSit(x.sit))}</span></span><span class="ig-wa">${ic('chat')}</span></div>`).join('')}</div>`}
+    <ul class="pl-f">${F.slice(0,3).map(li).join('')}</ul>
+    <details class="ig-more"><summary>${esc(t('ig_more_f',{n:F.length-3}))}</summary><ul class="pl-f">${F.slice(3).map(li).join('')}</ul></details>
+    ${login?`<button class="btn gold block" data-act="toLogin">${esc(t('login_btn'))}</button><button class="btn ghost block" data-ig="plans">${esc(t('ig_lock_go'))}</button>`:`<button class="btn gold block" data-ig="plans">${esc(t('ig_lock_go'))}</button>`}
+    <button class="lnk ig-see" data-ig="demo">${esc(t('ig_see_demo'))}</button></div>
+    <span class="sect" id="igDemo">${esc(t('ig_demo'))}</span><div class="ig-demo" aria-hidden="true">${D.map(x=>`<div class="ig-row"><span class="ig-av">${esc(igIni(x.n))}</span><span class="ig-rt"><b>${esc(x.n)}</b><span>${esc(x.min)} · ${esc(igSit(x.sit))}</span></span><span class="ig-wa">${ic('chat')}</span></div>`).join('')}</div>`}
 function igRow(x,extra){const w=igWa(x.wa);return`<div class="ig-row"><button class="ig-open" data-ig="m" data-id="${esc(x.id)}"><span class="ig-av${x.sit==='a'?' off':''}">${esc(igIni(x.n))}</span><span class="ig-rt"><b>${esc(igName(x.n))}</b><span>${esc([x.min,igSit(x.sit)].filter(Boolean).join(' · '))}${extra?' · '+esc(extra):''}</span></span></button>${w?`<a class="ig-wa" href="https://wa.me/${w}" target="_blank" rel="noopener" aria-label="WhatsApp">${ic('chat')}</a>`:''}</div>`}
 function igMemHtml(){const q=ilNorm(IGV.q.trim());
   const L=igSort(IGR.m).filter(x=>(!IGV.f||(x.sit||'m')===IGV.f)&&(!q||ilNorm([x.n,x.min,x.wa,x.obs].join(' ')).includes(q)));
@@ -743,6 +747,9 @@ Object.assign(I18N.es,{ig_tab_sem:'Esta semana',ig_sd_sem:'{n} ítems esta seman
   ig_rm_vis:'Visitantes en el mes',ig_rm_st:'Visitantes que llegaron a: {e}',ig_rm_nov:'Nuevos miembros',ig_rm_bat:'Bautismos',ig_rm_cul:'Cultos con asistencia registrada',ig_rm_avg:'Promedio de asistencia en los cultos',
   ig_rm_cel:'Reuniones de célula registradas',ig_rm_ani:'Cumpleañeros del mes',ig_rm_esc:'Turnos del mes',ig_rm_age:'Eventos en la agenda',ig_rm_vst:'Visitas pastorales hechas',ig_rm_ora:'Pedidos de oración recibidos',ig_rm_orr:'Oraciones respondidas'});
 
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ig="demo"]');if(!b||view.tab!=='igr')return;const d=$('#igDemo');if(d)d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
+Object.assign(I18N.pt,{ig_more_f:'Ver tudo o que inclui (+{n})',ig_see_demo:'Ver exemplo'});
+Object.assign(I18N.es,{ig_more_f:'Ver todo lo que incluye (+{n})',ig_see_demo:'Ver ejemplo'});
 /* ---- Cópia de segurança dos dados da igreja (usada pelo "Baixar tudo" do Perfil) ---- */
 function igWait(){igStart();const t0=Date.now();return new Promise(ok=>{const f=()=>{if(Object.keys(IG_COL).every(k=>IGR.ok[k])||Date.now()-t0>10000)ok();else setTimeout(f,150)};f()})}
 async function igBackup(){if(!igOk())return null;await igWait();const o={};for(const k in IG_COL)o[IG_COL[k]]=IGR[k].map(x=>Object.assign({},x));return o}

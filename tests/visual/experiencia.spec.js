@@ -58,7 +58,7 @@ test('Início: próximas pregações e agenda vazia', async ({ page }) => {
 test('Início: atalhos levam à Biblioteca e às Séries', async ({ page }) => {
   await abrir(page);
   await page.locator('.scut [data-act=lib]').click();
-  await expect(page.locator('h1.h')).toHaveText('Biblioteca');
+  await expect(page.locator('h1.h')).toHaveText('Notas');
   await page.evaluate(() => mpDS.go('home'));
   await page.locator('.scut [data-act=ser]').click();
   await expect(page.locator('.chip[data-f=ser]')).toHaveAttribute('aria-pressed', 'true');
@@ -68,6 +68,7 @@ test('Editor: duplicar um ponto e ir até ele', async ({ page }) => {
   await abrir(page);
   await page.evaluate(() => mpDS.edit('a'));
   await page.waitForTimeout(500);
+  await page.locator('[data-act=edMetaMore]').click();
   await page.locator('[data-act=edOrg]').click();
   const linhas = page.locator('.org-row');
   await expect(linhas).toHaveCount(4);
