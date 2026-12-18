@@ -88,6 +88,20 @@ h2{font-size:20px;font-weight:800;letter-spacing:-.01em}
 .tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--gold)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* UX PR 10: cores de estado do app (tokens) e, no celular, tabelas viram lista */
+.dot{background:var(--ok);box-shadow:0 0 0 4px var(--okbg)}
+.btn.red{box-shadow:0 0 0 1px var(--badbg) inset}
+@media (max-width:560px){
+  table.rt,table.rt tbody{display:block}
+  table.rt tr:first-child{display:none}
+  table.rt tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;padding:10px 2px;border-top:1px solid var(--line)}
+  table.rt td{display:flex;flex-direction:column;gap:2px;padding:0;border:0;text-align:left}
+  table.rt td:first-child{grid-column:1/-1;font-weight:700}
+  table.rt td[data-l]::before{content:attr(data-l);font-size:12px;font-weight:700;color:var(--muted)}
+  table.rt td.empty{grid-column:1/-1}
+  table.rt .inp{width:100%}
+}
 </style>
 </head>
 <body>
@@ -223,7 +237,7 @@ function soon(){const n=Date.now(),wn=(+D.cfg.warn||7)*864e5;return D.stats.filt
 
 function draw(){drawTabs();const m=$('#main');clearInterval(poll);try{pollUn&&pollUn()}catch(e){}pollUn=null;
   if(TAB==='resumo')m.innerHTML=vResumo();else if(TAB==='atend')vAtend(m);else if(TAB==='pastores')vPastores(m);else if(TAB==='pag')m.innerHTML=vPag();else if(TAB==='ind')m.innerHTML=vInd();else if(TAB==='dep')m.innerHTML=vDep();else if(TAB==='aviso')vAviso(m);else if(TAB==='site')vSite(m);else if(TAB==='cfg')vCfg(m);
-  if(!D.rules&&TAB!=='pastores')m.insertAdjacentHTML('afterbegin',`<div class="card" style="margin-top:0;background:#FEF3C7;box-shadow:none"><b>Falta colar as regras novas no Firebase.</b><span class="s" style="display:block;font-size:13px;margin-top:4px">Sem elas o atendimento, os depoimentos e a roleta não gravam. Abra o Firebase → Firestore Database → Regras.</span></div>`)}
+  if(!D.rules&&TAB!=='pastores')m.insertAdjacentHTML('afterbegin',`<div class="card" style="margin-top:0;background:var(--warnbg);box-shadow:none"><b>Falta colar as regras novas no Firebase.</b><span class="s" style="display:block;font-size:13px;margin-top:4px">Sem elas o atendimento, os depoimentos e a roleta não gravam. Abra o Firebase → Firestore Database → Regras.</span></div>`)}
 
 /* ---------- Resumo ---------- */
 const SECN={home:'Início',list:'Sermões',bible:'Bíblia',dic:'Dicionários',agenda:'Agenda',devo:'Devocional',sug:'Sugestões',man:'Manual',lic:'Lições',il:'Ilustrações',igr:'Minha Igreja',cur:'Curiosidades',profile:'Configurações',editor:'Escrevendo sermão',pregar:'Pregando'};
@@ -301,7 +315,7 @@ function vPastores(m){const n=Date.now();
    <select class="inp" id="f" style="width:auto">${[['','Todos'],['pend','Aguardando liberação'],['pago','Premium'],['teste','Em teste'],['carencia','Em carência'],['vencido','Vencidos'],['gratis','Grátis']].map(([v,l])=>`<option value="${v}" ${F===v?'selected':''}>${l}</option>`).join('')}</select></div>
    <div class="card"><div class="list">${list.length?list.map(r=>{const p=P(r.id),s=state(r),[c,l]=STAG[s];const rl=D.roleta[r.id];
      return`<div class="it">${ic('user')}<span class="b"><b>${esc(r.name||r.email||r.id.slice(0,6))}</b><span class="s">${esc(r.email||'')}${r.wa?' · '+esc(r.wa):''}</span>
-      <span class="s">${isOn(r)?'<b style="color:#2E9D63">● online</b> · ':''}${r.sermons||0} sermões · visto ${esc(rel(r.seen))} · desde ${esc(fmtD(r.created))} · ${esc((r.lang||'').toUpperCase())}</span>
+      <span class="s">${isOn(r)?'<b style="color:var(--ok)">● online</b> · ':''}${r.sermons||0} sermões · visto ${esc(rel(r.seen))} · desde ${esc(fmtD(r.created))} · ${esc((r.lang||'').toUpperCase())}</span>
       <span class="tags">${pend(r)?'<span class="tag warn">Aguardando liberação</span>':''}${p.blocked?'<span class="tag bad">Bloqueado</span>':''}<span class="tag ${c}">${l}${s==='pago'||s==='carencia'||s==='vencido'?' · '+PNAME[p.plan]+' até '+fmtD(p.until):s==='teste'?' até '+fmtD(p.trial):''}</span>${rl&&!realPays(r.id).length?`<span class="tag gold">Roleta: ${rl.p}% na 1ª compra</span>`:''}${r.ref?`<span class="tag">Indicado por ${esc(byName((D.stats.find(x=>x.id.slice(0,8)===r.ref)||{}).id||r.ref))}</span>`:''}</span>
       <span class="btns"><button class="btn gold" data-pay="${esc(r.id)}">${ic('cash')}Registrar pagamento</button><button class="btn ghost" data-trial="${esc(r.id)}">Dar teste</button>${PMON[p.plan]&&p.until>Date.now()?`<button class="btn ghost" data-pwel="${esc(r.id)}">${ic('chat')}Mensagem do plano</button>`:''}
        ${(r.email||'')===ADMIN?'':(pend(r)||p.blocked?`<button class="btn dark" data-ok="${esc(r.id)}">${ic('check')}Liberar</button>`:'')+(p.blocked?'':`<button class="btn red" data-blk="${esc(r.id)}">Bloquear</button>`)+`<button class="btn ghost" data-del="${esc(r.id)}" style="color:#B42318">${ic('trash')}Excluir</button>`}
@@ -382,7 +396,7 @@ function vPag(){const pays=allPays(),months={};pays.forEach(p=>{const k=monthKey
      <span class="btns"><button class="btn gold" data-pay="${esc(r.id)}">${ic('check')}Ativar plano</button>${waNum(r.wa)?`<a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/${waNum(r.wa)}">${ic('chat')}WhatsApp</a>`:''}<button class="btn ghost" data-reqx="${esc(r.id)}" data-at="${q.at}">Descartar</button></span></span></div>`}).join(''):'<div class="empty">Nenhum pagamento informado aguardando.</div>'}</div></div>
    <div class="card"><h3>Vencendo e vencidos</h3><div class="list" style="margin-top:6px">${sn.length?sn.map(r=>{const p=P(r.id),exp=p.until<=n;return`<div class="it">${ic('cash')}<span class="b"><b>${esc(r.name||r.email)}</b><span class="s">${PNAME[p.plan]} · ${exp?'venceu':'vence'} em ${esc(fmtD(p.until))}</span></span>
      ${waNum(r.wa)?`<a class="btn ${exp?'dark':'gold'}" target="_blank" rel="noopener" href="https://wa.me/${waNum(r.wa)}?text=${encodeURIComponent(remMsg(r))}">${ic('chat')}Lembrar</a>`:'<span class="tag">sem WhatsApp</span>'}</div>`}).join(''):'<div class="empty">Nenhum plano vencendo nos próximos dias.</div>'}</div></div>
-   <div class="card"><h3>Por mês</h3><table><tr><th>Mês</th><th class="r">Pagamentos</th><th class="r">Guarani</th><th class="r">Real</th></tr>${Object.keys(months).sort().reverse().map(k=>{const s=sums(months[k]);const [y,mm]=k.split('-');return`<tr><td>${new Date(+y,+mm-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</td><td class="r">${s.n}</td><td class="r">${money(s.pyg,'pyg')}</td><td class="r">${s.brl?money(s.brl,'brl'):'—'}</td></tr>`}).join('')||'<tr><td colspan="4" class="empty">Nenhum pagamento registrado.</td></tr>'}</table></div>
+   <div class="card"><h3>Por mês</h3><table class="rt"><tr><th>Mês</th><th class="r">Pagamentos</th><th class="r">Guarani</th><th class="r">Real</th></tr>${Object.keys(months).sort().reverse().map(k=>{const s=sums(months[k]);const [y,mm]=k.split('-');return`<tr><td>${new Date(+y,+mm-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</td><td class="r" data-l="Pagamentos">${s.n}</td><td class="r" data-l="Guarani">${money(s.pyg,'pyg')}</td><td class="r" data-l="Real">${s.brl?money(s.brl,'brl'):'—'}</td></tr>`}).join('')||'<tr><td colspan="4" class="empty">Nenhum pagamento registrado.</td></tr>'}</table></div>
    <div class="card"><div class="between"><h3>Todos os pagamentos</h3>${pays.some(p=>!p.test)?`<button class="btn ghost" data-alltest>Marcar todos como teste</button>`:''}</div>
      <p style="margin:6px 0 0;font-size:13px;color:var(--muted)">Pagamentos marcados como teste ou cortesia não entram nos totais nem contam nas indicações.</p>
      <div class="list" style="margin-top:6px">${pays.length?pays.slice(0,200).map(p=>`<div class="it" style="${p.test?'opacity:.6':''}">${ic('check')}<span class="b"><b>${esc(p.name)}</b> ${p.test?'<span class="tag">Teste</span>':''}<span class="s">${esc(fmtD(p.at))} · ${PNAME[p.plan]||p.plan}${p.note?' · '+esc(p.note):''}</span>
@@ -528,13 +542,13 @@ async function qrBoxOf(img){const S=Math.min(1200,Math.max(img.width,img.height)
   return box?{x:box.x/r,y:box.y/r,w:box.w/r,h:box.h/r}:null}
 function vCfg(m){const C=D.cfg||{};const P=Object.assign({},PDEF,C.p||{}),F=Object.assign({},FDEF,C.free||{});const pay=C.pay||{},bk=pay.bk||{},pix=pay.pix||{},card=pay.card||{},tg=pay.tigo||{};const PQ=D.payqr||{};const QR={py:PQ.py||'',br:PQ.br||''};['m','t','a','mi','ti','ai'].forEach(k=>QR['py_'+k]=PQ['py_'+k]||'');
   const qrBox=(k,lb)=>`<div class="qrbox" data-qr="${k}"><b style="font-size:13.5px">${lb}</b> <span class="tag ${QR[k]?'ok':''}" style="margin-left:6px">${QR[k]?'salvo':'não enviado'}</span><div class="row" style="gap:10px;align-items:center;margin-top:6px"><img id="qrimg_${k}" src="${QR[k]||''}" alt="" style="width:88px;height:88px;border-radius:10px;background:#fff;border:1px solid var(--line);object-fit:contain;${QR[k]?'':'visibility:hidden'}"><div class="btns" style="flex-direction:column;align-items:flex-start"><label class="btn ghost" style="cursor:pointer">${ic('check')}Escolher imagem<input type="file" accept="image/*" data-qrf="${k}" hidden></label><button class="btn ghost" data-qrc="${k}" ${QR[k]?'':'hidden'}>Ajustar recorte</button><button class="btn ghost" data-qrx="${k}" ${QR[k]?'':'hidden'}>Remover</button></div></div></div>`;
-  const prow=k=>`<tr><td><b>${PNAME[k]}</b></td><td><input class="inp" data-p="${k}.pyg" value="${+P[k].pyg||0}" inputmode="numeric" aria-label="${PNAME[k]} em guaranis"></td><td><input class="inp" data-p="${k}.brl" value="${+P[k].brl||0}" inputmode="numeric" aria-label="${PNAME[k]} em reais"></td></tr>`;
+  const prow=k=>`<tr><td><b>${PNAME[k]}</b></td><td data-l="₲ Guaranis"><input class="inp" data-p="${k}.pyg" value="${+P[k].pyg||0}" inputmode="numeric" aria-label="${PNAME[k]} em guaranis"></td><td data-l="R$ Reais"><input class="inp" data-p="${k}.brl" value="${+P[k].brl||0}" inputmode="numeric" aria-label="${PNAME[k]} em reais"></td></tr>`;
   m.innerHTML=`<h2>Preços e pagamento</h2>
-  ${C.test!==false?`<div class="card" style="margin-top:0;background:#FEF3C7;box-shadow:none"><b>O Modo teste está ligado.</b><span class="s" style="display:block;font-size:13px;margin-top:4px;color:var(--text)">Todos usam o Premium e o Premium Igreja de graça. Para começar a cobrar, desligue abaixo e toque em Salvar.</span></div>`:''}
+  ${C.test!==false?`<div class="card" style="margin-top:0;background:var(--warnbg);box-shadow:none"><b>O Modo teste está ligado.</b><span class="s" style="display:block;font-size:13px;margin-top:4px;color:var(--text)">Todos usam o Premium e o Premium Igreja de graça. Para começar a cobrar, desligue abaixo e toque em Salvar.</span></div>`:''}
   <div class="card" style="${C.test!==false?'':'margin-top:0;'}display:flex;flex-direction:column;gap:12px"><h3>Testes e acesso</h3>
    ${chk('cT','Modo teste: tudo liberado para todos',C.test!==false,'Ligado: todos usam tudo de graça. Desligado: cada conta usa o seu plano (grátis, teste ou pago).')}
    ${chk('cG','Acesso só com a minha liberação',!!C.gate,'Quem criar uma conta fica aguardando até o senhor liberar na aba Pastores.')}</div>
-  <div class="card"><h3>Preços</h3><table style="margin-top:8px"><tr><th>Plano</th><th>₲ Guaranis</th><th>R$ Reais</th></tr>${['m','t','a','mi','ti','ai'].map(prow).join('')}</table></div>
+  <div class="card"><h3>Preços</h3><table class="rt" style="margin-top:8px"><tr><th>Plano</th><th>₲ Guaranis</th><th>R$ Reais</th></tr>${['m','t','a','mi','ti','ai'].map(prow).join('')}</table></div>
   <div class="card" style="display:flex;flex-direction:column;gap:12px"><h3>Plano grátis e vencimentos</h3>
    <div class="two">${fld('cS','Sermões no plano grátis',F.serm,'','','numeric')}${fld('cD','Artigos do dicionário por dia',F.dic,'','','numeric')}</div>
    <div class="two">${fld('cC','Curiosidades liberadas',F.cur,'','','numeric')}${fld('cRf','Compras de indicados para ganhar 1 mês',C.refN??3,'','','numeric')}</div>
