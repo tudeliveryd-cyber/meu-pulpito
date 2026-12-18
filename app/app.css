@@ -1704,3 +1704,10 @@ html[data-mode="dark"] .view[data-tab=bible] .bsel .book{background-color:var(--
 .btn.sm,.linkbtn,.lnk,button.open,button.pv,.pick,.pg-lang,.pg-rec,.pg-timer,.vq .r,.saved[data-act],[data-act=agMode],[data-act=lmode],[data-act=pTheme],[data-act=pUi],[data-act=lockT],.dx-free{position:relative}
 .btn.sm::after,.linkbtn::after,.lnk::after,button.open::after,button.pv::after,.pick::after,.pg-lang::after,.pg-rec::after,.pg-timer::after,.vq .r::after,.saved[data-act]::after,[data-act=agMode]::after,[data-act=lmode]::after,[data-act=pTheme]::after,[data-act=pUi]::after,[data-act=lockT]::after,.dx-free::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;min-height:100%;transform:translateY(-50%)}
 .inp{min-height:44px}
+/* ===== B8: telas pequenas (320 px), PT e ES ===== */
+/* Próxima pregação no painel do Início: em telas estreitas o botão desce e o texto usa a largura toda */
+@media (max-width:359px){.focus4 .nextp:not(.cont){grid-template-columns:minmax(0,1fr)}.focus4 .nextp:not(.cont) .row{justify-self:start}}
+/* Nome da versão da Bíblia no cabeçalho: cabe inteiro em 320 px */
+@media (max-width:359px){.view[data-tab=bible] [data-act=bVer]{max-width:66%;padding-left:10px;padding-right:8px;gap:4px}}
+/* Modo Pregar em 320 px: todos os botões do topo cabem e mantêm 44 px; o cronômetro mostra só o tempo */
+@media (max-width:359px){.pg-top{gap:4px}.pg-top .iconbtn,.pg-top .pg-rec,.pg-top .pg-lang{flex:none}.pg-timer{padding:0 10px;min-width:0;flex-shrink:1}.pg-timer small{display:none}}

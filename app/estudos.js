@@ -13,7 +13,7 @@ function bibRaw(l){if(BF[l])return Promise.resolve(BF[l]);return BFP[l]||(BFP[l]
 function vText(b,c,vs,l){l=l||L();const tx=A.bibleText(A.refName(b,c,vs,l),l)||'';if(tx)return tx;const ch=BF[l]&&BF[l][b]&&BF[l][b][c-1];return ch?vs.filter(v=>ch[v-1]).map(v=>v+' '+ch[v-1]).join(' '):''}
 async function vNeed(b,c,l){l=l||L();if(A.bibleText(A.refName(b,c,[1],l),l))return;try{await bibRaw(l)}catch(_){}}
 
-Object.assign(I18N.es,{es_t:'Central de Estudios Bíblicos',es_d:'Todo para estudiar la Palabra y preparar la predicación, en un solo lugar.',es_ph:'Pasaje, palabra, persona o lugar',
+Object.assign(I18N.es,{es_t:'Central de Estudios Bíblicos',es_d:'Todo para estudiar la Palabra y preparar la predicación, en un solo lugar.',es_ph:'Pasaje, persona, lugar',
   es_areas:'Áreas de estudio',es_more:'Más herramientas',es_cont:'Siga estudiando',es_reading:'Estudie lo que está leyendo',es_reading_d:'Personas, lugares, mapas y palabras originales de {r}.',
   ea_atlas:'Mapas Bíblicos',ea_atlas_d:'Atlas interactivo: ciudades, regiones, imperios y viajes bíblicos.',ea_dic:'Diccionarios Bíblicos',ea_dic_d:'Hebreo, arameo y griego, con el Diccionario Bíblico y el del Predicador.',
   ea_cur:'Curiosidades Bíblicas',ea_cur_d:'Preguntas y respuestas históricas, culturales y geográficas, con referencias.',ea_bibl:'Biblioteca de Estudios',ea_bibl_d:'Personajes, libros de la Biblia, temas, lugares y línea de tiempo.',
@@ -37,7 +37,7 @@ Object.assign(I18N.es,{es_t:'Central de Estudios Bíblicos',es_d:'Todo para estu
   es_vc:'{n} versículos',es_hist_clr:'Borrar',es_period_all:'Todos',es_cur_all:'Ver todas las curiosidades',es_book_people:'Personas principales del libro',
   es_per:['Orígenes','Patriarcas','Egipto y Éxodo','Conquista y Jueces','Reino unido','Reino dividido','Exilio','Regreso del exilio','Entre los Testamentos','Vida de Jesús','Iglesia primitiva'],
   es_ft:{City:'Ciudad',Region:'Región',Landmark:'Lugar',Mountain:'Monte',Water:'Río, mar o fuente',Valley:'Valle',Island:'Isla',Path:'Camino'}});
-Object.assign(I18N.pt,{es_t:'Central de Estudos Bíblicos',es_d:'Tudo para estudar a Palavra e preparar a pregação, num só lugar.',es_ph:'Passagem, palavra, pessoa ou lugar',
+Object.assign(I18N.pt,{es_t:'Central de Estudos Bíblicos',es_d:'Tudo para estudar a Palavra e preparar a pregação, num só lugar.',es_ph:'Passagem, pessoa, lugar',
   es_areas:'Áreas de estudo',es_more:'Mais ferramentas',es_cont:'Continuar estudando',es_reading:'Estude o que está lendo',es_reading_d:'Pessoas, lugares, mapas e palavras originais de {r}.',
   ea_atlas:'Mapas Bíblicos',ea_atlas_d:'Atlas interativo: cidades, regiões, impérios e viagens bíblicas.',ea_dic:'Dicionários Bíblicos',ea_dic_d:'Hebraico, aramaico e grego, com o Dicionário Bíblico e o do Pregador.',
   ea_cur:'Curiosidades Bíblicas',ea_cur_d:'Perguntas e respostas históricas, culturais e geográficas, com referências.',ea_bibl:'Biblioteca de Estudos',ea_bibl_d:'Personagens, livros da Bíblia, temas, lugares e linha do tempo.',
