@@ -1779,3 +1779,9 @@ html[data-mode="dark"] .es-stn{background:var(--gold);color:var(--on-gold)}
 .hj-empty{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:var(--surface);border-radius:var(--rd-lg);box-shadow:var(--card-edge);padding:14px 16px;color:var(--muted);font-size:var(--fs-meta,14px);line-height:1.5}
 .wk-tx{min-height:46vh;font-family:var(--read);font-size:var(--fs-body);line-height:1.55;resize:vertical}
 .wk-bt{gap:8px;flex-wrap:wrap}.wk-bt .btn{flex:1 1 auto}
+/* UX PR 7: esqueleto de carregamento da Central */
+.es-skel{display:flex;flex-direction:column;gap:10px}
+.es-skel i{display:block;height:52px;border-radius:var(--rd-md);background:linear-gradient(90deg,var(--chip) 0%,var(--surface-2) 50%,var(--chip) 100%);background-size:200% 100%;animation:skel 1.2s ease-in-out infinite}
+.es-skel i:nth-child(2n){width:86%}
+@keyframes skel{from{background-position:200% 0}to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.es-skel i{animation:none}}
