@@ -45,7 +45,7 @@ test('Central: quatro áreas com página própria e o botão Estudos continua ma
   await page.locator('.es-crumb').click();
   // Biblioteca
   await page.locator('.es-card[data-es="area"]').nth(3).click();
-  await expect(page.locator('.view[data-tab="bibl"] .es-card')).toHaveCount(5);
+  await expect(page.locator('.view[data-tab="bibl"] .es-card')).toHaveCount(6); // + Como a Bíblia foi escrita
   await page.locator('.es-crumb').click();
   // Mapas: a biblioteca do Atlas dentro da Central
   await page.locator('.es-card[data-es="area"]').nth(0).click();
