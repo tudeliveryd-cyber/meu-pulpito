@@ -131,6 +131,13 @@ function esParse(q){const s=String(q||'').trim().toLowerCase().replace(/\./g,' '
     if(b!=null){let c=+m[2],v1=m[3]?+m[3]:null,v2=m[4]?+m[4]:v1;if(ONE.has(b)&&!m[3]&&c>1){v1=v2=c;c=1}
       return{b,ch:c,vs:v1?range(v1,Math.max(v1,v2)):null}}}
   return A.parseRef(q)}
+/* B2: Estudo guiado */
+Object.assign(I18N.pt,{es_steps:'Etapas do estudo',es_st1:'Observação',es_st1d:'O que o texto diz',es_st2:'Interpretação',es_st2d:'O que o texto significa',es_st3:'Aplicação',es_st3d:'O que o texto pede de nós',
+  es_notes:'Suas anotações',es_notes_ph:'Escreva o que você observou e quer aplicar. Fica salvo nas suas anotações, também sem internet.',es_notes_ok:'Salvo nas suas anotações',es_notes_in:'Está nas suas anotações',
+  es_mk:'Criar sermão com este estudo',es_mk_d:'Monta um sermão novo com Texto base, Introdução, pontos e Aplicação, usando este estudo e as suas anotações. Depois você edita tudo no Editor.',es_mk_intro:'Introdução',es_mk_intro_p:'Leitura de {r}.',es_mk_app:'Aplicação'});
+Object.assign(I18N.es,{es_steps:'Etapas del estudio',es_st1:'Observación',es_st1d:'Lo que dice el texto',es_st2:'Interpretación',es_st2d:'Lo que significa el texto',es_st3:'Aplicación',es_st3d:'Lo que el texto nos pide',
+  es_notes:'Sus anotaciones',es_notes_ph:'Escriba lo que observó y quiere aplicar. Queda guardado en sus anotaciones, también sin internet.',es_notes_ok:'Guardado en sus anotaciones',es_notes_in:'Está en sus anotaciones',
+  es_mk:'Crear sermón con este estudio',es_mk_d:'Arma un sermón nuevo con Texto base, Introducción, puntos y Aplicación, usando este estudio y sus anotaciones. Después usted edita todo en el Editor.',es_mk_intro:'Introducción',es_mk_intro_p:'Lectura de {r}.',es_mk_app:'Aplicación'});
 /* ---------- histórico neste aparelho ---------- */
 const HK='mp.esHist';
 const hist=()=>{try{return JSON.parse(localStorage.getItem(HK)||'[]')}catch(e){return[]}};
@@ -221,7 +228,8 @@ function psgHtml(){if(!ES.ref){const s=A.bibleSel();ES.ref={b:s.b,c:s.c,v1:null,
   <p class="sub es-src">${esc(t('es_src'))}</p>`}
 const PS={};
 function perOf(d,y){if(y==null)return null;let p=null;for(const e of d.E){const v=parseInt(e[3],10);if(isNaN(v))continue;if(v<=y)p=e[8];else break}return p}
-async function psgAfter(){const i=$('#esRef');if(i)i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const p=esParse(i.value);if(!p){toast(t('es_bad'));return}openPsg(p.b,p.ch,p.vs&&p.vs[0],p.vs&&p.vs[p.vs.length-1])}};
+const NT={t:0,fn:null};
+async function psgAfter(){if(NT.fn){clearTimeout(NT.t);NT.fn()}const i=$('#esRef');if(i)i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const p=esParse(i.value);if(!p){toast(t('es_bad'));return}openPsg(p.b,p.ch,p.vs&&p.vs[0],p.vs&&p.vs[p.vs.length-1])}};
   const R=ES.ref,key=JSON.stringify(R),host=$('#esPsg');if(!host)return;
   let d,bk,LV,EV,PSN;try{[d,bk,,LV,EV,PSN]=await Promise.all([idx(),book(R.b),A.loadBible(L()).catch(()=>null).then(()=>vNeed(R.b,R.c)),contOk('livros'),contOk('eventos'),contOk('pessoas')])}catch(e){if(host.isConnected)host.innerHTML=errBox();return}
   if(!host.isConnected||JSON.stringify(ES.ref)!==key)return;
@@ -246,18 +254,29 @@ async function psgAfter(){const i=$('#esRef');if(i)i.onkeydown=e=>{if(e.key==='E
   const lesP=PSN?people.filter(j=>PSN[d.P[j][0]]).slice(0,2).map(j=>[j,lg(PSN[d.P[j][0]])]):[];
   PS.cur.ctx={bi,S,pc,lesP};
   const dl=(l,v)=>v?`<div><dt>${esc(l)}</dt><dd>${linkRefs(v)}</dd></div>`:'';
+  // B2: Estudo guiado em 3 etapas. As seções são as mesmas de antes, só reorganizadas.
+  const vsK=R.v1?range(R.v1,R.v2):null;const nt=A.studyNote?A.studyNote(R.b,R.c,vsK):null;
+  const step=(n,id,body)=>`<section class="es-step" id="esSt${n}" aria-labelledby="esStH${n}"><header class="es-stp" id="esStH${n}"><span class="es-stn">${n}</span><span class="es-stt"><b>${esc(t('es_st'+n))}</b><small>${esc(t('es_st'+n+'d'))}</small></span></header><div class="es-step-b">${body}</div></section>`;
   host.innerHTML=
+    `<nav class="es-steps" aria-label="${esc(t('es_steps'))}">${[1,2,3].map(n=>`<button class="chip" data-es="step" data-n="${n}"><span class="es-stn sm">${n}</span>${esc(t('es_st'+n))}</button>`).join('')}</nav>`
+   +step(1,'obs',
     sec(t('es_s_text'),tx?`<blockquote class="es-q"><span>${esc(tx)}${!R.v1&&ch.v.length>3?' …':''}</span><small>${esc(txRef)}</small></blockquote>`:`<p class="sub">${esc(t('es_nodata'))}</p>`)
-   +((ms=>ms.length?sec(t('sr_t'),A.sermRowsHtml(ms,4),'esMy'):'')(A.sermonsFor?A.sermonsFor(R.b,R.c,R.v1?range(R.v1,R.v2):null):[]))
-   +(bi?sec(t('es_s_ctx'),`<dl class="es-dl">${dl(t('es_author'),bi.a)}${dl(t('es_dest'),bi.d)}${dl(t('es_bdate'),bi.dt)}</dl>${dvBox(bi.dv)}<p class="sd-p">${linkRefs(bi.ctx)}</p>${pc?`<p class="sd-p"><b>${esc(t('es_period'))}: ${esc(pc.t)}.</b> ${linkRefs(pc.ctx)}</p>`:''}<button class="lnk" data-es="book" data-b="${R.b}">${esc(t('es_book_intro'))} ›</button>`):'')
+   +((ms=>ms.length?sec(t('sr_t'),A.sermRowsHtml(ms,4),'esMy'):'')(A.sermonsFor?A.sermonsFor(R.b,R.c,vsK):[]))
+   +sec(t('es_s_people'),people.length?`<div class="es-chips">${more('p',people,16,i=>chip('p',i,pn(d.P[i]),''))}</div>`:`<p class="sub" style="margin:0">${esc(t('es_nodata'))}</p>`)
+   +sec(t('es_s_maps'),`<div id="esMaps"></div>${places.length?`<div class="es-chips">${more('l',places,16,i=>chip('l',i,pn(d.L[i]),t('es_ft')[d.L[i][6]]||''))}</div>`:`<p class="sub" style="margin:0">${esc(t('es_nodata'))}</p>`}<button class="btn gold block es-mapbtn" data-es="mapr">${ic('map')}${esc(t('es_map_psg'))}</button>`)
+   +sec(t('es_s_events'),`${era0?`<p class="es-era">${ic('time')}${esc(t('es_era',{y:era0}))} · ${esc(t('es_per')[d.E[evs[0]][8]])}</p>`:''}${evs.length?`<div class="es-list">${more('e',evs,5,evRow)}</div>`:`<p class="sub" style="margin:0">${esc(t('es_nodata'))}</p>`}${evs.length?`<p class="dx-sm">${esc(t('es_dates_n'))}</p>`:''}`)
+   +sec(t('es_s_words'),`<div id="esWords">${loading()}</div>`))
+   +step(2,'int',
+    (bi?sec(t('es_s_ctx'),`<dl class="es-dl">${dl(t('es_author'),bi.a)}${dl(t('es_dest'),bi.d)}${dl(t('es_bdate'),bi.dt)}</dl>${dvBox(bi.dv)}<p class="sd-p">${linkRefs(bi.ctx)}</p>${pc?`<p class="sd-p"><b>${esc(t('es_period'))}: ${esc(pc.t)}.</b> ${linkRefs(pc.ctx)}</p>`:''}<button class="lnk" data-es="book" data-b="${R.b}">${esc(t('es_book_intro'))} ›</button>`):'')
    +(S?sec(t('es_s_lit'),`<div class="es-lits">${secRow(t('es_before'),Sp)}${secRow(t('es_here'),S,1)}${secRow(t('es_after'),Sn)}</div>`):'')
    +(bi?sec(t('es_s_mean'),`${S?`<p class="sd-p"><b>${esc(t('es_mean_sec'))}:</b> ${linkRefs(sS(S))}</p>`:''}${evCtx.map(([j,c])=>`<p class="sd-p"><b>${esc(en(d.E[j]))}:</b> ${linkRefs(c.ctx)}</p>`).join('')}<p class="sd-p"><b>${esc(t('es_mean_book'))}:</b> ${linkRefs(bi.msg)}</p><p class="dx-sm">${esc(t('es_mean_n'))}</p>`):'')
-   +sec(t('es_s_words'),`<div id="esWords">${loading()}</div>`)
-   +sec(t('es_s_maps'),`<div id="esMaps"></div>${places.length?`<div class="es-chips">${more('l',places,16,i=>chip('l',i,pn(d.L[i]),t('es_ft')[d.L[i][6]]||''))}</div>`:`<p class="sub" style="margin:0">${esc(t('es_nodata'))}</p>`}<button class="btn gold block es-mapbtn" data-es="mapr">${ic('map')}${esc(t('es_map_psg'))}</button>`)
-   +sec(t('es_s_people'),people.length?`<div class="es-chips">${more('p',people,16,i=>chip('p',i,pn(d.P[i]),''))}</div>`:`<p class="sub" style="margin:0">${esc(t('es_nodata'))}</p>`)
-   +sec(t('es_s_events'),`${era0?`<p class="es-era">${ic('time')}${esc(t('es_era',{y:era0}))} · ${esc(t('es_per')[d.E[evs[0]][8]])}</p>`:''}${evs.length?`<div class="es-list">${more('e',evs,5,evRow)}</div>`:`<p class="sub" style="margin:0">${esc(t('es_nodata'))}</p>`}${evs.length?`<p class="dx-sm">${esc(t('es_dates_n'))}</p>`:''}`)
-   +(bi&&bi.ap||lesP.length?sec(t('es_s_app'),`${bi&&bi.ap?`<span class="lbl">${esc(t('es_app_book'))}</span>${lics(bi.ap)}`:''}${lesP.map(([j,c])=>`<span class="lbl">${esc(pn(d.P[j]))}</span>${lics(c.lic)}`).join('')}`):'')
-   +`<div id="esCur"></div><div id="esXr"></div>`;
+   +`<div id="esXr"></div><div id="esCur"></div>`+(!bi&&!S?`<p class="sub" style="margin:0">${esc(t('es_nodata'))}</p>`:''))
+   +step(3,'app',
+    (bi&&bi.ap||lesP.length?sec(t('es_s_app'),`${bi&&bi.ap?`<span class="lbl">${esc(t('es_app_book'))}</span>${lics(bi.ap)}`:''}${lesP.map(([j,c])=>`<span class="lbl">${esc(pn(d.P[j]))}</span>${lics(c.lic)}`).join('')}`):'')
+   +sec(t('es_notes'),`<textarea class="inp es-nt" id="esNt" rows="5" placeholder="${esc(t('es_notes_ph'))}" aria-label="${esc(t('es_notes'))}">${esc(nt?nt.text||'':'')}</textarea><span class="dx-sm es-nt-st" id="esNtSt" aria-live="polite">${nt&&nt.text?esc(t('es_notes_in')):''}</span>`)
+   +sec(t('es_mk'),`<p class="sd-p">${esc(t('es_mk_d'))}</p><div class="row es-mk"><button class="btn gold" data-es="mk">${ic('plus')}${esc(t('es_mk'))}</button><button class="btn ghost" data-es="serm2">${ic('doc')}${esc(t('es_serm'))}</button></div>`));
+  const ta=$('#esNt',host);if(ta){const save=()=>{NT.fn=null;const rr=refOf(R.b,R.c,R.v1,R.v2);const id=A.saveStudyNote&&A.saveStudyNote(R.b,R.c,vsK,rr,t('es_serm_t',{r:rr}),ta.value);const st=$('#esNtSt');if(st&&id)st.textContent=t('es_notes_ok')};
+    ta.addEventListener('input',()=>{clearTimeout(NT.t);NT.fn=save;NT.t=setTimeout(save,700)});ta.addEventListener('blur',()=>{if(NT.fn){clearTimeout(NT.t);save()}})}
   // mapas: Atlas (thread dos Mapas) quando existir
   const mapsBox=$('#esMaps',host);
   atlasReady().then(M=>{if(!M||!mapsBox.isConnected)return mapsBox.innerHTML=`<p class="dx-sm" style="margin:0 0 8px">${esc(t('es_maps_none'))}</p>`;
@@ -291,6 +310,23 @@ function psgSermon(){const c=PS.cur;if(!c||!IX)return;const r=refOf(c.R.b,c.R.c,
   const ap=[...(X.bi&&X.bi.ap||[]),...(X.lesP||[]).flatMap(x=>x[1].lic||[])].slice(0,5);
   if(ap.length)P.push(`<p><b>${esc(t('es_s_app'))}:</b></p><ul>${ap.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`);
   const html=P.join('');A.chooseSermon(id=>A.insertHtmlInto(id,html))}
+
+/* B2: «Criar sermão com este estudo»: sermão NOVO com Texto base, Introdução, pontos e Aplicação.
+   O estudo e os outros sermões não mudam; o pastor edita tudo depois no Editor. */
+function psgMake(){const c=PS.cur;if(!c||!IX||!A.newSermonHtml)return;if(NT.fn){clearTimeout(NT.t);NT.fn()}
+  const R=c.R,d=IX,X=c.ctx||{},r=refOf(R.b,R.c,R.v1,R.v2);const sT=x=>PT()?x[2]:x[3],sS=x=>PT()?x[4]:x[5];
+  const cut=(x,n)=>{x=String(x||'').replace(/\s+/g,' ').trim();if(x.length<=n)return x;const k=x.lastIndexOf('. ',n);return k>80?x.slice(0,k+1):x.slice(0,n).replace(/\s+\S*$/,'')+'…'};
+  const P=[`<h1>${esc(X.S?sT(X.S):t('es_serm_t',{r}))}</h1>`,`<blockquote data-ref="${esc(r)}"></blockquote>`];
+  P.push(`<h2>${esc(t('es_mk_intro'))}</h2><p>${esc(X.bi?cut(X.bi.ctx,320):t('es_mk_intro_p',{r}))}</p>`);
+  const obs=[];if(c.people.length)obs.push(`<p><b>${esc(t('es_s_people'))}:</b> ${esc(c.people.slice(0,8).map(i=>pn(d.P[i])).join(', '))}</p>`);
+  if(c.places.length)obs.push(`<p><b>${esc(t('es_r_places'))}:</b> ${esc(c.places.slice(0,8).map(i=>pn(d.L[i])).join(', '))}</p>`);
+  if(c.evs.length)obs.push(`<p><b>${esc(t('es_evs'))}:</b> ${esc(c.evs.slice(0,4).map(i=>en(d.E[i])).join('; '))}</p>`);
+  if(c.words.length)obs.push(`<p><b>${esc(t('es_s_words'))}:</b> ${esc(c.words.slice(0,5).map(e=>`${e[1]} (${String(e[2]).replace(/\./g,'')}) — ${(PT()?e[6]||e[5]:e[5]||e[6])||e[4]}`).join('; '))}</p>`);
+  P.push(`<h2>1. ${esc(t('es_st1d'))}</h2>${obs.join('')||'<p><br></p>'}`);
+  P.push(`<h2>2. ${esc(t('es_st2d'))}</h2>${X.S?`<p>${esc(sS(X.S))}</p>`:''}${X.pc?`<p>${esc(cut(X.pc.ctx,260))}</p>`:''}${!X.S&&!X.pc?'<p><br></p>':''}`);
+  const ap=[...(X.bi&&X.bi.ap||[]),...(X.lesP||[]).flatMap(x=>x[1].lic||[])].slice(0,4);const ta=$('#esNt');const mine=(ta?ta.value:'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  P.push(`<h2>${esc(t('es_mk_app'))}</h2>${ap.length?`<ul>${ap.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${mine.map(x=>`<p>${esc(x)}</p>`).join('')}${!ap.length&&!mine.length?'<p><br></p>':''}`);
+  A.newSermonHtml(P.join(''))}
 
 /* ---------- fichas ---------- */
 const sheet=(kind,title,body)=>openSheet(`<div class="dx-entry es-sheet"><div class="sd-head"><span class="sd-num">${esc(kind)}</span><button class="iconbtn" style="margin-left:auto" data-es="close" aria-label="${esc(t('close'))}">${ic('x')}</button></div><h3 class="sd-name">${esc(title)}</h3>${body}</div>`,{cls:'tall'});
@@ -509,7 +545,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-es]');if(!
   if(a==='more'){ES.more[D.id]=1;if(D.id==='w'){const R=ES.ref;book(R.b).then(bk=>{const ch=bk[String(R.c)]||{v:[]};wordsPaint(ch.v.filter(v=>!R.v1||(v[0]>=R.v1&&v[0]<=R.v2)),R.b<39?'h':'g')})}else psgAfter();return}
   if(a==='pc'){const R=ES.ref;if(!R)return;let b=R.b,c=R.c+(+D.d);book(b).then(bk=>{const N=Object.keys(bk).length;if(c<1){if(b===0)return;b--;book(b).then(x=>openPsg(b,Object.keys(x).length))}else if(c>N){if(b===65)return;openPsg(b+1,1)}else openPsg(b,c)}).catch(()=>{});return}
   if(a==='cmp'){const R=ES.ref;if(R)A.compareRef(A.refName(R.b,R.c,R.v1?range(R.v1,R.v2):[1],L()),null,L());return}
-  if(a==='serm'){psgSermon();return}
+  if(a==='serm'||a==='serm2'){psgSermon();return}
   if(a==='per'){ES.per=+D.p;A.render();return}
   if(a==='retry'){A.render();return}
   if(a==='map'){atlasReady().then(M=>M&&Promise.resolve(M.abrir({mapa:D.id,ref:ES.ref?{b:ES.ref.b,c:ES.ref.c,v1:ES.ref.v1,v2:ES.ref.v2}:null})).catch(()=>toast(t('es_err'))));return}
@@ -523,6 +559,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-es]');if(!
   if(a==='mapr'){const R=ES.ref,c=PS.cur;if(!R)return;const r=refOf(R.b,R.c,R.v1,R.v2);
     const pl=c&&IX?c.places.filter(j=>IX.L[j]&&IX.L[j][4]!=null).slice(0,24):[];
     mapa(pl.length?{lugares:pl.map(j=>lugarObj(IX.L[j])),titulo:r,sub:t('es_s_maps')}:{ref:r});return}
+  if(a==='step'){const el=$('#esSt'+D.n);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});return}
+  if(a==='mk'){psgMake();return}
   if(a==='sermp'){personSermon();return}if(a==='serme'){eventSermon();return}});
 
 /* ---------- registro no app ---------- */
