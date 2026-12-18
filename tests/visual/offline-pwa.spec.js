@@ -9,7 +9,7 @@ test('app abre sem internet depois da primeira visita', async ({ page, context, 
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.waitForTimeout(1500);
   const v = await page.evaluate(() => caches.keys());
-  expect(v).toContain('pulpito-v198');
+  expect(v).toContain('pulpito-v203');
   await context.setOffline(true);
   await page.reload();
   await page.waitForFunction(() => !!window.mpDS);
