@@ -96,6 +96,8 @@ test('Início v4: menu inferior com alvos de toque de 44 px ou mais', async ({ p
   test.skip(info.project.name.startsWith('desktop'), 'no computador o menu é lateral');
   await abrir(page);
   const bs = await page.locator('.nav .in > button:visible').evaluateAll((b) => b.map((x) => { const r = x.getBoundingClientRect(); return [r.width, r.height]; }));
-  expect(bs.length).toBe(5);
+  // no tablet (layout largo) o menu vira barra lateral, com Novo sermão e Configurações além das 5 abas
+  const largo = await page.evaluate(() => matchMedia('(min-width:768px) and (min-height:560px)').matches);
+  if (largo) expect(bs.length).toBeGreaterThanOrEqual(5); else expect(bs.length).toBe(5);
   for (const [w, h] of bs) { expect(w).toBeGreaterThanOrEqual(44); expect(h).toBeGreaterThanOrEqual(44); }
 });
