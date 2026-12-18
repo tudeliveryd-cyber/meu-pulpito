@@ -42,7 +42,7 @@ const igSit=s=>t('ig_s_'+(s||'m'));
 function igDemo(){const pt=prefs.ui==='pt';const N=pt?['Ana Ribeiro','Bruno Almeida','Carla Mendes','Daniel Rocha','Elisa Martins','Felipe Costa']:['Ana Benítez','Bruno Giménez','Carla Ortiz','Daniel Acosta','Elisa Duarte','Felipe Romero'];
   const M=pt?['Louvor','Jovens','Diaconia','Escola Dominical','Intercessão','Jovens']:['Alabanza','Jóvenes','Diaconía','Escuela Dominical','Intercesión','Jóvenes'];
   return N.map((n,i)=>({id:'d'+i,n,min:M[i],sit:i===4?'c':'m',wa:'1',nasc:'1990-'+String(new Date().getMonth()+1).padStart(2,'0')+'-'+String(3+i*4).padStart(2,'0')}))}
-function igHead(k){return`<div class="subhead"><button class="iconbtn" data-ig="menu" aria-label="${esc(t('close'))}">${ic('back')}</button><h1 class="h">${esc(t('ig_tab_'+k))}</h1></div>`}
+function igHead(k){return`<div class="subhead">${bkBtn('data-ig="menu"',t('ig_t'))}<h1 class="h">${esc(t('ig_tab_'+k))}</h1></div>`}
 function igrHtml(){
   if(localMode||!authU)return minHead(t('ig_t'))+`<div class="empty"><p style="margin:0">${esc(t('ig_login'))}</p><button class="btn gold" data-act="toLogin">${esc(t('login_btn'))}</button></div>`;
   if(!igOk())return igLockHtml();
